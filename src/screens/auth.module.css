@@ -1,0 +1,154 @@
+/* Sign up and sign in (11 Nov): the form on the left, set like the questions; what's inside on the right. */
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); width: min(1240px, 100%); margin: 0 auto; padding: clamp(20px, 3.5vh, 32px) 24px 40px; align-items: start; }
+.formCol { display: flex; flex-direction: column; gap: clamp(28px, 4.5vh, 40px); width: min(460px, 100%); justify-self: center; min-width: 0; padding-top: clamp(4px, 2vh, 16px); }
+
+/* The showcase: an inset panel in the rotation's soft colour. */
+.show { position: sticky; top: 24px; height: clamp(560px, calc(100vh - 140px), 760px); border-radius: 24px; background: var(--learn-soft); padding: clamp(24px, 3vw, 40px); display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 24px; overflow: hidden; }
+.track { position: relative; min-height: 0; }
+.slide { position: absolute; inset: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 24px; opacity: 0; visibility: hidden; }
+.slideOn { opacity: 1; visibility: visible; }
+.art { display: grid; place-items: center; min-height: 0; }
+.cap { display: flex; flex-direction: column; gap: 6px; }
+.capTitle { margin: 0; font-family: var(--head); font-weight: var(--fw-head); letter-spacing: var(--ls-head); font-size: clamp(22px, 2.2vw, 28px); line-height: 1.2; color: var(--ink); }
+.capLine { margin: 0; font-size: var(--fs-body, 16px); line-height: 1.5; color: var(--body); }
+
+/* Tabs: labelled bars along the foot (Luma). The bar fills while its slide shows. */
+.tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.tab { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 4px 0 0; border: 0; background: none; font: inherit; font-size: 13px; line-height: 1.3; color: var(--body); cursor: pointer; text-align: left; text-decoration: none; min-height: 32px; }
+.tab:hover { color: var(--ink); }
+.tab:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 4px; }
+.tab[aria-selected='true'] { color: var(--ink); }
+.tabBar { display: block; width: 100%; height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--learn) 22%, transparent); overflow: hidden; }
+.tabBar i { display: block; height: 100%; background: var(--learn-ink); transform: scaleX(0); transform-origin: left; }
+.manual .tab[aria-selected='true'] .tabBar i, .tab[aria-selected='true'] .tabBar i { transform: scaleX(1); }
+
+/* Play: 4 slides x 6s, each fades and rises in, holds, then lifts away. CSS only, so the boards play too. */
+@media (prefers-reduced-motion: no-preference) {
+  .track:not(.manual) .slide { animation: show 24s cubic-bezier(0.16, 1, 0.3, 1) infinite both; animation-delay: calc((var(--i) - var(--start, 0)) * 6s); }
+  .tabs:not(.manual) .tabBar i { animation: fill 24s linear infinite both; animation-delay: calc((var(--i) - var(--start, 0)) * 6s); }
+  .tabs:not(.manual) .tab { animation: tabOn 24s step-end infinite both; animation-delay: calc((var(--i) - var(--start, 0)) * 6s); }
+  .show:has(.tabs :focus-visible) .slide, .show:has(.tabs :focus-visible) .tabBar i, .show:has(.tabs :focus-visible) .tab { animation-play-state: paused; }
+}
+@keyframes show {
+  0% { opacity: 0; visibility: visible; transform: translateY(12px); filter: blur(4px); }
+  4%, 22% { opacity: 1; visibility: visible; transform: none; filter: none; }
+  25% { opacity: 0; visibility: hidden; transform: translateY(-8px); filter: blur(4px); }
+  100% { opacity: 0; visibility: hidden; }
+}
+@keyframes fill { 0% { transform: scaleX(0); } 25% { transform: scaleX(1); } 25.01%, 100% { transform: scaleX(0); } }
+@keyframes tabOn { 0% { color: var(--ink); } 25%, 100% { color: var(--body); } }
+
+/* The drawn product pieces on each slide. */
+.card { width: min(440px, 100%); margin: 0; padding: 20px; border-radius: 16px; background: var(--surface); box-shadow: 0 12px 32px -12px rgb(16 24 40 / 0.22), 0 2px 6px rgb(16 24 40 / 0.06); display: flex; flex-direction: column; gap: 12px; list-style: none; }
+.muted { display: block; font-size: 13px; color: var(--body); font-weight: 400; }
+.cardHead { margin: 0; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; color: var(--ink); }
+
+.chatHead { display: flex; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--hair); color: var(--ink); }
+.chatImg { width: 44px; height: 44px; border-radius: 50%; overflow: hidden; flex: none; background: var(--learn-soft); }
+.chatImg img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+.bubble { margin: 0; padding: 10px 14px; border-radius: 16px; font-size: 15px; line-height: 1.45; max-width: 85%; }
+.them { align-self: flex-start; background: color-mix(in srgb, var(--ink) 6%, var(--surface)); color: var(--ink); border-bottom-left-radius: 4px; }
+.you { align-self: flex-end; background: var(--learn-ink); color: #fff; border-bottom-right-radius: 4px; }
+.typing { display: flex; gap: 4px; padding: 14px; }
+.typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); }
+@media (prefers-reduced-motion: no-preference) {
+  .typing i { animation: dot 1.2s ease-in-out infinite; }
+  .typing i:nth-child(2) { animation-delay: 0.15s; }
+  .typing i:nth-child(3) { animation-delay: 0.3s; }
+}
+@keyframes dot { 0%, 60%, 100% { opacity: 0.35; transform: none; } 30% { opacity: 1; transform: translateY(-3px); } }
+/* The patient's reply (11 Nov): dots and answer share one spot, so the card never changes height. At rest (paused by a
+   tab, reduced motion, Motion: None) the answer shows. While the slides play, the dots show for about 2.5s of the
+   slide's 6s, then the answer rises in their place; timed on the same 24s loop and delay as the slide. */
+.reply { display: grid; }
+.reply > * { grid-area: 1 / 1; justify-self: start; }
+.replyDots { visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .track:not(.manual) .replyDots { animation: replyDots 24s infinite both; animation-delay: calc((var(--i) - var(--start, 0)) * 6s); }
+  .track:not(.manual) .replyText { animation: replyText 24s cubic-bezier(0.16, 1, 0.3, 1) infinite both; animation-delay: calc((var(--i) - var(--start, 0)) * 6s); }
+  .show:has(.tabs :focus-visible) .reply > * { animation-play-state: paused; }
+}
+@keyframes replyDots { 0%, 10% { visibility: visible; opacity: 1; } 11%, 100% { visibility: hidden; opacity: 0; } }
+@keyframes replyText { 0%, 10.5% { opacity: 0; transform: translateY(6px); } 13%, 100% { opacity: 1; transform: none; } }
+/* A picked slide (paused) plays its reply once: dots for a moment, then the answer. */
+@media (prefers-reduced-motion: no-preference) {
+  .track.manual .replyDots { animation: replyDotsOnce 2.2s both; }
+  .track.manual .replyText { animation: replyTextOnce 2.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+}
+@keyframes replyDotsOnce { 0%, 88% { visibility: visible; opacity: 1; } 100% { visibility: hidden; opacity: 0; } }
+@keyframes replyTextOnce { 0%, 80% { opacity: 0; transform: translateY(6px); } 100% { opacity: 1; transform: none; } }
+:root[data-motion='none'] .replyDots { animation: none !important; visibility: hidden; }
+:root[data-motion='none'] .replyText { animation: none !important; opacity: 1; transform: none; }
+
+.calls { gap: 0; padding: 8px 20px; }
+.calls li { display: flex; align-items: center; gap: 14px; padding: 14px 0; color: var(--ink); }
+.calls li + li { border-top: 1px solid var(--hair); }
+.callIcon { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; flex: none; background: var(--learn-soft); color: var(--learn-ink); }
+.callNow .callIcon { background: var(--learn-ink); color: #fff; }
+
+.skills { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.skills li { display: grid; grid-template-columns: 84px minmax(0, 1fr) 28px; align-items: center; gap: 10px; font-size: 13px; color: var(--body); }
+.skillName { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.skillBar { position: relative; height: 8px; border-radius: 4px; background: var(--hair); }
+.skillBar i { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: color-mix(in srgb, var(--learn) 45%, var(--surface)); }
+.skillBar i.skillMet { background: var(--learn-ink); }
+.skillBar b { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--ink); border-radius: 1px; }
+.skillNum { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink); font-weight: var(--fw-strong); }
+
+/* The rotations slide (11 Nov, replaced an earlier slide): every rotation as a tile in its own colour, the learner's first
+   one outlined. Still: all tiles. Playing: they pop in one after another a moment after the slide arrives, and leave
+   with it; a picked tab plays them in once. */
+.rots { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.rotTile { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 6px 10px; border-radius: 12px; background: color-mix(in srgb, var(--learn) 8%, var(--surface)); color: var(--ink); text-align: center; min-width: 0; }
+.rotName { font-size: 12px; line-height: 1.25; max-width: 100%; overflow-wrap: anywhere; }
+.rotStart { box-shadow: inset 0 0 0 2px var(--learn); }
+.rotYou { position: absolute; top: -8px; left: 50%; transform: translateX(-50%); padding: 1px 8px; border-radius: 999px; background: var(--learn-ink); color: #fff; font-size: 10.5px; font-weight: var(--fw-strong); white-space: nowrap; }
+@media (prefers-reduced-motion: no-preference) {
+  .track .pop { animation: tileOnce 460ms cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(150ms + var(--k) * 60ms); }
+  .track:not(.manual) .pop { animation: tileLoop 24s linear infinite both; animation-delay: calc((var(--i) - var(--start, 0)) * 6s + 600ms + var(--k) * 90ms); }
+  .show:has(.tabs :focus-visible) .pop { animation-play-state: paused; }
+}
+@keyframes tileOnce { from { opacity: 0; transform: translateY(10px) scale(0.92); } }
+/* On the loop: hidden, pop in over ~0.5s, hold, and hide again only after the slide has faded out (no flash on return). */
+@keyframes tileLoop {
+  0% { opacity: 0; transform: translateY(10px) scale(0.92); animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+  2%, 24.5% { opacity: 1; transform: none; }
+  24.6%, 100% { opacity: 0; transform: translateY(10px) scale(0.92); }
+}
+:root[data-motion='none'] .pop { animation: none !important; }
+
+@media (max-width: 900px) {
+  .split { grid-template-columns: minmax(0, 1fr); padding-top: 24px; }
+  .formCol { width: min(560px, 100%); }
+  .show { display: none; }
+}
+
+/* The form fills the column, so its edges line up with the steps above it. */
+.formCol > :last-child { width: 100%; margin: 0; gap: 20px; }
+
+/* The debrief slide's radar (11 Nov), centred in its card. */
+.radar { display: flex; justify-content: center; }
+.radar figure, .radar > div { margin: 0; }
+
+/* The rising radar (11 Nov). Still: the finished shape. Playing: each piece runs its own keyframes (--an) on the
+   showcase's 24s clock, offset like its slide; a picked tab plays it once from the start. */
+.pcts { display: grid; }
+.pcts > span { grid-area: 1 / 1; }
+.pctLow { opacity: 0; }
+.legendRow { display: flex; gap: 14px; font-size: 12px; color: var(--body); }
+.legendRow > span { display: inline-flex; align-items: center; gap: 6px; }
+.keyStart, .keyNow { display: inline-block; width: 18px; height: 0; border-top: 2px dashed #7d7d7d; }
+.keyNow { border-top: 2.5px solid var(--learn); }
+@media (prefers-reduced-motion: no-preference) {
+  .track .rise { animation: var(--an) 24s linear 1 both; }
+  .track:not(.manual) .rise { animation-iteration-count: infinite; animation-delay: calc((var(--i) - var(--start, 0)) * 6s); }
+  .show:has(.tabs :focus-visible) .rise { animation-play-state: paused; }
+}
+
+/* The tabs and the pause/play button (11 Nov). The button only shows where the slides can play. */
+.foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px; }
+.playBtn { display: none; width: 36px; height: 36px; border-radius: 50%; border: 0; place-items: center; background: var(--surface); color: var(--ink); cursor: pointer; box-shadow: 0 1px 3px rgb(16 24 40 / 0.12); }
+.playBtn:hover { color: var(--learn-ink); }
+.playBtn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) { .playBtn { display: grid; } }
+:root[data-motion='none'] .playBtn { display: none; }

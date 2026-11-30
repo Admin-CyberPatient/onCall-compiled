@@ -1,0 +1,141 @@
+/* Reading order for the simulation, OnCall look (25 Nov, Samyak: "I don't know if I should go to the left or the right").
+   1. The patient: the centre column, the widest, the only picture.
+   2. What to do: the left column, the only white card, with a large title and one primary button.
+   3. The chart: the right column, set back on a tinted surface like a notebook beside you.
+   The progress trail reads as one line on the left. Patterns from Mobbin: Productboard, Plane, Snowflake (quiet tinted
+   side panels, one bold working title), Base44 (the question large, short choices, one dark primary action). */
+
+/* ---------- Columns: the patient gets the most room ---------- */
+[data-look='oncall'] .cp-grid { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.3fr) minmax(0, 0.95fr); gap: 24px; }
+
+/* ---------- 2. The task: the one card that leads ---------- */
+[data-look='oncall'] .cp-grid > .cp-panel:first-child { border-color: #d3dde8; box-shadow: 0 1px 2px rgba(17, 51, 88, 0.05), 0 10px 30px rgba(17, 51, 88, 0.08); }
+[data-look='oncall'] .cp-grid > .cp-panel:first-child > .cp-panel-h {
+  padding: 24px 22px 8px; font-size: 24px; font-weight: 700; line-height: 1.2; letter-spacing: -0.015em; color: var(--o-ink); text-wrap: balance;
+}
+[data-look='oncall'] .cp-grid > .cp-panel:first-child > .cp-panel-b { padding: 0 22px; }
+[data-look='oncall'] .cp-grid > .cp-panel:first-child > .cp-panel-f { padding: 16px 22px 22px; }
+/* The instruction under the title: one quiet line, not a second heading. */
+[data-look='oncall'] .cp-help { font-size: 15px; line-height: 1.5; color: var(--o-muted); padding: 0 0 16px; max-width: 46ch; }
+/* A question (diagnosis, plan, orders): body size, ink, medium weight. The title already leads. */
+[data-look='oncall'] .cp-grid > .cp-panel:first-child .cp-q { font-size: 17px; font-weight: 500; line-height: 1.45; color: var(--o-body); padding-bottom: 14px; text-wrap: pretty; }
+
+/* Other panels in the middle (lab results, order details) keep a working-size title. */
+[data-look='oncall'] .cp-grid > .cp-panel:not(:first-child):not(.oc-chart) > .cp-panel-h { font-size: 17px; font-weight: 600; color: var(--o-ink); }
+
+/* ---------- 1. The patient ---------- */
+[data-look='oncall'] .cp-scene { border: 0; box-shadow: 0 1px 2px rgba(17, 51, 88, 0.06), 0 14px 40px rgba(17, 51, 88, 0.12); }
+
+/* ---------- 3. The chart: a page of notes beside you (25 Nov, second pass) ----------
+   The grey tint (first pass) made the fields' edges 1.12:1 against it: hard to see where to write. Now white paper,
+   no shadow (the task card keeps the lift), and you write on lines whose edge is 3.5:1 (WCAG 1.4.11). */
+[data-look='oncall'] .oc-chart.cp-panel { background: var(--o-surface); border-color: var(--o-hair); box-shadow: none; }
+/* ---------- Where you are: one trail on the left ---------- */
+.oc-head { justify-content: flex-start; gap: 10px 14px; margin-bottom: 20px; }
+.oc-pages { padding-left: 14px; border-left: 1px solid var(--o-hair); }
+.oc-steps li, .oc-pages { font-size: 14px; }
+
+/* ---------- Motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* The one authored moment: his answer opens from his side, the blur clearing as it lands. */
+  [data-look='oncall'] [data-kind='history'] .cp-caption {
+    transform-origin: 24px 0; animation: oc-say 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  @keyframes oc-say { from { opacity: 0; transform: translateY(10px) scale(0.96); filter: blur(4px); } }
+  /* Where you are: the page you've just reached slides into the trail. */
+  .oc-page-now { animation: oc-trail 360ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+  @keyframes oc-trail { from { opacity: 0; transform: translateX(-6px); } }
+  /* Feedback: "Asked" / "Done" appear with a small settle, not a jump. */
+  [data-look='oncall'] .cp-row-done::after { animation: oc-tag 220ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+  @keyframes oc-tag { from { opacity: 0; transform: scale(0.85); } }
+  /* A new step: the task card arrives first, the patient a beat later; the chart stays put. */
+  [data-look='oncall'] .cp-grid > .cp-panel:first-child { animation: oc-enter 360ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+  [data-look='oncall'] .cp-grid > .cp-scene { animation: oc-scene 420ms cubic-bezier(0.16, 1, 0.3, 1) 60ms both; }
+  @keyframes oc-scene { from { opacity: 0; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-look='oncall'] [data-kind='history'] .cp-caption { animation: oc-fade 160ms linear both; }
+  @keyframes oc-fade { from { opacity: 0; } }
+}
+
+/* ---------- Narrower screens ---------- */
+@media (max-width: 1199px) {
+  /* The chart is a drawer here; two columns: task and patient. */
+  [data-look='oncall'] .cp-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+}
+@media (max-width: 900px) {
+  [data-look='oncall'] .cp-grid { grid-template-columns: 1fr; gap: 14px; }
+  [data-look='oncall'] .cp-grid > .cp-panel:first-child > .cp-panel-h { font-size: 22px; padding: 20px 18px 6px; }
+  [data-look='oncall'] .cp-grid > .cp-panel:first-child > .cp-panel-b { padding: 0 18px; }
+  [data-look='oncall'] .cp-grid > .cp-panel:first-child > .cp-panel-f { padding: 14px 18px 18px; }
+}
+
+/* The chart's tab strip fades at its ends, so a half-hidden tab reads as "more this way", not as a stray badge. */
+[data-look='oncall'] .oc-ctabs-strip {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%);
+}
+
+/* ---------- The chart, as notes ---------- */
+[data-look='oncall'] .oc-chart-top { align-items: center; padding: 16px 18px 12px; border-bottom: 0; }
+[data-look='oncall'] .oc-chart-top h2 { display: inline-flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+[data-look='oncall'] .oc-chart-top h2 svg { color: var(--learn-ink); }
+.oc-count-h { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--o-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.oc-count-h strong { color: var(--o-ink); font-weight: 700; }
+.oc-count-done { color: var(--ok); font-weight: 600; }
+
+/* Sections: text tabs with an underline, like a document's sections, not a row of pills. */
+[data-look='oncall'] .oc-ctabs { padding: 0 6px; border-bottom: 1px solid var(--o-hair); }
+[data-look='oncall'] .oc-ctabs-strip { gap: 2px; padding: 0; }
+[data-look='oncall'] .oc-ctabs-strip button { min-height: 44px; padding: 0 10px; border: 0; border-radius: 0; background: none; box-shadow: inset 0 -2px 0 transparent; color: var(--o-muted); }
+[data-look='oncall'] .oc-ctabs-strip button:hover { color: var(--o-ink); box-shadow: inset 0 -2px 0 var(--o-hair); }
+[data-look='oncall'] .oc-ctabs-strip button[aria-selected='true'] { background: none; color: var(--o-ink); box-shadow: inset 0 -2px 0 var(--learn); }
+[data-look='oncall'] .oc-tab-n { min-width: 18px; height: 18px; font-size: 11px; }
+
+/* The page. */
+[data-look='oncall'] .oc-sec-b { gap: 20px; padding: 16px 8px 18px; }
+.oc-invite { display: flex; align-items: center; gap: 10px; margin: 0; padding: 12px 14px; border-radius: var(--r-inner); background: var(--learn-soft); color: var(--learn-ink); font-size: 14px; font-weight: 500; line-height: 1.4; }
+.oc-invite svg { flex: none; }
+
+/* A field: its circle (empty) or tick (written), its name, then the line you write on. */
+[data-look='oncall'] .oc-note { gap: 4px; }
+[data-look='oncall'] :is(.oc-note-l, .oc-hyp legend) { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--o-ink); }
+.oc-mark { width: 16px; height: 16px; flex: none; display: inline-grid; place-items: center; border-radius: 50%; border: 1.5px solid #7d8a9c; color: #fff; }
+.oc-mark-on { background: var(--learn); border-color: var(--learn); }
+.oc-sup .oc-mark { align-self: center; margin-right: 4px; }
+[data-look='oncall'] :is(.oc-note input, .oc-note textarea, .oc-hyp input) {
+  --rule: 1.6em;
+  min-height: 40px; padding: 8px 2px 6px; border: 0; border-bottom: 1.5px solid #7d8a9c; border-radius: 0; background-color: transparent;
+  font-size: 15px; line-height: var(--rule);
+}
+/* Longer notes: faint ruled lines inside, like a notebook page; the bottom rule is the field's real edge. */
+[data-look='oncall'] .oc-note textarea {
+  min-height: calc(var(--rule) * 2 + 14px);
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--rule) - 1px), #e6ebf1 calc(var(--rule) - 1px), #e6ebf1 var(--rule));
+  background-position: 0 8px; background-attachment: local;
+}
+[data-look='oncall'] :is(.oc-note input, .oc-note textarea, .oc-hyp input):hover { border-bottom-color: var(--o-ink); }
+[data-look='oncall'] :is(.oc-note input, .oc-note textarea, .oc-hyp input):focus { outline: none; border-bottom-color: var(--learn); box-shadow: 0 1.5px 0 var(--learn); background-color: #f7f9fc; }
+[data-look='oncall'] .oc-hyp label { gap: 12px; }
+[data-look='oncall'] .oc-hyp label > span:first-child { width: 22px; height: 22px; font-size: 12px; background: var(--o-s2); border: 0; }
+[data-look='oncall'] .oc-note-badge { background: var(--o-s2); border: 0; }
+
+/* What you did (submitted on a step) reads differently from what you write: a soft grey block. */
+[data-look='oncall'] .oc-rec { background: var(--o-s2); border: 0; }
+
+/* Footer: saved, and where to go next. "Saves as you type" is a quiet line; Next empty field is the action. */
+[data-look='oncall'] .oc-saved { background: none; padding: 0; margin: 0; color: var(--o-muted); font-weight: 500; }
+[data-look='oncall'] .oc-saved svg { color: var(--ok); }
+.oc-chart-f { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px 12px 18px; border-top: 1px solid var(--o-hair); flex: none; }
+.oc-next { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 0 10px 0 14px; border-radius: var(--r-chip); background: var(--learn-soft); color: var(--learn-ink); font-size: 14px; font-weight: 600; white-space: nowrap; }
+.oc-next:hover { background: #d6e2ee; }
+@media (pointer: coarse) { .oc-next { min-height: 44px; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Writing in a field ticks its circle: the one small reward for filling the chart. */
+  .oc-mark-on { animation: oc-tick 260ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+  @keyframes oc-tick { from { transform: scale(0.6); } }
+}
+/* 26 Nov: "Find empty fields" carries how many are left. */
+.oc-next { padding-right: 8px; }
+.oc-next-n { display: inline-grid; place-items: center; min-width: 20px; height: 20px; margin-left: 4px; padding: 0 6px; border-radius: 999px; background: var(--learn-ink); color: #fff; font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums; }

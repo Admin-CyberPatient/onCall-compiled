@@ -1,0 +1,348 @@
+{
+  "format": "oncall-rotation",
+  "version": 1,
+  "about": "Everything about the Cardiology rotation in OnCall. Upload it on Admin → Rotations; it becomes a draft change for Review and Publish. \"readOnly\" is ignored on upload. Format: docs/current/09_Content_Model_and_Authoring.md §2a.",
+  "rotation": {
+    "id": "cardio",
+    "name": "Cardiology",
+    "blurb": "Chest pain, palpitations and breathlessness: the basics of everything else.",
+    "objectives": [
+      "Take a cardiovascular history: chest pain characterisation, exertional symptoms, palpitations, syncope and cardiovascular risk factors.",
+      "Examine the cardiovascular system, including pulse rhythm, JVP, heart sounds, murmurs and signs of fluid overload.",
+      "Interpret a 12-lead ECG: rate, rhythm, axis, ischaemic changes and common arrhythmias.",
+      "Tell chest pain on exertion from chest pain that needs emergency care, and use troponin appropriately.",
+      "Start management of a fast irregular heartbeat (rate vs rhythm control, stroke risk, anticoagulation) and of fluid overload.",
+      "Plan secondary prevention and cardiac follow-up."
+    ],
+    "live": true,
+    "target": 80
+  },
+  "look": {
+    "image": "rotations/cardio.png",
+    "accent": "#c8405e",
+    "learn": "#c8405e",
+    "ink": "#ab314c",
+    "soft": "#faecef"
+  },
+  "certificateTitle": "",
+  "reading": [
+    {
+      "kind": "Guide",
+      "title": "Taking a history for chest pain",
+      "note": "What to ask, in order.",
+      "skills": [
+        "History taking"
+      ]
+    },
+    {
+      "kind": "Reading",
+      "title": "Common cardiology presentations",
+      "note": "Chest pain on exertion, Palpitations, Irregular heartbeat.",
+      "skills": [
+        "Decision making"
+      ]
+    },
+    {
+      "kind": "Video",
+      "title": "Examining the cardiovascular system",
+      "note": "Inspect, palpate, percuss, listen.",
+      "skills": [
+        "Physical examination"
+      ]
+    },
+    {
+      "kind": "Grading",
+      "title": "How this rotation is graded",
+      "note": "The seven skills and the 80% target."
+    }
+  ],
+  "patients": [
+    {
+      "id": "steven-lampard",
+      "name": "Steven Lampard",
+      "age": 66,
+      "sex": "Male",
+      "presentation": "Chest pain on exertion",
+      "complaint": "I'm feeling a sharp pain in my chest area.",
+      "setting": "Ward 2A, Bed 14",
+      "inpatient": true,
+      "portrait": "patients/steven-lampard.png",
+      "caseId": "65ef6a3b91a934d42516b50f",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Guided 1",
+        "diagnosis": "Stable angina",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "david-jones",
+      "name": "David Jones",
+      "age": 27,
+      "sex": "Male",
+      "presentation": "Palpitations",
+      "complaint": "My heart has been racing for the past two days.",
+      "setting": "Emergency, Minors 3",
+      "inpatient": false,
+      "portrait": "patients/david-jones.png",
+      "caseId": "65b9873aaa98d1b8e35220cf",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Guided 2",
+        "diagnosis": "Sinus Tachycardia",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "simon-robbins",
+      "name": "Simon Robbins",
+      "age": 48,
+      "sex": "Male",
+      "presentation": "Irregular heartbeat",
+      "complaint": "I feel uneasy in my chest, and my heart is beating rapidly, like palpitations.",
+      "setting": "Emergency, Bay 8",
+      "inpatient": true,
+      "portrait": "patients/simon-robbins.png",
+      "caseId": "65c5420aefe0e2faff0c3f82",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Supervised 1",
+        "diagnosis": "Atrial Fibrillation",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "john-ray",
+      "name": "John Ray",
+      "age": 65,
+      "sex": "Male",
+      "presentation": "Breathlessness",
+      "complaint": "I find it difficult to breathe a bit lately.",
+      "setting": "Clinic room 6",
+      "inpatient": false,
+      "portrait": "patients/john-ray.png",
+      "caseId": "65bae21d0ee11689d9d0a49f",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Supervised 2",
+        "diagnosis": "Congestive heart failure",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "roger-shepherd",
+      "name": "Roger Shepherd",
+      "age": 39,
+      "sex": "Male",
+      "presentation": "Sharp chest pain",
+      "complaint": "I have really worrying and uncomfortable chest pains.",
+      "setting": "Emergency, Bay 4",
+      "inpatient": true,
+      "portrait": "patients/roger-shepherd.png",
+      "caseId": "65ef62da91a934d42516aabb",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Independent 1",
+        "diagnosis": "Acute Pericarditis",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "eric-thompson",
+      "name": "Eric Thompson",
+      "age": 60,
+      "sex": "Male",
+      "presentation": "Crushing chest pain",
+      "complaint": "I have a really uncomfortable chest pain.",
+      "setting": "Emergency, Resus 1",
+      "inpatient": true,
+      "portrait": "patients/eric-thompson.png",
+      "caseId": "65ef3e1f91a934d4251632b4",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Independent 2",
+        "diagnosis": "Acute Myocardial Infarction",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    }
+  ],
+  "pool": [
+    {
+      "id": "adam-dobrev",
+      "name": "Adam Dobrev",
+      "age": 59,
+      "sex": "Male",
+      "presentation": null,
+      "complaint": "I can't breathe easily.",
+      "setting": "Emergency, Resus 2",
+      "inpatient": true,
+      "portrait": "patients/adam-dobrev.png",
+      "caseId": "65b98afeaa98d1b8e352249d",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Pulmonary Edema",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "ali-ahmad",
+      "name": "Ali Ahmad",
+      "age": 55,
+      "sex": "Male",
+      "presentation": null,
+      "complaint": "My heart is beating very fast.",
+      "setting": "Emergency, Bay 3",
+      "inpatient": true,
+      "portrait": "patients/ali-ahmad.png",
+      "caseId": "65ba8e5a0d6576161756f6df",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Rapid Atrial Fibrillation",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "anna-shermin",
+      "name": "Anna Shermin",
+      "age": 26,
+      "sex": "Female",
+      "presentation": null,
+      "complaint": "My heart feels like it is racing, like beating really fast.",
+      "setting": "Emergency, Bay 8",
+      "inpatient": true,
+      "portrait": "patients/anna-shermin.png",
+      "caseId": "65ef2e8091a934d425160707",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Paroxysmal supraventricular tachycardia (PSVT)",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "ernest-stabile",
+      "name": "Ernest Stabile",
+      "age": 32,
+      "sex": "Male",
+      "presentation": null,
+      "complaint": "I noticed some unusual swelling in my right leg.",
+      "setting": "Ward 2A, Bed 6",
+      "inpatient": true,
+      "portrait": "patients/ernest-stabile.png",
+      "caseId": "65c3dfcda0dfa56faf54742c",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Deep Vein Thrombosis",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "jessica-wood",
+      "name": "Jessica Wood",
+      "age": 45,
+      "sex": "Female",
+      "presentation": null,
+      "complaint": "I feel like I can't get enough air.",
+      "setting": "Clinic room 2",
+      "inpatient": false,
+      "portrait": "patients/jessica-wood.png",
+      "caseId": "65c56f770126afc6f33781c1",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Mitral Valve Regorgitation(MR)",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "ken-ho",
+      "name": "Ken Ho",
+      "age": 48,
+      "sex": "Male",
+      "presentation": null,
+      "complaint": "My heart is beating really fast.",
+      "setting": "Clinic room 8",
+      "inpatient": false,
+      "portrait": "patients/ken-ho.png",
+      "caseId": "65bad73b0ee11689d9d084cc",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Atrial Fibrillation  (Due to Hyperthyroidism)",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "megan-sliva",
+      "name": "Megan Sliva",
+      "age": 37,
+      "sex": "Female",
+      "presentation": null,
+      "complaint": "I have pain in my chest.",
+      "setting": "Emergency, Minors 3",
+      "inpatient": false,
+      "portrait": "patients/megan-sliva.png",
+      "caseId": "65badb1e0ee11689d9d09bf1",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Costochondritis",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "tom-barber",
+      "name": "Tom Barber",
+      "age": 55,
+      "sex": "Male",
+      "presentation": null,
+      "complaint": "I have chest pain.",
+      "setting": "Emergency, Resus 1",
+      "inpatient": true,
+      "portrait": "patients/tom-barber.png",
+      "caseId": "65ef72dd91a934d42516c909",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Acute Myocardial Infarction",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "rebecca-ramirez",
+      "name": "Rebecca Ramirez",
+      "age": 49,
+      "sex": "Female",
+      "presentation": null,
+      "complaint": "I have chest pain.",
+      "setting": "Emergency, Bay 2",
+      "inpatient": true,
+      "portrait": "patients/rebecca-ramirez.png",
+      "caseId": "65ef4c6c91a934d4251663fc",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Non ST-Elevation Myocardial Infarction (NSTEMI)",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    }
+  ]
+}

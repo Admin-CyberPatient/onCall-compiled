@@ -1,0 +1,118 @@
+/* Daniel Carter's scenes and the body-region exam (24 Nov). */
+
+/* The stage: framed like a camera (framing.ts). The picture is positioned in pixels; markers use the same numbers. */
+.dc-stage { position: absolute; inset: 0; overflow: hidden; }
+.dc-pic { position: absolute; }
+.dc-pic img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.dc-pic img.dc-off { opacity: 0; }
+.dc-pic img.dc-on { opacity: 1; }
+.dc-scene { background: radial-gradient(120% 90% at 50% 30%, #f4f6f9 0%, #e4eaf1 60%, #d9e0e9 100%); }
+[data-look='oncall'] .dc-scene { background: radial-gradient(120% 90% at 50% 30%, #f6f8fb 0%, #e7ecf2 65%, #dde3eb 100%); }
+
+/* Markers: where you can examine. */
+.dc-mark { position: absolute; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 6px; min-width: 32px; height: 32px; padding: 0 8px;
+  justify-content: center; border-radius: 999px; border: 2px solid #fff; background: var(--o-brand, #113358); color: #fff; font: 600 13px/1 inherit;
+  box-shadow: 0 2px 8px rgba(17, 51, 88, 0.3); cursor: pointer; z-index: 2; }
+.dc-mark:hover { background: var(--o-ink, #0b2340); }
+.dc-mark:focus-visible { outline: 3px solid var(--o-focus, #3b82f6); outline-offset: 2px; }
+.dc-mark-done { background: var(--learn-ink, #1f6f4a); }
+.dc-mark-region span { white-space: nowrap; }
+@media (prefers-reduced-motion: no-preference) {
+  .dc-mark:not(.dc-mark-done):not(.dc-mark-region) { animation: dc-pulse 2.2s ease-in-out infinite; }
+  @keyframes dc-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(17, 51, 88, 0.35); } 50% { box-shadow: 0 0 0 8px rgba(17, 51, 88, 0); } }
+}
+
+/* What you're looking at, and turning him round. */
+.dc-view-l { position: absolute; top: 12px; left: 12px; margin: 0; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.9);
+  font-size: 13px; font-weight: 600; color: var(--o-ink, #1b2430); z-index: 3; }
+.dc-angles { position: absolute; top: 12px; right: 12px; display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08); z-index: 3; max-width: calc(100% - 24px); overflow-x: auto; }
+.dc-angles button { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: none;
+  font: 500 13px/1 inherit; color: var(--o-ink, #1b2430); cursor: pointer; white-space: nowrap; }
+.dc-angles button[aria-pressed='true'] { background: var(--o-brand, #113358); color: #fff; }
+.dc-angle-n { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--missed-soft, #fdf0d9);
+  color: var(--missed, #8a5a00); font-size: 11px; font-weight: 700; }
+.dc-angles button[aria-pressed='true'] .dc-angle-n { background: #fff; color: var(--o-brand, #113358); }
+
+/* The list: what to do in a region. */
+.dc-region-h { margin-top: 4px; }
+.dc-acts { gap: 8px; }
+.dc-act-l { display: inline-flex; align-items: center; gap: 10px; }
+.dc-act-l svg { flex: none; color: var(--o-muted, #5b6675); }
+.dc-act-n { display: block; margin: 2px 0 0 30px; font-size: 13px; color: var(--o-muted, #5b6675); }
+.dc-act .oc-ans { margin-left: 30px; }
+.dc-act-on { border-color: var(--o-brand, #113358) !important; box-shadow: inset 3px 0 0 var(--o-brand, #113358) !important; }
+.dc-spots { list-style: none; margin: 8px 0 4px; padding: 0 0 0 14px; display: flex; flex-wrap: wrap; gap: 6px; }
+.dc-spot { display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--o-line, #c9d2dc);
+  background: var(--o-surface, #fff); color: var(--o-ink, #1b2430); font: 500 14px/1.2 inherit; cursor: pointer; }
+.dc-spot:hover { border-color: var(--o-ink, #1b2430); }
+.dc-spot-done { background: var(--learn-soft, #e3f3ea); border-color: transparent; color: var(--learn-ink, #1f6f4a); }
+
+/* Phone and narrow screens: the picture stays at the top while you work down the list. */
+@media (max-width: 900px) {
+  [data-kind='exam'] .dc-scene { position: sticky; top: 0; z-index: 5; height: 42vh; min-height: 260px; aspect-ratio: auto !important; }
+  [data-kind='history'] .dc-scene { height: 38vh; min-height: 240px; aspect-ratio: auto !important; }
+  .dc-mark { min-width: 36px; height: 36px; }
+  .dc-mark-region span { display: none; }
+  .dc-view-l { display: none; }
+  .dc-angles { left: 8px; right: 8px; top: 8px; justify-content: center; }
+  .dc-scene .cp-caption { inset: auto 8px 8px 8px; max-height: 40%; padding: 8px 12px; font-size: 14px; }
+}
+
+/* Region markers: the dot sits on the point and the name reads to its right, so it never covers his face. */
+.dc-mark-region { transform: translate(-16px, -50%); padding: 0 12px 0 7px; }
+
+/* The chart's findings: one examined place per line. */
+.oc-find dd { white-space: pre-line; }
+
+/* The result sits above the markers. */
+.dc-scene .cp-caption { z-index: 4; }
+.dc-short { display: none; }
+@media (max-width: 900px) {
+  /* Phone: the result goes under the picture instead of over it, so it never hides a place to examine. */
+  .dc-scene { display: flex; flex-direction: column; }
+  .dc-scene .dc-stage { position: relative; inset: auto; flex: 1 1 auto; min-height: 0; }
+  .dc-scene .cp-caption { position: static; flex: none; max-height: 38%; margin: 0 6px 6px; }
+  .dc-angles button { padding: 0 10px; }
+}
+@media (max-width: 480px) {
+  .dc-long { display: none; }
+  .dc-short { display: inline; }
+  .dc-angles button[aria-pressed] .dc-short::after { content: ''; }
+}
+
+.dc-angles { scrollbar-width: none; }
+.dc-angles::-webkit-scrollbar { display: none; }
+
+/* Lab image results: the radiologist's report opens under the image. */
+.cp-report-d summary { list-style: none; cursor: pointer; }
+.cp-report-d summary::-webkit-details-marker { display: none; }
+.cp-report-d[open] summary { margin-bottom: 10px; }
+.cp-report-d p { margin: 0; padding: 12px 14px; border-radius: 10px; background: var(--o-s2, #f2f4f7); line-height: 1.5; }
+
+/* The consultation room behind him (25 Nov). Close-ups blur it, like a camera's depth of field. */
+.dc-room { position: absolute; inset: 0; background-size: cover; background-position: center 60%; z-index: 0; }
+.dc-room-near { inset: -16px; filter: blur(7px) saturate(0.9); opacity: 0.9; }
+.dc-stage { z-index: 1; }
+
+/* Exam (25 Nov): picture above, result strip under it, at every width. */
+[data-kind='exam'] .dc-scene { display: flex; flex-direction: column; }
+[data-kind='exam'] .dc-scene .dc-stage { position: relative; inset: auto; flex: 1 1 auto; min-height: 0; z-index: 1; }
+[data-kind='exam'] .dc-scene .dc-result { position: relative; inset: auto; flex: none; margin: 0; border-radius: 0; border-width: 1px 0 0; box-shadow: none; min-height: 76px; max-height: 34%; z-index: 4; }
+.dc-result-hint { margin: 0; color: var(--o-muted, #5b6675); font-size: 14px; }
+@media (max-width: 900px) {
+  /* A taller frame on phones, so he stays large (a short wide frame would shrink a full-body view). */
+  [data-kind='exam'] .dc-scene { height: 54vh; min-height: 320px; }
+  [data-kind='exam'] .dc-scene .dc-result { min-height: 56px; padding: 8px 12px; }
+}
+
+/* Imaging result: Image and Report in one place, switched at the top (26 Nov). */
+.oc-img-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 0 0 12px; }
+.cp-xray .oc-img-h h3 { padding: 0; margin: 0; }
+.oc-img-tabs { flex: none; width: 190px; }
+.oc-img-tabs button { border: 0; background: none; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.oc-img-report { padding: 18px 20px; border-radius: var(--r-inner, 12px); background: var(--o-s2, #f2f4f7); animation: oc-img-in 200ms ease-out both; }
+.oc-img-report p { margin: 0; font-size: 16px; line-height: 1.55; color: var(--o-ink, #1b2430); }
+.oc-img-report p.oc-img-report-l { margin-bottom: 8px; font-size: 12.5px; font-weight: 600; color: var(--o-muted, #5b6675); letter-spacing: 0.02em; }
+@keyframes oc-img-in { from { opacity: 0; transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { .oc-img-report { animation: none; } }

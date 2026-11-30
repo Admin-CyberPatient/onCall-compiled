@@ -1,0 +1,95 @@
+/* Milestone overlays. Distilled 11 Nov: badge, headline, one line, buttons stacked full width. Centred, no boxes inside. */
+.body { display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: 380px; margin: 0 auto; padding: 8px 0 0; text-align: center; }
+.h { font-family: var(--head); font-weight: var(--fw-head); letter-spacing: var(--ls-head); font-size: 24px; line-height: 1.25; color: var(--ink); }
+.hBig { font-family: var(--head); font-weight: var(--fw-head); letter-spacing: var(--ls-head); font-size: clamp(26px, 3vw, 32px); line-height: 1.2; color: var(--ink); }
+.line { font-size: var(--fs-sm); line-height: 1.55; color: var(--body); }
+.actions { display: flex; flex-direction: column; gap: 8px; width: 100%; margin-top: 8px; }
+.wide { width: 100%; justify-content: center; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Badge: the rotation's image in a disc of its colour, a check seal on the rim. */
+.badge { position: relative; display: inline-grid; place-items: center; width: 104px; height: 104px; margin-bottom: 4px; animation: badgeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.disc { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; background: var(--learn-soft); box-shadow: inset 0 0 0 3px var(--surface), 0 10px 24px -10px rgba(14, 24, 38, 0.35); }
+.seal { position: absolute; right: 0; bottom: 2px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--learn); color: #ffffff; box-shadow: 0 0 0 3px var(--surface); }
+.perform .disc { background: var(--perform-soft, var(--s2)); }
+.perform .seal { background: var(--perform); }
+.quiet .ring circle { stroke: var(--hair); }
+@keyframes badgeIn { from { transform: scale(0.86); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .badge { animation: none; } }
+
+/* Phase track: three steps on one line. */
+.track { display: flex; gap: 6px 14px; justify-content: center; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; font-size: 13px; }
+.track li { display: inline-flex; align-items: center; gap: 6px; }
+.tDot { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; flex: none; }
+.tDone { color: var(--ink); font-weight: var(--fw-strong); }
+.tDone .tDot { background: var(--learn); color: #ffffff; }
+.tNext { color: var(--body); }
+.tNext .tDot { box-shadow: inset 0 0 0 1.5px var(--muted); }
+
+/* Skills still under target. */
+.skills { width: 100%; list-style: none; margin: 0; padding: 0; text-align: left; font-size: var(--fs-sm); }
+.skills li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--hair); color: var(--ink); }
+.skills li:last-child { border-bottom: 1px solid var(--hair); }
+.num { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+
+/* Certificate, full screen. */
+.certName { display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: 420px; margin: 0 auto; padding-top: 24px; text-align: center; width: 100%; }
+.field { display: flex; flex-direction: column; gap: 6px; width: 100%; text-align: left; font-size: var(--fs-sm); font-weight: var(--fw-strong); color: var(--ink); margin-top: 6px; }
+.input { min-height: 48px; padding: 0 14px; border-radius: var(--r-btn); border: 1px solid var(--btn2-border, var(--hair)); background: var(--surface); font: inherit; font-weight: 400; font-size: var(--fs-body); color: var(--ink); }
+.input:focus-visible { outline: 2px solid var(--learn); outline-offset: 1px; }
+.help { font-size: 13px; font-weight: 400; color: var(--body); }
+.certShow { display: flex; flex-direction: column; align-items: center; gap: 16px; max-width: 640px; margin: 0 auto; width: 100%; text-align: center; }
+.certShow > div:first-of-type { width: 100%; }
+.share { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.next { font-size: 13px; color: var(--body); }
+.link { border: 0; background: none; padding: 0; font: inherit; font-weight: var(--fw-strong); color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 32px; }
+.link:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
+
+@media (max-width: 560px) {
+  .track { gap: 6px 10px; font-size: 12px; }
+  .share { flex-direction: column; width: 100%; }
+  .share > * { width: 100%; justify-content: center; }
+}
+
+/* Motion (12 Nov, Samyak /impeccable: "animate and delight the overlays… for all of them"). One choreography, a twist
+   per milestone. Everything in the body rises in turn; the badge's rim draws round, the seal stamps on and its tick
+   writes in. Phase: done phases fill in turn, the next one rings. Below target: each skill's bar grows and stops short
+   of the target tick. Certificate: it prints in, top to bottom. No confetti, no sparkle. */
+.ring { position: absolute; inset: -3px; width: calc(100% + 6px); height: calc(100% + 6px); overflow: visible; transform: rotate(-90deg); pointer-events: none; }
+.ring circle { fill: none; stroke: var(--learn); stroke-width: 3; stroke-dasharray: 1.1; stroke-dashoffset: 0; animation: msRing 620ms var(--ease) 160ms backwards; }
+.perform .ring circle { stroke: var(--perform); }
+.seal { animation: msStamp 360ms cubic-bezier(.3, 1.6, .5, 1) 680ms backwards; }
+.seal path { stroke-dasharray: 30; stroke-dashoffset: 0; animation: msTick 260ms var(--ease) 880ms backwards; }
+
+.body > *, .certName > * { animation: msRise 380ms var(--ease) backwards; animation-delay: 140ms; }
+.body > :nth-child(2), .certName > :nth-child(2) { animation-delay: 200ms; }
+.body > :nth-child(3), .certName > :nth-child(3) { animation-delay: 260ms; }
+.body > :nth-child(4), .certName > :nth-child(4) { animation-delay: 320ms; }
+.body > :nth-child(5), .certName > :nth-child(5) { animation-delay: 380ms; }
+.body > :nth-child(n+6), .certName > :nth-child(n+6) { animation-delay: 440ms; }
+.body > .badge, .certName > .badge { animation: badgeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+.tDone .tDot { animation: msDot 280ms cubic-bezier(.3, 1.5, .5, 1) backwards; animation-delay: calc(420ms + var(--n, 0) * 140ms); }
+.tJust .tDot { animation-duration: 380ms; }
+.tOpen { color: var(--ink); font-weight: var(--fw-strong); }
+.tOpen .tDot { box-shadow: inset 0 0 0 2px var(--learn); animation: msOpen 1100ms var(--ease) calc(560ms + var(--n, 0) * 140ms) 2; }
+
+.skills li { display: grid; grid-template-columns: minmax(0, 1fr) 72px auto; align-items: center; animation: msRise 320ms var(--ease) backwards; animation-delay: calc(360ms + var(--k, 0) * 70ms); }
+.mini { position: relative; height: 6px; border-radius: 3px; background: var(--hair); }
+.miniFill { position: absolute; inset: 0 auto 0 0; width: var(--v); border-radius: 3px; background: var(--learn); transform-origin: left; animation: msGrow 520ms var(--ease) backwards; animation-delay: calc(460ms + var(--k, 0) * 70ms); }
+.miniTarget { position: absolute; left: var(--t); top: -3px; bottom: -3px; width: 2px; margin-left: -1px; border-radius: 1px; background: var(--ink); }
+
+.print { animation: msPrint 760ms var(--ease) 80ms backwards; }
+
+@keyframes msRing { from { stroke-dashoffset: 1.1; } }
+@keyframes msStamp { from { opacity: 0; transform: scale(1.6) rotate(-12deg); } }
+@keyframes msTick { from { stroke-dashoffset: 30; } }
+@keyframes msRise { from { opacity: 0; transform: translateY(8px); } }
+@keyframes msDot { from { transform: scale(0); } }
+@keyframes msOpen { 0% { box-shadow: inset 0 0 0 2px var(--learn), 0 0 0 0 color-mix(in srgb, var(--learn) 45%, transparent); } 100% { box-shadow: inset 0 0 0 2px var(--learn), 0 0 0 9px color-mix(in srgb, var(--learn) 0%, transparent); } }
+@keyframes msGrow { from { transform: scaleX(0); } }
+@keyframes msPrint { from { clip-path: inset(0 0 100% 0); transform: translateY(10px); opacity: 0.4; } to { clip-path: inset(0 0 0 0); } }
+
+:root[data-motion='none'] :is(.badge, .ring circle, .seal, .seal path, .body > *, .certName > *, .tDone .tDot, .tOpen .tDot, .skills li, .miniFill, .print) { animation: none; }
+@media (prefers-reduced-motion: reduce) { :is(.ring circle, .seal, .seal path, .body > *, .certName > *, .tDone .tDot, .tOpen .tDot, .skills li, .miniFill, .print) { animation: none; } }
+@media (max-width: 560px) { .skills li { grid-template-columns: minmax(0, 1fr) 56px auto; } }

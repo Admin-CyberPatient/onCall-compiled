@@ -1,0 +1,28 @@
+/* Patient chart (11 Nov): a plain clinical document. Hairlines between sections, labels in a narrow column, values
+   in ink; empty fields in a quieter voice so the gaps are easy to spot. */
+.chart { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.head { display: flex; flex-direction: column; gap: 4px; padding: 0 40px 18px 0; border-bottom: 1px solid var(--hair); }
+.title { font-family: var(--head); font-weight: var(--fw-head); letter-spacing: var(--ls-head); font-size: var(--fs-h2, 24px); color: var(--ink); outline: none; }
+.who { font-size: var(--fs-body); color: var(--ink); }
+.who strong { font-weight: var(--fw-strong); }
+.fact { white-space: nowrap; } /* a date never breaks across lines (phone pass, 12 Nov) */
+.sub { font-size: var(--fs-sm); color: var(--body); }
+
+.section { display: flex; flex-direction: column; gap: 10px; padding: 18px 0; }
+.section + .section { border-top: 1px solid var(--hair); }
+.sTitle { font-size: var(--fs-body); font-weight: var(--fw-strong); color: var(--ink); }
+.fields { display: flex; flex-direction: column; gap: 10px; margin: 0; }
+.field { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 4px 20px; align-items: baseline; font-size: var(--fs-sm); line-height: 1.5; }
+.label { color: var(--body); }
+.value { margin: 0; color: var(--ink); min-width: 0; overflow-wrap: anywhere; }
+.empty { display: inline-flex; align-items: center; padding: 1px 8px; border-radius: 999px; background: #fbf0dc; color: #8a4a00; font-size: 12.5px; font-weight: var(--fw-strong); }
+.list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.table { border-collapse: collapse; font-size: var(--fs-sm); width: 100%; max-width: 520px; }
+.table th { text-align: left; font-weight: 400; color: var(--body); padding: 3px 16px 3px 0; white-space: nowrap; vertical-align: baseline; }
+.table td { color: var(--ink); padding: 3px 0; font-variant-numeric: tabular-nums; }
+.table tr + tr th, .table tr + tr td { border-top: 1px solid var(--hair); }
+
+@media (max-width: 640px) {
+  .field { grid-template-columns: minmax(0, 1fr); }
+  .table th { white-space: normal; }
+}

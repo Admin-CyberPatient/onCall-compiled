@@ -1,0 +1,190 @@
+.hero { background: var(--learn-soft); border: var(--card-border); border-radius: var(--r-inner); overflow: hidden; display: grid; grid-template-columns: clamp(140px, 36%, 240px) minmax(0, 1fr); }
+.heroPerform { background: var(--perform-soft); }
+.heroNeutral { background: var(--s2); }
+/* 10 Nov (Samyak's comment): the photo fills the card's full height, never an empty band under it. Square at least. */
+.heroImg { position: relative; display: block; width: 100%; min-height: 100%; aspect-ratio: 1 / 1; align-self: stretch; }
+.heroImg > img { display: block; }
+.heroBody { padding: 20px; display: flex; flex-direction: column; justify-content: center; gap: 10px; min-width: 0; }
+.heroH3 { font-family: var(--head); font-weight: var(--fw-head); letter-spacing: var(--ls-head); font-size: var(--fs-pt); line-height: 1.15; color: var(--ink); }
+.meta { font-size: var(--fs-sm); color: var(--muted); }
+.quote { padding: 10px 14px; border-radius: 4px var(--r-quote) var(--r-quote) var(--r-quote); background: var(--surface); border: var(--card-border); font-size: var(--fs-sm); font-style: italic; color: var(--ink); }
+.line { font-size: var(--fs-sm); color: var(--body); }
+.line strong { font-weight: var(--fw-strong); color: var(--ink); }
+.actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+
+.tile { min-width: 0; }
+.tileBtn { width: 100%; height: 100%; display: flex; flex-direction: column; text-align: left; padding: 0; background: var(--surface); border: var(--card-border); border-radius: var(--r-inner); overflow: hidden; cursor: pointer; color: var(--body); transition: transform var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease); }
+.tileBtn:hover { transform: translateY(var(--lift)); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08); }
+.tilePaused .tileBtn { border: 2px solid var(--ink); }
+.tileImgWrap { position: relative; display: block; aspect-ratio: 1 / 1; width: 100%; background: var(--s2); }
+.tileImg { width: 100%; height: 100%; }
+.tileLocked .tileImg { filter: grayscale(1); opacity: 0.6; }
+.tileBtn:disabled { cursor: default; background: var(--s2); }
+.tileBtn:disabled:hover { transform: none; box-shadow: none; }
+.tileBtn:disabled .tileName { color: var(--muted); }
+.lockBadge { position: absolute; left: 10px; top: 10px; display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: var(--r-chip); background: var(--surface); color: var(--ink); font-size: 12px; font-weight: var(--fw-strong); border: var(--card-border); }
+.tileBody { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.phase { font-size: 12px; font-weight: var(--fw-strong); color: var(--muted); }
+.tileName { font-size: var(--fs-body); font-weight: var(--fw-strong); color: var(--ink); line-height: 1.25; }
+.tilePlace { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--body); line-height: 1.3; }
+.tilePlace svg { flex: none; }
+.tileQuote { font-size: var(--fs-cap); font-style: italic; color: var(--body); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.status { margin-top: auto; display: inline-flex; align-items: center; gap: 4px; font-size: var(--fs-cap); color: var(--muted); font-weight: var(--fw-strong); }
+.statusSeen { color: var(--learn-ink); }
+.statusPaused { color: var(--ink); }
+
+.shift { background: var(--surface); border: var(--card-border); border-radius: var(--r-card); box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; min-width: 0; transition: transform var(--t-fast) var(--ease); }
+.shift:hover { transform: translateY(var(--lift)); }
+.shiftDone { background: var(--s2); }
+.shiftDone .shiftPic { filter: grayscale(0.6); opacity: 0.8; }
+.shiftImg { display: flex; justify-content: center; height: clamp(200px, 15vw, 280px); background: var(--perform-soft); }
+.shiftSq { display: block; height: 100%; aspect-ratio: 1 / 1; max-width: 100%; }
+.shiftPic { width: 100%; height: 100%; }
+.shiftBody { padding: 16px; display: flex; flex-direction: column; gap: 10px; flex: 1 1 auto; }
+.room { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: var(--fs-cap); font-weight: var(--fw-strong); color: var(--body); }
+.shiftName { font-family: var(--head); font-weight: var(--fw-head); letter-spacing: var(--ls-head); font-size: var(--fs-h2); line-height: 1.2; color: var(--ink); }
+.shiftQuote { padding: 10px 12px; border-radius: 4px 10px 10px 10px; background: var(--s2); font-size: var(--fs-sm); line-height: 1.45; font-style: italic; color: var(--ink); }
+.shiftDone .shiftQuote { background: var(--surface); }
+.shiftAction { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
+
+.path { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.step { display: flex; flex-direction: column; gap: 4px; font-size: var(--fs-cap); }
+.stepDone { color: var(--learn-ink); }
+.stepNow { color: var(--ink); font-weight: var(--fw-strong); }
+.stepNext { color: var(--muted); }
+.segs { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+.seg { height: 6px; border-radius: 3px; background: var(--hair); transition: background var(--t-slow) var(--ease); }
+.segOn { background: var(--learn); }
+.segNow { background: var(--surface); border: 1px solid var(--learn); }
+.stepLabel { display: inline-flex; align-items: center; gap: 4px; }
+
+@media (max-width: 640px) {
+  /* Phone: a small portrait beside the name, so the patient's button is on the first screen (9 Nov critique). */
+  .hero { grid-template-columns: 64px minmax(0, 1fr); column-gap: 12px; row-gap: 8px; padding: 16px; }
+  .heroImg { grid-row: 1 / span 2; width: 64px; min-height: 0; border-radius: 50%; overflow: hidden; align-self: start; }
+  .heroBody { display: contents; }
+  .heroH3 { grid-column: 2; align-self: end; font-size: 20px; }
+  .heroBody .meta { grid-column: 2; align-self: start; }
+  .heroBody > :not(.heroH3):not(.meta) { grid-column: 1 / -1; }
+  .shiftImg { height: 168px; } /* phone pass, 12 Nov: was 220px; three shift patients took three screens */
+}
+
+/* Compact tile: six in one row on the rotation page, two per phase. */
+.compact .tileImgWrap { aspect-ratio: 1 / 1; }
+.compact .tileBody { padding: 8px 10px 10px; gap: 4px; }
+.compact .tileName { font-size: var(--fs-sm); }
+.compact .status { font-size: 12px; font-weight: 400; line-height: 1.3; }
+.compact .lockBadge { left: 6px; top: 6px; padding: 3px 5px; }
+
+/* Shift patients arrive one by one (11 Nov, Samyak, /impeccable: "lazy loading the patient cards like one by one… very
+   fast… but apparent"). Each card fades up into place 90 ms after the one before; its portrait rises into the frame a
+   beat later and the complaint bubble pops in last, as if the patient has just spoken. Whole board in by ~0.8 s.
+   backwards fill, so nothing holds a transform afterwards (the hover lift still works). Off with reduced motion. */
+.shift { --d: calc(var(--i, 0) * 70ms + 40ms); animation: shArrive 340ms var(--ease) var(--d) backwards; }
+.shift:nth-child(1) { --i: 0; } .shift:nth-child(2) { --i: 1; } .shift:nth-child(3) { --i: 2; }
+.shift:nth-child(4) { --i: 3; } .shift:nth-child(5) { --i: 4; } .shift:nth-child(n+6) { --i: 5; }
+.shift .shiftSq { animation: shRise 400ms var(--ease) calc(var(--d) + 60ms) backwards; }
+.shift .shiftQuote { transform-origin: 0 0; animation: shSay 260ms var(--ease) calc(var(--d) + 180ms) backwards; }
+@keyframes shArrive { from { opacity: 0; transform: translateY(16px) scale(0.985); } }
+@keyframes shRise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes shSay { from { opacity: 0; transform: scale(0.94); } }
+:root[data-motion='none'] .shift, :root[data-motion='none'] .shift .shiftSq, :root[data-motion='none'] .shift .shiftQuote { animation: none; }
+@media (prefers-reduced-motion: reduce) { .shift, .shift .shiftSq, .shift .shiftQuote { animation: none; } }
+
+/* Your path arrives (12 Nov, Samyak /impeccable: "these patients can also come in one by one… like Shifts").
+   Each patient lands in turn (70 ms apart, same rhythm as the shift cards), the segment above it fills as it lands,
+   the portrait rises into its frame, then the status line settles, a seen patient's tick pops, and a locked one's
+   padlock drops in. The patient you're with now gets one soft ring, once: you are here. */
+.tileArrive { --d: calc(var(--i, 0) * 50ms + 20ms); animation: shArrive 280ms var(--ease) var(--d) backwards; }
+.tileArrive .tileImgWrap { overflow: hidden; }
+.tileArrive .tileImg { animation: shRise 320ms var(--ease) calc(var(--d) + 40ms) backwards; }
+.tileArrive .status { animation: tlStatus 220ms var(--ease) calc(var(--d) + 140ms) backwards; }
+.tileArrive .statusSeen svg { animation: tlPop 260ms cubic-bezier(.3, 1.6, .5, 1) calc(var(--d) + 200ms) backwards; }
+.tileArrive .lockBadge { animation: tlPop 220ms var(--ease) calc(var(--d) + 160ms) backwards; }
+.tileArrive.tilePaused .tileBtn { animation: tlHere 900ms var(--ease) calc(var(--d) + 300ms) 1; }
+.pathArrive .segOn { position: relative; overflow: hidden; background: var(--hair); }
+.pathArrive .segOn::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--learn); transform-origin: left center; animation: tlFill 260ms var(--ease) calc(var(--i, 0) * 50ms + 40ms) backwards; }
+.pathArrive .segNow { animation: tlFade 240ms var(--ease) calc(var(--i, 0) * 50ms + 40ms) backwards; }
+@keyframes tlStatus { from { opacity: 0; transform: translateY(4px); } }
+@keyframes tlPop { from { opacity: 0; transform: scale(0.4); } }
+@keyframes tlFade { from { opacity: 0; } }
+@keyframes tlFill { from { transform: scaleX(0); } }
+@keyframes tlHere { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ink) 30%, transparent); } 100% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--ink) 0%, transparent); } }
+:root[data-motion='none'] :is(.tileArrive, .tileArrive .tileImg, .tileArrive .status, .tileArrive .statusSeen svg, .tileArrive .lockBadge, .tileArrive.tilePaused .tileBtn, .pathArrive .segOn::after, .pathArrive .segNow) { animation: none; }
+@media (prefers-reduced-motion: reduce) { :is(.tileArrive, .tileArrive .tileImg, .tileArrive .status, .tileArrive .statusSeen svg, .tileArrive .lockBadge, .tileArrive.tilePaused .tileBtn, .pathArrive .segOn::after, .pathArrive .segNow) { animation: none; } }
+
+/* Home's patient arrives (12 Nov, "do the same for the patients on the home page"). Lands just after the path starts
+   filling; portrait rises; title, details, the complaint (popped, as if spoken), status and buttons follow 50 ms apart. */
+.heroArrive { --d: 80ms; animation: shArrive 280ms var(--ease) var(--d) backwards; }
+.heroArrive .heroImg { overflow: hidden; }
+.heroArrive .heroImg > * { animation: shRise 340ms var(--ease) calc(var(--d) + 40ms) backwards; }
+.heroArrive .heroBody > * { animation: tlStatus 220ms var(--ease) calc(var(--d) + 100ms) backwards; }
+.heroArrive .heroBody > :nth-child(2) { animation-delay: calc(var(--d) + 135ms); }
+.heroArrive .heroBody > .quote { transform-origin: 0 50%; animation: shSay 220ms var(--ease) calc(var(--d) + 170ms) backwards; }
+.heroArrive .heroBody > :nth-child(4) { animation-delay: calc(var(--d) + 205ms); }
+.heroArrive .heroBody > :nth-child(5) { animation-delay: calc(var(--d) + 240ms); }
+:root[data-motion='none'] :is(.heroArrive, .heroArrive .heroImg > *, .heroArrive .heroBody > *) { animation: none; }
+@media (prefers-reduced-motion: reduce) { :is(.heroArrive, .heroArrive .heroImg > *, .heroArrive .heroBody > *) { animation: none; } }
+
+/* Portrait corner label (12 Nov). Lands with a small stamp once the portrait is up. */
+.heroBadge { position: absolute; left: 10px; top: 10px; display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px 4px 8px; border-radius: var(--r-chip); background: var(--learn); color: var(--surface); font-size: 12px; font-weight: var(--fw-strong); box-shadow: 0 2px 6px rgb(0 0 0 / 0.18); }
+.heroArrive .heroImg > .heroBadge { animation: soStamp 320ms cubic-bezier(.3, 1.5, .5, 1) calc(var(--d) + 360ms) backwards; }
+.heroArrive .heroBody > :nth-child(6) { animation-delay: calc(var(--d) + 275ms); }
+@keyframes soStamp { from { opacity: 0; transform: scale(1.4) rotate(-6deg); } }
+:root[data-motion='none'] .heroArrive .heroImg > .heroBadge { animation: none; }
+@media (prefers-reduced-motion: reduce) { .heroArrive .heroImg > .heroBadge { animation: none; } }
+@media (max-width: 640px) { .heroBadge { display: none; } }
+
+/* 12 Nov (Samyak, /impeccable on Home's rotation card, phone): no box inside the card. The patient becomes the card's
+   own bottom section, full bleed in the patient's soft colour with a hairline above; a slightly smaller face; the
+   name on one line where it fits; two equal buttons. The path's "· now" goes (bold and the hollow bar already say it,
+   and the path's label still reads "now" to screen readers). */
+@media (max-width: 560px) {
+  .heroFlat { margin: 4px calc(-1 * var(--pad)) calc(-1 * var(--pad)); padding: 18px var(--pad) var(--pad); border: none; border-top: 1px solid color-mix(in srgb, var(--learn) 22%, transparent); border-radius: 0 0 calc(var(--r-card) - 2px) calc(var(--r-card) - 2px); grid-template-columns: 56px minmax(0, 1fr); row-gap: 10px; }
+  .heroFlat .heroImg { width: 56px; }
+  .heroFlat .heroH3 { font-size: 19px; }
+  .heroFlat .actions { gap: 8px; flex-wrap: nowrap; }
+  .heroFlat .actions > * { flex: 1 1 0; min-width: 0; }
+  .nowWord { display: none; }
+}
+@media (max-width: 560px) { .heroFlat .actions > * { padding-inline: 12px; white-space: nowrap; } }
+@media (max-width: 360px) { .heroFlat { grid-template-columns: 48px minmax(0, 1fr); column-gap: 10px; } .heroFlat .heroImg { width: 48px; } .heroFlat .heroH3 { font-size: 18px; } .heroFlat .meta { font-size: 13px; } }
+
+/* 12 Nov (Samyak, /impeccable on Home's rotation card, phone: "the patient is the more obvious thing that they notice"):
+   the rotation's path shrinks to thin bars (labels read by screen readers only; the phase moves into the patient's
+   meta line), and the patient takes the space: bigger face, bigger name. */
+@media (max-width: 560px) {
+  .pathSlim { gap: 6px; }
+  .pathSlim .seg { height: 4px; border-radius: 2px; }
+  .pathSlim .segs { gap: 2px; }
+  .pathSlim .stepLabel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* Second pass (Samyak: "the image of the patient is still way too small… so that the image has more weight"): 100px. */
+  .heroFlat { grid-template-columns: 100px minmax(0, 1fr); column-gap: 16px; padding-top: 20px; row-gap: 12px; }
+  /* Third pass (Samyak: "Wouldn't it be better if the image was a square instead of in a circle… 1 by 1"): a square with
+     the card's inner radius; the circle version is the line above in the log (06, 12 Nov). */
+  .heroFlat .heroImg { width: 100px; aspect-ratio: 1 / 1; align-self: center; border-radius: var(--r-inner); box-shadow: 0 0 0 3px var(--surface), 0 2px 8px rgb(0 0 0 / 0.12); }
+  .heroFlat .heroH3 { font-size: 23px; line-height: 1.15; }
+  .heroFlat .meta { color: var(--body); }
+}
+@media (max-width: 360px) { .heroFlat { grid-template-columns: 84px minmax(0, 1fr); column-gap: 12px; } .heroFlat .heroImg { width: 84px; } .heroFlat .heroH3 { font-size: 20px; } }
+
+/* Home's patient on desktop and tablet (20 Nov): she fills the card's leftover height, so the portrait grows taller
+   instead of leaving an empty band under her, and her details sit centred with more room between them. */
+@media (min-width: 561px) {
+  .heroFlat { flex: 1 1 auto; grid-template-columns: clamp(140px, 32%, 220px) minmax(0, 1fr); }
+  .heroFlat .heroImg { aspect-ratio: auto; min-height: 240px; }
+  .heroFlat .heroBody { padding: 26px 32px; gap: 12px; }
+  /* Polish (20 Nov, /impeccable): three groups instead of five even steps. Who (name tight over the meta), her voice,
+     then what to do (the nurse's line leading into the button). The name is the card's headline, the quote reads at
+     body size, and the one action is a full-height button with an arrow that leans forward on hover. */
+  .heroFlat .heroH3 { font-size: 26px; line-height: 1.12; text-wrap: balance; }
+  .heroFlat .meta { margin-top: -6px; color: var(--body); font-variant-numeric: tabular-nums; }
+  .heroFlat .quote { margin-block: 4px; width: fit-content; max-width: 100%; padding: 12px 16px; font-size: var(--fs-body); line-height: 1.5; }
+  .heroFlat .line { margin-top: 2px; }
+  .heroFlat .actions { margin-top: 4px; }
+  .heroFlat .actions > * { min-height: 48px; padding-inline: 20px; }
+  .heroFlat .actions > :only-child { padding-inline: 26px; }
+  .heroFlat .actions svg { margin-right: -4px; transition: transform var(--t-fast) var(--ease); }
+  .heroFlat .actions > :hover svg, .heroFlat .actions > :focus-visible svg { transform: translateX(3px); }
+}
+@media (min-width: 561px) and (prefers-reduced-motion: reduce) { .heroFlat .actions svg { transition: none; } }

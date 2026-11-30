@@ -1,0 +1,249 @@
+{
+  "format": "oncall-rotation",
+  "version": 1,
+  "about": "Everything about the Dermatology rotation in OnCall. Upload it on Admin → Rotations; it becomes a draft change for Review and Publish. \"readOnly\" is ignored on upload. Format: docs/current/09_Content_Model_and_Authoring.md §2a.",
+  "rotation": {
+    "id": "derm",
+    "name": "Dermatology",
+    "blurb": "Rashes, skin infections and chronic skin disease.",
+    "objectives": [
+      "Describe skin lesions accurately using dermatological terminology (morphology, distribution, configuration).",
+      "Take a history covering onset, itch, pain, triggers, contacts, travel and systemic symptoms.",
+      "Distinguish superficial from deep bacterial skin infection and recognise features needing admission.",
+      "Recognise common viral eruptions and their infection-control implications.",
+      "Prescribe topical and systemic treatment appropriately, including antibiotics and antivirals.",
+      "Plan safety-netting, return precautions and follow-up."
+    ],
+    "live": true,
+    "target": 80
+  },
+  "look": {
+    "image": null
+  },
+  "certificateTitle": "",
+  "reading": [
+    {
+      "kind": "Guide",
+      "title": "Describing a rash",
+      "note": "What to ask, in order.",
+      "skills": [
+        "History taking"
+      ]
+    },
+    {
+      "kind": "Reading",
+      "title": "Common dermatology presentations",
+      "note": "Sores around the mouth, Itchy bumps after swimming, Red scaly patches.",
+      "skills": [
+        "Decision making"
+      ]
+    },
+    {
+      "kind": "Video",
+      "title": "Examining the skin",
+      "note": "Inspect, palpate, percuss, listen.",
+      "skills": [
+        "Physical examination"
+      ]
+    },
+    {
+      "kind": "Grading",
+      "title": "How this rotation is graded",
+      "note": "The seven skills and the 80% target."
+    }
+  ],
+  "patients": [
+    {
+      "id": "micah-davis",
+      "name": "Micah Davis",
+      "age": 6,
+      "sex": "Male",
+      "presentation": "Sores around the mouth",
+      "complaint": "He has yellowish sores around his mouth that are spreading.",
+      "setting": "Clinic, Side room 1",
+      "inpatient": false,
+      "portrait": "patients/micah-davis.png",
+      "caseId": "680a8ce2a37161870999d611",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Guided 1",
+        "diagnosis": "Impetigo",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "lukas-marin",
+      "name": "Lukas Marin",
+      "age": 22,
+      "sex": "Male",
+      "presentation": "Itchy bumps after swimming",
+      "complaint": "Small itchy bumps on my thighs and buttocks after swimming.",
+      "setting": "Clinic room 2",
+      "inpatient": false,
+      "portrait": "patients/lukas-marin.png",
+      "caseId": "680a8e34a37161870999d65c",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Guided 2",
+        "diagnosis": "Folliculitis",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "clint-radford",
+      "name": "Clint Radford",
+      "age": 45,
+      "sex": "Male",
+      "presentation": "Red scaly patches",
+      "complaint": "I have red, scaly patches on my elbows and knees that have been getting worse over the past few months.",
+      "setting": "Clinic room 3",
+      "inpatient": false,
+      "portrait": "patients/clint-radford.png",
+      "caseId": "6807ecf7a37161870999bf4e",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Supervised 1",
+        "diagnosis": "Psoriasis",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "daniel-lorne",
+      "name": "Daniel Lorne",
+      "age": 55,
+      "sex": "Male",
+      "presentation": "Red, swollen, painful leg",
+      "complaint": "My left lower leg has been red, swollen, and painful for two days.",
+      "setting": "Emergency, Minors 4",
+      "inpatient": false,
+      "portrait": "patients/daniel-lorne.png",
+      "caseId": "680a8d68a37161870999d63a",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Supervised 2",
+        "diagnosis": "Cellulitis",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "arthur-mitchell",
+      "name": "Arthur Mitchell",
+      "age": 62,
+      "sex": "Male",
+      "presentation": "Burning pain and a rash on the chest",
+      "complaint": "I have a burning pain on my chest, and now a rash appeared in the same area.",
+      "setting": "Clinic room 4",
+      "inpatient": false,
+      "portrait": "patients/arthur-mitchell.png",
+      "caseId": "680a921ca37161870999d68a",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Independent 1",
+        "diagnosis": "Shingles",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "sara-taylor",
+      "name": "Sara Taylor",
+      "age": 24,
+      "sex": "Female",
+      "presentation": "Painful genital blisters",
+      "complaint": "I have painful blisters around my genitals that started three days ago, and I feel flu-like.",
+      "setting": "Clinic room 5",
+      "inpatient": false,
+      "portrait": "patients/sara-taylor.png",
+      "caseId": "680a8f12a37161870999d666",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Independent 2",
+        "diagnosis": "Herpes Simplex (HSV-2 Genital and HSV-1 Oral)",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    }
+  ],
+  "pool": [
+    {
+      "id": "jordan-brooks",
+      "name": "Jordan Brooks",
+      "age": 17,
+      "sex": "Male",
+      "presentation": null,
+      "complaint": "I’ve got these hard bumps on my hands, and one on my foot that really hurts when I walk.",
+      "setting": "Clinic room 5",
+      "inpatient": false,
+      "portrait": "patients/jordan-brooks.png",
+      "caseId": "684b41eed3430f59f419b5a0",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Warts",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "kemal-aydin",
+      "name": "Kemal Aydin",
+      "age": 35,
+      "sex": "Male",
+      "presentation": null,
+      "complaint": "I have a painful lump on the back of my neck.",
+      "setting": "Emergency, Minors 2",
+      "inpatient": false,
+      "portrait": "patients/kemal-aydin.png",
+      "caseId": "680a8e97a37161870999d661",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Furuncles",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "noah-reed",
+      "name": "Noah Reed",
+      "age": 6,
+      "sex": "Male",
+      "presentation": null,
+      "complaint": "He has a fever and now these red, itchy spots are spreading all over his body.",
+      "setting": "Clinic, Side room 1",
+      "inpatient": false,
+      "portrait": "patients/noah-reed.png",
+      "caseId": "680a91a6a37161870999d685",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Chickenpox",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "martha-ellis",
+      "name": "Martha Ellis",
+      "age": 64,
+      "sex": "Female",
+      "presentation": null,
+      "complaint": "My right cheek is red, swollen, and painful.",
+      "setting": "Emergency, Minors 1",
+      "inpatient": false,
+      "portrait": "patients/martha-ellis.png",
+      "caseId": "680a8ddea37161870999d657",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Erysipelas",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    }
+  ]
+}

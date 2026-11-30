@@ -1,0 +1,38 @@
+/* Info button: a quiet "i" beside a label. The hit area is 28px (padding), the glyph 14px. */
+.with { display: inline-flex; align-items: center; gap: 2px; }
+.btn {
+  display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; margin: -7px -6px -7px 0;
+  padding: 0; border: none; border-radius: 50%; background: transparent; color: var(--muted); cursor: help;
+  vertical-align: middle; transition: color var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
+}
+.btn:hover, .btn[aria-expanded='true'] { color: var(--learn-ink); background: var(--learn-soft); }
+.btn:focus-visible { outline: 2px solid var(--learn); outline-offset: 0; }
+/* Tip: dark card with a short title, on top of everything (including pop-ups). */
+.tip {
+  position: fixed; z-index: 3000; width: max-content; max-width: min(280px, calc(100vw - 16px));
+  display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: 8px;
+  background: var(--ink); color: #ffffff; font-family: var(--font); font-size: 13px; font-weight: 400; line-height: 1.45;
+  text-align: left; text-transform: none; letter-spacing: normal; white-space: normal;
+  box-shadow: 0 6px 20px -6px rgba(0, 0, 0, 0.35); pointer-events: auto;
+  animation: tipIn 120ms var(--ease, ease-out) both;
+}
+.title { font-weight: 700; font-size: 13px; }
+@keyframes tipIn { from { opacity: 0; translate: 0 3px; } to { opacity: 1; translate: 0 0; } }
+.below { animation-name: tipInBelow; }
+@keyframes tipInBelow { from { opacity: 0; translate: 0 -3px; } to { opacity: 1; translate: 0 0; } }
+:root[data-motion='none'] .tip { animation: none; }
+@media (prefers-reduced-motion: reduce) { .tip { animation: none; } }
+
+/* Touch screens: a 44px hit area around the 28px button, without moving the layout (critique 10 Nov). */
+@media (pointer: coarse) { .btn { position: relative; } .btn::before { content: ''; position: absolute; inset: -8px; border-radius: 50%; } }
+/* Text trigger (10 Nov): a label that opens the tip on hover, focus or tap. */
+.textBtn { display: inline; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: help; text-decoration: underline dotted; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+.textBtn:hover, .textBtn[aria-expanded='true'] { color: var(--ink); text-decoration-color: currentColor; }
+.textBtn:focus-visible { outline: 2px solid var(--learn); outline-offset: 2px; border-radius: 2px; }
+
+/* The Competency map explainer (16 Nov): a lead line, then two short labelled rows split by a hairline. */
+.mapInfo { display: flex; flex-direction: column; gap: 8px; }
+.lead { display: block; }
+.rows { display: flex; flex-direction: column; gap: 4px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.18); }
+.row { display: grid; grid-template-columns: 52px 1fr; gap: 8px; }
+.key { color: rgba(255, 255, 255, 0.72); font-weight: 600; }

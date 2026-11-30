@@ -1,0 +1,57 @@
+/* Shifts before the first rotation (11 Nov, Samyak, /impeccable: "more visual than wording… the charge nurse is the one
+   saying it… not forceful or negative"). The nurse says one line; a three-stop path shows the rest. App colour only. */
+.wrap { display: flex; flex-direction: column; gap: 28px; padding: 28px; border-radius: var(--r-card); background: var(--surface); border: var(--card-border); box-shadow: var(--card-shadow, none); min-width: 0; }
+
+/* The nurse and her line. */
+.nurse { display: flex; align-items: center; gap: 16px; }
+.face { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex: none; background: var(--nurse-bg); animation: lkFace 520ms var(--ease) both; }
+.bubble { position: relative; min-width: 0; padding: 12px 18px; border-radius: 4px 16px 16px 16px; background: var(--learn-soft); animation: lkBubble 420ms var(--ease) 160ms both; }
+.who { display: block; font-size: 12.5px; color: var(--body); margin-bottom: 2px; }
+.say { margin: 0; font-family: var(--head); font-weight: var(--fw-head); letter-spacing: var(--ls-head); font-size: var(--fs-h3, 20px); line-height: 1.3; color: var(--ink); }
+
+/* The path: three stops on one line that fills up to where you are. */
+.pathBox { --dot: 44px; position: relative; }
+.path { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; list-style: none; margin: 0; padding: 0; }
+.track { position: absolute; top: calc(var(--dot) / 2 - 2px); left: calc(100% / 6); right: calc(100% / 6); height: 4px; border-radius: 2px; background: var(--hair); }
+.trackFill { position: absolute; inset: 0 auto 0 0; width: var(--fill); border-radius: 2px; background: var(--learn); transform-origin: left; animation: lkFill 900ms var(--ease) 500ms both; }
+.stop { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; min-width: 0; animation: enter var(--t-page, 220ms) var(--ease) both; animation-delay: calc(240ms + var(--k) * 90ms); }
+.dot { display: grid; place-items: center; width: var(--dot); height: var(--dot); border-radius: 50%; background: var(--surface); border: 2px solid var(--hair); color: var(--muted); }
+.dotOn { border-color: var(--learn); background: var(--learn); color: var(--surface); }
+.here { position: relative; }
+.here::after { content: ''; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid var(--learn); opacity: 0; animation: lkHere 2.4s var(--ease-io, ease-in-out) 1.4s 2; }
+.title { margin: 0; font-size: var(--fs-body); font-weight: var(--fw-strong); color: var(--ink); }
+.note { margin: 0; font-size: var(--fs-sm); color: var(--body); }
+
+/* Stop 1: the rotation's six patients, the ones you've seen in colour. */
+.faces { display: flex; justify-content: center; list-style: none; margin: 2px 0 0; padding: 0; }
+.faces li { width: 34px; height: 34px; border-radius: 50%; overflow: hidden; border: 2px solid var(--surface); background: var(--s2); margin-left: -6px; animation: lkPop 360ms var(--ease) both; animation-delay: calc(520ms + var(--k) * 60ms); }
+.faces li:first-child { margin-left: 0; }
+.faceOff { filter: grayscale(1); opacity: 0.45; }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; }
+
+@keyframes lkFace { from { opacity: 0; transform: scale(0.8); } }
+@keyframes lkBubble { from { opacity: 0; transform: translateX(-6px) scale(0.98); transform-origin: left top; } }
+@keyframes lkFill { from { transform: scaleX(0); } }
+@keyframes lkPop { from { opacity: 0; transform: scale(0.6); } }
+@keyframes lkHere { 0% { opacity: 0.6; transform: scale(0.92); } 70%, 100% { opacity: 0; transform: scale(1.15); } }
+
+/* Phones: the path runs down the page, the line on the left. */
+@media (max-width: 640px) {
+  .wrap { padding: 20px 18px; gap: 22px; }
+  .nurse { align-items: flex-start; gap: 12px; }
+  .face { width: 48px; height: 48px; }
+  .say { font-size: 18px; }
+  .path { grid-template-columns: 1fr; gap: 20px; }
+  .track { top: calc(var(--dot) / 2); bottom: calc(var(--dot) / 2); left: calc(var(--dot) / 2 - 2px); right: auto; width: 4px; height: auto; }
+  .trackFill { inset: 0 0 auto 0; width: auto; height: var(--fill); transform-origin: top; animation-name: lkFillY; }
+  .stop { display: grid; grid-template-columns: var(--dot) minmax(0, 1fr); column-gap: 14px; row-gap: 2px; align-items: center; text-align: left; }
+  .stop > .dot { grid-row: 1 / span 3; align-self: start; }
+  .faces { justify-content: flex-start; }
+  .actions { justify-content: stretch; }
+  .actions > * { flex: 1 1 100%; }
+}
+@keyframes lkFillY { from { transform: scaleY(0); } }
+
+:root[data-motion='none'] .wrap *, :root[data-motion='none'] .wrap *::after { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .wrap *, .wrap *::after { animation: none !important; } }

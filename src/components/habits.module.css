@@ -1,0 +1,58 @@
+.fig { display: flex; flex-direction: column; gap: 12px; margin: 0; min-width: 0; }
+.head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px 12px; flex-wrap: wrap; }
+/* Header readings (12 Nov): same shape for each, side by side, a hairline between. Label in the calendar heading's
+   style so the three column tops line up; value large; one quiet line under. */
+.stats { display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px 0; min-width: 0; }
+.stat { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding-right: 24px; }
+.stat + .stat { padding-left: 24px; border-left: 1px solid var(--hair); }
+.statL { display: flex; align-items: center; min-height: 20px; font-size: var(--fs-sm); font-weight: var(--fw-strong); color: var(--muted); }
+.statV { font-family: var(--head); font-weight: var(--fw-head); letter-spacing: var(--ls-head); font-size: 28px; line-height: 1.1; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.statS { font-size: var(--fs-sm); color: var(--body); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.name { margin: 0; font: inherit; color: inherit; }
+.ranges { display: inline-flex; gap: 2px; padding: 2px; border-radius: 8px; background: var(--s2); }
+.range { min-width: 40px; min-height: 32px; padding: 0 8px; border: none; border-radius: 6px; background: none; color: var(--body); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+.range:hover { color: var(--ink); }
+.range[aria-pressed='true'] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgb(0 0 0 / 0.12); }
+.range:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+.box { display: flex; flex-direction: column; gap: 6px; min-width: 0; width: 100%; }
+.svg { display: block; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.svg:focus-visible, .win:focus-visible, .handle:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.grid { stroke: var(--hair); stroke-width: 1; opacity: 0.7; }
+.base { stroke: var(--hair); stroke-width: 1.5; }
+.goal { stroke: var(--ink); stroke-width: 1.25; stroke-dasharray: 5 4; opacity: 0.55; }
+.tick { font-size: 12px; fill: var(--body); }
+.goalTick { font-size: 12px; fill: var(--ink); font-weight: 600; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; animation: fade 300ms var(--ease) 500ms backwards; }
+.area { fill: var(--learn); opacity: 0.14; }
+.line { fill: none; stroke: var(--learn); stroke-width: 2.25; stroke-linejoin: round; stroke-linecap: round; }
+.wipe { transform-box: fill-box; transform-origin: left center; animation: hcWipe 650ms var(--ease) 120ms backwards; }
+.today { fill: var(--learn); stroke: var(--surface); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: hcDot 320ms var(--ease) 700ms backwards; }
+/* Load (11 Nov): gridlines rise in, one wipe draws the line and its area left to right, a dot lands on today. */
+.gridIn { animation: hcGrid 260ms var(--ease) backwards; }
+@keyframes hcWipe { from { transform: scaleX(0); } }
+@keyframes hcDot { from { transform: scale(0); } 70% { transform: scale(1.25); } }
+@keyframes hcGrid { from { opacity: 0; transform: translateY(4px); } }
+:root[data-motion='none'] .wipe, :root[data-motion='none'] .today, :root[data-motion='none'] .gridIn, :root[data-motion='none'] .goalTick { animation: none; }
+@media (prefers-reduced-motion: reduce) { .wipe, .today, .gridIn, .goalTick { animation: none; } }
+.guide { stroke: var(--muted); stroke-width: 1; }
+.dot { fill: var(--surface); stroke: var(--learn); stroke-width: 2; }
+/* Overview strip */
+.nav { display: block; touch-action: none; cursor: grab; user-select: none; }
+.nav:active { cursor: grabbing; }
+.navArea { fill: var(--learn); opacity: 0.12; }
+.navLine { fill: none; stroke: var(--learn); stroke-width: 1; opacity: 0.6; }
+.shade { fill: var(--s2); opacity: 0.7; }
+.win { fill: transparent; stroke: var(--learn); stroke-width: 1; }
+.handle { fill: var(--surface); stroke: var(--learn); stroke-width: 1.5; cursor: ew-resize; }
+.key { margin: 0; font-size: 12px; color: var(--muted); }
+
+@media (pointer: coarse) { .range { min-height: 44px; } }
+/* Phone: the two readings stay side by side in two equal columns, a touch smaller, notes allowed to wrap. */
+@media (max-width: 520px) {
+  .stats { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto; width: 100%; }
+  /* Subgrid lines the two values up even when a label wraps to two lines. */
+  .stat { display: grid; grid-row: span 3; grid-template-rows: subgrid; align-content: start; padding-right: 12px; }
+  .statL { align-items: flex-end; }
+  .stat + .stat { padding-left: 16px; }
+  .statV { font-size: 24px; }
+  .statS { white-space: normal; }
+}

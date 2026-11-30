@@ -1,0 +1,123 @@
+/* Breakdown › History taking (12 Nov). Two forms: the case-key lists (Your questions beside Required questions, as on
+   the live feedback page) and the recorded-conversation review (the checklist beside the conversation; pointing at a
+   point lights up the questions it rests on). Same marks and washes as the rest of the Breakdown. */
+.wrap { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+.switch { overflow-x: auto; scrollbar-width: none; }
+.switch::-webkit-scrollbar { display: none; }
+.switch > [role=group] { display: inline-flex; flex-direction: row; flex-wrap: nowrap; }
+.switch button { white-space: nowrap; flex: none; }
+
+/* Column heads, shared. */
+.cHead { padding-bottom: 8px; border-bottom: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); font-family: var(--head); font-size: var(--fs-body); font-weight: var(--fw-head); color: var(--ink); }
+.cSub { font-size: 13px; color: var(--body); }
+
+/* Checklist points (both forms). */
+.points { display: flex; flex-direction: column; list-style: none; margin: 0; padding: 0; }
+.point { border-bottom: 1px solid var(--hair); transition: background var(--t-fast) var(--ease); }
+.pRow { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 0 10px; align-items: start; width: 100%; padding: 9px 8px; font-size: var(--fs-sm); line-height: 1.45; text-align: left; }
+.pBtn { margin: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.pBtn:disabled { cursor: default; }
+.pBtn:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; border-radius: var(--r-inner); }
+.pointOn { background: var(--s2); }
+.mark { width: 18px; height: 18px; margin-top: 1px; border-radius: 50%; display: grid; place-items: center; }
+.ok .mark { color: var(--learn-ink); background: var(--learn-soft); }
+.fix .mark { color: #8a4a00; background: #fbf0dc; }
+.pBody { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.pText { color: var(--ink); }
+.fix .pText { font-weight: var(--fw-strong); }
+.pWord { font-size: 12px; font-weight: var(--fw-strong); color: var(--body); }
+.fix .pWord { color: #8a4a00; }
+.pQs { font-weight: 400; color: var(--body); }
+.pNote { font-size: 13px; color: var(--body); }
+
+/* 1. Case-key lists. */
+.lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; align-items: start; }
+.col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.qList { display: flex; flex-direction: column; list-style: none; margin: 0; padding: 0; }
+.qRow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 12px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--hair); font-size: var(--fs-sm); line-height: 1.45; }
+.qText { color: var(--ink); }
+.qTag { font-size: 12px; color: var(--body); white-space: nowrap; }
+.qBad .qTag { color: #8a4a00; font-weight: var(--fw-strong); }
+.qNote { grid-column: 1 / -1; font-size: 13px; color: var(--body); }
+
+/* The conversation, as it was said (folded under the professor's feedback). */
+.talk { display: flex; flex-direction: column; list-style: none; margin: 10px 0 0; padding: 0; }
+.turn { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0 12px; padding: 10px 0; border-top: 1px solid var(--hair); }
+.n { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--s2); font-size: 11px; font-weight: var(--fw-strong); color: var(--ink); font-variant-numeric: tabular-nums; }
+.tBody { display: flex; flex-direction: column; gap: 2px; min-width: 0; font-size: var(--fs-sm); line-height: 1.5; }
+.you { color: var(--ink); font-weight: var(--fw-strong); }
+.them { color: var(--body); }
+.who { margin-right: 6px; font-size: 12px; font-weight: var(--fw-strong); color: var(--muted); }
+
+@media (max-width: 640px) {
+  .lists { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .colReq { order: -1; }
+}
+
+/* The professor's feedback (12 Nov): read like someone talking to you after watching. Big opening sentence, then
+   short blocks; each moment shows your words and the answer, so nothing has to be looked up. */
+.prof { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.profHead { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.profTitle { font-family: var(--head); font-size: var(--fs-h3); font-weight: var(--fw-head); color: var(--ink); }
+.opening { font-size: calc(var(--fs-body) + 1px); line-height: 1.55; color: var(--ink); }
+.block { display: flex; flex-direction: column; gap: 10px; }
+.bHead { font-size: var(--fs-sm); font-weight: var(--fw-strong); color: var(--ink); }
+.keep { display: flex; flex-direction: column; gap: 6px; list-style: none; margin: 0; padding: 0; font-size: var(--fs-sm); line-height: 1.5; color: var(--ink); }
+.keep li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 10px; align-items: start; }
+.kMark { width: 18px; height: 18px; margin-top: 2px; border-radius: 50%; display: grid; place-items: center; color: var(--learn-ink); background: var(--learn-soft); }
+.ref { font-size: 12px; color: var(--body); white-space: nowrap; }
+.work { display: flex; flex-direction: column; list-style: none; margin: 0; padding: 0; }
+.wItem { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 0 12px; padding: 14px 0; border-top: 1px solid var(--hair); }
+.wItem:first-child { border-top: 0; padding-top: 2px; }
+.wNum { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: #fbf0dc; color: #8a4a00; font-size: 13px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.wBody { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.wTitle { margin-top: 2px; font-size: var(--fs-body); font-weight: var(--fw-strong); color: var(--ink); line-height: 1.35; }
+.missing { font-size: var(--fs-sm); color: var(--ink); }
+.moment { display: flex; flex-direction: column; gap: 6px; padding: 8px 12px; border-radius: var(--r-inner); background: var(--s2); font-size: var(--fs-sm); line-height: 1.5; color: var(--ink); }
+.mWho { display: inline; margin-right: 6px; font-size: 12px; font-weight: var(--fw-strong); color: var(--body); }
+.why { font-size: var(--fs-sm); line-height: 1.5; color: var(--body); }
+.try { font-size: var(--fs-sm); line-height: 1.5; color: var(--ink); font-weight: var(--fw-strong); }
+.tryWord { display: inline-block; margin-right: 8px; font-size: 12px; font-weight: var(--fw-strong); color: var(--learn-ink); }
+.takeaway { padding: 12px 14px; border-radius: var(--r-inner); background: var(--learn-soft); font-size: var(--fs-sm); line-height: 1.5; color: var(--ink); }
+
+/* The evidence, folded. */
+.more { border-top: 1px solid var(--hair); padding-top: 6px; font-size: var(--fs-sm); }
+.more > summary { display: inline-flex; align-items: center; min-height: 40px; cursor: pointer; font-weight: var(--fw-strong); color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.moreBody { display: flex; flex-direction: column; gap: 16px; margin-top: 10px; }
+.prof :is(h4, h5, h6, p), .moment p, .tBody p { margin: 0; }
+
+/* 12 Nov, later (Samyak: "while they're reading the professor's feedback, they can also look at their conversation";
+   "everything… in full line depending on the size of the screen"): text fills its column, no fixed measure. The
+   conversation sits beside the feedback on wide screens, in its own scrolling panel that stays in view. */
+.split { display: grid; grid-template-columns: minmax(0, 1fr) clamp(260px, 34%, 340px); gap: 0 24px; align-items: start; }
+.convo { position: sticky; top: calc(var(--demo-h, 0px) + 84px); display: flex; flex-direction: column; min-width: 0; padding: 14px 14px 0; border-radius: var(--r-inner); background: var(--s2); }
+.convoSum { display: flex; flex-direction: column; gap: 2px; padding-bottom: 10px; border-bottom: 1px solid var(--hair); list-style: none; cursor: default; }
+.convoSum::-webkit-details-marker { display: none; }
+.convoTitle { font-family: var(--head); font-size: var(--fs-body); font-weight: var(--fw-head); color: var(--ink); }
+.convoHint { font-size: 12px; color: var(--body); }
+.convo .talk { position: relative; max-height: calc(100vh - var(--demo-h, 0px) - 200px); overflow-y: auto; margin: 0 -8px; padding: 6px 8px 12px; scrollbar-width: thin; }
+.convo .turn { padding: 9px 8px; border-top: 0; border-radius: var(--r-inner); transition: background var(--t-fast) var(--ease), opacity var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease); }
+.convo .turn + .turn { box-shadow: inset 0 1px 0 var(--hair); }
+.convo .n { background: var(--surface); }
+.convo .tBody { font-size: 13px; }
+.convo .turn.turnOn { background: var(--surface); box-shadow: inset 0 0 0 2px var(--learn); }
+.turnOn .n { background: var(--learn) !important; color: #fff; }
+.turnDim { opacity: 0.4; }
+
+/* The point being read: a soft wash, so the eye can match it with the lit questions. */
+.kItem { padding: 2px 6px; margin: 0 -6px; border-radius: 6px; transition: background var(--t-fast) var(--ease); }
+.wItem { margin: 0 -8px; padding-left: 8px; padding-right: 8px; border-radius: var(--r-inner); transition: background var(--t-fast) var(--ease); }
+.lit { background: var(--s2); }
+.qRef { display: inline; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; cursor: pointer; }
+.qRef:hover { color: var(--ink); }
+.qRef:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 2px; }
+
+@media (max-width: 1100px) {
+  .split { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .convo { position: static; padding: 0; background: none; border-top: 1px solid var(--hair); border-radius: 0; }
+  .convoSum { flex-direction: row; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; min-height: 44px; padding: 12px 0 10px; cursor: pointer; }
+  .convoTitle { font-family: inherit; font-size: var(--fs-sm); font-weight: var(--fw-strong); text-decoration: underline; text-underline-offset: 3px; }
+  .convo .talk { max-height: none; overflow: visible; margin: 0; padding: 0; }
+  .convo .n { background: var(--s2); }
+}

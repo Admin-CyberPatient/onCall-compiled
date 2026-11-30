@@ -1,0 +1,74 @@
+/* Settings (11 Nov): seven groups, each a heading above one quiet box of rows, with a jump list beside them on wide screens. */
+.wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: start; }
+@media (min-width: 1100px) { .wrap { grid-template-columns: 180px minmax(0, 760px); gap: 48px; } }
+
+.index { display: none; }
+@media (min-width: 1100px) {
+  .index { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; }
+  /* Sticky on the grid item (the <nav>), not the list inside it (11 Nov, Samyak: "they should be sticky… no matter where
+     you are on the page"): the list was sticky inside a nav exactly its own height, so it had no room to move. */
+  .wrap > nav { position: sticky; top: calc(var(--demo-h, 0px) + 24px); align-self: start; }
+}
+.index a { display: block; padding: 7px 12px; border-radius: var(--r-nav, 8px); font-size: var(--fs-sm); color: var(--body); text-decoration: none; transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
+.index a:hover { background: var(--s2); color: var(--ink); }
+.index a:focus-visible { outline: 2px solid var(--learn); outline-offset: 1px; }
+.index a[aria-current='true'] { background: var(--nav-active, var(--s2)); color: var(--ink); font-weight: var(--fw-strong); }
+
+.groups { display: flex; flex-direction: column; gap: 40px; min-width: 0; }
+.group { display: flex; flex-direction: column; gap: 12px; scroll-margin-top: calc(var(--demo-h, 0px) + 24px); }
+@media (max-width: 860px) { .group { scroll-margin-top: 0; } } /* the page's scroll-padding clears the pinned phone bar */
+.groupHead { display: flex; flex-direction: column; gap: 2px; }
+.groupTitle { margin: 0; font-family: var(--head); font-weight: var(--fw-head); letter-spacing: var(--ls-head); font-size: var(--fs-h2, 20px); color: var(--ink); }
+.groupSub { margin: 0; font-size: var(--fs-sm); color: var(--muted); }
+
+/* One box per group; rows inside are divided by hairlines. */
+.box { padding: 4px 20px; border-radius: var(--r-card); background: var(--surface); border: var(--card-border); }
+.box > * { border-bottom: 1px solid var(--hair); }
+.box > *:last-child { border-bottom: 0; }
+
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 16px 0; flex-wrap: wrap; }
+.label { flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.name { font-size: var(--fs-body, 16px); font-weight: var(--fw-strong); color: var(--ink); }
+.hint { font-size: var(--fs-sm); line-height: 1.5; color: var(--muted); }
+.value { font-size: var(--fs-sm); color: var(--body); overflow-wrap: anywhere; }
+/* Every select and text field the same width, so the right edge reads as one column. */
+.control { width: 260px; max-width: 100%; }
+.tight { flex-wrap: nowrap; }
+.tight > .label { flex-basis: 0; }
+.end { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+/* Theme sits under its label, full width. */
+.stack { display: flex; flex-direction: column; gap: 14px; padding: 16px 0; }
+.stack > .label { flex: none; }
+
+/* Billing keeps its own component; inside its group it sits in the same box, without its own heading. */
+.billBox { padding: 4px 20px 20px; border-radius: var(--r-card); background: var(--surface); border: var(--card-border); display: flex; flex-direction: column; gap: 12px; }
+
+@media (max-width: 640px) {
+  .groups { gap: 32px; }
+  .box { padding: 2px 16px; }
+  .billBox { padding: 2px 16px 16px; }
+  .control { width: 100%; }
+}
+
+/* Plans (11 Nov): the Settings layout. Back link in the jump-list slot; two plan boxes; what's included as rows. */
+.index a:has(svg) { display: inline-flex; align-items: center; gap: 6px; }
+.plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+.planBox { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 20px; border-radius: var(--r-card); background: var(--surface); border: var(--card-border); }
+.planBox > :is(button, a):last-child, .planBox > :is(button, a):nth-last-child(2) { margin-top: auto; }
+.planOn { border: 2px solid var(--learn); padding: 19px; }
+.planHead { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; }
+.planName { font-family: var(--head); font-weight: var(--fw-head); letter-spacing: var(--ls-head); font-size: var(--fs-h2, 20px); color: var(--ink); }
+.planPrice { margin: 0; font-family: var(--head); font-weight: var(--fw-head); font-size: 32px; line-height: 1.1; letter-spacing: var(--ls-head); color: var(--ink); font-variant-numeric: tabular-nums; }
+.planPrice .hint { font-family: var(--font); font-weight: 400; letter-spacing: 0; }
+.feat { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+.feat th, .feat td { padding: 13px 0; border-bottom: 1px solid var(--hair); text-align: left; font-weight: 400; color: var(--ink); }
+.feat thead th { padding: 14px 0 10px; font-size: var(--fs-cap); font-weight: var(--fw-strong); color: var(--muted); }
+.feat tbody tr:last-child > * { border-bottom: 0; }
+.feat td, .feat thead th:not(:first-child) { width: 96px; text-align: center; }
+.feat td svg { color: var(--learn-ink); vertical-align: middle; }
+@media (max-width: 640px) {
+  .plans { grid-template-columns: minmax(0, 1fr); }
+  .feat td, .feat thead th:not(:first-child) { width: 64px; }
+}
+.groupTitle:focus { outline: none; }

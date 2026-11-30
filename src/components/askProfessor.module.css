@@ -1,0 +1,23 @@
+.wrap { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; border-radius: var(--r-chip); border: var(--btn2-border); background: var(--surface); color: var(--ink); font-family: var(--font); font-size: var(--fs-cap); font-weight: var(--fw-strong); cursor: pointer; }
+.btn:hover { background: var(--s2); }
+.btn:focus-visible, .chip:focus-visible, .send:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.btnIcon { width: 40px; padding: 0; justify-content: center; flex: none; }
+.btnOn { background: var(--learn-soft); color: var(--learn-ink); border-color: transparent; }
+.prof { display: inline-grid; place-items: center; width: 24px; height: 24px; flex: none; border-radius: 50%; background: var(--ink); color: var(--surface); font-size: 10px; font-weight: 700; letter-spacing: 0.02em; }
+.thread { display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: var(--r-inner); background: var(--surface); border: var(--card-border); }
+.turns { display: flex; flex-direction: column; gap: 8px; }
+.who { display: block; font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: 0.02em; }
+.prof1 { display: flex; flex-direction: column; gap: 2px; align-items: flex-start; font-size: var(--fs-sm); color: var(--ink); line-height: 1.5; }
+.prof1 .prof { margin-top: 1px; }
+.me { align-self: flex-end; max-width: 85%; padding: 8px 12px; border-radius: 12px; border-top-right-radius: 4px; background: var(--ink); color: var(--surface); font-size: var(--fs-sm); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { min-height: 36px; padding: 0 12px; border-radius: var(--r-chip); border: var(--card-border); background: var(--surface); color: var(--ink); font-size: 12px; cursor: pointer; }
+.chip:hover { background: var(--s2); }
+.form { display: flex; gap: 6px; }
+.input { flex: 1; min-width: 0; min-height: 44px; padding: 0 12px; border-radius: var(--r-btn); border: 1px solid var(--muted); background: var(--surface); color: var(--ink); font: inherit; font-size: var(--fs-sm); }
+.send { width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: var(--r-btn); border: none; background: var(--ink); color: var(--surface); cursor: pointer; }
+
+/* Touch screens: 44px (critique 10 Nov). */
+@media (pointer: coarse) { .btn, .chip { min-height: 44px; } .btnIcon { width: 44px; } }

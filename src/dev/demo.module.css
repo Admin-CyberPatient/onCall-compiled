@@ -1,0 +1,77 @@
+/* The demo bar is not part of the product. It stays neutral in every design system. */
+.bar { position: sticky; top: 0; z-index: 80; height: 52px; display: flex; align-items: center; gap: 10px; padding: 0 12px; background: #111111; color: #ffffff; font: 13px/1.2 system-ui, -apple-system, 'Segoe UI', sans-serif; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+.bar::-webkit-scrollbar { display: none; }
+.title { font-weight: 700; letter-spacing: 0.2px; }
+.field { display: inline-flex; align-items: center; gap: 6px; }
+.field span { color: #bdbdbd; }
+.field select { height: 34px; border-radius: 6px; border: 1px solid #4a4a4a; background: #222222; color: #ffffff; font: inherit; padding: 0 6px; max-width: 136px; }
+/* Learner, Plan and Jump to state size to the option they show (DemoBar `fit`), up to 440px. */
+.field select[style] { max-width: 440px; }
+.check { display: inline-flex; align-items: center; gap: 6px; color: #e0e0e0; min-height: 34px; }
+.note { color: #ffd88a; }
+.hide { margin-left: auto; position: sticky; right: 0; flex: none; box-shadow: -12px 0 12px #111111; height: 34px; padding: 0 12px; border-radius: 6px; border: 1px solid #4a4a4a; background: #111111; color: #ffffff; cursor: pointer; font: inherit; }
+/* Hidden by default (12 Nov). Samyak: the pill sits top right, exactly where Hide was, so it's clear that's how you get the controls back. */
+.reopen { position: fixed; right: max(12px, env(safe-area-inset-right, 0px)); top: calc(4px + env(safe-area-inset-top, 0px)); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18); z-index: 80; height: 26px; padding: 0 11px; border-radius: 18px; border: 0; background: #111111; color: #ffffff; font: 600 12px system-ui, sans-serif; cursor: pointer; opacity: 0.85; }
+.reopen:hover { opacity: 1; }
+/* Phone: slimmer, so it stays above the profile button and the nurse in the header. */
+@media (max-width: 860px) { .reopen { top: calc(1px + env(safe-area-inset-top, 0px)); height: 18px; padding: 0 9px; font-size: 11px; } }
+
+.admin { height: 34px; padding: 0 12px; border-radius: 6px; border: 1px solid #8fb3e0; background: #113358; color: #ffffff; cursor: pointer; font: inherit; font-weight: 600; }
+.admin[aria-pressed='true'] { background: #ffffff; color: #113358; }
+
+/* Screen size (12 Nov): Desktop / Tablet / Phone. Phone and Tablet show the app in a frame on a grey canvas. */
+.seg { display: inline-flex; flex: none; padding: 2px; border-radius: 8px; background: #222222; border: 1px solid #4a4a4a; }
+.seg button { height: 28px; padding: 0 10px; border: 0; border-radius: 6px; background: transparent; color: #cfcfcf; font: inherit; cursor: pointer; }
+.seg button[aria-pressed='true'] { background: #ffffff; color: #111111; font-weight: 600; }
+.canvas { min-height: calc(100vh - var(--demo-h, 0px)); display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 16px; background: #d9dde3; }
+.device { display: block; max-width: 100%; border: 0; border-radius: 18px; background: #ffffff; box-shadow: 0 0 0 8px #111111, 0 18px 50px rgba(0, 0, 0, 0.28); margin-top: 8px; }
+.deviceCap { margin: 6px 0 0; font: 12px system-ui, sans-serif; color: #4a4f57; }
+
+/* Copy page (12 Nov): copies where you are, to paste into the chat. */
+.copy { flex: none; height: 34px; padding: 0 12px; border-radius: 6px; border: 1px solid #4a4a4a; background: #222222; color: #ffffff; cursor: pointer; font: inherit; }
+.copy:hover { background: #2e2e2e; }
+
+/* The debrief-only build's bar (17 Nov): the patient picker is its only control. */
+.field select.pick { max-width: 340px; height: 36px; padding: 0 10px; font-size: 14px; }
+.hint { color: #bdbdbd; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 700px) { .hint { display: none; } }
+.hideBtn { margin-left: auto; }
+.peek { position: fixed; top: 12px; left: 12px; z-index: 80; height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #4a4a4a; background: #111111; color: #ffffff; font: 600 13px/1 system-ui, -apple-system, 'Segoe UI', sans-serif; cursor: pointer; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18); }
+.peek:hover { background: #2e2e2e; }
+.peek:focus-visible, .hideBtn:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+/* Debrief preview: the full-width bar sits over the top of the page (fixed), so it doesn't push the debrief down. */
+.float { position: fixed; top: 0; left: 0; right: 0; justify-content: flex-start; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18); }
+@media (max-width: 700px) {
+  .float .title { display: none; }
+  .float .field { flex: 0 1 auto; min-width: 0; }
+  .float .field select.pick { min-width: 0; width: 100%; }
+}
+
+/* 18 Nov: the condensed bar. Learner and state are unlabelled selects (the label is in the tooltip), the right-hand
+   group holds Admin, Go to fix, Copy page, More and Hide, and More opens a small menu under the bar. */
+.sel { flex: none; height: 34px; max-width: 200px; border-radius: 6px; border: 1px solid #4a4a4a; background: #222222; color: #ffffff; font: inherit; padding: 0 6px; text-overflow: ellipsis; }
+.sel:hover, .copy:hover { border-color: #6a6a6a; }
+.end { margin-left: auto; display: flex; align-items: center; gap: 8px; flex: none; }
+/* 18 Nov, Focused added to the debrief switch: the bar's gaps go from 10 to 8 so it still fits at 1280. */
+.bar:has(.end) { gap: 8px; }
+.end .hide { margin-left: 0; }
+.moreWrap { position: relative; }
+.menu { position: fixed; top: 48px; right: 12px; z-index: 90; width: 260px; display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 10px; background: #1a1a1a; border: 1px solid #3a3a3a; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35); white-space: normal; }
+.row { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: center; gap: 10px; }
+.row span { color: #bdbdbd; }
+.row select { height: 32px; min-width: 0; border-radius: 6px; border: 1px solid #4a4a4a; background: #222222; color: #ffffff; font: inherit; padding: 0 6px; }
+.rule { margin: 2px 0; border: 0; border-top: 1px solid #333333; }
+.item { height: 32px; padding: 0 10px; text-align: left; border-radius: 6px; border: 0; background: transparent; color: #ffffff; font: inherit; cursor: pointer; }
+.item:hover { background: #2a2a2a; }
+.sel:focus-visible, .copy:focus-visible, .item:focus-visible, .row select:focus-visible, .seg button:focus-visible, .admin:focus-visible, .hide:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+/* Narrow screens: Admin, More and Hide stay pinned at the right edge while the rest scrolls; Go to fix and Copy page
+   (desk tools for working with Claude) drop out. */
+@media (max-width: 700px) {
+  .end { position: sticky; right: 0; padding-left: 8px; background: #111111; box-shadow: -12px 0 12px #111111; }
+  .wide { display: none; }
+}
+
+/* 30 Nov (merge): inside a simulation visit on Tablet or Phone, the outer page keeps only the screen size, bottom left, clear of the device. */
+.simScreen { position: fixed; left: 16px; bottom: 16px; z-index: 80; display: inline-flex; padding: 3px; border-radius: 999px; background: #111111; border: 1px solid #4a4a4a; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18); font: 13px/1.2 system-ui, -apple-system, 'Segoe UI', sans-serif; }
+.simScreen button { height: 28px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: #cfcfcf; font: inherit; cursor: pointer; }
+.simScreen button[aria-pressed='true'] { background: #ffffff; color: #111111; font-weight: 600; }

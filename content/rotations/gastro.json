@@ -1,0 +1,683 @@
+{
+  "format": "oncall-rotation",
+  "version": 1,
+  "about": "Everything about the Gastroenterology rotation in OnCall. Upload it on Admin → Rotations; it becomes a draft change for Review and Publish. \"readOnly\" is ignored on upload. Format: docs/current/09_Content_Model_and_Authoring.md §2a.",
+  "rotation": {
+    "id": "gastro",
+    "name": "Gastroenterology",
+    "blurb": "Common bowel and liver presentations, from a change in bowel habit to an upper GI bleed.",
+    "objectives": [
+      "Take a focused GI history: bowel habit, pain characteristics (SOCRATES), red-flag symptoms (weight loss, bleeding, dysphagia, nocturnal symptoms) and a medication and alcohol history.",
+      "Perform an abdominal examination, including signs of chronic liver disease, peritonism and a digital rectal examination when indicated.",
+      "Build a differential diagnosis for diarrhea, constipation and abdominal pain, and choose first-line investigations (FBC, U&E, LFTs, CRP, tTG-IgA, faecal calprotectin, lipase).",
+      "Recognise and resuscitate a patient vomiting blood or passing black stools: haemodynamic assessment, a pre-endoscopy risk score, transfusion thresholds and the timing of endoscopy.",
+      "Start evidence-based management for severe acute upper abdominal pain and for chronic diarrhoea with weight loss, and know when to escalate.",
+      "Plan discharge and follow-up, including medication review and alcohol counselling."
+    ],
+    "live": true,
+    "target": 80
+  },
+  "look": {
+    "image": "rotations/gastro.png",
+    "accent": "#f08c14",
+    "learn": "#ac630b",
+    "ink": "#925409",
+    "soft": "#fef4e8"
+  },
+  "certificateTitle": "",
+  "reading": [
+    {
+      "kind": "Guide",
+      "title": "Taking a history for abdominal pain",
+      "note": "What to ask, in order.",
+      "skills": [
+        "History taking"
+      ]
+    },
+    {
+      "kind": "Reading",
+      "title": "Common gastroenterology presentations",
+      "note": "Constipation, Diarrhea and fatigue, Chronic abdominal pain.",
+      "skills": [
+        "Decision making"
+      ]
+    },
+    {
+      "kind": "Video",
+      "title": "Examining the abdomen",
+      "note": "Inspect, palpate, percuss, listen.",
+      "skills": [
+        "Physical examination"
+      ]
+    },
+    {
+      "kind": "Grading",
+      "title": "How this rotation is graded",
+      "note": "The seven skills and the 80% target."
+    },
+    {
+      "kind": "Reference",
+      "title": "Guidelines for the investigation of chronic diarrhoea in adults (3rd edition)",
+      "source": "Arasaradnam RP et al. Gut",
+      "year": "2018",
+      "note": "Which tests first, including faecal calprotectin and coeliac serology.",
+      "skills": [
+        "Decision making"
+      ]
+    },
+    {
+      "kind": "Reference",
+      "title": "Constipation (Clinical Knowledge Summary)",
+      "source": "NICE CKS",
+      "note": "Causes, red flags and laxatives in order.",
+      "skills": [
+        "History taking",
+        "Treatment"
+      ]
+    }
+  ],
+  "patients": [
+    {
+      "id": "shadi-maha",
+      "name": "Shadi Maha",
+      "age": 51,
+      "sex": "Female",
+      "presentation": "Constipation",
+      "complaint": "I've been dealing with constipation for the past week.",
+      "setting": "Clinic room 1",
+      "inpatient": false,
+      "portrait": "patients/shadi-maha.png",
+      "caseId": "65f0cb31fde2ab416b50ac4c",
+      "debrief": {
+        "happened": "Shadi Maha's constipation came from a medicine she had started recently, a codeine-based painkiller. There were no red-flag features.",
+        "worked": [
+          "You asked about stool frequency, straining and how long it had been going on.",
+          "You asked about red flags: blood in the stool, weight loss and a change in bowel habit at her age."
+        ],
+        "didnt": [
+          {
+            "chose": "You didn't take a full medication history.",
+            "why": "Medicines are one of the commonest causes of new constipation.",
+            "should": "Ask about every medicine, including over-the-counter ones: opioids such as codeine, iron, calcium channel blockers, anticholinergics and aluminium antacids."
+          },
+          {
+            "chose": "You arranged a colonoscopy straight away.",
+            "why": "With a clear cause and no red flags, colonoscopy is not the first step.",
+            "should": "Stop or swap the medicine, start an osmotic laxative, and review. A FIT test is reasonable at 51; refer if red flags appear or it doesn't settle."
+          }
+        ],
+        "better": [
+          "Take a full medication history in every patient, every time.",
+          "Practise next: separating red flags from reassuring features."
+        ],
+        "reading": [
+          {
+            "title": "Constipation in adults",
+            "note": "Causes, red flags and first-line laxatives.",
+            "skills": [
+              "History taking",
+              "Treatment"
+            ]
+          }
+        ],
+        "coaching": [
+          "In new constipation, ask about every medicine before anything else, including ones from the pharmacy.",
+          "",
+          "A clear cause and no red flags: treat the cause before booking tests.",
+          "",
+          "Remove the cause first; a laxative alone leaves it running.",
+          "Give her the red flags that should bring her back."
+        ]
+      },
+      "readOnly": {
+        "slot": "Guided 1",
+        "diagnosis": "Medication-Related Constipation",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "nino-akobia",
+      "name": "Nino Akobia",
+      "age": 24,
+      "sex": "Female",
+      "presentation": "Diarrhea and fatigue",
+      "complaint": "I've had worsening diarrhea and low energy for three days.",
+      "setting": "Clinic room 2",
+      "inpatient": false,
+      "portrait": "patients/nino-akobia.png",
+      "caseId": "665f6d79e2a0c89479eebab2",
+      "debrief": {
+        "happened": "Nino Akobia has coeliac disease. Her tTG-IgA was strongly positive and a duodenal biopsy confirmed it. She was also iron deficient.",
+        "worked": [
+          "You asked about bloating, weight loss and a family history of coeliac disease.",
+          "You requested tTG-IgA with total IgA."
+        ],
+        "didnt": [
+          {
+            "chose": "You told her to stop eating gluten before the tests.",
+            "why": "Removing gluten before serology and biopsy can give a false negative.",
+            "should": "Keep eating gluten until testing is complete, then refer for duodenal biopsy if serology is positive."
+          },
+          {
+            "chose": "You didn't check for anaemia.",
+            "why": "Malabsorption commonly causes iron, folate or B12 deficiency.",
+            "should": "Check FBC, ferritin, folate and B12, and treat any deficiency."
+          }
+        ],
+        "better": [
+          "Think about what a treatment does to your tests before you start it.",
+          "Practise next: first-line investigations for diarrhea."
+        ],
+        "reading": [
+          {
+            "title": "Coeliac disease: testing and diet",
+            "note": "Serology, biopsy and dietitian referral.",
+            "skills": [
+              "Decision making",
+              "Management"
+            ]
+          },
+          {
+            "title": "Coeliac disease: recognition, assessment and management (NG20)",
+            "note": "NICE, 2015. Keep eating gluten until testing is complete.",
+            "skills": [
+              "Decision making",
+              "Management"
+            ]
+          }
+        ]
+      },
+      "readOnly": {
+        "slot": "Guided 2",
+        "diagnosis": "Celiac disease",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "adha-hunt",
+      "name": "Adha Hunt",
+      "age": 29,
+      "sex": "Female",
+      "presentation": "Chronic abdominal pain",
+      "complaint": "I've been suffering from pain in my stomach for a long time.",
+      "setting": "Clinic room 3",
+      "inpatient": false,
+      "portrait": "patients/adha-hunt.png",
+      "caseId": "658f0d3fda634b542271754b",
+      "debrief": {
+        "happened": "Adha Hunt has Crohn's disease affecting the terminal ileum: months of right lower quadrant pain, loose stools and weight loss, with a raised CRP and faecal calprotectin. Ileocolonoscopy with biopsies confirmed it.",
+        "worked": [
+          "You asked about bowel habit, blood or mucus in the stool and weight loss early.",
+          "You checked for features outside the gut: mouth ulcers, joint pain and red eyes.",
+          "You asked for faecal calprotectin and CRP before any imaging."
+        ],
+        "didnt": [
+          {
+            "chose": "You ordered a CT of the abdomen as the first test.",
+            "why": "She was stable with months of symptoms. CT adds radiation and rarely changes the next step here.",
+            "should": "Start with FBC, CRP, faecal calprotectin and stool cultures including C. difficile, then refer for ileocolonoscopy with biopsies."
+          },
+          {
+            "chose": "You started mesalazine.",
+            "why": "Aminosalicylates have little benefit in Crohn's disease. They are used for ulcerative colitis.",
+            "should": "Induce remission with a corticosteroid (budesonide for mild to moderate ileocaecal disease, or prednisolone) and plan maintenance with the gastroenterology team."
+          }
+        ],
+        "better": [
+          "Ask about smoking in every patient with suspected inflammatory bowel disease. Stopping is one of the most effective things she can do.",
+          "Say which test you want next and why before you order it.",
+          "Practise next: the abdominal examination, including perianal inspection."
+        ],
+        "reading": [
+          {
+            "title": "Crohn's disease: diagnosis and first treatment",
+            "note": "Induction, maintenance and when to refer.",
+            "skills": [
+              "Treatment",
+              "Management"
+            ]
+          },
+          {
+            "title": "Faecal calprotectin in practice",
+            "note": "Separating inflammatory from functional symptoms.",
+            "skills": [
+              "Decision making"
+            ]
+          },
+          {
+            "title": "BSG consensus guidelines on the management of inflammatory bowel disease in adults",
+            "note": "Lamb CA et al. Gut, 2019. Crohn’s disease and ulcerative colitis: diagnosis, induction and maintenance.",
+            "skills": [
+              "Decision making",
+              "Treatment"
+            ]
+          }
+        ],
+        "coaching": [
+          "Learners often stop at the pain. Ask about the bowel itself before moving on: night-time diarrhoea, mucus, fatigue.",
+          "Look for signs outside the gut: mouth ulcers, red eyes, swollen joints.",
+          "Inflammatory markers and calprotectin come before any imaging.",
+          "",
+          "",
+          "Ask yourself who should see her next, and when, in person."
+        ]
+      },
+      "readOnly": {
+        "slot": "Supervised 1",
+        "diagnosis": "Crohn's Disease",
+        "onFirstShift": false,
+        "answerKey": "from the case"
+      }
+    },
+    {
+      "id": "donna-williams",
+      "name": "Donna Williams",
+      "age": 41,
+      "sex": "Female",
+      "presentation": "Abdominal pain and fever",
+      "complaint": "I have a terrible pain in my belly and a high fever.",
+      "setting": "Ward 2B, Bed 4",
+      "inpatient": true,
+      "portrait": "patients/donna-williams.png",
+      "caseId": "65fc71ec2e4a66c49ee05180",
+      "debrief": {
+        "happened": "Donna Williams has cirrhosis from hepatitis C. Three days of belly pain, fever with chills and a swelling belly were spontaneous bacterial peritonitis: an infection of the fluid in her abdomen. A diagnostic tap of the fluid confirmed it, and she was admitted for IV antibiotics.",
+        "worked": [
+          "You opened well: you introduced yourself, asked permission and let her tell her story (questions 1 to 3).",
+          "You got the pain, the fever and the swelling in detail, then checked them back with her (question 29).",
+          "You found out she has cirrhosis, the fact that makes this an emergency (question 18).",
+          "You tapped the fluid with ultrasound guidance and started cefotaxime, the right treatment."
+        ],
+        "didnt": [
+          {
+            "chose": "You didn’t ask about her medicines.",
+            "why": "In cirrhosis, medicines change the plan: water pills and beta-blockers may need stopping in an infection, and some antibiotics she may already take point to a past infection.",
+            "should": "Ask every patient with cirrhosis about their medicines, alcohol and any bleeding, in plain words, and follow up what you hear."
+          },
+          {
+            "chose": "You asked “Any haematemesis or melaena?”",
+            "why": "She didn’t know the words, and you moved on, so you never found out if she’s bleeding, an emergency in cirrhosis.",
+            "should": "Ask “Have you vomited blood, or had black, sticky stools?” and come back to anything she doesn’t understand."
+          },
+          {
+            "chose": "You asked “You haven’t been drinking too much, have you?”",
+            "why": "A leading, judging question. She answered about water, so her alcohol use is still unknown.",
+            "should": "Ask “How much alcohol do you drink in a week?” without suggesting the answer."
+          }
+        ],
+        "better": [
+          "When a patient says something important, like yellow skin, follow it up before moving on: since when, and is it getting worse?",
+          "Ask one thing at a time. Two or three questions in one get half-answered.",
+          "Leave out questions that don’t help this patient: eyesight, hearing, sport, the dentist and pets didn’t."
+        ],
+        "reading": [
+          {
+            "title": "Spontaneous bacterial peritonitis: diagnosis and first treatment",
+            "note": "When to tap, what the fluid count means, and antibiotics.",
+            "skills": [
+              "Decision making",
+              "Treatment"
+            ]
+          },
+          {
+            "title": "Taking a history in liver disease",
+            "note": "Medicines, alcohol, bleeding and confusion: what to ask every time.",
+            "skills": [
+              "History taking"
+            ]
+          },
+          {
+            "title": "The Calgary–Cambridge Guide to the medical interview",
+            "note": "Kurtz, Silverman and Draper. The communication checklist your history is scored against.",
+            "skills": [
+              "History taking"
+            ]
+          }
+        ],
+        "coaching": [
+          "In cirrhosis, always ask about medicines, alcohol, bleeding and confusion, in plain words.",
+          "Look for the fluid: shifting dullness and a fluid wave.",
+          "A tap of the fluid comes first; the cell count decides.",
+          "",
+          "",
+          "Plan prophylaxis and follow-up with the liver team."
+        ]
+      },
+      "readOnly": {
+        "slot": "Supervised 2",
+        "diagnosis": "Spontaneous Bacterial Peritonitis (SBP)",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "larry-simpson",
+      "name": "Larry Simpson",
+      "age": 52,
+      "sex": "Male",
+      "presentation": "Acute epigastric pain",
+      "complaint": "I have this pain in my stomach.",
+      "setting": "Emergency, Bay 9",
+      "inpatient": true,
+      "portrait": "patients/larry-simpson.png",
+      "caseId": "65fc9bec2e4a66c49ee1e73d",
+      "debrief": {
+        "happened": "Larry Simpson has acute pancreatitis: severe upper abdominal pain going through to his back, with a lipase more than three times the upper limit of normal. He drinks heavily; an ultrasound looked for gallstones.",
+        "worked": [
+          "You asked where the pain went and how it started.",
+          "You asked about alcohol and gallstones, the two commonest causes."
+        ],
+        "didnt": [
+          {
+            "chose": "You ordered a CT of the abdomen on arrival.",
+            "why": "The diagnosis was already made from the pain and the lipase. Early CT rarely changes management and can underestimate severity.",
+            "should": "Diagnose from the pain and lipase; get an abdominal ultrasound for gallstones; keep CT for diagnostic doubt or if he isn’t improving after 48 to 72 hours."
+          },
+          {
+            "chose": "You kept fluids to a slow maintenance rate.",
+            "why": "Early fluid resuscitation matters most in the first 24 hours, but it should be guided, not maximal.",
+            "should": "Give goal-directed crystalloid (for example Hartmann’s), check urine output and vital signs often, and give good analgesia."
+          }
+        ],
+        "better": [
+          "Score severity and reassess in the first 48 hours.",
+          "Practise next: finding the cause before discharge."
+        ],
+        "reading": [
+          {
+            "title": "American College of Gastroenterology guideline: management of acute pancreatitis",
+            "note": "Tenner S et al. Am J Gastroenterol, 2013. Fluids, severity and when to image.",
+            "skills": [
+              "Management",
+              "Treatment"
+            ]
+          }
+        ]
+      },
+      "readOnly": {
+        "slot": "Independent 1",
+        "diagnosis": "Acute Pancreatitis",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "mary-washington",
+      "name": "Mary Washington",
+      "age": 66,
+      "sex": "Female",
+      "presentation": "Black stools",
+      "complaint": "I noticed that my poo is black.",
+      "setting": "Emergency, Bay 5",
+      "inpatient": true,
+      "portrait": "patients/mary-washington.png",
+      "caseId": "65fcad082d113415920fed49",
+      "debrief": {
+        "happened": "Mary Washington had an upper gastrointestinal bleed: black, tarry stools from a bleeding peptic ulcer, found and treated at endoscopy.",
+        "worked": [
+          "You asked about NSAIDs, anticoagulants and alcohol.",
+          "You checked her pulse and blood pressure early."
+        ],
+        "didnt": [
+          {
+            "chose": "You didn’t calculate a risk score.",
+            "why": "A pre-endoscopy score decides who can go home and who needs urgent endoscopy.",
+            "should": "Use the Glasgow-Blatchford score (urea, haemoglobin, systolic pressure, pulse, melaena, syncope, liver and heart disease)."
+          },
+          {
+            "chose": "You transfused to a haemoglobin of 100 g/L.",
+            "why": "A restrictive threshold is safer for most patients without heart disease.",
+            "should": "Transfuse below about 70 g/L (aim 70 to 90), higher in active cardiovascular disease, and arrange endoscopy within 24 hours."
+          }
+        ],
+        "better": [
+          "Resuscitate first, then score, then scope.",
+          "Practise next: medicines to stop or reverse in a bleed."
+        ],
+        "reading": [
+          {
+            "title": "Acute upper gastrointestinal bleeding in over 16s: management (CG141)",
+            "note": "NICE, 2012. Risk scores, transfusion and the timing of endoscopy.",
+            "skills": [
+              "Management",
+              "Treatment"
+            ]
+          },
+          {
+            "title": "A risk score to predict need for treatment for upper-gastrointestinal haemorrhage",
+            "note": "Blatchford O et al. Lancet, 2000. The original Glasgow-Blatchford score paper.",
+            "skills": [
+              "Management"
+            ]
+          }
+        ]
+      },
+      "readOnly": {
+        "slot": "Independent 2",
+        "diagnosis": "Upper GI Bleeding",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    }
+  ],
+  "pool": [
+    {
+      "id": "adrian-coleman",
+      "name": "Adrian Coleman",
+      "age": 39,
+      "sex": "Male",
+      "presentation": null,
+      "complaint": "I am experiencing pain in my bottom when I am pooping.",
+      "setting": "Clinic room 4",
+      "inpatient": false,
+      "portrait": "patients/adrian-coleman.png",
+      "caseId": "65f0b0af91a934d425181d2c",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Internal Hemorrhoids",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "amy-richardson",
+      "name": "Amy Richardson",
+      "age": 56,
+      "sex": "Female",
+      "presentation": null,
+      "complaint": "I have noticed my belly is getting bigger than usual and my feet are really puffy.",
+      "setting": "Clinic room 6",
+      "inpatient": false,
+      "portrait": "patients/amy-richardson.png",
+      "caseId": "65f0b73491a934d4251829ec",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Alcoholic Liver Cirrhosis/Disease",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "elizabeth-knightly",
+      "name": "Elizabeth Knightly",
+      "age": 72,
+      "sex": "Female",
+      "presentation": null,
+      "complaint": "I'm experiencing pain in my belly, feeling hot, and noticed a yellowish tint to my skin.",
+      "setting": "Emergency, Bay 7",
+      "inpatient": true,
+      "portrait": "patients/elizabeth-knightly.png",
+      "caseId": "65c3de5aa0dfa56faf5472ca",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Acute Cholangitis",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "james-anderson",
+      "name": "James Anderson",
+      "age": 30,
+      "sex": "Male",
+      "presentation": null,
+      "complaint": "I have diarrhea and a sore stomach.",
+      "setting": "Clinic room 1",
+      "inpatient": false,
+      "portrait": "patients/james-anderson.png",
+      "caseId": "65f0bfebfde2ab416b50723a",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Gastroenteritis",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "james-metler",
+      "name": "James Metler",
+      "age": 60,
+      "sex": "Male",
+      "presentation": null,
+      "complaint": "I feel like my belly is bigger than usual and I am uncomfortable.",
+      "setting": "Clinic room 7",
+      "inpatient": false,
+      "portrait": "patients/james-metler.png",
+      "caseId": "65c0ebd00ee11689d9d37eda",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Alcoholic Fatty Liver Disease",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "jeremy-ramsey",
+      "name": "Jeremy Ramsey",
+      "age": 37,
+      "sex": "Male",
+      "presentation": null,
+      "complaint": "I have heartburn and burning pain in my lower chest.",
+      "setting": "Clinic room 3",
+      "inpatient": false,
+      "portrait": "patients/jeremy-ramsey.png",
+      "caseId": "65c3dbbca0dfa56faf546887",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "GERD",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "steven-marshal",
+      "name": "Steven Marshal",
+      "age": 23,
+      "sex": "Male",
+      "presentation": null,
+      "complaint": "I have an annoying pain in my stomach that has been bothering me for a while.",
+      "setting": "Clinic room 5",
+      "inpatient": false,
+      "portrait": "patients/steven-marshal.png",
+      "caseId": "65bad9820ee11689d9d09a50",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Irritable Bowel Syndrome (IBS)",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "susan-harrison",
+      "name": "Susan Harrison",
+      "age": 44,
+      "sex": "Female",
+      "presentation": null,
+      "complaint": "My skin and eyes are yellow.",
+      "setting": "Clinic room 2",
+      "inpatient": false,
+      "portrait": "patients/susan-harrison.png",
+      "caseId": "65f0d0ed302ca7dff68be6a4",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Acute HAV Infection",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "van-harrison",
+      "name": "Van Harrison",
+      "age": 40,
+      "sex": "Male",
+      "presentation": null,
+      "complaint": "I vomited up some blood 2 hours ago.",
+      "setting": "Emergency, Bay 2",
+      "inpatient": true,
+      "portrait": "patients/van-harrison.png",
+      "caseId": "65f1c54d387f2fe51272bccc",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Erosive Gastritis",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "david-mason",
+      "name": "David Mason",
+      "age": 52,
+      "sex": "Male",
+      "presentation": null,
+      "complaint": "I've been having uncomfortable pains in my belly for the past 2 weeks.",
+      "setting": "Emergency, Minors 2",
+      "inpatient": false,
+      "portrait": "patients/david-mason.png",
+      "caseId": "659f28e40ef155c1c3b3bcde",
+      "debrief": {
+        "happened": "David Mason had acute uncomplicated diverticulitis. He was well enough to be treated at home.",
+        "worked": [
+          "You localised the pain to the left lower quadrant and asked about fever and bowel change.",
+          "You checked inflammatory markers."
+        ],
+        "didnt": [
+          {
+            "chose": "You admitted him for IV antibiotics.",
+            "why": "A systemically well patient with uncomplicated diverticulitis can be managed at home, often without antibiotics.",
+            "should": "Paracetamol, clear fluids and review within 48 hours; antibiotics if he is systemically unwell or immunosuppressed; CT if a complication is suspected."
+          }
+        ],
+        "better": [
+          "Decide where a patient should be treated before choosing the treatment."
+        ],
+        "reading": [
+          {
+            "title": "Diverticular disease",
+            "note": "Uncomplicated versus complicated diverticulitis.",
+            "skills": [
+              "Decision making",
+              "Management"
+            ]
+          }
+        ]
+      },
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Uncomplicated Diverticulitis",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+/* E-portfolio (11 Nov): one document, read top to bottom. Sections divided by hairlines, not boxed in cards. */
+.top { display: flex; align-items: center; gap: 16px; }
+.page { width: min(1000px, 100%); margin: 0 auto; padding-top: 24px; display: flex; flex-direction: column; gap: 24px; }
+.top button { white-space: nowrap; }
+.short { display: none; }
+
+/* Owner only: sharing, in one quiet strip above the document. */
+.share { display: flex; flex-direction: column; gap: 12px; padding: 16px 20px; border-radius: var(--r-card); background: var(--s2); }
+.shareMain { display: flex; align-items: center; gap: 14px 16px; flex-wrap: wrap; }
+.shareText { flex: 1; min-width: 220px; display: flex; flex-direction: column; gap: 2px; }
+.shareState { margin: 0; font-size: var(--fs-body, 16px); font-weight: var(--fw-strong); color: var(--ink); }
+.shareBtns { display: flex; gap: 8px; flex-wrap: wrap; }
+.shareAlso { display: flex; align-items: center; gap: 8px 20px; flex-wrap: wrap; padding-top: 12px; border-top: 1px solid var(--hair); }
+.opt { display: inline-flex; align-items: center; gap: 10px; font-size: var(--fs-sm); color: var(--ink); cursor: pointer; }
+
+/* The document. */
+.doc { display: flex; flex-direction: column; padding: clamp(24px, 4vw, 48px); border-radius: var(--r-card); background: var(--surface); border: var(--card-border); }
+.head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; padding-bottom: 32px; }
+.who { display: flex; flex-direction: column; gap: 6px; }
+.name { margin: 0; font-family: var(--head); font-weight: var(--fw-head); letter-spacing: var(--ls-head); font-size: clamp(32px, 5vw, 44px); line-height: 1.1; color: var(--ink); }
+.role { margin: 0; font-size: var(--fs-body, 16px); color: var(--body); }
+.facts { margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
+.facts > div { display: flex; flex-direction: column-reverse; gap: 2px; padding: 14px 16px 14px 0; }
+.facts > div + div { padding-left: 16px; border-left: 1px solid var(--hair); }
+.facts dt { font-size: var(--fs-cap, 12px); color: var(--muted); }
+.facts dd { margin: 0; font-family: var(--head); font-weight: var(--fw-head); font-size: 22px; line-height: 1.2; color: var(--ink); font-variant-numeric: tabular-nums; }
+.about { margin: 0; font-size: var(--fs-sm); line-height: 1.6; color: var(--body); }
+
+.sec { display: flex; flex-direction: column; gap: 18px; padding: 28px 0; border-top: 1px solid var(--hair); }
+.sec:last-child { padding-bottom: 0; }
+.secHead { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 16px; flex-wrap: wrap; }
+.secTitle { margin: 0; font-family: var(--head); font-weight: var(--fw-head); letter-spacing: var(--ls-head); font-size: var(--fs-h3); color: var(--ink); }
+.none { margin: 0; font-size: var(--fs-sm); color: var(--body); }
+
+/* Certificates: the documents themselves, two to a row. */
+.certs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 24px; } /* min(): one certificate fits a 320px screen (12 Nov) */
+.cert { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.certMeta { display: flex; flex-direction: column; gap: 2px; }
+.certName { display: inline-flex; align-items: center; gap: 10px; font-size: var(--fs-body, 16px); font-weight: var(--fw-strong); color: var(--ink); }
+.verify { font-size: var(--fs-cap, 12px); color: var(--muted); }
+.verify code { font-family: inherit; font-weight: var(--fw-strong); color: var(--body); letter-spacing: .02em; }
+
+/* Skills: the map beside the seven rows. */
+.skills { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: center; container-type: inline-size; }
+@media (min-width: 760px) { .skills { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 40px; } }
+.map { display: flex; justify-content: center; min-width: 0; }
+.skillSide { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.skillLead { margin: 0; font-size: var(--fs-body, 16px); color: var(--ink); }
+.skillList { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.skill { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(60px, 1fr) 4ch 3ch 18px; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--hair); font-size: var(--fs-sm); color: var(--ink); }
+.skill:first-child { border-top: 1px solid var(--hair); }
+.skillName { min-width: 0; }
+.skillBar { position: relative; height: 6px; border-radius: 3px; background: var(--s2); }
+.skillBar > span { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: var(--ink); opacity: .78; }
+.skillBar > i { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--muted); }
+.skillPct { text-align: right; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.skillGrew { text-align: right; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.skillMark { display: inline-grid; place-items: center; color: var(--ink); }
+
+/* Rotations: one row each. */
+.rots { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.rot { display: grid; grid-template-columns: 32px minmax(0, 1fr) 9.5rem 10.5rem 11rem; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--hair); font-size: var(--fs-sm); color: var(--body); }
+.rot:first-child { border-top: 1px solid var(--hair); }
+.rotName { font-size: var(--fs-body, 16px); font-weight: var(--fw-strong); color: var(--ink); }
+.rotFig strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+.rotState { justify-self: end; }
+
+/* Practice habits (opt-in). */
+.habits { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.habits > div { display: flex; flex-direction: column-reverse; gap: 2px; }
+.habits dt { font-size: var(--fs-cap, 12px); color: var(--muted); }
+.habits dd { margin: 0; display: flex; flex-direction: column; font-family: var(--head); font-weight: var(--fw-head); font-size: 20px; color: var(--ink); }
+.habits dd span { font-family: var(--font); font-weight: 400; font-size: var(--fs-cap, 12px); color: var(--muted); }
+
+/* Not shared. */
+.off { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 56px 24px; text-align: center; border-radius: var(--r-card); background: var(--surface); border: var(--card-border); }
+.offIcon { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--s2); color: var(--body); }
+
+.foot { text-align: center; font-size: var(--fs-cap, 12px); color: var(--muted); }
+.foot button { min-height: 0; font-size: inherit; }
+
+@media (max-width: 640px) {
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .facts > div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .facts > div:nth-child(n + 3) { border-top: 1px solid var(--hair); }
+  .rot { grid-template-columns: 32px minmax(0, 1fr) auto; grid-template-areas: 'i n s' 'i a b'; row-gap: 2px; }
+  .rot > :nth-child(1) { grid-area: i; }
+  .rot > :nth-child(2) { grid-area: n; }
+  .rot > :nth-child(3) { grid-area: a; }
+  .rot > :nth-child(4) { grid-area: b; justify-self: end; }
+  .rot > :nth-child(5) { grid-area: s; }
+  .habits { grid-template-columns: minmax(0, 1fr); }
+  .skill { grid-template-columns: minmax(0, 1fr) 60px 4ch 3ch 18px; gap: 8px; }
+  .top { gap: 8px; }
+  .long { display: none; }
+  .short { display: inline; }
+  .page { padding-top: 8px; }
+}

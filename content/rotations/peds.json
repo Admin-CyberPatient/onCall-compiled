@@ -1,0 +1,272 @@
+{
+  "format": "oncall-rotation",
+  "version": 1,
+  "about": "Everything about the Pediatrics rotation in OnCall. Upload it on Admin → Rotations; it becomes a draft change for Review and Publish. \"readOnly\" is ignored on upload. Format: docs/current/09_Content_Model_and_Authoring.md §2a.",
+  "rotation": {
+    "id": "peds",
+    "name": "Pediatrics",
+    "blurb": "Infants and children, with a parent telling the story.",
+    "objectives": [
+      "Take a paediatric history from a parent: birth, feeding, growth, development, immunisations and social history.",
+      "Plot and interpret growth charts and recognise faltering growth.",
+      "Assess a child with breathing difficulty using age-appropriate vital signs and severity markers.",
+      "Recognise the acutely unwell child, including the very thirsty child who is drowsy or breathing deeply, and start weight-based treatment.",
+      "Communicate a diagnosis and plan to parents in plain language.",
+      "Plan safety-netting, school and community follow-up."
+    ],
+    "live": true,
+    "target": 80
+  },
+  "look": {
+    "image": "rotations/peds.png",
+    "accent": "#f2b622",
+    "learn": "#966d09",
+    "ink": "#805d08",
+    "soft": "#fef8e9"
+  },
+  "certificateTitle": "",
+  "reading": [
+    {
+      "kind": "Guide",
+      "title": "Taking a history from a parent",
+      "note": "What to ask, in order.",
+      "skills": [
+        "History taking"
+      ]
+    },
+    {
+      "kind": "Reading",
+      "title": "Common pediatrics presentations",
+      "note": "Crying a lot, Bulge at the belly button, Cough for eight weeks.",
+      "skills": [
+        "Decision making"
+      ]
+    },
+    {
+      "kind": "Video",
+      "title": "Examining a child",
+      "note": "Inspect, palpate, percuss, listen.",
+      "skills": [
+        "Physical examination"
+      ]
+    },
+    {
+      "kind": "Grading",
+      "title": "How this rotation is graded",
+      "note": "The seven skills and the 80% target."
+    }
+  ],
+  "patients": [
+    {
+      "id": "lawrence-clark",
+      "name": "Lawrence Clark",
+      "age": 1,
+      "sex": "Male",
+      "presentation": "Crying a lot",
+      "complaint": "He has been crying a lot lately.",
+      "setting": "Clinic room 1",
+      "inpatient": false,
+      "portrait": "patients/lawrence-clark.png",
+      "caseId": "660ee8a860f8af99501c75c8",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Guided 1",
+        "diagnosis": "Infantile Colic",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "john-chan",
+      "name": "John Chan",
+      "age": 1,
+      "sex": "Male",
+      "presentation": "Bulge at the belly button",
+      "complaint": "My baby's belly button gets bigger and a small lump sticks out when he cries.",
+      "setting": "Clinic room 2",
+      "inpatient": false,
+      "portrait": "patients/john-chan.png",
+      "caseId": "660ee43b60f8af99501c7058",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Guided 2",
+        "diagnosis": "Umbilical Hernia",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "kim-hoffman",
+      "name": "Kim Hoffman",
+      "age": 7,
+      "sex": "Female",
+      "presentation": "Cough for eight weeks",
+      "complaint": "My daughter has been coughing for the last 8 weeks.",
+      "setting": "Clinic room 3",
+      "inpatient": false,
+      "portrait": "patients/kim-hoffman.png",
+      "caseId": "65f373bbdf0b337cc34efabe",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Supervised 1",
+        "diagnosis": "Asthma",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "jennifer-lawson",
+      "name": "Jennifer Lawson",
+      "age": 1,
+      "sex": "Female",
+      "presentation": "Not gaining weight",
+      "complaint": "I don't think she is gaining weight as expected and I am beginning to worry about it.",
+      "setting": "Clinic room 4",
+      "inpatient": false,
+      "portrait": "patients/jennifer-lawson.png",
+      "caseId": "660ed87460f8af99501c6135",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Supervised 2",
+        "diagnosis": "Failure To Thrive (FTT) due to Cystic fibrosis (CF)",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "jessica-anderson",
+      "name": "Jessica Anderson",
+      "age": 4,
+      "sex": "Female",
+      "presentation": "Struggling to breathe",
+      "complaint": "She is struggling to breathe properly.",
+      "setting": "Emergency, Bay 3",
+      "inpatient": true,
+      "portrait": "patients/jessica-anderson.png",
+      "caseId": "65f36fc5df0b337cc34ef59f",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Independent 1",
+        "diagnosis": "Asthma Exacerbation",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "shio-oboladze",
+      "name": "Shio Oboladze",
+      "age": 17,
+      "sex": "Male",
+      "presentation": "Thirst, tiredness and vomiting",
+      "complaint": "I've been constantly thirsty, with a dry mouth, frequent bathroom trips, and lately feeling weak, tired, and dizzy.",
+      "setting": "Ward 5B, Bed 6",
+      "inpatient": true,
+      "portrait": "patients/shio-oboladze.png",
+      "caseId": "674623ba91d823efcf166562",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Independent 2",
+        "diagnosis": "Primary Diagnosis: Type 1 Diabetes Mellitus with Diabetic Ketoacidosis (DKA)",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    }
+  ],
+  "pool": [
+    {
+      "id": "jenna-martin",
+      "name": "Jenna Martin",
+      "age": 4,
+      "sex": "Female",
+      "presentation": null,
+      "complaint": "My poor daughter has difficulty pooping, she has been constipated.",
+      "setting": "Clinic room 2",
+      "inpatient": false,
+      "portrait": "patients/jenna-martin.png",
+      "caseId": "65f3674bdf0b337cc34eeff1",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Functional Constipation",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "joseph-rodriguez",
+      "name": "Joseph Rodriguez",
+      "age": 8,
+      "sex": "Male",
+      "presentation": null,
+      "complaint": "I’ve noticed his restlessness at home, and his teacher has also mentioned it at school, suggesting we may want to investigate.",
+      "setting": "Clinic room 3",
+      "inpatient": false,
+      "portrait": "patients/joseph-rodriguez.png",
+      "caseId": "65f37126df0b337cc34ef75e",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Attention Deficit Hyperactivity Disorder (ADHD)",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "michael-rose",
+      "name": "Michael Rose",
+      "age": 1.5,
+      "sex": "Male",
+      "presentation": null,
+      "complaint": "My son hasn't gained enough weight.",
+      "setting": "Clinic room 4",
+      "inpatient": false,
+      "portrait": "patients/michael-rose.png",
+      "caseId": "660f028760f8af99501c7d2d",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Nutritional Failure to Thrive (FTT)",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "nadia-solanski",
+      "name": "Nadia Solanski",
+      "age": 1.2,
+      "sex": "Female",
+      "presentation": null,
+      "complaint": "My daughter has diarrhea that doesn't seem to stop!",
+      "setting": "Clinic room 5",
+      "inpatient": false,
+      "portrait": "patients/nadia-solanski.png",
+      "caseId": "660f0fb960f8af99501c85e1",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Secondary Lactase Deficiency",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "james-rodriguez",
+      "name": "James Rodriguez",
+      "age": 2.5,
+      "sex": "Male",
+      "presentation": null,
+      "complaint": "I think my son had a seizure of sorts. It was really scary, as he was shaking all over and then his eyes rolled back.",
+      "setting": "Emergency, Bay 9",
+      "inpatient": true,
+      "portrait": "patients/james-rodriguez.png",
+      "caseId": "65f36edcdf0b337cc34ef435",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Simple Febrile Seizure",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    }
+  ]
+}

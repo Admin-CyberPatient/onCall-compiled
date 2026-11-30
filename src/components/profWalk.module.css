@@ -1,0 +1,277 @@
+/* The professor's walkthrough (18 Nov): a start button on the Focused debrief, a spotlight, and a player docked at the
+   bottom. Built from the nurse tour's pieces (screens/nurse.module.css .tourLayer, .spot, .tourCard). */
+
+/* The start buttons. */
+.start { display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; margin-top: 14px; padding: 7px 14px 7px 8px; border: 1px solid var(--hair); border-radius: 999px; background: var(--surface); color: var(--ink); font: inherit; font-size: var(--fs-sm); font-weight: 600; cursor: pointer; transition: border-color var(--t-fast, 120ms) var(--ease), background var(--t-fast, 120ms) var(--ease); }
+.start:hover { border-color: var(--learn); }
+.start:focus-visible { outline: 2px solid var(--learn); outline-offset: 2px; }
+.startIcon { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--learn); color: #fff; flex: none; }
+.startIcon svg { margin-left: 0; }
+.startText { display: flex; flex-direction: column; text-align: left; }
+.startH { line-height: 1.3; }
+.startSub { font-weight: 400; color: var(--muted); font-size: 13px; line-height: 1.4; }
+.startBig { gap: 14px; padding: 12px 20px 12px 12px; border-radius: var(--r-card); margin-top: 18px; }
+.startBig .startIcon { width: 40px; height: 40px; }
+.startBig .startH { font-size: 16px; }
+
+/* The layer: never takes the clicks, so the page can still be scrolled and read. */
+.layer { position: fixed; inset: 0; z-index: 60; pointer-events: none; }
+.spot { position: fixed; top: 0; left: 0; width: 0; height: 0; opacity: 0; border-radius: var(--r-card); box-shadow: 0 0 0 2px var(--learn), 0 0 0 9999px rgba(17, 17, 17, 0.24); transition: transform var(--t-med) var(--ease), width var(--t-med) var(--ease), height var(--t-med) var(--ease), opacity var(--t-med) var(--ease); }
+
+.icon { position: relative; flex: none; display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; }
+.icon:hover { background: var(--hair); color: var(--ink); }
+.iconOn { color: var(--learn); }
+.icon:focus-visible { outline: 2px solid var(--learn); outline-offset: 2px; }
+.slash { position: absolute; width: 20px; height: 2px; background: currentColor; transform: rotate(-45deg); border-radius: 2px; }
+/* His words are the highlighted feedback; only screen readers get them here. */
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* One segment per part of the walk (Whole visit, each skill, the wrap-up); the current one fills as he talks. */
+.segs { list-style: none; margin: 2px 0 0; padding: 0; display: flex; gap: 4px; }
+.segs li { flex: 1 1 0; height: 4px; border-radius: 2px; background: var(--hair); overflow: hidden; }
+.segs li span { display: block; height: 100%; width: 0; background: var(--learn); border-radius: 2px; }
+.segs li.segDone { background: var(--learn); }
+
+
+@media (max-width: 700px) {
+
+  .startBig { align-self: stretch; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spot, .call { transition: none; animation: none; }
+}
+:global(html[data-motion='none']) .spot, :global(html[data-motion='none']) .call { transition: none; animation: none; }
+
+/* ── 18 Nov: the professor's presence (Samyak: "make the app presence of the professor's walkthrough bolder"). ── */
+/* His portrait. Placeholder until data/professorLook.ts names an image: the same shape, his colour, a silhouette. */
+.portrait { flex: none; display: block; object-fit: cover; object-position: 50% 20%; background: color-mix(in srgb, var(--learn) 12%, var(--surface)); }
+.portraitPh { display: grid; place-items: center; color: var(--learn); }
+/* While the walkthrough runs, the page's portrait steps aside (he's in the player): the same box, his tint, a speaker. */
+.portraitAway { display: grid; place-items: center; color: color-mix(in srgb, var(--learn) 55%, transparent); background: color-mix(in srgb, var(--learn) 7%, var(--surface)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--learn) 12%, transparent); }
+.portraitLg { width: 132px; height: 164px; border-radius: 14px; }
+.portraitPh.portraitLg { place-items: end center; padding-bottom: 30px; }
+.portraitMd { width: 36px; height: 36px; border-radius: 50%; }
+.portraitSm { width: 34px; height: 34px; border-radius: 50%; }
+
+/* Whole visit: his panel. Portrait beside what he says; the walkthrough is the first choice under it. */
+.panel { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: 'face body' 'go go'; gap: 0 24px; align-items: start; padding: 20px 24px 20px 20px; border-radius: var(--r-card); background: color-mix(in srgb, var(--learn) 5%, var(--surface)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--learn) 12%, transparent); }
+.panelBody { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.panelBy { margin: 0; font-size: var(--fs-sm); color: var(--muted); }
+.panelBy b { font-weight: 600; color: var(--ink); }
+
+.invite { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; margin-top: 14px; padding-top: 18px; border-top: 1px solid color-mix(in srgb, var(--learn) 14%, transparent); }
+.go { display: inline-flex; align-items: center; gap: 12px; min-height: 50px; padding: 0 24px 0 9px; border: 0; border-radius: 999px; background: var(--learn); color: #fff; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--learn) 70%, transparent); transition: transform var(--t-fast, 120ms) var(--ease), box-shadow var(--t-fast, 120ms) var(--ease), filter var(--t-fast, 120ms) var(--ease); }
+.go:hover { filter: brightness(1.12); transform: translateY(-1px); box-shadow: 0 10px 20px -8px color-mix(in srgb, var(--learn) 70%, transparent); }
+.go:active { transform: none; }
+.go:focus-visible, .own:focus-visible { outline: 2px solid var(--learn); outline-offset: 3px; }
+.goIcon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgba(255, 255, 255, 0.16); }
+.goIcon svg { margin-left: 0; }
+.inviteText { flex: 1 1 260px; margin: 0; font-size: var(--fs-sm); line-height: 1.5; color: var(--muted); display: flex; flex-direction: column; gap: 2px; }
+.own { display: block; margin-top: 2px; padding: 0; border: 0; background: none; color: var(--learn); font: inherit; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: pointer; }
+.own:hover { text-decoration-thickness: 2px; }
+
+/* Skill pages: the same face, smaller, on the start button. */
+.startPlay { display: grid; place-items: center; width: 26px; height: 26px; margin-left: 4px; border-radius: 50%; background: var(--learn); color: #fff; flex: none; }
+.startPlay svg { margin-left: 0; }
+
+@media (max-width: 700px) {
+  .panel { display: block; padding: 16px; }
+  .panel > .portraitLg { float: left; width: 60px; height: 74px; margin: 0 14px 6px 0; border-radius: 10px; padding-bottom: 0; place-items: center; }
+  .panel > .portraitLg svg { width: 28px; height: 28px; }
+  .invite { clear: both; }
+  .go { width: 100%; justify-content: center; padding-right: 20px; }
+  .inviteText { flex-basis: 100%; }
+}
+/* The two lines beside the button: what I'll do (ink), then that you're in control (muted). */
+.inviteH { display: block; font-size: 15px; font-weight: 500; color: var(--ink); }
+
+/* ── 18 Nov, second pass (Samyak: hover off while he talks; more presence for him; a softer highlight). ── */
+/* A clear layer over the page while he talks: hover and clicks don't reach the page (the wheel is forwarded in
+   ProfWalk.tsx). Touch screens have no hover, so it's off there. */
+.shield { position: fixed; inset: 0; pointer-events: auto; cursor: default; background: transparent; }
+@media (hover: none) { .shield { display: none; } }
+
+/* The spotlight: the page dims and the part he's on stays lit (Mobbin: Upwork's tour), no outline. A soft falloff
+   at the edge instead of a hard stroke, rounded generously. */
+/* 19 Nov: the dimming is now an SVG mask (`.dim`) so a point and the rows it's about can both stay lit; .spot only
+   marks where the main item is. */
+.spot { border-radius: 16px; box-shadow: 0 0 28px 6px rgba(15, 23, 42, 0.22); }
+/* Linked rows: same edge shadow as .spot, positioned by the Player each frame. */
+.glow { position: fixed; top: 0; left: 0; border-radius: 12px; pointer-events: none; box-shadow: 0 0 28px 6px rgba(15, 23, 42, 0.22); }
+.dim { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity var(--t-med) var(--ease); }
+.dim > rect { fill: rgba(15, 23, 42, 0.38); }
+
+/* While he's speaking: three small bars on his name tag, moving with his voice. Still when paused or muted. */
+.talking { display: inline-flex; align-items: flex-end; gap: 2px; height: 11px; }
+.talking i { display: block; width: 3px; height: 100%; border-radius: 2px; background: currentColor; transform-origin: bottom; animation: talk 900ms ease-in-out infinite; }
+.talking i:nth-child(2) { animation-delay: -300ms; }
+.talking i:nth-child(3) { animation-delay: -600ms; }
+@keyframes talk { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
+
+@media (prefers-reduced-motion: reduce) { .talking i { animation: none; transform: scaleY(0.7); } }
+:global(html[data-motion='none']) .talking i { animation: none; transform: scaleY(0.7); }
+
+
+/* ── 18 Nov, /impeccable layout (Samyak: "weird empty space between the professor's image and that walk me through it
+   button… the heading is not aligned with the EPA radar… the whole thing just looks awkward"). One card in three
+   parts: his portrait and his words; the walkthrough as the card's foot, under both (no gap under the portrait any
+   more); the competency map in its own column behind a hairline, its heading centred over the radar on the same line
+   as "Your professor". Narrower pages put the map under the foot, full width. ── */
+.panel > .portrait { grid-area: face; }
+.panelBody { grid-area: body; }
+.panel > .invite { grid-area: go; margin-top: 18px; }
+.panelWide { grid-template-columns: auto minmax(0, 1fr) 300px; grid-template-areas: 'face body map' 'go go map'; }
+.panelMap { grid-area: map; align-self: stretch; display: flex; flex-direction: column; align-items: center; gap: 14px; min-width: 0; margin: -20px -24px -20px 0; padding: 20px 14px 18px; border-left: 1px solid color-mix(in srgb, var(--learn) 14%, transparent); }
+.panelMap > figcaption { align-self: stretch; text-align: center; }
+/* The radar's labels sit outside its drawing, so the drawing stays narrower than the column. */
+.panelMap > :last-child { width: 100%; max-width: 240px !important; margin-block: auto; } /* the Radar sets its max-width inline */
+@container page (max-width: 900px) {
+  .panelWide { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: 'face body' 'go go' 'map map'; }
+  .panelMap { margin: 20px -24px -20px -20px; padding: 18px 20px 20px; border-left: 0; border-top: 1px solid color-mix(in srgb, var(--learn) 14%, transparent); }
+  .panelMap > :last-child { width: 100%; max-width: 300px; }
+}
+@media (max-width: 700px) {
+  .panel, .panelWide { display: grid; grid-template-columns: 60px minmax(0, 1fr); grid-template-areas: 'face body' 'go go' 'map map'; gap: 0 14px; padding: 16px; }
+  .panel > .portraitLg { float: none; margin: 0; }
+  .panel > .invite { margin-top: 16px; }
+  .panelMap { margin: 18px -16px -16px; padding: 16px 16px 18px; border-left: 0; border-top: 1px solid color-mix(in srgb, var(--learn) 14%, transparent); }
+}
+
+/* ── 19 Nov: the call (Samyak: "imagine the professor is like in a Zoom call with you… a movable element… he stays in
+   that position"). Second pass (Samyak: "a bit smaller… the other stuff makes it look like it's like a video control
+   instead of an actual Zoom call"): only his camera, his name and the red hang-up, like a call's floating tile. No
+   speed, voice, pause, back or next. Placed by ProfWalk.tsx (where you last left him; bottom right the first time).
+   Mobbin: Quo's floating call window, Delphi's "Talking" label. ── */
+.call { --call: #0b1d33; --call-ring: #9cc3f5;
+  pointer-events: auto; position: fixed; left: auto; top: auto; z-index: 2; width: 216px; aspect-ratio: 9 / 10; overflow: hidden;
+  border-radius: 16px; background: #13294a; color: #fff; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 16px 40px -10px rgba(0, 0, 0, 0.5), 0 4px 12px rgba(0, 0, 0, 0.2);
+  animation: callIn var(--t-med) var(--ease) both; }
+@keyframes callIn { from { opacity: 0; transform: translateY(10px) scale(0.97); } to { opacity: 1; transform: none; } }
+.callDragging { cursor: grabbing; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 26px 56px -12px rgba(0, 0, 0, 0.6), 0 6px 16px rgba(0, 0, 0, 0.25); }
+/* His camera: head and shoulders, the way a webcam frames someone at a desk. */
+.call > .portrait { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; object-position: 50% 0%; transition: filter var(--t-fast, 120ms) var(--ease); background: transparent; pointer-events: none; }
+.call > .portraitPh { color: rgba(255, 255, 255, 0.5); place-items: center; }
+/* The ring while he talks (a call's sign of who is speaking). */
+.call::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 0 var(--call-ring); transition: box-shadow var(--t-fast, 120ms) var(--ease); pointer-events: none; }
+.call[data-talking]::after { box-shadow: inset 0 0 0 3px var(--call-ring); }
+/* His name, bottom left; the bars move while he talks. */
+.nameTag { position: absolute; left: 8px; top: 8px; max-width: calc(100% - 56px); display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px 5px 8px; border-radius: 999px; background: rgba(6, 16, 30, 0.66); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); font-size: 12.5px; font-weight: 600; line-height: 1; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.call[data-talking] .talking { color: var(--call-ring); }
+/* Hang up, bottom right: the one red in the call, as on every call app. */
+.cEnd { display: grid; place-items: center; width: 40px; height: 32px; padding: 0; border: 0; border-radius: 999px; background: #d63c3c; color: #fff; cursor: pointer; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); transition: filter var(--t-fast, 120ms) var(--ease), transform var(--t-fast, 120ms) var(--ease); }
+.cEnd svg { transform: rotate(135deg); }
+.cEnd:hover { filter: brightness(1.1); transform: scale(1.04); }
+.cEnd:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+/* The grip: shows on hover or focus; also moves him with the arrow keys. */
+.grip { position: absolute; top: 9px; right: 8px; display: grid; place-items: center; width: 34px; height: 20px; padding: 0; border: 0; border-radius: 999px; background: rgba(6, 16, 30, 0.6); color: #fff; cursor: grab; opacity: 0; transition: opacity var(--t-fast, 120ms) var(--ease); }
+.grip svg { transform: rotate(90deg); }
+.call:hover .grip, .grip:focus-visible { opacity: 1; }
+.grip:focus-visible { outline: 2px solid var(--call-ring); outline-offset: 2px; }
+@media (hover: none) { .grip { opacity: 0.85; } }
+
+/* At the top: who you're with and the way out. Says nothing about sharing a screen (Samyak: "they think that my actual
+   screen is being shared without my permission"). */
+.sharing { pointer-events: auto; position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 1; display: inline-flex; align-items: center; gap: 10px; margin: 0; padding: 5px 5px 5px 14px; border-radius: 999px; background: #0b1d33; color: #fff; font-size: 13px; font-weight: 500; white-space: nowrap; box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.4); animation: rise var(--t-med) var(--ease) both; }
+@keyframes rise { from { opacity: 0; } to { opacity: 1; } }
+.sharingDot { width: 8px; height: 8px; border-radius: 50%; background: #9cc3f5; box-shadow: 0 0 0 3px rgba(156, 195, 245, 0.25); }
+.sharing button { min-height: 28px; padding: 0 12px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, 0.12); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.sharing button:hover { background: rgba(255, 255, 255, 0.22); }
+.sharing button:focus-visible { outline: 2px solid #9cc3f5; outline-offset: 2px; }
+
+@media (max-width: 700px) {
+  .call { width: 156px; border-radius: 14px; }
+  .nameTag { left: 6px; top: 6px; font-size: 11.5px; padding: 4px 8px 4px 7px; max-width: calc(100% - 50px); }
+  .callBtns { bottom: 8px; gap: 8px; }
+  .cPause, .cEnd { width: 34px; height: 34px; }
+  .sharingMore { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .sharing { animation: none; } .call::after { transition: none; } }
+:global(html[data-motion='none']) .sharing { animation: none; }
+
+/* 19 Nov, third pass: taller (Samyak: "a bit taller"), and pause beside hang-up, centred at the foot of his camera.
+   A soft shade behind them keeps them clear of his jacket. Paused: his picture dims a little and the tag says so. */
+.call::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 40%; background: linear-gradient(to top, rgba(6, 16, 30, 0.55), transparent); pointer-events: none; z-index: 0; }
+.call > * { z-index: 1; }
+.call > .portrait { z-index: 0; }
+.callBtns { position: absolute; left: 0; right: 0; bottom: 10px; display: flex; justify-content: center; gap: 10px; }
+.cPause { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: rgba(6, 16, 30, 0.62); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #fff; cursor: pointer; transition: background var(--t-fast, 120ms) var(--ease); }
+.cPause:hover { background: rgba(6, 16, 30, 0.8); }
+.cPause:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.cEnd { width: 40px; height: 40px; border-radius: 50%; }
+.call[data-paused] > .portrait { filter: brightness(0.7) saturate(0.85); }
+
+/* ── 19 Nov, /impeccable (Samyak: "the narrative is clear that you're trying to talk to your professor… he's going to
+   take you through the whole thing"): the panel is a call waiting to start. His camera is the call's own frame (dark
+   navy, his picture, a "Ready" light), so the floating call is visibly the same thing lifted off the page. While the
+   call is on, the frame holds his place ("On a call") and the button turns to Hang up. ── */
+.cam { grid-area: face; position: relative; width: 148px; aspect-ratio: 4 / 5; border-radius: 14px; overflow: hidden; background: #13294a; box-shadow: 0 1px 2px rgba(11, 29, 51, 0.12), 0 8px 20px -10px rgba(11, 29, 51, 0.45); }
+.cam > .portrait { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; object-position: 50% 0%; background: transparent; }
+.cam > .portraitPh { color: rgba(255, 255, 255, 0.5); place-items: center; }
+.camReady { position: absolute; left: 8px; bottom: 8px; display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px 4px 8px; border-radius: 999px; background: rgba(6, 16, 30, 0.66); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #fff; font-size: 12px; font-weight: 600; line-height: 1; }
+.camReady i { width: 7px; height: 7px; border-radius: 50%; background: #9cc3f5; box-shadow: 0 0 0 0 rgba(156, 195, 245, 0.6); animation: ready 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+@keyframes ready { 0% { box-shadow: 0 0 0 0 rgba(156, 195, 245, 0.55); } 70%, 100% { box-shadow: 0 0 0 7px rgba(156, 195, 245, 0); } }
+.camOn { display: grid; place-items: center; background: color-mix(in srgb, #13294a 9%, var(--surface)); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, #13294a 22%, transparent); }
+.camOnText { display: flex; flex-direction: column; align-items: center; gap: 8px; color: #13294a; font-size: 13px; font-weight: 600; }
+/* Hang up from the panel: the call's red, quieter (outlined) so it never outshouts the page. */
+.goEnd { background: var(--surface); color: #b42f2f; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, #d63c3c 45%, transparent); }
+.goEnd:hover { filter: none; background: color-mix(in srgb, #d63c3c 7%, var(--surface)); box-shadow: inset 0 0 0 1.5px #d63c3c; }
+.goEnd .goIcon { background: #d63c3c; color: #fff; }
+.goEnd .goIcon svg { transform: rotate(135deg); }
+@media (prefers-reduced-motion: reduce) { .camReady i { animation: none; } }
+:global(html[data-motion='none']) .camReady i { animation: none; }
+@media (max-width: 700px) {
+  .cam { width: 60px; border-radius: 10px; }
+  .camReady { left: 4px; bottom: 4px; padding: 3px; font-size: 0; gap: 0; }
+  .camOnText { font-size: 0; gap: 0; }
+  .camOnText svg { width: 18px; height: 18px; }
+}
+
+/* ── 19 Nov, /impeccable second pass (Samyak: "separate the feedback from where the professor is… they both are doing
+   two different things"): the call bar. The call's navy (#13294a) carries his camera, his offer and the button as one
+   object, above the skill strip, so it reads as covering the whole debrief. The feedback card below has no portrait
+   and no button. ── */
+/* 19 Nov, third pass (Samyak: "there's a lot of like empty white space there. Maybe we don't need to have these two
+   things in a box now"): no card. His words on the left as the page's lead, his recommendation as a pulled line under
+   them, the competency map on the right, both centred on each other so neither column leaves a hole. */
+.panelPlain { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'body'; padding: 0; background: none; box-shadow: none; border-radius: 0; }
+/* 19 Nov (Samyak: "Why is there this empty space in the middle?"): the read keeps its measure and the map sits right
+   beside it, divided by a hairline, so the two read as one block; any spare width falls to the right of the page. */
+.panelPlain.panelWide { grid-template-columns: minmax(0, 64ch) auto; grid-template-areas: 'body map'; justify-content: start; gap: 0 48px; align-items: center; }
+.panelPlain .panelBody { gap: 12px; }
+.panelPlain .panelMap { margin: 0; padding: 4px 0 4px 48px; border: 0; border-left: 1px solid var(--hair); gap: 10px; align-self: stretch; justify-content: center; width: 300px; box-sizing: border-box; }
+@container page (max-width: 900px) {
+  .panelPlain.panelWide { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'body' 'map'; gap: 28px; }
+  .panelPlain .panelMap { margin: 0; padding: 24px 0 0; border-left: 0; border-top: 1px solid var(--hair); width: auto; }
+}
+@media (max-width: 700px) {
+  .panelPlain, .panelPlain.panelWide { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'body' 'map'; padding: 0; gap: 24px; }
+  .panelPlain .panelMap { margin: 0; padding: 20px 0 0; border-left: 0; border-top: 1px solid var(--hair); width: auto; }
+}
+.bar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 20px; padding: 14px 16px 14px 14px; border-radius: var(--r-card); background: #13294a; color: #fff; box-shadow: 0 1px 2px rgba(11, 29, 51, 0.16), 0 12px 28px -18px rgba(11, 29, 51, 0.7); }
+.barCam { position: relative; width: 76px; aspect-ratio: 4 / 5; border-radius: 12px; overflow: hidden; background: #0c1d36; display: grid; place-items: center; color: rgba(255, 255, 255, 0.72); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08); }
+.barCam > .portrait { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; object-position: 50% 0%; background: transparent; }
+.barCam > .portraitPh { color: rgba(255, 255, 255, 0.5); place-items: center; }
+.barDot { position: absolute; left: 7px; bottom: 7px; width: 9px; height: 9px; border-radius: 50%; background: #7fd6a0; box-shadow: 0 0 0 2px #13294a; animation: barReady 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+@keyframes barReady { 0% { box-shadow: 0 0 0 2px #13294a, 0 0 0 2px rgba(127, 214, 160, 0.5); } 70%, 100% { box-shadow: 0 0 0 2px #13294a, 0 0 0 9px rgba(127, 214, 160, 0); } }
+.barText { margin: 0; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.barEyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.66); }
+.barH { display: inline-flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 600; line-height: 1.3; color: #fff; }
+/* 19 Nov (Samyak: "why is it in the second line in the first place?… There is more space on the right side"): no width
+   cap (was 72ch), so it runs the full bar and wraps only when the bar runs out; then never one word alone. */
+.barSub { font-size: var(--fs-sm); line-height: 1.5; color: rgba(255, 255, 255, 0.76); text-wrap: pretty; }
+.barGo { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px 0 18px; border: 0; border-radius: 999px; background: #fff; color: #13294a; font: inherit; font-size: 15px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: transform var(--t-fast, 120ms) var(--ease), background var(--t-fast, 120ms) var(--ease); }
+.barGo svg { margin-left: 0; }
+.barGo:hover { background: #e9f0fa; transform: translateY(-1px); }
+.barGo:active { transform: none; }
+.barGo:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.barOn .barCam { background: rgba(255, 255, 255, 0.06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16); }
+.barLive { width: 8px; height: 8px; border-radius: 50%; background: #7fd6a0; flex: none; }
+@media (prefers-reduced-motion: reduce) { .barDot { animation: none; } }
+:global(html[data-motion='none']) .barDot { animation: none; }
+@media (max-width: 700px) {
+  .bar { grid-template-columns: auto minmax(0, 1fr); gap: 12px 14px; padding: 14px; }
+  .barCam { width: 52px; border-radius: 10px; }
+  .barH { font-size: 16px; }
+  .barGo { grid-column: 1 / -1; justify-content: center; min-height: 46px; }
+}

@@ -1,0 +1,234 @@
+{
+  "format": "oncall-rotation",
+  "version": 1,
+  "about": "Everything about the Urology rotation in OnCall. Upload it on Admin → Rotations; it becomes a draft change for Review and Publish. \"readOnly\" is ignored on upload. Format: docs/current/09_Content_Model_and_Authoring.md §2a.",
+  "rotation": {
+    "id": "uro",
+    "name": "Urology",
+    "blurb": "Urinary symptoms, loin pain and the scrotum.",
+    "objectives": [
+      "Take a urological history: lower urinary tract symptoms, haematuria, loin pain and sexual history.",
+      "Examine the abdomen, external genitalia and (when indicated) the prostate.",
+      "Interpret urinalysis, urine culture and renal function.",
+      "Treat urinary tract infection by site and severity and recognise urosepsis.",
+      "Manage loin-to-groin pain and recognise the obstructed, infected kidney.",
+      "Plan follow-up, partner notification and prevention."
+    ],
+    "live": true,
+    "target": 80
+  },
+  "look": {
+    "image": "rotations/uro.png",
+    "accent": "#e8601a",
+    "learn": "#c55014",
+    "ink": "#a34210",
+    "soft": "#fdefe8"
+  },
+  "certificateTitle": "",
+  "reading": [
+    {
+      "kind": "Guide",
+      "title": "Taking a urinary history",
+      "note": "What to ask, in order.",
+      "skills": [
+        "History taking"
+      ]
+    },
+    {
+      "kind": "Reading",
+      "title": "Common urology presentations",
+      "note": "Burning when passing urine, Dark urine and flank pain, Passing urine more often.",
+      "skills": [
+        "Decision making"
+      ]
+    },
+    {
+      "kind": "Video",
+      "title": "Examining the abdomen and genitalia",
+      "note": "Inspect, palpate, percuss, listen.",
+      "skills": [
+        "Physical examination"
+      ]
+    },
+    {
+      "kind": "Grading",
+      "title": "How this rotation is graded",
+      "note": "The seven skills and the 80% target."
+    }
+  ],
+  "patients": [
+    {
+      "id": "maggan-spencer",
+      "name": "Maggan Spencer",
+      "age": 66,
+      "sex": "Female",
+      "presentation": "Burning when passing urine",
+      "complaint": "I am in pain and it burns when I pee.",
+      "setting": "Clinic room 1",
+      "inpatient": false,
+      "portrait": "patients/maggan-spencer.png",
+      "caseId": "65c0feb20ee11689d9d3844d",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Guided 1",
+        "diagnosis": "Acute Cystitis",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "alberto-douglas",
+      "name": "Alberto Douglas",
+      "age": 38,
+      "sex": "Male",
+      "presentation": "Dark urine and flank pain",
+      "complaint": "I've noticed that my urine has a darker color, and I've been experiencing pain on the left side of my back.",
+      "setting": "Emergency, Bay 1",
+      "inpatient": false,
+      "portrait": "patients/alberto-douglas.png",
+      "caseId": "65c3e18fa0dfa56faf54768a",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Guided 2",
+        "diagnosis": "Renal Stone",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "brandon-green",
+      "name": "Brandon Green",
+      "age": 70,
+      "sex": "Male",
+      "presentation": "Passing urine more often",
+      "complaint": "I have go to the washroom more than usual.",
+      "setting": "Ward 3B, Bed 3",
+      "inpatient": true,
+      "portrait": "patients/brandon-green.png",
+      "caseId": "65a59c190ef155c1c3b49d1e",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Supervised 1",
+        "diagnosis": "Benign Prostatic Hyperplasia",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "andrew-parker",
+      "name": "Andrew Parker",
+      "age": 35,
+      "sex": "Male",
+      "presentation": "Discharge from the penis",
+      "complaint": "I'm a little embarrassed to say, but I noticed a discharge from my penis.",
+      "setting": "Clinic room 2",
+      "inpatient": false,
+      "portrait": "patients/andrew-parker.png",
+      "caseId": "65f1ce56387f2fe51272c430",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Supervised 2",
+        "diagnosis": "Gonococcal Urethritis",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "edwin-johnson",
+      "name": "Edwin Johnson",
+      "age": 29,
+      "sex": "Male",
+      "presentation": "Pelvic pain and fever",
+      "complaint": "I’m experiencing a burning sensation when I urinate, and I’ve been needing to use the bathroom more than usual.",
+      "setting": "Clinic room 3",
+      "inpatient": false,
+      "portrait": "patients/edwin-johnson.png",
+      "caseId": "65bab67e67103bc7cd438819",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Independent 1",
+        "diagnosis": "Acute Prostatitis",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "sue-chenju",
+      "name": "Sue Chenju",
+      "age": 39,
+      "sex": "Female",
+      "presentation": "Fever and back pain",
+      "complaint": "I have a really bad pain in my side and a fever.",
+      "setting": "Ward 4B, Bed 8",
+      "inpatient": true,
+      "portrait": "patients/sue-chenju.png",
+      "caseId": "65b960c8aa98d1b8e351d3ab",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Independent 2",
+        "diagnosis": "Pyelonephritis",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    }
+  ],
+  "pool": [
+    {
+      "id": "adeline-yen-mah",
+      "name": "Adeline Yen Mah",
+      "age": 63,
+      "sex": "Female",
+      "presentation": null,
+      "complaint": "I noticed a bulging lump on my right side near my groin.",
+      "setting": "Clinic room 8",
+      "inpatient": false,
+      "portrait": "patients/adeline-yen-mah.png",
+      "caseId": "65c0edad0ee11689d9d38174",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Uncomplicated Inguinal Hernia",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "john-bloom",
+      "name": "John Bloom",
+      "age": 70,
+      "sex": "Male",
+      "presentation": null,
+      "complaint": "I've noticed swelling in my scrotum.",
+      "setting": "Clinic room 1",
+      "inpatient": false,
+      "portrait": "patients/john-bloom.png",
+      "caseId": "65c0f4780ee11689d9d382e4",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Hydrocele",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "anthony-brandon",
+      "name": "Anthony Brandon",
+      "age": 30,
+      "sex": "Male",
+      "presentation": null,
+      "complaint": "I'm experiencing severe pain, and my left testicle is swollen.",
+      "setting": "Emergency, Bay 5",
+      "inpatient": true,
+      "portrait": "patients/anthony-brandon.png",
+      "caseId": "65a6d9f30ef155c1c3b50be0",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Epididymitis",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    }
+  ]
+}

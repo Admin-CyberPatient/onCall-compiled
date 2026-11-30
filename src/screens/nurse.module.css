@@ -1,0 +1,493 @@
+/* The nurse bar (changed 9 Nov 2026): at the top of every page's content, where learners look first. */
+.say { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; margin-top: 10px; max-width: 780px; }
+.sayAvatar { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; object-position: center 15%; background: var(--nurse-bg); flex: none; }
+.sayLine { flex: 1 1 260px; min-width: 0; font-size: var(--fs-sm); color: var(--ink); line-height: 1.45; animation: enter var(--t-med) var(--ease) both; }
+.sayWho { font-weight: var(--fw-strong); color: var(--muted); margin-right: 2px; }
+.sayActions { display: flex; align-items: center; gap: 4px 12px; flex-wrap: wrap; }
+.sayLink { min-height: 36px; padding: 0 2px; border: none; background: none; color: var(--ink); font-family: var(--font); font-size: var(--fs-cap); font-weight: var(--fw-strong); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.ask { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border-radius: var(--r-chip); border: var(--btn2-border); background: var(--btn2-bg); color: var(--ink); font-family: var(--font); font-size: var(--fs-cap); font-weight: var(--fw-strong); cursor: pointer; white-space: nowrap; }
+.ask:hover, .sayLink:hover { background: var(--s2); }
+.ask:focus-visible, .sayLink:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.backdrop { position: fixed; inset: var(--demo-h, 0px) 0 0 0; z-index: 39; background: rgba(10, 20, 35, 0.28); animation: enter var(--t-fast) var(--ease) both; }
+.bar { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: var(--r-card); background: var(--surface); border: var(--card-border); }
+.barAvatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; object-position: center 15%; background: var(--nurse-bg); flex: none; }
+.barText { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.barWho { font-size: 12px; font-weight: var(--fw-strong); color: var(--muted); }
+.barLine { font-size: var(--fs-sm); color: var(--ink); line-height: 1.45; animation: enter var(--t-med) var(--ease) both; }
+.barActions { display: flex; align-items: center; gap: 8px; flex: none; }
+.barPrimary, .barGhost, .barLink { min-height: 40px; padding: 0 14px; border-radius: var(--r-btn); font-family: var(--font); font-size: var(--fs-cap); font-weight: var(--fw-strong); cursor: pointer; white-space: nowrap; }
+.barPrimary { border: none; background: var(--theme-learn); color: #ffffff; }
+.barPrimary:hover { filter: brightness(1.12); }
+.barGhost { border: var(--btn2-border); background: var(--btn2-bg); color: var(--ink); }
+.barGhost:hover, .barLink:hover { background: var(--s2); }
+.barLink { border: none; background: none; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.barListen { display: inline-flex; }
+.barPrimary:focus-visible, .barGhost:focus-visible, .barLink:focus-visible, .listen:focus-visible, .voiceBtn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.listen { width: 36px; height: 36px; flex: none; display: inline-grid; place-items: center; border-radius: 50%; border: none; background: transparent; color: var(--muted); cursor: pointer; }
+.listen:hover { background: var(--s2); color: var(--ink); }
+.listenOn { background: var(--theme-learn-soft); color: var(--theme-learn-ink); }
+
+/* The conversation: a full-height panel on the right, not a chat bubble. */
+.panel { position: fixed; top: var(--demo-h, 0px); right: 0; bottom: 0; z-index: 40; width: min(420px, 100%); display: flex; flex-direction: column; background: var(--surface); border-left: var(--card-border); box-shadow: -16px 0 40px rgba(0, 0, 0, 0.12); animation: slideIn 420ms var(--glide, ease-out) both; }
+@keyframes slideIn { from { transform: translateX(100%); } to { transform: none; } }
+.panelHead { display: flex; align-items: center; gap: 12px; padding: 14px 8px 14px 16px; border-bottom: var(--card-border); }
+.panelAvatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; object-position: center 15%; background: var(--nurse-bg); flex: none; }
+.panelWho { display: flex; flex-direction: column; flex: 1; min-width: 0; font-size: var(--fs-sm); color: var(--ink); line-height: 1.3; }
+.panelWho span { font-size: 12px; color: var(--muted); }
+.voiceBtn { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 10px; border-radius: var(--r-chip); border: var(--card-border); background: var(--surface); color: var(--muted); font-family: var(--font); font-size: 12px; font-weight: var(--fw-strong); cursor: pointer; white-space: nowrap; }
+.voiceBtnOn { background: var(--theme-learn-soft); color: var(--theme-learn-ink); border-color: transparent; }
+.x { width: 44px; height: 44px; border: none; background: none; border-radius: 50%; cursor: pointer; color: var(--muted); display: grid; place-items: center; flex: none; }
+.x:hover { background: var(--s2); color: var(--ink); }
+.msgs { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+.msgN, .msgMe { display: flex; gap: 8px; max-width: 92%; animation: enter var(--t-fast) var(--ease) both; }
+.msgN { align-self: flex-start; }
+.msgMe { align-self: flex-end; }
+.msgAvatar { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; object-position: center 15%; background: var(--nurse-bg); flex: none; margin-top: 2px; }
+.msgBody { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.msgBody p { padding: 10px 12px; font-size: var(--fs-sm); line-height: 1.5; border-radius: 12px; }
+.msgN .msgBody p { background: var(--s2); color: var(--ink); border-top-left-radius: 4px; }
+.msgMe .msgBody p { background: var(--ink); color: var(--surface); border-top-right-radius: 4px; }
+.msgRow { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.msgAction { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: var(--r-chip); border: var(--btn2-border); background: var(--surface); color: var(--ink); font-size: var(--fs-cap); font-weight: var(--fw-strong); cursor: pointer; }
+.suggest { display: flex; gap: 6px; padding: 0 16px 12px; flex-wrap: wrap; }
+.chip { min-height: 36px; padding: 0 12px; border-radius: var(--r-chip); border: var(--card-border); background: var(--surface); color: var(--ink); font-size: 12px; cursor: pointer; }
+.chip:hover { background: var(--s2); }
+.form { display: flex; gap: 6px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); border-top: var(--card-border); }
+.input { flex: 1; min-height: 44px; padding: 0 12px; border-radius: var(--r-btn); border: 1px solid var(--muted); background: var(--surface); color: var(--ink); font: inherit; font-size: var(--fs-sm); min-width: 0; }
+.send { width: 44px; height: 44px; border-radius: var(--r-btn); border: none; background: var(--ink); color: var(--surface); cursor: pointer; display: grid; place-items: center; flex: none; }
+.tipActions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+/* Show me around (24 Nov): it plays by itself. A soft dim with one lit place that glides from stop to stop, and her
+   card beside it with her words as the caption. --tour is the app colour (the rotation's, inside one). */
+.tourLayer { --tour: var(--theme-learn-ink, var(--ink)); --tour-ease: cubic-bezier(0.22, 1, 0.36, 1); position: fixed; inset: 0; z-index: 60; animation: tourIn 320ms ease both; }
+.spot, .spotHit { position: fixed; transition: top 560ms var(--tour-ease), left 560ms var(--tour-ease), width 560ms var(--tour-ease), height 560ms var(--tour-ease), border-radius 560ms var(--tour-ease); }
+/* 25 Nov (Samyak: "we need to be consistent with how the highlighting works… I like the way we do it in debrief"):
+   the same light as the professor's walkthrough (components/profWalk.module.css): a light slate dim, no ring, a soft
+   shadow at the edge. The simulation's tour and Show me use it too. */
+.spot { pointer-events: none; box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.38); }
+.spot::before { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 28px 6px rgba(15, 23, 42, 0.22); pointer-events: none; }
+/* Your turn: the lit control is live, and a ring breathes out from it. */
+.spotYours::after { content: ''; position: absolute; inset: -2px; border-radius: inherit; border: 2px solid var(--surface); animation: tourCall 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) infinite; }
+.spotHit { padding: 0; border: 0; background: transparent; cursor: pointer; }
+.spotHit:focus-visible { outline: 3px solid var(--surface); outline-offset: 4px; }
+.tourCard { position: fixed; box-sizing: border-box; display: flex; align-items: stretch; gap: 14px; padding: 8px 14px 8px 8px; background: var(--surface); border-radius: calc(var(--r-card) + 4px);
+  box-shadow: 0 1px 2px rgba(11, 29, 51, 0.1), 0 18px 44px -14px rgba(11, 29, 51, 0.45); transition: top 560ms var(--tour-ease), left 560ms var(--tour-ease); }
+.tourDock { transition: none; }
+/* Her tile: head and shoulders, the height of the card. A still for now; her talking sprite goes here. */
+.tourNurse { position: relative; flex: none; width: 116px; min-height: 132px; border-radius: var(--r-card); overflow: hidden; background: linear-gradient(170deg, var(--theme-learn-soft, var(--nurse-bg)), color-mix(in srgb, var(--tour) 16%, var(--surface))); }
+.tourNurse img { position: absolute; left: 50%; bottom: -30%; width: 178%; max-width: none; transform: translateX(-50%); display: block; transform-origin: 50% 100%; transition: transform 320ms var(--tour-ease); }
+.tourNurse[data-talking] img { transform: translateX(-50%) scale(1.03); }
+.tourName { position: absolute; left: 6px; bottom: 6px; display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px; border-radius: 9999px; background: color-mix(in srgb, var(--tour) 88%, transparent); color: var(--surface); font-size: 11.5px; font-weight: var(--fw-strong); letter-spacing: 0.01em; }
+.tourWave { display: inline-flex; align-items: center; gap: 2px; height: 10px; }
+.tourWave i { width: 2px; height: 100%; border-radius: 1px; background: currentColor; animation: tourWave 0.9s ease-in-out infinite; }
+.tourWave i:nth-child(2) { animation-delay: 0.15s; } .tourWave i:nth-child(3) { animation-delay: 0.3s; }
+.tourMain { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding-top: 8px; }
+/* One segment per stop; the one playing fills for as long as its line takes. */
+.tourSteps { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; }
+.tourSteps li { flex: 1; height: 3px; border-radius: 9999px; background: color-mix(in srgb, var(--tour) 16%, transparent); overflow: hidden; }
+.tourSteps .tourStepDone { background: var(--tour); }
+.tourSteps i { display: block; height: 100%; border-radius: inherit; background: var(--tour); transform-origin: 0 50%; animation: tourFill linear both; }
+.tourSteps .tourStepHeld { animation: none; }
+.tourText { flex: 1; margin: 0; font-size: 15px; line-height: 1.45; color: var(--ink); text-wrap: pretty; animation: tourSay 380ms var(--tour-ease) both; }
+.tourBar { display: flex; align-items: center; gap: 2px; margin: 0 -6px 0 -8px; }
+.tourBtn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 36px; height: 36px; padding: 0 8px; border: 0; border-radius: 10px; background: transparent; color: var(--ink); font: inherit; font-size: 13px; font-weight: var(--fw-strong); cursor: pointer; transition: background-color var(--t-fast) var(--ease-io), color var(--t-fast) var(--ease-io); }
+.tourBtn:hover:not(:disabled) { background: var(--s2); }
+.tourBtn:disabled { color: color-mix(in srgb, var(--ink) 28%, transparent); cursor: default; }
+.tourBtn:focus-visible, .tourEnd:focus-visible { outline: 2px solid var(--tour); outline-offset: 1px; }
+.tourCount { margin: 0 auto 0 6px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* Your turn: where Pause and Next were, a line that says the tour is waiting on the page, not on this card. */
+.tourWaiting { margin: 0 auto 0 4px; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: var(--fw-strong); color: var(--tour); white-space: nowrap; }
+.tourWaiting i { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--tour); }
+.tourWaiting i::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--tour); animation: tourDot 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) infinite; }
+.tourListen { color: var(--body); }
+.tourListenOn { background: var(--theme-learn-soft, var(--s2)); color: var(--tour); }
+.tourEnd { height: 36px; padding: 0 10px; border: 0; border-radius: 10px; background: transparent; color: var(--body); font: inherit; font-size: 13px; font-weight: var(--fw-strong); cursor: pointer; }
+.tourEnd:hover { background: var(--s2); color: var(--ink); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@keyframes tourIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes tourFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes tourSay { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes tourWave { 0%, 100% { transform: scaleY(0.4); } 50% { transform: scaleY(1); } }
+@keyframes tourDot { 0% { opacity: 0.55; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(2.6); } }
+@keyframes tourCall { 0% { opacity: 0.9; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(1.06, 1.22); } }
+@media (pointer: coarse) { .tourBtn, .tourEnd { min-width: 44px; height: 44px; } }
+@media (max-width: 560px) { .tourNurse { width: 84px; min-height: 112px; } .tourCard { gap: 10px; padding-right: 10px; } .tourText { font-size: 14px; } .tourCount { margin-left: 2px; } }
+@media (prefers-reduced-motion: reduce) { .tourLayer, .tourText, .tourWave i, .spotYours::after, .tourWaiting i::after { animation: none; } .tourNurse img { transition: none; } .spot, .spotHit, .tourCard { transition: none; } }
+
+@media (max-width: 860px) {
+  .bar { flex-wrap: wrap; gap: 10px 12px; padding: 12px; }
+  .barAvatar { width: 40px; height: 40px; }
+  .barText { flex: 1 1 calc(100% - 52px); }
+  .barActions { flex: 1 1 100%; flex-wrap: wrap; }
+  .barPrimary { flex: 1 1 auto; }
+  .barGhost { flex: 1 1 auto; }
+  .barListen { order: 3; }
+  .panel { top: 0; z-index: 45; width: 100%; border-left: none; } /* 100%, not 100vw: 100vw counts the scrollbar and pushed the panel 15px off the left edge (12 Nov) */
+}
+
+/* 10 Nov (Samyak's comment, Mobbin: Voicenotes' Ask field): ask her straight from the header. */
+.askField { flex: 1 1 100%; display: flex; align-items: center; gap: 8px; max-width: 560px; min-height: 44px; padding: 0 4px 0 14px; border: var(--card-border); border-radius: var(--r-chip); background: var(--surface); color: var(--muted); }
+.askField:focus-within { outline: 2px solid var(--ink); outline-offset: 1px; }
+.askInput { flex: 1; min-width: 0; height: 40px; border: none; background: none; color: var(--ink); font-family: var(--font); font-size: var(--fs-sm); text-overflow: ellipsis; }
+.askInput:focus { outline: none; }
+.askInput::placeholder { color: var(--muted); }
+.askGo { width: 36px; height: 36px; border: none; border-radius: 50%; background: var(--ink); color: var(--surface); display: grid; place-items: center; cursor: pointer; flex: none; }
+.askGo:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+/* Start of the panel: what she'd bring up right now (Mobbin: Searchable's rows), then quick questions (Wix). */
+.start { display: flex; flex-direction: column; gap: 10px; }
+.hello { font-size: var(--fs-sm); color: var(--ink); line-height: 1.5; }
+.nowList { list-style: none; margin: 0; padding: 0; border: var(--card-border); border-radius: 12px; overflow: hidden; }
+.nowList li + li { border-top: var(--card-border); }
+.nowRow { width: 100%; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 10px 12px 10px 14px; border: none; background: var(--surface); color: var(--ink); font-family: var(--font); text-align: left; cursor: pointer; }
+.nowRow:hover { background: var(--s2); }
+.nowRow:focus-visible, .followRow:focus-visible, .chip:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+.nowText { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.nowText strong { font-size: var(--fs-sm); font-weight: var(--fw-strong); }
+.nowText span { font-size: var(--fs-cap); color: var(--muted); }
+.orAsk { font-size: var(--fs-cap); color: var(--muted); font-weight: var(--fw-strong); margin-top: 4px; }
+.start .suggest { padding: 0; }
+/* An answer about a patient shows them, with Open. */
+.pCard { display: flex; align-items: center; gap: 10px; padding: 8px; border: var(--card-border); border-radius: 12px; background: var(--surface); }
+.pPic { width: 40px; height: 40px; border-radius: 50%; flex: none; overflow: hidden; display: block; background: var(--s2); }
+.pText { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.pText strong { font-size: var(--fs-sm); font-weight: var(--fw-strong); color: var(--ink); }
+.pText span { font-size: var(--fs-cap); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.follow { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.followRow { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 2px; border: none; background: none; color: var(--ink); font-family: var(--font); font-size: var(--fs-cap); font-weight: var(--fw-strong); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+/* Desktop: the page stays usable beside her (no dim). Phone: a sheet over a dim. */
+@media (min-width: 861px) { .backdrop { display: none; } }
+@media (max-width: 860px) {
+  .panel { top: auto; height: min(88vh, calc(100vh - 48px)); border-radius: 16px 16px 0 0; border-top: var(--card-border); animation-name: sheetUp; }
+}
+@keyframes sheetUp { from { transform: translateY(100%); } to { transform: none; } }
+/* 12 Nov: she leaves the way she came (edge on desktop, bottom on phones). */
+@keyframes nurseOut { to { transform: translateX(100%); } }
+@keyframes nurseDown { to { transform: translateY(100%); } }
+@keyframes nurseFade { to { opacity: 0; } }
+.panel.leaving { animation: nurseOut 200ms cubic-bezier(0.4, 0, 1, 1) both; }
+.backdrop.leaving { animation: nurseFade 200ms ease-in both; }
+@media (max-width: 860px) { .panel.leaving { animation-name: nurseDown; } }
+@media (prefers-reduced-motion: reduce) { .panel { animation: none; } }
+
+/* 10 Nov (Samyak: the ask box "still not impactful enough and confusing where it is"): the nurse as a conversation you
+   can join. Her line is a speech bubble from her face; a reply box with a labelled Ask button sits right under it; two
+   quick replies show what she'd bring up now. */
+.desk { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0 auto; max-width: 1000px; }
+.deskAvatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; object-position: center 15%; background: var(--nurse-bg); flex: none; }
+/* 10 Nov: above everything on every page, centred; bubble and reply box on one row on desktop. */
+.deskBody { display: flex; align-items: center; justify-content: center; flex-wrap: nowrap; gap: 8px 12px; min-width: 0; flex: 0 1 auto; }
+.deskBody .reply { flex: 0 0 340px; }
+@media (max-width: 1100px) { .deskBody .reply { flex: 1 1 300px; } }
+.bubble { flex: 0 1 auto; max-width: 560px; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; padding: 8px 12px; background: var(--s2); border-radius: 4px 14px 14px 14px; animation: enter var(--t-med) var(--ease) both; }
+.bubble p { flex: 1 1 0; min-width: 180px; font-size: var(--fs-sm); line-height: 1.4; color: var(--ink); }
+.bubble .listen { width: 32px; height: 32px; margin: -4px -6px -4px 0; }
+.bubble .sayWho { margin-right: 6px; }
+.bubble .sayLink { min-height: 32px; }
+.reply { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 3px 3px 3px 14px; border: 1.5px solid var(--ink); border-radius: var(--r-chip); background: var(--surface); }
+.reply:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
+.replyInput { flex: 1; min-width: 0; height: 36px; border: none; background: none; color: var(--ink); font-family: var(--font); font-size: var(--fs-sm); text-overflow: ellipsis; }
+.replyInput:focus { outline: none; }
+.replyInput::placeholder { color: var(--muted); }
+.replyGo { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border: none; border-radius: var(--r-chip); background: var(--ink); color: var(--surface); font-family: var(--font); font-size: var(--fs-sm); font-weight: var(--fw-strong); cursor: pointer; flex: none; }
+.replyGo:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 1100px) { .deskBody { flex-wrap: wrap; justify-content: flex-start; } .deskBody .reply { max-width: 480px; } }
+@media (max-width: 560px) { .desk { align-items: flex-start; justify-content: flex-start; } .deskAvatar { width: 36px; height: 36px; } .deskBody .reply { flex-basis: 100%; max-width: none; } .replyGo { padding: 0 12px; } }
+/* Panel additions (10 Nov research). */
+.checking { color: var(--muted) !important; font-style: italic; }
+.source { font-size: var(--fs-cap); color: var(--muted); }
+.source summary { cursor: pointer; min-height: 32px; display: inline-flex; align-items: center; font-weight: var(--fw-strong); color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.source p { padding: 6px 10px !important; background: none !important; border-left: 2px solid var(--muted); border-radius: 0 !important; font-size: var(--fs-cap) !important; }
+.choices { display: flex; flex-direction: column; gap: 6px; margin-top: 2px; }
+.choices .suggest { padding: 0; }
+.rate { font-size: var(--fs-cap) !important; color: var(--muted); padding: 0 2px !important; background: none !important; }
+.rate button { min-height: 32px; padding: 0 4px; border: none; background: none; color: var(--ink); font-family: var(--font); font-size: inherit; font-weight: var(--fw-strong); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.honest { padding: 0 16px 12px; font-size: 12px; color: var(--muted); line-height: 1.4; }
+
+/* 10 Nov ("much more condensed, with animation"): her face alone; clicking it widens into an ask pill. */
+.dock { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.pill { display: flex; align-items: center; width: 52px; max-width: 100%; min-height: 52px; padding: 2px; border-radius: 999px; border: 1.5px solid var(--ink); background: var(--surface); overflow: hidden;
+  transition: width var(--t-med, 280ms) var(--ease, ease), background-color var(--t-fast, 160ms) var(--ease, ease), border-color var(--t-fast, 160ms) var(--ease, ease), box-shadow var(--t-med, 280ms) var(--ease, ease); }
+.pillOpen { width: var(--open-w, min(600px, 100%)); background: var(--surface); border-color: var(--ink); box-shadow: var(--shadow); }
+.face { position: relative; display: block; width: 46px; height: 46px; flex: none; border-radius: 50%; background: var(--nurse-bg); }
+.face img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: center 15%; display: block; }
+.face::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--ink); opacity: 0; pointer-events: none; }
+.pill:not(.pillOpen) { animation: nurseCallPill 2.4s var(--ease, ease) 0.6s 2; }
+@keyframes nurseCallPill { 0% { outline: 2px solid rgba(17, 51, 88, 0.35); outline-offset: 0; } 70%, 100% { outline: 2px solid rgba(17, 51, 88, 0); outline-offset: 10px; } }
+.pill:not(.pillOpen) .call:hover .face { transform: scale(1.06); }
+.face { transition: transform var(--t-fast, 160ms) var(--ease, ease); }
+.call:focus-visible { outline: none; }
+.pill:has(.call:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }
+@keyframes nurseCall { 0% { opacity: 0.5; transform: scale(0.92); } 70% { opacity: 0; transform: scale(1.25); } 100% { opacity: 0; transform: scale(1.25); } }
+.pillForm { flex: 1; min-width: 0; display: flex; align-items: center; gap: 4px; padding-left: 10px; opacity: 0; visibility: hidden;
+  transition: opacity var(--t-fast, 160ms) var(--ease, ease), visibility 0s linear var(--t-med, 280ms); }
+.pillOpen .pillForm { opacity: 1; visibility: visible; transition: opacity var(--t-med, 280ms) var(--ease, ease) 120ms, visibility 0s; }
+.mic { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border: none; border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; }
+.mic:hover { background: var(--s2); }
+.mic:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.micOn { background: var(--s2); animation: micPulse 1.2s ease-in-out infinite; }
+@keyframes micPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(17, 51, 88, 0.25); } 50% { box-shadow: 0 0 0 6px rgba(17, 51, 88, 0); } }
+.tipBubble { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 12px; max-width: 560px; padding: 8px 14px; background: var(--s2); border-radius: 14px; text-align: center; animation: enter var(--t-med) var(--ease) both; }
+.tipBubble p { font-size: var(--fs-sm); line-height: 1.4; color: var(--ink); }
+.tipBubble .sayWho { margin-right: 6px; }
+@media (prefers-reduced-motion: reduce) { .pill, .pillForm, .pillOpen .pillForm, .face { transition: none; } .pill:not(.pillOpen), .micOn { animation: none; } }
+
+/* 10 Nov ("she is very invisible"): her face always says "Ask me anything", and she chimes in once per visit to the site. */
+.call { display: flex; align-items: center; gap: 10px; flex: none; padding: 0; border: none; border-radius: 999px; background: none; color: var(--ink); font-family: var(--font); text-align: left; cursor: pointer; }
+.pillOpen .call { flex: none; }
+.callLabel { flex: none; padding-right: 14px; font-size: var(--fs-sm); font-weight: var(--fw-strong); line-height: 1.35; white-space: nowrap; animation: enter var(--t-med) var(--ease) both; }
+.callIntro { font-weight: var(--fw-body, 400); }
+.pill:not(.pillOpen) .call:hover .callLabel { text-decoration: underline; text-underline-offset: 3px; }
+.dots { display: inline-flex; gap: 4px; align-items: center; height: 20px; padding: 0 4px; }
+.dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); animation: dot 1s ease-in-out infinite; }
+.dots i:nth-child(2) { animation-delay: 0.15s; } .dots i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes dot { 0%, 80%, 100% { opacity: 0.3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+@media (max-width: 560px) { .callIntro { white-space: normal; max-width: calc(100vw - 32px - 76px); } .pill:not(.pillOpen) { border-radius: 30px; } }
+@media (prefers-reduced-motion: reduce) { .callLabel, .dots i { animation: none; } }
+
+/* 10 Nov ("this can give you suggestions on what to ask"): three questions under her open box. */
+.tryAsk { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 8px; max-width: 600px; }
+.tryLabel { font-size: var(--fs-cap); color: var(--muted); font-weight: var(--fw-strong); }
+.tryChip { min-height: 36px; padding: 0 14px; border: 1px solid var(--hair); border-radius: 999px; background: var(--surface); color: var(--ink); font-family: var(--font); font-size: var(--fs-sm); cursor: pointer; animation: enter var(--t-med) var(--ease) both; }
+.tryChip:hover { background: var(--s2); }
+.tryChip:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 560px) { .tryAsk { justify-content: flex-start; } .tryLabel { flex-basis: 100%; } }
+@media (prefers-reduced-motion: reduce) { .tryChip { animation: none; } }
+
+/* 10 Nov ("make this a floating widget ... users can move it wherever"): she floats on an edge of the content area. */
+.float { position: fixed; z-index: 30; width: max-content; max-width: var(--open-w); transition: left var(--t-med, 280ms) var(--ease, ease), top var(--t-med, 280ms) var(--ease, ease), transform var(--t-med, 280ms) var(--ease, ease); }
+.float .call { cursor: pointer; } /* 20 Nov: locked at the top middle, no dragging (the .dragging rules below are unused) */
+.float .tryAsk { max-width: var(--open-w); }
+.dragging { transition: none; }
+.dragging .call { cursor: grabbing; }
+.dragging .pill { box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18); }
+.pill:not(.pillOpen) { box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12); }
+.at_bottom { flex-direction: column-reverse; }
+.at_left { align-items: flex-start; }
+.at_right { align-items: flex-end; }
+.at_left .tryAsk { justify-content: flex-start; }
+.at_right .tryAsk { justify-content: flex-end; }
+@media (prefers-reduced-motion: reduce) { .float { transition: none; } }
+.float .tryAsk, .float .tipBubble { padding: 10px 12px; background: var(--surface); border: var(--card-border); border-radius: 16px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); }
+.float .tipBubble { background: var(--surface); }
+
+/* 10 Nov ("a better design than this hard stroke border pill"): a soft floating card. No ink outline: a faint hairline and
+ * layered shadow lift her off the page; a navy halo on her face; a two-line label; navy only on Ask. */
+.pill { border: 1px solid color-mix(in srgb, var(--hair) 70%, transparent); background: var(--surface); padding: 4px; }
+.pill:not(.pillOpen) { box-shadow: 0 1px 2px rgba(10, 20, 35, 0.06), 0 6px 16px rgba(10, 20, 35, 0.08), 0 18px 40px rgba(10, 20, 35, 0.08); }
+.pillOpen { border-color: color-mix(in srgb, var(--hair) 70%, transparent); border-radius: 28px; box-shadow: 0 2px 4px rgba(10, 20, 35, 0.06), 0 12px 28px rgba(10, 20, 35, 0.12), 0 28px 60px rgba(10, 20, 35, 0.10); }
+.dragging .pill { box-shadow: 0 4px 8px rgba(10, 20, 35, 0.08), 0 20px 48px rgba(10, 20, 35, 0.22); transform: scale(1.02); }
+.pill:not(.pillOpen) .call:hover .callLabel { text-decoration: none; }
+.pill:not(.pillOpen):hover { box-shadow: 0 1px 2px rgba(10, 20, 35, 0.06), 0 8px 20px rgba(10, 20, 35, 0.12), 0 22px 48px rgba(10, 20, 35, 0.10); }
+.face { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--theme-learn-soft); }
+.face img { border-radius: 50%; }
+.callLabel { display: flex; flex-direction: column; justify-content: center; padding-right: 16px; }
+.callIntro { display: block; color: var(--ink); }
+.callWho { font-size: var(--fs-cap); font-weight: var(--fw-body, 400); color: var(--muted); line-height: 1.2; }
+.callAsk { font-size: var(--fs-sm); font-weight: var(--fw-strong); color: var(--theme-learn-ink, var(--ink)); line-height: 1.3; }
+.pillForm { padding-left: 12px; gap: 6px; }
+.pillForm .replyInput { font-size: var(--fs-body); }
+.mic { background: var(--theme-learn-soft); color: var(--theme-learn-ink, var(--ink)); }
+.mic:hover { background: color-mix(in srgb, var(--theme-learn-soft) 70%, var(--theme-learn) 12%); }
+.pillForm .replyGo { height: 40px; border-radius: 999px; background: var(--theme-learn, var(--ink)); padding: 0 16px; }
+.float .tryAsk, .float .tipBubble { border: 1px solid color-mix(in srgb, var(--hair) 70%, transparent); border-radius: 20px; box-shadow: 0 1px 2px rgba(10, 20, 35, 0.05), 0 10px 28px rgba(10, 20, 35, 0.10); }
+.tryChip { border-color: transparent; background: var(--theme-learn-soft); color: var(--theme-learn-ink, var(--ink)); }
+.tryChip:hover { background: color-mix(in srgb, var(--theme-learn-soft) 70%, var(--theme-learn) 12%); }
+@media (prefers-reduced-motion: reduce) { .dragging .pill { transform: none; } }
+
+/* Touch screens: 44px (critique 10 Nov). The open pill shows focus on its form, since its input has no outline. */
+@media (pointer: coarse) { .sayLink, .ask, .voiceBtn, .msgAction, .chip, .followRow, .tryChip { min-height: 44px; } .listen, .askGo { width: 44px; height: 44px; } }
+/* 10 Nov, Samyak's comment ("a border appears on the text box, which looks weird"): no second ring inside the pill;
+   while typing, the pill's own edge turns the app colour and thickens, which is the focus indicator. */
+.pillOpen:has(.pillForm:focus-within) { border-color: var(--theme-learn-ink, var(--ink)); box-shadow: var(--shadow), 0 0 0 1px var(--theme-learn-ink, var(--ink)); }
+/* 10 Nov, Samyak's comment ("fix this layout"): the Try asking card was centred and narrower than the pill, with the
+   label squeezed in beside the first chip. Now it is exactly as wide as the open pill, the label sits on its own line,
+   and the chips wrap from the left edge, so the card and the pill line up as one unit. */
+.float .tryAsk { align-self: stretch; justify-content: flex-start; align-items: flex-start; gap: 8px; padding: 12px 14px 14px; }
+.float.at_left .tryAsk, .float.at_right .tryAsk { justify-content: flex-start; }
+.tryLabel { flex-basis: 100%; padding-left: 2px; }
+
+/* 10 Nov, Samyak: "the text gets cut off". A greeting longer than the space the nurse can open into wraps onto a second
+   line instead of running past the pill's edge; the pill grows taller and stays rounded. */
+.float .callIntro { white-space: normal; max-width: calc(var(--open-w, 600px) - 84px); text-wrap: pretty; }
+.float .pill:not(.pillOpen):has(.callIntro) { border-radius: 28px; }
+
+/* Phones (12 Nov, Samyak, /impeccable: "taking up too much space on the phone… the ask me what to do text is being cut
+   off… redo the design so that it makes sense for the phone"). The open bar is one compact row: a smaller face, the mic,
+   and Ask as a round send button, so the question box gets the room and its prompt reads in full. The suggestions are
+   one row of chips you swipe sideways (the fade at the edge says there's more) instead of a tall stacked card. */
+@media (max-width: 560px) {
+  .pillOpen { border-radius: 26px; }
+  .pillOpen .face { width: 38px; height: 38px; }
+  .pillForm { padding-left: 8px; gap: 2px; }
+  .pillForm .replyInput { font-size: 15px; }
+  .pillForm .replyGo { width: 40px; padding: 0; justify-content: center; gap: 0; }
+  .pillForm .replyGo .goText { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .pillForm .replyGo svg { width: 16px; height: 16px; }
+  .float .tryAsk { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; gap: 8px; padding: 6px; border-radius: 26px;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
+  .float .tryAsk::-webkit-scrollbar { display: none; }
+  .float .tryAsk .tryLabel { display: none; }
+  .tryChip { flex: none; white-space: nowrap; font-size: 14px; padding: 0 14px; }
+  .tryChip:last-child { margin-right: 22px; }
+}
+@media (max-width: 360px) { .pillForm .replyInput { font-size: 14px; } }
+
+/* 12 Nov (Samyak: "what we have for desktop makes sense, adapt that for the mobile version"; Mobbin: Neo, Venmo,
+   Lloyds, Perplexity, Comet, Snapchat My AI). On phones the chat takes the whole screen, like every assistant we looked
+   at: a slim header (small face, one-line role, voice as an icon, close), the welcome and her suggestions as rows, the
+   quick questions in a swipe row right above the box, and a pill box with the send button inside it. One short honesty
+   line under it, centred. Desktop is unchanged. */
+.long { display: inline; }
+.short, .askDock { display: none; }
+@media (max-width: 560px) {
+  .long { display: none; }
+  .short { display: inline; }
+  .panel { top: var(--demo-h, 0px); bottom: 0; height: auto; border-radius: 0; border-top: none; padding-top: env(safe-area-inset-top); }
+  .panelHead { gap: 10px; padding: 6px 4px 6px 14px; }
+  .panelAvatar { width: 36px; height: 36px; }
+  .panelWho strong { font-size: 15px; }
+  .panelWho span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .voiceBtn { width: 44px; height: 44px; padding: 0; justify-content: center; border: none; border-radius: 50%; background: none; color: var(--muted); }
+  .voiceBtnOn { background: var(--theme-learn-soft); color: var(--theme-learn-ink); }
+  .voiceText { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .msgs { padding: 16px 16px 8px; }
+  .msgN, .msgMe { max-width: 100%; }
+  .msgMe { max-width: 85%; }
+  .start > .orAsk, .start > .suggest { display: none; }
+  .askDock { display: flex; flex-direction: row; align-items: center; flex: none; gap: 8px; overflow-x: auto; padding: 8px 16px 2px; scrollbar-width: none; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent); }
+  .askDock::-webkit-scrollbar { display: none; }
+  .askDock .chip { flex: none; white-space: nowrap; font-size: var(--fs-cap); }
+  .form { position: relative; padding: 8px 12px 4px; border-top: none; }
+  .input { min-height: 48px; padding: 0 54px 0 16px; border-radius: 24px; font-size: 16px; } /* 16px: iOS doesn't zoom the page on focus */
+  .send { position: absolute; right: 16px; top: 12px; width: 40px; height: 40px; border-radius: 50%; }
+  .honest { padding: 2px 16px calc(8px + env(safe-area-inset-bottom)); text-align: center; font-size: 11px; }
+}
+/* 12 Nov (Samyak: hide the scroll bar). The conversation's scroll bar: none on phones and tablets (their own scroll
+   bars only show while you scroll anyway), a thin quiet one on desktop, where a mouse user still needs to see there's more. */
+.msgs { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--muted) 45%, transparent) transparent; }
+@media (max-width: 860px), (pointer: coarse) {
+  .msgs { scrollbar-width: none; }
+  .msgs::-webkit-scrollbar { display: none; }
+}
+
+/* Phones (20 Nov): closed, she sits inside the top bar where the account initial was, so she's slimmer (40px) and
+   flatter there; "Charge nurse" above "Ask me anything" says who she is. Open, she is as before. */
+@media (max-width: 860px) {
+  .float .pill:not(.pillOpen) { min-height: 40px; padding: 2px; box-shadow: none; border: 1px solid var(--hair); }
+  .float .pill:not(.pillOpen) .face { width: 34px; height: 34px; }
+  .float .pill:not(.pillOpen) .call { gap: 8px; }
+  .float .pill:not(.pillOpen) .callLabel { padding-right: 12px; }
+  .float .pill:not(.pillOpen) .callWho { font-size: 11px; }
+  .float .pill:not(.pillOpen) .callAsk { font-size: 13px; }
+}
+
+/* Desktop (20 Nov): in the header's right end (Shell's .nurseSlot), not floating. Her right edge and top stay put; opening
+   grows her leftwards and the suggestions hang below, over the page. */
+.float.slotted { position: absolute; top: 0; right: 0; left: auto; transform: none; transition: none; z-index: 30; }
+
+/* 20 Nov (Samyak: "since I want it to be part of the UI, then it should have the same rounded rectangle radius as the other
+   stuff"): the system's radii instead of round pills, on every width and in every state. The pill (closed, talking, open)
+   is a button, so --r-btn (10px in F2), like What this rotation covers beside her; her Try asking panel and tip bubble are
+   cards, so --r-card (16px); the Ask button inside her box is a button. Her face stays a circle: it's a person. */
+.float .pill, .float .pill:not(.pillOpen), .float .pillOpen, .float .pill:not(.pillOpen):has(.callIntro) { border-radius: var(--r-btn); }
+.float .tryAsk, .float .tipBubble { border-radius: var(--r-card); }
+.float .pillForm .replyGo { border-radius: calc(var(--r-btn) - 4px); }
+@media (max-width: 560px) {
+  .float .pill, .float .pill:not(.pillOpen), .float .pillOpen { border-radius: var(--r-btn); }
+  .float .tryAsk { border-radius: var(--r-card); }
+}
+
+/* Her chime-in pops out below her (20 Nov), a card with a small tail up to her face, so the pill never changes size. */
+.introBubble { position: absolute; top: calc(100% + 12px); right: 0; width: max-content; max-width: min(340px, calc(100vw - 32px)); padding: 12px 14px;
+  background: var(--surface); border: 1px solid color-mix(in srgb, var(--hair) 70%, transparent); border-radius: var(--r-card);
+  box-shadow: 0 1px 2px rgba(10, 20, 35, 0.05), 0 10px 28px rgba(10, 20, 35, 0.10); color: var(--ink); font-size: var(--fs-sm); line-height: 1.45;
+  text-wrap: pretty; animation: enter var(--t-med) var(--ease) both; z-index: 1; }
+.introBubble::before { content: ''; position: absolute; top: -7px; right: calc(var(--shut, 200px) - 34px); /* under her face */ width: 12px; height: 12px; background: var(--surface);
+  border-left: 1px solid color-mix(in srgb, var(--hair) 70%, transparent); border-top: 1px solid color-mix(in srgb, var(--hair) 70%, transparent); transform: rotate(45deg); }
+.introBubble .dots { display: inline-flex; }
+@media (prefers-reduced-motion: reduce) { .introBubble { animation: none; } }
+
+/* 20 Nov (/impeccable: "the circle inside the square doesn't make sense… the profile picture needs to change… add some
+   delight and animation"). Her portrait is a tile that nests in the pill (its radius is the pill's minus the padding), with
+   her cut-out (public/nurse-cut.png, matted from nurse.png) standing in it, shoulders filling the bottom. Motion thesis: she
+   comes on shift. Once per visit the tile wipes up, she rises into it and her name follows; she nods as she greets you;
+   pointing at her, she leans in and the chevron says she opens. The old outline pulse (a ring around a circle) is gone. */
+.float .pill:not(.pillOpen) { animation: none; transition: box-shadow var(--t-med, 280ms) var(--ease, ease), transform 120ms cubic-bezier(0.16, 1, 0.3, 1), background-color var(--t-fast, 160ms) var(--ease, ease); }
+.float .face { width: 48px; height: 48px; overflow: hidden; border-radius: calc(var(--r-btn) - 4px); background: var(--theme-learn-soft, var(--nurse-bg)); box-shadow: none; transition: none; }
+.float .face::after { display: none; }
+.float .face img { position: absolute; left: 50%; bottom: -4px; width: 100%; height: auto; border-radius: 0; object-fit: initial;
+  transform: translateX(-50%); transform-origin: 50% 100%; transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1); }
+.float .pill:not(.pillOpen) .call:hover .face { transform: none; }
+.float .call:hover .face img { transform: translateX(-50%) translateY(-1px) scale(1.08); }
+.float .callAsk { display: inline-flex; align-items: center; gap: 3px; }
+.float .callAsk svg { flex: none; opacity: 0.55; transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms ease; }
+.float .call:hover .callAsk svg, .float .call:focus-visible .callAsk svg { opacity: 1; transform: translateX(2px); }
+.float .pill:has(.call:active) { transform: scale(0.98); }
+.float .pill:has(.call[aria-expanded='true']) { background: var(--theme-learn-soft, var(--s2)); }
+
+/* Coming on shift (first page of a visit). Fill only backwards, so hover can move her once she's arrived. */
+.arrive .face { animation: nurseTile 420ms cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+.arrive .face img { animation: nurseRise 680ms cubic-bezier(0.16, 1, 0.3, 1) 140ms backwards; }
+.float.arrive .callLabel { animation: nurseName 460ms cubic-bezier(0.16, 1, 0.3, 1) 420ms backwards; }
+@keyframes nurseTile { from { clip-path: inset(100% 0 0 0 round calc(var(--r-btn) - 4px)); } to { clip-path: inset(0 0 0 0 round calc(var(--r-btn) - 4px)); } }
+@keyframes nurseRise { from { transform: translateX(-50%) translateY(60%); } to { transform: translateX(-50%) translateY(0); } }
+@keyframes nurseName { from { opacity: 0; clip-path: inset(0 100% 0 0); transform: translateX(-4px); } to { opacity: 1; clip-path: inset(0 0 0 0); transform: none; } }
+/* Greeting: a small nod from the shoulders while her first words appear. */
+.talking .face img { animation: nurseNod 1.2s cubic-bezier(0.45, 0, 0.2, 1) 2; }
+@keyframes nurseNod { 0%, 100% { transform: translateX(-50%) rotate(0); } 30% { transform: translateX(-50%) translateY(1px) rotate(-4deg); } 65% { transform: translateX(-50%) rotate(1.5deg); } }
+
+@media (max-width: 860px) {
+  .float .pill:not(.pillOpen) .face { width: 36px; height: 36px; border-radius: calc(var(--r-btn) - 2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arrive .face, .arrive .face img, .talking .face img { animation: none; }
+  .float.arrive .callLabel { animation: fade 240ms ease backwards; }
+  .float .call:hover .face img { transform: translateX(-50%); }
+  .float .pill:has(.call:active) { transform: none; }
+}
+
+/* Phones (20 Nov): in the middle of the bottom bar. Her tile is raised so it breaks the bar's top edge, ringed in the
+   surface colour, with "Nurse" under it like the page tabs; tapping her opens her panel (full screen on a phone). Tips
+   open above the bar. The name label and chevron are the header version's; here the tab label says who she is. */
+.tabLabel { display: none; }
+.float.slotted.tab { top: auto; bottom: 0; right: 50%; transform: translateX(50%); }
+.float.tab .pill, .float.tab .pill:not(.pillOpen) { width: auto; min-height: 0; padding: 0; border: none; border-radius: 0; background: transparent; box-shadow: none; overflow: visible; }
+.float.tab .call { flex-direction: column; gap: 2px; padding-bottom: 6px; }
+.float.tab .callLabel { display: none; }
+.float.tab .tabLabel { display: block; font-size: 11px; font-weight: var(--fw-strong); color: var(--theme-learn-ink, var(--ink)); line-height: 1.2; }
+.float.tab .pill:not(.pillOpen) .face, .float.tab .face { width: 46px; height: 46px; margin-top: -18px; border-radius: var(--r-btn);
+  box-shadow: 0 0 0 3px var(--surface), 0 4px 12px rgba(10, 20, 35, 0.16); }
+.float.tab .pill:has(.call[aria-expanded='true']) { background: transparent; }
+.float.tab .call[aria-expanded='true'] .face { box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--theme-learn, var(--ink)); }
+.float.tab .call:focus-visible .face { box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--ink); }
+.float.tab .pill:has(.call:focus-visible) { outline: none; }
+.float.tab .tipBubble { position: absolute; bottom: calc(100% + 26px); left: 50%; transform: translateX(-50%); width: min(340px, calc(100vw - 32px)); }
+.float.tab .pillForm { display: none; } /* the old ask box (never opened now) would otherwise widen her tab */
+
+/* Show me around, pinned under her name (20 Nov). Tinted in the app colour so it reads as a way in, not one more answer;
+   the compass leans on hover. */
+.guide { display: flex; align-items: center; gap: 12px; margin: 12px 16px 0; padding: 12px 14px 12px 12px; border-radius: var(--r-btn); border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); background: color-mix(in srgb, var(--ink) 7%, var(--surface)); color: var(--ink); text-align: left; cursor: pointer; flex: none; transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease); }
+.guide:hover { background: color-mix(in srgb, var(--ink) 12%, var(--surface)); border-color: color-mix(in srgb, var(--ink) 35%, transparent); }
+.guide:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.guideIcon { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: calc(var(--r-btn) - 2px); background: var(--ink); color: var(--surface); }
+.guideIcon svg { transition: transform 320ms var(--ease); }
+.guide:hover .guideIcon svg { transform: rotate(-20deg); }
+.guideText { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.guideText strong { font-size: var(--fs-sm); font-weight: var(--fw-strong); }
+.guideText span { font-size: 12px; color: var(--body); }
+.guide > svg:last-child { flex: none; color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .guideIcon svg { transition: none; } }
+:root[data-motion='none'] .guideIcon svg { transition: none; }
+
+/* First visit to a page (20 Nov): the greeting bubble becomes an offer to show the page. */
+.firstTip { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.firstTipHead { font-size: var(--fs-sm); font-weight: var(--fw-strong); color: var(--ink); }
+.firstTip p { font-size: var(--fs-sm); line-height: 1.45; color: var(--body); }
+.firstTipActions { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
+.firstTipGo { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border: none; border-radius: var(--r-btn); background: var(--ink); color: var(--surface); font-family: var(--font); font-size: var(--fs-cap); font-weight: var(--fw-strong); cursor: pointer; }
+.firstTipGo:hover { filter: brightness(1.15); }
+.firstTipGo:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+/* Phones: Grace sits in the bottom bar, so her first-visit offer opens above her, tail pointing down at her face. */
+.float.tab .introBubble { top: auto; bottom: calc(100% + 26px); right: auto; left: 50%; transform: translateX(-50%); width: min(340px, calc(100vw - 32px)); }
+.float.tab .introBubble::before { top: auto; bottom: -7px; right: auto; left: calc(50% - 6px); transform: rotate(225deg); }

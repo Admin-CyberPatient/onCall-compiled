@@ -1,0 +1,415 @@
+{
+ "turns": [
+  {
+   "n": 1,
+   "q": "Hi, I’m one of the doctors here today. What brings you in?",
+   "a": "I have had a severe headache for the past week and it’s making me feel terrible.",
+   "tags": [
+    "required",
+    "good"
+   ]
+  },
+  {
+   "n": 2,
+   "q": "I’m sorry, that sounds rough. When did it start?",
+   "a": "It started a month ago, but it has gotten a lot worse this week.",
+   "tags": [
+    "required",
+    "good"
+   ]
+  },
+  {
+   "n": 3,
+   "q": "Where is the pain?",
+   "a": "The pain was mostly on the left side of my head, especially behind my left eye. Also, my left eye has been red and teary.",
+   "tags": [
+    "required",
+    "good"
+   ]
+  },
+  {
+   "n": 4,
+   "q": "Is it always in the same place?",
+   "a": "It’s in the same place, mostly my left side.",
+   "tags": [
+    "required"
+   ]
+  },
+  {
+   "n": 5,
+   "q": "Did it come on suddenly, or gradually?",
+   "a": "It started suddenly but has gotten worse gradually.",
+   "tags": [
+    "required"
+   ]
+  },
+  {
+   "n": 6,
+   "q": "Does it come in attacks?",
+   "a": "Yes, mostly.",
+   "tags": [
+    "required"
+   ]
+  },
+  {
+   "n": 7,
+   "q": "Is there a time of day when it comes?",
+   "a": "Yes, it’s been happening every night for the past week, usually starting in the middle of the night.",
+   "tags": [
+    "required",
+    "good"
+   ]
+  },
+  {
+   "n": 8,
+   "q": "What does the pain feel like?",
+   "a": "Like a sharp stabbing pain.",
+   "tags": [
+    "required"
+   ]
+  },
+  {
+   "n": 9,
+   "q": "How bad is it, out of 10?",
+   "a": "It’s a 7 or 8.",
+   "tags": [
+    "required"
+   ]
+  },
+  {
+   "n": 10,
+   "q": "Does it stop you doing things?",
+   "a": "Yes, I feel terrible when my head hurts like this. I don’t want to do anything.",
+   "tags": [
+    "required"
+   ]
+  },
+  {
+   "n": 11,
+   "q": "Is this the worst headache you’ve ever had?",
+   "a": "No, it’s really bad but I have had worse before.",
+   "tags": [
+    "relevant",
+    "good"
+   ]
+  },
+  {
+   "n": 12,
+   "q": "Have you had headaches like this before?",
+   "a": "I had a headache like this last year during the summer.",
+   "tags": [
+    "relevant"
+   ]
+  },
+  {
+   "n": 13,
+   "q": "Does anything help?",
+   "a": "Walking around actually helps.",
+   "tags": [
+    "relevant"
+   ]
+  },
+  {
+   "n": 14,
+   "q": "And does anything make it worse?",
+   "a": "Drinking alcohol and smoking makes me feel worse.",
+   "tags": [
+    "relevant"
+   ]
+  },
+  {
+   "n": 15,
+   "q": "Does anything else happen when it comes on?",
+   "a": "I’m not sure if it’s related, but my nose gets stuffed and inflamed whenever the headache starts.",
+   "tags": [
+    "relevant",
+    "good"
+   ]
+  },
+  {
+   "n": 16,
+   "q": "Does the pain spread anywhere?",
+   "a": "Yes, it radiates to my jaw.",
+   "tags": [
+    "relevant"
+   ]
+  },
+  {
+   "n": 17,
+   "q": "Have you taken anything for it?",
+   "a": "I have tried a few painkillers for my head but they don’t help.",
+   "tags": [
+    "relevant"
+   ]
+  },
+  {
+   "n": 18,
+   "q": "Now a few questions about your habits. Do you smoke?",
+   "a": "Yes I do.",
+   "tags": [
+    "relevant",
+    "good"
+   ]
+  },
+  {
+   "n": 19,
+   "q": "How much?",
+   "a": "Probably 8 cigarettes a day.",
+   "tags": [
+    "relevant",
+    "good"
+   ]
+  },
+  {
+   "n": 20,
+   "q": "And alcohol?",
+   "a": "Sometimes 2 or 3 cans of beer every weekend.",
+   "tags": [
+    "relevant"
+   ]
+  },
+  {
+   "n": 21,
+   "q": "What do you do for work?",
+   "a": "I am a laborer in construction.",
+   "tags": [
+    "relevant"
+   ]
+  },
+  {
+   "n": 22,
+   "q": "Has anyone in your family had headaches like this?",
+   "a": "No, not that I know of.",
+   "tags": [
+    "relevant"
+   ]
+  },
+  {
+   "n": 23,
+   "q": "Is there anything else you want to tell me before I examine you? After that we’ll talk about what this is and what we can do.",
+   "a": "No, that’s everything.",
+   "tags": [
+    "good"
+   ]
+  }
+ ],
+ "key": [
+  {
+   "area": "Presenting complaint",
+   "text": "Why he’s come in",
+   "got": "got",
+   "turns": [
+    1
+   ],
+   "note": "A severe headache for a week."
+  },
+  {
+   "area": "The current illness",
+   "text": "When it started",
+   "got": "got",
+   "turns": [
+    2
+   ],
+   "note": "A month ago, much worse this week."
+  },
+  {
+   "area": "The current illness",
+   "text": "Where it is",
+   "got": "got",
+   "turns": [
+    3
+   ],
+   "note": "Left side, behind the left eye; the eye red and teary."
+  },
+  {
+   "area": "The current illness",
+   "text": "Whether it’s always in the same place",
+   "got": "got",
+   "turns": [
+    4
+   ],
+   "note": "Yes, the left side."
+  },
+  {
+   "area": "The current illness",
+   "text": "How it started",
+   "got": "got",
+   "turns": [
+    5
+   ],
+   "note": "Suddenly, then worse gradually."
+  },
+  {
+   "area": "The current illness",
+   "text": "Whether it comes in attacks",
+   "got": "got",
+   "turns": [
+    6
+   ],
+   "note": "Yes, mostly."
+  },
+  {
+   "area": "The current illness",
+   "text": "How long each attack lasts",
+   "got": "missed",
+   "turns": [],
+   "note": "20 to 30 minutes. Never asked."
+  },
+  {
+   "area": "The current illness",
+   "text": "When the attacks come",
+   "got": "got",
+   "turns": [
+    7
+   ],
+   "note": "Every night this week, in the middle of the night."
+  },
+  {
+   "area": "The current illness",
+   "text": "What the pain is like",
+   "got": "got",
+   "turns": [
+    8
+   ],
+   "note": "Sharp and stabbing."
+  },
+  {
+   "area": "The current illness",
+   "text": "Whether it stops him doing things",
+   "got": "got",
+   "turns": [
+    10
+   ],
+   "note": "Yes."
+  },
+  {
+   "area": "The current illness",
+   "text": "How bad it is",
+   "got": "got",
+   "turns": [
+    9
+   ],
+   "note": "7 or 8 out of 10."
+  }
+ ],
+ "checks": [
+  {
+   "id": "introduce",
+   "met": true,
+   "turns": [
+    1
+   ],
+   "note": "“I’m one of the doctors here today.”"
+  },
+  {
+   "id": "consent",
+   "met": false,
+   "turns": [],
+   "note": "You started the questions without asking if that was all right."
+  },
+  {
+   "id": "open",
+   "met": true,
+   "turns": [
+    1
+   ],
+   "note": "“What brings you in?”"
+  },
+  {
+   "id": "cone",
+   "met": true,
+   "turns": [
+    1,
+    2,
+    3
+   ],
+   "note": "Open first, then the details."
+  },
+  {
+   "id": "one",
+   "met": true,
+   "turns": [],
+   "note": "One question at a time."
+  },
+  {
+   "id": "plain",
+   "met": true,
+   "turns": [],
+   "note": "Plain words throughout."
+  },
+  {
+   "id": "neutral",
+   "met": true,
+   "turns": [
+    15
+   ],
+   "note": "“Does anything else happen when it comes on?” let him tell you about his nose."
+  },
+  {
+   "id": "empathy",
+   "met": true,
+   "turns": [
+    2
+   ],
+   "note": "“I’m sorry, that sounds rough.”"
+  },
+  {
+   "id": "ice",
+   "met": false,
+   "turns": [],
+   "note": "You never asked what he thought it was, or what worried him."
+  },
+  {
+   "id": "signpost",
+   "met": true,
+   "turns": [
+    18
+   ],
+   "note": "“Now a few questions about your habits.”"
+  },
+  {
+   "id": "summary",
+   "met": false,
+   "turns": [
+    23
+   ],
+   "note": "You moved to the exam without summing up what he’d told you."
+  },
+  {
+   "id": "closing",
+   "met": true,
+   "turns": [
+    23
+   ],
+   "note": "You asked if there was anything else and said what happens next."
+  },
+  {
+   "id": "followup",
+   "met": true,
+   "turns": [
+    18,
+    19
+   ],
+   "note": "When he said he smokes, you asked how much."
+  },
+  {
+   "id": "order",
+   "met": true,
+   "turns": [
+    1,
+    11,
+    18
+   ],
+   "note": "The headache, then the warning signs, then his habits."
+  },
+  {
+   "id": "redflag",
+   "met": true,
+   "turns": [
+    11
+   ],
+   "note": "“Is this the worst headache you’ve ever had?”"
+  }
+ ],
+ "takeaway": "You drew out a clear cluster story: one-sided pain behind the eye, a red, watering eye, attacks at night. You didn’t find out how long each attack lasts."
+}

@@ -1,0 +1,35 @@
+/* Certificate document. Sized in container units (cqi) so it scales as one piece. */
+.doc { container-type: inline-size; width: 100%; max-width: 100%; }
+.paper {
+  position: relative; aspect-ratio: 1.414 / 1; width: 100%; max-width: 100%;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  padding: 6cqi 7cqi 5cqi; text-align: center; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--hair); border-radius: 4px;
+  box-shadow: 0 1px 2px rgba(17, 51, 88, 0.06), 0 8px 24px -12px rgba(17, 51, 88, 0.18);
+  overflow: hidden;
+}
+/* Inner double rule in the rotation colour, the one decorative touch. */
+.paper::before { content: ''; position: absolute; inset: 2.4cqi; border: max(3px, 0.7cqi) double var(--rot-accent, var(--learn)); border-radius: 2px; opacity: 0.55; pointer-events: none; }
+.logo { width: 17cqi; line-height: 0; color: var(--logo-ink, #113358); }
+.logo svg { width: 100%; height: auto; }
+.body { display: flex; flex-direction: column; align-items: center; gap: 0.9cqi; }
+.icon { width: 8cqi; height: 8cqi; margin-bottom: 0.8cqi; line-height: 0; }
+.icon > * { width: 100% !important; height: 100% !important; font-size: 2.8cqi !important; }
+.kind { font-size: 1.9cqi; font-weight: var(--fw-strong); letter-spacing: 0.14em; text-transform: uppercase; color: var(--learn-ink); }
+.rot { font-family: var(--head); font-weight: var(--fw-head); font-size: 5.6cqi; line-height: 1.1; letter-spacing: var(--ls-head); text-wrap: balance; }
+.small { font-size: 2cqi; color: var(--muted); max-width: 60cqi; line-height: 1.4; }
+.name { font-family: var(--head); font-weight: var(--fw-head); font-size: 4.2cqi; line-height: 1.15; padding-bottom: 0.6cqi; border-bottom: 1px solid var(--hair); min-width: 40cqi; }
+.foot { width: 100%; display: flex; justify-content: space-between; align-items: flex-end; gap: 2cqi; font-size: 1.8cqi; color: var(--body); text-align: left; }
+.foot > span { display: flex; flex-direction: column; gap: 0.3cqi; }
+.footRight { text-align: right; font-variant-numeric: tabular-nums; }
+.footLabel { font-size: 1.5cqi; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+/* On-call stamp: a round ink stamp in the rotation colour, slightly turned, in the free space lower right. */
+.stamp {
+  position: absolute; right: 7cqi; bottom: 12cqi; rotate: -10deg;
+  width: 13cqi; height: 13cqi; border-radius: 50%; border: max(2px, 0.45cqi) solid var(--learn); color: var(--learn-ink);
+  display: grid; place-content: center; gap: 0.2cqi; text-align: center; text-transform: uppercase; line-height: 1.1;
+  font-size: 1.5cqi; letter-spacing: 0.08em; background: color-mix(in srgb, var(--surface) 85%, transparent);
+}
+.stamp strong { font-size: 2.2cqi; font-weight: 800; }
+/* Preview card: a lighter shadow so it reads as a thumbnail. */
+.preview .paper { box-shadow: 0 1px 2px rgba(17, 51, 88, 0.08); }

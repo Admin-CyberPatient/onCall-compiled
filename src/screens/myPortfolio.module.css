@@ -1,0 +1,66 @@
+/* Portfolio tab (18 Nov). The e-portfolio card, the account in numbers, certificates, then every visit over time. */
+
+/* Your e-portfolio: the state in words and a switch, then what it shows and the actions. */
+.share { gap: 16px; }
+.shareMain { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px 18px; align-items: center; }
+.badge { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: var(--s2); color: var(--muted); transition: background var(--t-med) var(--ease), color var(--t-med) var(--ease); }
+.badgeOn { background: var(--learn-soft); color: var(--learn); animation: pfOn 360ms cubic-bezier(.3, 1.5, .5, 1); }
+.shareText { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.switch { display: inline-flex; align-items: center; gap: 10px; }
+.switchWord { min-width: 52px; font-size: var(--fs-sm); font-weight: var(--fw-strong); color: var(--ink); }
+.shareFoot { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; padding-top: 14px; border-top: 1px solid var(--hair); }
+.shows { display: flex; align-items: center; gap: 8px 20px; flex-wrap: wrap; }
+.opt { display: inline-flex; align-items: center; gap: 10px; font-size: var(--fs-sm); color: var(--ink); cursor: pointer; }
+.shareBtns { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* The account in numbers: one row of figures with hairlines between. */
+.totals { gap: 14px; }
+.facts { margin: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 1px solid var(--hair); }
+.facts > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; padding: 14px 14px 2px 0; min-width: 0; animation: pfRise 360ms var(--ease) backwards; }
+.facts > div + div { padding-left: 14px; border-left: 1px solid var(--hair); }
+.facts > div:nth-child(2) { animation-delay: 40ms; } .facts > div:nth-child(3) { animation-delay: 80ms; } .facts > div:nth-child(4) { animation-delay: 120ms; }
+.facts > div:nth-child(5) { animation-delay: 160ms; } .facts > div:nth-child(6) { animation-delay: 200ms; } .facts > div:nth-child(7) { animation-delay: 240ms; }
+.facts dt { font-size: var(--fs-cap, 12px); color: var(--muted); }
+.facts dd { margin: 0; font-family: var(--head); font-weight: var(--fw-head); letter-spacing: var(--ls-head); font-size: 26px; line-height: 1.15; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.facts dd span { font-family: var(--font); font-size: var(--fs-sm); font-weight: 400; letter-spacing: 0; color: var(--body); }
+
+/* Every visit over time: a heading for the pair, then two chart cards side by side. */
+.over { display: flex; flex-direction: column; gap: 14px; }
+.overHead { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px 24px; flex-wrap: wrap; padding-top: 8px; }
+.charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap, 20px); }
+.chartCard { gap: 14px; min-width: 0; }
+.clear { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 0 12px; border: 0; border-radius: 999px; background: none; color: var(--body); font: inherit; font-size: var(--fs-sm); cursor: pointer; }
+.clear:hover { background: var(--s2); color: var(--ink); }
+.clear:focus-visible { outline: 2px solid var(--learn); outline-offset: 2px; }
+
+@keyframes pfOn { 40% { transform: scale(1.12); } }
+@keyframes pfRise { from { opacity: 0; transform: translateY(6px); } }
+:root[data-motion='none'] .badgeOn, :root[data-motion='none'] .facts > div { animation: none; }
+@media (prefers-reduced-motion: reduce) { .badgeOn, .facts > div { animation: none; } }
+
+@media (max-width: 1100px) {
+  .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .facts > div:nth-child(5) { padding-left: 0; border-left: 0; }
+}
+@media (max-width: 960px) {
+  .charts { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .shareMain { grid-template-columns: auto minmax(0, 1fr); }
+  .switch { grid-column: 1 / -1; }
+  .badge { width: 40px; height: 40px; border-radius: 12px; }
+  .shareFoot { flex-direction: column; align-items: stretch; }
+  .shows { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .shareBtns > * { flex: 1; }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .facts > div { padding: 12px 10px 4px 0; border-top: 1px solid var(--hair); }
+  .facts > div:nth-child(-n+2) { border-top: 0; }
+  .facts > div + div { padding-left: 0; border-left: 0; }
+  .facts > div:nth-child(even) { padding-left: 12px; border-left: 1px solid var(--hair); }
+  .facts > div:nth-child(5) { padding-left: 0; }
+  .facts dd { font-size: 22px; }
+}
+
+/* Phones only (20 Nov): the way to Settings once the account initial left the top bar. */
+.phoneSettings { display: none; }
+@media (max-width: 860px) { .phoneSettings { display: inline-flex; } }

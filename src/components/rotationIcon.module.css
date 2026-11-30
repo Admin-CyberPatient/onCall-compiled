@@ -1,0 +1,2 @@
+.img { flex: none; object-fit: contain; display: block; }
+.empty { flex: none; display: grid; place-items: center; border-radius: var(--r-inner); background: var(--s2); color: var(--muted); border: 1px dashed var(--hair); font-family: var(--head); font-weight: var(--fw-head); }

@@ -1,0 +1,47 @@
+/* Visit charts (18 Nov): the Clinical habits chart's look (hairline grid, 12px ticks, the learning colour), plus a
+   trend line in ink. Load: the line wipes in left to right, dots land in order, the trend draws last. */
+.fig { display: flex; flex-direction: column; gap: 8px; margin: 0; min-width: 0; }
+.box { min-width: 0; width: 100%; }
+.svg { display: block; overflow: visible; }
+.grid { stroke: var(--hair); stroke-width: 1; opacity: 0.7; }
+.gridDash { stroke: var(--hair); stroke-width: 1; stroke-dasharray: 3 4; }
+.base { stroke: var(--hair); stroke-width: 1.5; }
+.tick { font-size: 12px; fill: var(--body); font-variant-numeric: tabular-nums; }
+.goal { stroke: var(--ink); stroke-width: 1.25; stroke-dasharray: 5 4; opacity: 0.55; }
+.goalTick { font-size: 12px; fill: var(--ink); font-weight: 600; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.area { fill: var(--learn); opacity: 0.14; }
+.line { fill: none; stroke: var(--learn); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.wipe { transform-box: fill-box; transform-origin: left center; animation: vcWipe 700ms var(--ease) 100ms backwards; }
+.dot { fill: var(--surface); stroke: var(--learn); stroke-width: 2.25; transform-box: fill-box; transform-origin: center; animation: vcPop 320ms var(--ease) backwards; transition: r var(--t-fast) var(--ease); }
+.dotOn { fill: var(--learn); stroke: var(--surface); }
+.bestRing { fill: none; stroke: var(--learn); stroke-width: 1.5; stroke-dasharray: 3 3; transform-box: fill-box; transform-origin: center; animation: vcPop 360ms var(--ease) 900ms backwards; }
+.bestTick { font-size: 12px; font-weight: 700; fill: var(--learn-ink, var(--learn)); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.val { font-size: 13px; font-weight: 700; fill: var(--ink); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; font-variant-numeric: tabular-nums; }
+
+.pt { fill: var(--learn); fill-opacity: 0.8; stroke: var(--surface); stroke-width: 1.5; cursor: default; transform-box: fill-box; transform-origin: center; animation: vcPop 300ms var(--ease) backwards; transition: r var(--t-fast) var(--ease); }
+.ptOn { fill-opacity: 1; stroke: var(--ink); stroke-width: 2; }
+.trend { stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 600; stroke-dashoffset: 0; animation: vcDraw 700ms var(--ease) 650ms backwards; }
+
+.legend { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0; font-size: 12px; color: var(--body); }
+.keyLine { display: inline-block; width: 16px; height: 2px; border-radius: 1px; background: var(--ink); }
+.keyDot { display: inline-block; width: 9px; height: 9px; margin-left: 12px; border-radius: 50%; background: var(--learn); }
+.readout { margin: 0; min-height: 20px; font-size: var(--fs-cap); color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* Readings above a chart: same shape side by side, as tiles. */
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.stat { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 10px 12px; border-radius: var(--r-inner); background: var(--s2); }
+.statL { font-size: 12px; font-weight: var(--fw-strong); color: var(--muted); }
+.statV { margin: 0; display: flex; flex-direction: column; gap: 2px; font-family: var(--head); font-weight: var(--fw-head); letter-spacing: var(--ls-head); font-size: 22px; line-height: 1.15; color: var(--ink); font-variant-numeric: tabular-nums; min-width: 0; }
+.statS { font-family: var(--body-font, inherit); font-size: 12px; font-weight: 400; letter-spacing: 0; color: var(--body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+@keyframes vcWipe { from { transform: scaleX(0); } }
+@keyframes vcPop { from { transform: scale(0); } 70% { transform: scale(1.2); } }
+@keyframes vcDraw { from { stroke-dashoffset: 600; } }
+:root[data-motion='none'] .bestRing, :root[data-motion='none'] .wipe, :root[data-motion='none'] .dot, :root[data-motion='none'] .pt, :root[data-motion='none'] .trend { animation: none; }
+@media (prefers-reduced-motion: reduce) { .wipe, .dot, .pt, .trend { animation: none; } }
+
+@media (max-width: 520px) {
+  .stats { gap: 6px; }
+  .stat { padding: 8px 10px; }
+  .statV { font-size: 18px; }
+}

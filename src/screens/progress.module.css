@@ -1,0 +1,131 @@
+/* Progress, distilled 11 Nov 2026 (Samyak: "the main things are the radar…").
+   One map card (radar + every skill against the target), then Better with each visit (18 Nov), then the other tabs. */
+
+.lead { display: flex; flex-direction: column; gap: 4px; }
+.leadLine { font-size: var(--fs-body, 16px); font-weight: var(--fw-strong); color: var(--ink); }
+
+/* The map card: the controls read as one sentence, then the radar and the skill list side by side. */
+.map { gap: 18px; }
+.mapHead { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px 24px; flex-wrap: wrap; }
+.say { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; font-size: var(--fs-sm); color: var(--body); line-height: 1.5; }
+.pick { appearance: none; -webkit-appearance: none; font: inherit; font-weight: var(--fw-strong); color: var(--ink); background: var(--s2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23444' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center; border: 1px solid var(--hair); border-radius: 999px; padding: 0 30px 0 12px; min-height: 36px; cursor: pointer; max-width: 100%; }
+.pick:hover { border-color: var(--muted); }
+.pick:focus-visible { outline: 2px solid var(--learn); outline-offset: 2px; }
+.replay { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--hair); background: var(--surface); color: var(--ink); font: inherit; font-size: var(--fs-sm); font-weight: var(--fw-strong); cursor: pointer; white-space: nowrap; }
+.replay:hover:not(:disabled) { border-color: var(--muted); }
+.replay:disabled { color: var(--muted); cursor: default; }
+.replay:focus-visible { outline: 2px solid var(--learn); outline-offset: 2px; }
+
+.mapBody { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 28px 40px; align-items: center; }
+.chart { min-width: 0; display: flex; justify-content: center; }
+.empty { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.emptyShape { opacity: 0.35; width: 100%; max-width: 360px; }
+
+/* Every skill against the target: the radar's own table. */
+.skills { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.skillsHead { display: flex; flex-direction: column; gap: 2px; }
+.skillsTitle { font-size: var(--fs-body, 16px); font-weight: var(--fw-strong); color: var(--ink); }
+.list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.list li + li { border-top: 1px solid var(--hair); }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) 48px 20px; grid-template-areas: 'name pct mark' 'bar bar bar'; align-items: center; gap: 6px 10px; width: 100%; padding: 10px 6px; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; border-radius: 8px; }
+.row:hover, .row:focus-visible { background: var(--s2); }
+.row:focus-visible { outline: 2px solid var(--learn); outline-offset: -2px; }
+.name { grid-area: name; font-size: var(--fs-sm); color: var(--ink); min-width: 0; }
+.pct { grid-area: pct; text-align: right; font-size: var(--fs-sm); font-weight: var(--fw-strong); color: var(--ink); font-variant-numeric: tabular-nums; }
+.mark { grid-area: mark; display: inline-grid; place-items: center; color: var(--learn); }
+.bar { grid-area: bar; position: relative; height: 6px; border-radius: 3px; background: var(--s2); box-shadow: inset 0 0 0 1px var(--hair); }
+.fill { position: absolute; inset: 0 auto 0 0; border-radius: 3px; background: var(--learn); opacity: 0.85; transition: width var(--t-med) var(--ease); }
+.target { position: absolute; top: -4px; bottom: -4px; left: 80%; width: 2px; border-radius: 1px; background: #6d6d6d; }
+.hint { font-size: var(--fs-cap); color: var(--muted); }
+
+/* Certificates: a shelf, one place per started rotation. */
+.shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 24px 20px; }
+.slot { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.blank { aspect-ratio: 1.414 / 1; border-radius: 6px; border: 1.5px dashed color-mix(in srgb, var(--learn) 45%, transparent); background: var(--learn-soft); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 16px; text-align: center; color: var(--ink); }
+.blankCount { font-size: var(--fs-sm); font-weight: var(--fw-strong); }
+/* Both halves of the rule on the blank certificate, as two seals: patients seen, and skills at the target. */
+.seals { display: flex; align-items: flex-start; justify-content: center; gap: 14px; }
+.seal { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.ring { position: relative; width: 76px; height: 76px; }
+.ring svg { display: block; transform: rotate(-90deg); }
+.ringOff, .ringOn { fill: none; stroke-width: 7; }
+.ringOff { stroke: color-mix(in srgb, var(--learn) 22%, var(--surface)); }
+.ringOn { stroke: var(--learn); }
+.ringNum { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; white-space: nowrap; font-size: var(--fs-cap); color: var(--body); font-variant-numeric: tabular-nums; }
+.ringNum strong { font-size: 20px; font-weight: var(--fw-strong); color: var(--ink); }
+.sealLabel { font-size: var(--fs-cap); font-weight: var(--fw-strong); color: var(--ink); white-space: nowrap; }
+.and { align-self: center; margin-top: -24px; font-size: var(--fs-cap); color: var(--muted); }
+.pips { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; }
+.pips > span { height: 6px; border-radius: 3px; background: var(--surface); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--learn) 35%, transparent); }
+.pips > span.on { background: var(--learn); box-shadow: none; }
+.slotMeta { display: flex; flex-direction: column; gap: 2px; }
+.slotName { font-weight: var(--fw-strong); color: var(--ink); }
+.more { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding-top: 14px; border-top: 1px solid var(--hair); font-size: var(--fs-sm); color: var(--body); }
+
+/* Clinical habits: the summary first, then the chart and the month. */
+.habitLead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.habitWord { font-family: var(--head); font-weight: var(--fw-head); letter-spacing: var(--ls-head); font-size: 28px; line-height: 1.15; color: var(--ink); }
+.habitIndex { font-size: var(--fs-sm); color: var(--muted); }
+.habitLine { font-size: var(--fs-sm); color: var(--body); line-height: 1.55; }
+.habitLine strong { color: var(--ink); font-weight: var(--fw-strong); }
+
+/* Visit history: grouped by month, one row per visit. */
+.histHead { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px 24px; flex-wrap: wrap; }
+/* One line of filters; on a phone it scrolls sideways instead of wrapping into a block. */
+.filterScroll { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.filterScroll::-webkit-scrollbar { display: none; }
+.filterScroll > div { flex-wrap: nowrap; white-space: nowrap; }
+.month { display: flex; flex-direction: column; }
+.monthName { font-size: var(--fs-cap); font-weight: var(--fw-strong); color: var(--muted); padding: 16px 8px 6px; border-bottom: 1px solid var(--hair); }
+.visits { list-style: none; margin: 0; padding: 0; }
+.visit { display: grid; grid-template-columns: minmax(0, 1fr) 72px 92px 112px; grid-template-areas: 'who date score act'; align-items: center; gap: 4px 16px; padding: 8px; border-bottom: 1px solid var(--hair); }
+.visitPaused { background: var(--s2); border-radius: 10px; border-bottom: 0; margin-top: 6px; }
+.who { grid-area: who; display: flex; align-items: center; gap: 12px; min-width: 0; }
+.face { width: 36px; height: 36px; border-radius: 50%; overflow: hidden; flex: none; }
+.whoText { display: flex; flex-direction: column; min-width: 0; }
+.whoName { font-size: var(--fs-sm); font-weight: var(--fw-strong); color: var(--ink); text-decoration: underline; text-decoration-color: var(--hair); text-underline-offset: 3px; background: none; border: 0; padding: 0; font-family: inherit; text-align: left; cursor: pointer; min-height: 24px; }
+.whoName:hover { text-decoration-color: currentColor; }
+.whoSub { font-size: var(--fs-cap); color: var(--muted); }
+.date { grid-area: date; font-size: var(--fs-sm); color: var(--body); font-variant-numeric: tabular-nums; }
+.score { grid-area: score; display: inline-flex; align-items: center; justify-content: flex-end; gap: 8px; font-size: var(--fs-sm); font-weight: var(--fw-strong); color: var(--ink); font-variant-numeric: tabular-nums; }
+.act { grid-area: act; justify-self: end; }
+.go { display: inline-flex; align-items: center; gap: 2px; min-height: 40px; padding: 0 6px 0 12px; border-radius: 999px; border: 0; background: none; font: inherit; font-size: var(--fs-sm); font-weight: var(--fw-strong); color: var(--ink); cursor: pointer; }
+.go:hover { background: var(--s2); }
+.go:focus-visible { outline: 2px solid var(--learn); outline-offset: 2px; }
+.visitDate { display: none; }
+
+@media (max-width: 960px) {
+  .mapBody { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .visit { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'who score' 'who act'; gap: 0 10px; padding: 10px 4px; }
+  .date { display: none; }
+  .visitDate { display: inline; }
+  .act { justify-self: end; }
+  .go { min-height: 32px; padding-right: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .fill { transition: none; } }
+
+/* Better with each visit (18 Nov): the curve, and its numbers in a small table beside it. */
+.better { gap: 18px; }
+.betterBody { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 280px); gap: 20px 32px; align-items: center; }
+/* Many visits (18 Nov): the table scrolls inside its own box past six rows, header kept. */
+.stepsBox { max-height: 292px; overflow-y: auto; min-width: 0; }
+.stepsBox:focus-visible { outline: 2px solid var(--learn); outline-offset: 2px; border-radius: 6px; }
+.steps thead th { position: sticky; top: 0; background: var(--surface); z-index: 1; }
+.bestTag { margin-left: 8px; padding: 1px 6px; border-radius: 999px; background: var(--learn-soft); color: var(--learn-ink, var(--learn)); font-size: 11px; font-weight: var(--fw-strong); }
+.steps { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
+.steps th, .steps td { padding: 9px 8px; text-align: left; border-bottom: 1px solid var(--hair); }
+.steps thead th { font-size: 12px; font-weight: var(--fw-strong); color: var(--muted); }
+.steps tbody th { font-weight: var(--fw-strong); color: var(--ink); }
+.steps td { color: var(--body); }
+.steps td strong { color: var(--ink); }
+.steps tbody tr:last-child > * { border-bottom: 0; }
+.up, .down { margin-left: 8px; font-size: 12px; font-weight: var(--fw-strong); }
+.up { color: var(--learn-ink, var(--learn)); }
+.down { color: var(--muted); }
+/* After the base rule so it wins: the chart above the table on a phone, and a shorter scrolling table. */
+@media (max-width: 960px) {
+  .betterBody { grid-template-columns: minmax(0, 1fr); }
+  .stepsBox { max-height: 250px; }
+}

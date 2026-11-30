@@ -1,0 +1,64 @@
+/* Colour and boldness pass (26 Nov, v57). Samyak: "colorize the page… it looks a bit bland… add some boldness…
+   history taking, physical exam, diagnosis, everything".
+   One hue, used with conviction: the rotation's colour (--learn; navy where the rotation has none, rose for cardio),
+   per the rule "inside a rotation, that rotation's own colour" (01 §1.4). Status colours keep their meaning.
+   Roles:
+   - The page: white (v57 tried a pale wash; it blended with the chart's heading, v58).
+   - The task (left card): its title sits on a band of the rotation's soft tint, in the rotation's ink (v60; v57–59 a solid band).
+   - Selection: what you've chosen takes the rotation colour (border and tint), not grey.
+   - The chart: its heading on a soft tint, the tab you're on in the rotation colour.
+   The logo and top bar stay as they are (the logo is always brand navy). */
+
+:root[data-look='oncall'] {
+  /* v60 (Samyak: "this is too harsh on the eyes… Mute the colors a bit, or at least the ones that take the history"):
+     the band is the rotation's soft tint with its title in the rotation's ink, not a solid block. */
+  --c-band: var(--learn-soft);
+  --c-on-band: var(--learn-ink);
+  --c-on-band-2: var(--learn-ink);
+  --c-sel-line: color-mix(in oklab, var(--learn) 80%, #fff);
+}
+
+/* ---------- The page ----------
+   v58 (Samyak: "why did you change the color of the background to blue as well? And that matches the header for the
+   patient chart"): the page stays white, so the chart's tinted heading and the task band are the only colour regions. */
+[data-look='oncall'] .cp-panel { border-color: color-mix(in oklab, var(--learn) 14%, #fff); }
+
+/* Where you are: the step you're on reads as a heading, done steps in the rotation colour. */
+.oc-steps li, .oc-pages { font-size: 15px; }
+.oc-now { font-weight: 700 !important; }
+.oc-done { color: var(--learn-ink) !important; font-weight: 600; }
+.oc-now .oc-dot { box-shadow: 0 0 0 4px color-mix(in oklab, var(--learn) 18%, transparent); }
+.oc-pages li { font-weight: 600; color: var(--o-ink); }
+
+/* ---------- The task: a band of colour with the title ---------- */
+[data-look='oncall'] .cp-grid > .cp-panel:first-child { overflow: hidden; border-color: transparent; box-shadow: 0 1px 2px rgba(9, 20, 36, 0.06), 0 14px 36px color-mix(in oklab, var(--learn) 18%, transparent); }
+[data-look='oncall'] .cp-grid > .cp-panel:first-child > .cp-panel-h,
+[data-look='oncall'] .cp-grid > .cp-panel:first-child > .oc-ai-top {
+  position: relative; margin: 0; padding: 22px 22px 20px; background: var(--c-band); color: var(--c-on-band); border: 0;
+  font-size: 26px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; isolation: isolate; overflow: hidden;
+}
+/* v58: no ring in the corner (Samyak: "this like circle thing inside of it… looks weird"). Just the colour. */
+[data-look='oncall'] .cp-grid > .cp-panel:first-child > .oc-ai-top h2 { color: inherit; font: inherit; letter-spacing: inherit; }
+[data-look='oncall'] .cp-grid > .cp-panel:first-child > .oc-ai-top .oc-ai-left { background: var(--o-surface); color: var(--c-on-band-2); font-size: 13px; font-weight: 600; letter-spacing: 0; }
+[data-look='oncall'] .cp-grid > .cp-panel:first-child > .oc-ai-top .oc-ai-left strong { color: var(--learn-ink); }
+[data-look='oncall'] .cp-grid > .cp-panel:first-child > .cp-panel-b { padding-top: 18px; }
+/* The instruction under the band reads in ink, a step up from muted. */
+[data-look='oncall'] .cp-grid > .cp-panel:first-child .cp-help { color: var(--o-body); }
+
+/* ---------- Selection takes the colour ---------- */
+[data-look='oncall'] :is(.cp-options, .cp-order-l, .cp-order-r) :is(.cp-radio, .cp-check):hover { border-color: var(--c-sel-line); }
+[data-look='oncall'] :is(.cp-options, .cp-order-l, .cp-order-r) :is(.cp-radio, .cp-check):has(input:checked) { border-color: var(--learn); background: var(--learn-soft); color: var(--learn-ink); font-weight: 600; }
+[data-look='oncall'] .cp-chips > * { border-color: var(--c-sel-line); }
+
+/* ---------- The chart: tinted heading, the tab you're on in colour ---------- */
+[data-look='oncall'] .oc-chart-top { background: var(--learn-soft); }
+[data-look='oncall'] .oc-chart-top h2 { color: var(--learn-ink); font-size: 18px; font-weight: 800; }
+[data-look='oncall'] .oc-ctabs-strip button[aria-selected='true'] { color: var(--learn-ink); box-shadow: inset 0 -3px 0 var(--learn); font-weight: 700; }
+
+/* ---------- The patient: a frame in the rotation colour's shadow ---------- */
+[data-look='oncall'] .cp-scene { box-shadow: 0 1px 2px rgba(9, 20, 36, 0.06), 0 18px 44px color-mix(in oklab, var(--learn) 22%, transparent); }
+
+/* ---------- Phone ---------- */
+@media (max-width: 640px) {
+  [data-look='oncall'] .cp-grid > .cp-panel:first-child > :is(.cp-panel-h, .oc-ai-top) { padding: 18px 18px 16px; font-size: 22px; }
+}

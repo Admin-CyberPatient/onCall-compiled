@@ -1,0 +1,943 @@
+/* Debrief, Direction D (13 Nov). The Breakdown is plain, tabular and white; the professor is a person speaking, on his own
+   tinted column, in the app's one font (the serif was dropped 16 Nov).
+   16 Nov (Samyak, /impeccable: "fix the color of this, the background color as well as the text color… color theory and
+   design system work"): the column was a fixed warm beige with brown text, so it fought every rotation colour (the
+   point numbers are the rotation's) and ignored dark mode. It's now one hue family, the rotation's: a faint tint of it
+   for the surface, a light mix for hairlines, and its text shade (--learn-ink, set per rotation for contrast) for labels. */
+.wrap { --paper: color-mix(in oklab, var(--learn) 5%, var(--surface)); --paperLine: color-mix(in oklab, var(--learn) 16%, var(--surface)); --paperInk: var(--learn-ink); --ok: #2b6a45; --warnInk: #8a4f00; --warnBg: #fdf3e4; --badInk: #b42318; --badBg: #fdeceb;
+  display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.muted { color: var(--muted); font-weight: 400; }
+.cap { display: block; font-size: var(--fs-cap); color: var(--muted); font-weight: 500; }
+.sub { margin: 4px 0 0; color: var(--muted); font-size: var(--fs-sm); line-height: 1.5; }
+.h3 { margin: 0; font-family: var(--head); font-weight: var(--fw-head); font-size: var(--fs-h3); color: var(--ink); }
+.strong { font-weight: var(--fw-strong); }
+.soft { color: var(--body) !important; }
+.new { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: var(--learn-soft); color: var(--learn-ink); font-size: 11px; font-weight: 600; letter-spacing: 0.3px; text-transform: uppercase; vertical-align: 2px; }
+.tag { display: inline-flex; align-items: center; gap: 4px; margin-left: 6px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--hair); color: var(--muted); font-size: 12px; font-weight: 600; vertical-align: 2px; }
+.tagP { border-color: var(--paperLine); background: var(--paper); color: var(--paperInk); }
+
+
+/* Score strip */
+.strip ul { list-style: none; margin: 0; padding: 4px; display: grid; gap: 4px; background: var(--s2); border-radius: 14px; }
+.stripB { display: flex; flex-direction: column; gap: 5px; width: 100%; height: 100%; min-height: 44px; box-sizing: border-box; padding: 10px 12px; border: 0; border-radius: 10px; background: none; font: inherit; color: var(--ink); text-align: left; cursor: pointer; transition: background var(--t-fast) var(--ease); }
+.stripB:hover { background: color-mix(in srgb, var(--surface) 55%, transparent); }
+.stripOn, .stripOn:hover { background: var(--surface); box-shadow: 0 1px 3px rgba(28, 43, 62, 0.14); }
+.stripName { font-weight: var(--fw-strong); font-size: 14px; line-height: 1.25; white-space: nowrap; }
+.stripScore { font-family: var(--head); font-weight: 600; font-size: 20px; line-height: 1; }
+.stripMeta { font-size: 12px; color: var(--muted); }
+
+/* Bars: score against the target tick */
+.bar { position: relative; display: block; height: 8px; border-radius: 99px; background: color-mix(in srgb, var(--ink) 10%, transparent); }
+.barThin { height: 6px; }
+.barFill { position: absolute; inset: 0 auto 0 0; border-radius: 99px; background: var(--learn); }
+.bar i { position: absolute; top: -3px; bottom: -3px; width: 2px; border-radius: 2px; background: var(--ink); }
+
+/* The two columns */
+.split { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 20px; align-items: start; }
+.rec { min-width: 0; padding: 24px; background: var(--surface); border: var(--card-border); border-radius: var(--r-card); box-shadow: var(--shadow); }
+.side { position: sticky; top: calc(var(--demo-h, 0px) + 84px); display: flex; flex-direction: column; gap: 10px; max-height: calc(100vh - var(--demo-h, 0px) - 100px); overflow-y: auto; scrollbar-width: thin; min-width: 0; }
+.colHead { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 36px; margin-bottom: 12px; }
+.side .colHead { margin-bottom: 0; }
+.colName { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-cap); font-weight: 700; letter-spacing: 0.3px; text-transform: uppercase; color: var(--muted); }
+.side .colName { color: var(--paperInk); }
+.source { margin: 0; padding: 0 4px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+
+/* Breakdown */
+.dHead { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; padding-bottom: 16px; margin-bottom: 12px; border-bottom: 1px solid var(--hair); }
+.recScore { flex: 0 0 140px; display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+.recScore .bar { width: 140px; }
+.big { font-family: var(--head); font-weight: 600; font-size: 28px; line-height: 1; color: var(--ink); }
+.filter { margin-bottom: 4px; }
+.grp { margin-top: 16px; }
+.grpH { margin: 20px 0 10px; font-family: var(--head); font-weight: 600; font-size: var(--fs-body); color: var(--ink); }
+.grp .grpH { margin-top: 0; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.colH { margin: 0 0 6px; padding-bottom: 6px; border-bottom: 2px solid var(--ink); font-size: var(--fs-sm); font-weight: var(--fw-strong); color: var(--ink); }
+.none { margin: 10px 0; font-size: var(--fs-sm); color: var(--muted); }
+.list { list-style: none; margin: 0; padding: 0; }
+.it { display: flex; gap: 10px; align-items: flex-start; padding: 9px 0; border-bottom: 1px solid var(--hair); font-size: var(--fs-sm); line-height: 1.45; color: var(--body); }
+.itIcon { flex: 0 0 16px; margin-top: 2px; display: inline-flex; }
+.itBody { flex: 1; min-width: 0; }
+.itText { display: block; color: var(--ink); }
+.word { display: block; margin-top: 2px; font-size: var(--fs-cap); font-weight: 600; }
+.el .word { display: inline; margin: 0 0 0 4px; }
+.ok .itIcon, .el.ok svg { color: var(--ok); }
+.warn .itIcon, .warn .word, .el.warn svg { color: var(--warnInk); }
+.bad .itIcon, .bad .word { color: var(--badInk); }
+
+/* Point numbers and the highlight */
+/* The hover hint (16 Nov, useHoverHint): a drawn pointer, in the system cursor's own shape so it reads as "point here"
+   without a word. It never takes the real pointer. On arrival one soft ring marks the rest, in the rotation colour. */
+.ghost { position: fixed; left: 0; top: 0; z-index: 60; width: 20px; height: 24px; pointer-events: none; opacity: 0; transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms var(--ease); filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.28)); }
+.ghost[data-in='true'] { opacity: 1; }
+.ghost[data-out='true'] { opacity: 0; transition: opacity 260ms var(--ease); }
+.ghost svg { display: block; }
+.ghostPath { fill: var(--ink); stroke: var(--surface); stroke-width: 1.4; stroke-linejoin: round; }
+.ghost::after { content: ''; position: absolute; left: -10px; top: -10.5px; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--learn); opacity: 0; transform: scale(0.4); }
+.ghost[data-press='true']::after { animation: ghostRest 700ms var(--ease) both; }
+@keyframes ghostRest { 0% { opacity: 0.85; transform: scale(0.4); } 100% { opacity: 0; transform: scale(1.5); } }
+
+.ref { display: inline-grid; place-items: center; flex: 0 0 20px; width: 20px; height: 20px; border-radius: 50%; background: var(--learn); color: #fff; font-size: 12px; font-weight: 700; line-height: 1; }
+.refBtn { border: 0; padding: 0; cursor: pointer; font-family: inherit; transition: box-shadow var(--t-fast) var(--ease); }
+.refBtn:hover, .refBtn[aria-pressed='true'] { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--learn); }
+.refBtn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.refs { display: inline-flex; gap: 4px; margin-left: auto; padding-left: 8px; align-self: flex-start; }
+.refsIn { margin-left: 6px; padding: 0; vertical-align: -4px; }
+.el .refs { margin-left: 4px; padding-left: 0; }
+.it, .el, .noteBox, .soapRow, .ov tr, .turn { transition: opacity var(--t-fast) var(--ease), background var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease); }
+.dim { opacity: 0.35; }
+.hl { background: var(--learn-soft); box-shadow: 0 0 0 2px var(--learn); border-radius: 8px; }
+.it.hl, .turn.hl { padding-left: 8px; padding-right: 8px; margin: 0 -8px; }
+.el.hl { padding: 2px 8px; margin: 0 -8px; }
+.hlBox { background: var(--learn-soft); box-shadow: 0 0 0 2px var(--learn); border-radius: 10px; padding: 8px; margin: -8px; }
+.hlRow { background: var(--learn-soft); box-shadow: 0 0 0 2px var(--learn); border-radius: 10px; padding-left: 12px !important; padding-right: 12px !important; margin: 0 -12px; }
+
+/* Whole visit */
+.ov { width: 100%; margin-top: 12px; border-collapse: collapse; font-size: var(--fs-sm); }
+.ov th, .ov td { padding: 10px 8px; text-align: left; border-bottom: 1px solid var(--hair); color: var(--ink); }
+.ov thead th { font-size: var(--fs-cap); font-weight: 600; color: var(--muted); }
+.ov tbody th { font-weight: var(--fw-strong); white-space: nowrap; }
+/* 16 Nov (Samyak: "the numbers… are not in line with the labels"): the skill name and its point numbers share one centred row. */
+.ovName { display: inline-flex; align-items: center; gap: 6px; vertical-align: middle; }
+.ovName .refsIn { margin: 0; vertical-align: baseline; align-self: center; }
+.ov td { width: 40%; }
+.ov td:last-child { width: 60px; }
+.ovS { display: inline-block; width: 42px; font-weight: 600; }
+.ov .bar { display: inline-block; width: calc(100% - 52px); vertical-align: middle; }
+.rowLink { padding: 0; border: 0; background: none; font: inherit; font-weight: var(--fw-strong); color: var(--ink); text-decoration: underline; text-decoration-color: var(--hair); text-underline-offset: 3px; cursor: pointer; }
+.rowLink:hover { text-decoration-color: currentColor; }
+
+/* Documentation */
+.parts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.part { padding: 10px 14px; border: 1px solid var(--hair); border-radius: 10px; }
+.partN { font-family: var(--head); font-weight: 600; font-size: 22px; color: var(--ink); }
+.soap { display: flex; flex-direction: column; }
+.soapRow { display: flex; flex-direction: column; gap: 10px; padding: 14px 0; border-bottom: 1px solid var(--hair); }
+.soapTitle { display: inline-flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); color: var(--ink); }
+.soapK { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 8px; background: var(--s2); font-weight: 700; color: var(--ink); }
+.notes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.noteBox { min-width: 0; }
+.noteBox .cap { margin-bottom: 4px; }
+.note { margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--s2); font-size: var(--fs-sm); line-height: 1.5; color: var(--ink); }
+.noteModel .note { background: var(--surface); border: 1px dashed var(--hair); }
+.flag { display: flex; gap: 8px; align-items: flex-start; margin: 8px 0 0; padding: 8px 10px; border-radius: 8px; background: var(--badBg); color: var(--badInk); font-size: 14px; line-height: 1.45; }
+.flag svg { flex: 0 0 15px; margin-top: 2px; }
+.els { list-style: none; margin: 2px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.el { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--body); }
+.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.chips li { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 8px; background: var(--s2); color: var(--body); font-size: 14px; }
+.chips li svg { color: var(--ok); }
+.chips li.chipWarn { background: var(--warnBg); color: var(--warnInk); }
+.chips li.chipWarn svg { color: var(--warnInk); }
+
+/* History conversation */
+.talk { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.turn { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0 12px; padding: 9px 0; border-top: 1px solid var(--hair); font-size: var(--fs-sm); line-height: 1.5; }
+.turn p { margin: 0; }
+.n { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: var(--s2); font-size: 11px; font-weight: var(--fw-strong); color: var(--ink); font-variant-numeric: tabular-nums; }
+.turn.hl .n { background: var(--learn); color: #fff; }
+.you { color: var(--ink); font-weight: var(--fw-strong); }
+.them { color: var(--body); }
+.who { margin-right: 6px; font-size: 12px; font-weight: var(--fw-strong); color: var(--muted); }
+
+/* The professor */
+.prof { display: flex; flex-direction: column; gap: 14px; padding: 20px 22px; background: var(--paper); border: 1px solid var(--paperLine); border-radius: var(--r-card); }
+.badge { display: inline-flex; align-items: center; gap: 12px; }
+.ava { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: #113358; color: #fff; }
+.badgeName { display: block; font-weight: var(--fw-strong); color: var(--ink); }
+.badgeRole { display: block; font-size: var(--fs-cap); color: var(--muted); }
+.voice { margin: 0; font-family: inherit; font-size: 19px; font-weight: 500; line-height: 1.45; letter-spacing: -0.01em; color: #2a2116; }
+.chain { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.pt { margin: 0 -12px; padding: 12px; border-top: 1px solid var(--paperLine); border-radius: 10px; transition: background var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), opacity var(--t-fast) var(--ease); }
+.ptOn { background: var(--surface); box-shadow: 0 0 0 2px var(--learn); border-top-color: transparent; }
+.ptDim { opacity: 0.55; }
+.ptRow { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ptLabel { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-cap); font-weight: 700; color: var(--paperInk); }
+.txt { margin: 6px 0 0; font-size: var(--fs-sm); line-height: 1.5; color: var(--ink); }
+.show { min-height: 32px; padding: 6px 0; border: 0; background: none; font: inherit; font-size: 13px; font-weight: 600; color: var(--learn-ink); cursor: pointer; white-space: nowrap; }
+.show:hover { text-decoration: underline; text-underline-offset: 3px; }
+.show[aria-pressed='true'] { text-decoration: underline; }
+.oneThing { padding: 12px 14px; border-radius: 10px; border: 1px solid var(--paperLine); background: var(--surface); }
+.oneThing p { margin: 4px 0 0; font-weight: var(--fw-strong); line-height: 1.45; color: var(--ink); }
+.hint { margin: 0; font-size: 13px; color: var(--muted); }
+.blur { filter: blur(5px); user-select: none; color: var(--body); font-size: var(--fs-sm); line-height: 1.5; }
+.blur p { margin: 0 0 8px; }
+.unlock { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px 18px; border-radius: var(--r-inner); border: 1px solid var(--paperLine); background: var(--surface); }
+.unlockH { margin: 0; font-weight: var(--fw-strong); color: var(--ink); }
+.unlock .sub { margin: 0; }
+
+
+/* History taking with a recording (13 Nov): the 12 Nov layout in D. The conversation is the Breakdown, in a panel that
+   stays in view and scrolls itself; the professor's feedback is the 12 Nov feedback, given more room. */
+.convo { display: flex; flex-direction: column; min-width: 0; }
+.convoHead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; padding-bottom: 10px; }
+.convoTitle { margin: 0; font-family: var(--head); font-weight: 600; font-size: var(--fs-body); color: var(--ink); }
+.convoHint { font-size: 12px; color: var(--muted); }
+/* The conversation as a text chat: your questions right (the app colour), the patient's answers left (grey). */
+.talkBox { position: relative; list-style: none; margin: 0; display: flex; flex-direction: column; gap: 14px; max-height: calc(100vh - var(--demo-h, 0px) - 240px); min-height: 320px; overflow-y: auto; padding: 18px 16px; border: 1px solid var(--hair); border-radius: var(--r-inner); background: var(--surface); scrollbar-width: thin; }
+.msg { display: flex; flex-direction: column; gap: 6px; transition: opacity var(--t-fast) var(--ease); }
+.qRow { display: flex; justify-content: flex-end; align-items: flex-end; gap: 8px; padding-left: 48px; }
+.aRow { display: flex; justify-content: flex-start; align-items: flex-end; gap: 8px; padding-right: 48px; }
+.q, .a { margin: 0; padding: 9px 13px; font-size: var(--fs-sm); line-height: 1.45; border-radius: 16px; max-width: 100%; overflow-wrap: anywhere; transition: box-shadow var(--t-fast) var(--ease); }
+.q { background: var(--learn); color: #fff; border-bottom-right-radius: 4px; }
+.a { background: var(--s2); color: var(--ink); border-bottom-left-radius: 4px; }
+.qN { flex: none; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: var(--s2); font-size: 11px; font-weight: var(--fw-strong); color: var(--muted); font-variant-numeric: tabular-nums; }
+.ava { flex: none; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: var(--s2); border: 1px solid var(--hair); font-size: 12px; font-weight: var(--fw-strong); color: var(--muted); }
+.msgOn .q, .msgOn .a { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--learn); }
+.msgOn .qN { background: var(--learn); color: #fff; }
+.gap { position: sticky; top: -18px; z-index: 2; margin: -18px -16px 0; padding: 14px 16px 12px; display: flex; flex-direction: column; gap: 8px; background: var(--surface); border-bottom: 1px solid var(--hair); box-shadow: 0 6px 12px -10px rgba(0, 0, 0, 0.25); }
+.gapNote { margin: 0; align-self: center; padding: 4px 12px; border-radius: 99px; background: var(--s2); font-size: 12px; font-weight: var(--fw-strong); color: var(--ink); text-align: center; }
+.q.qGhost { background: var(--surface); color: var(--ink); border: 1.5px dashed var(--learn); box-shadow: none; }
+.ghostLabel { display: block; margin-bottom: 2px; font-size: 11px; font-weight: var(--fw-strong); letter-spacing: 0.2px; text-transform: uppercase; color: var(--muted); }
+.qNBtn { border: 0; padding: 0; cursor: pointer; font-family: inherit; }
+.qNBtn:hover, .qNBtn[aria-pressed='true'] { background: var(--learn); color: #fff; }
+.qNBtn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.profHx { display: flex; flex-direction: column; gap: 10px; padding: 18px 22px; background: var(--paper); border: 1px solid var(--paperLine); border-radius: var(--r-card); }
+
+/* Narrower: the professor goes under the Breakdown, the strip scrolls sideways. */
+@container page (max-width: 1040px) {
+  .split { grid-template-columns: minmax(0, 1fr); }
+  .side { position: static; max-height: none; overflow: visible; }
+  .talkBox { max-height: 60vh; }
+}
+@container page (max-width: 900px) {
+  .strip { overflow-x: auto; margin: 0 calc(var(--pad, 16px) * -1); padding: 0 var(--pad, 16px); }
+  .strip ul { min-width: 760px; }
+}
+/* On a phone the page's side padding is 16px, not --pad (24px), so the bleed ran 8px past the screen (19 Nov). */
+@container page (max-width: 640px) {
+  .strip { margin: 0 -16px; padding: 0 16px; }
+}
+@container page (max-width: 640px) {
+  .cols, .notes, .parts { grid-template-columns: 1fr; }
+  .rec { padding: 18px 16px; }
+  .dHead { flex-direction: column; gap: 10px; }
+  .recScore { align-items: flex-start; flex-basis: auto; }
+  .ov tbody th { white-space: normal; }
+}
+@container page (max-width: 640px) {
+  .qRow { padding-left: 20px; }
+  .aRow { padding-right: 20px; }
+  .talkBox { padding: 14px 10px; }
+}
+
+/* 16 Nov: Documentation follows the live Patient Chart, tab by tab. */
+.chartTab { margin: 18px 0 0; padding-top: 14px; border-top: 1px solid var(--hair); font: var(--fw-strong) var(--fs-cap)/1.3 var(--head); color: var(--muted); text-transform: none; letter-spacing: 0; }
+.soap > .chartTab:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.given { margin: 0; font-size: var(--fs-cap); color: var(--body); line-height: 1.45; }
+.given .cap { display: inline; margin-right: 4px; }
+
+/* ------------------------------------------------------------------------------------------------------------------
+   16 Nov · Clarity pass (Samyak: "I still like the idea of the left side breakdown, right side professor's feedback,
+   but visually there is a lot going on… I don't like the box inside of a box inside of a box… add some more white
+   space, add some information clarity, and… how a user's eye would move through the page").
+   One surface per idea: the page is the Breakdown (no card), the professor is the one warm paper column, and nothing
+   inside either is boxed again. The eye goes: skill tabs → the skill's name and score → its one-line read → the
+   professor's "moment that mattered" → the rows it points at.
+   ------------------------------------------------------------------------------------------------------------------ */
+.wrap { gap: 32px; }
+
+/* Skill tabs: a plain row, not a tray of tiles. The chosen one is marked by an ink rule under it. */
+.strip ul { padding: 0; gap: 0; background: none; border-radius: 0; border-bottom: 1px solid var(--hair); }
+.stripB { border-radius: 0; padding: 12px 14px 14px; gap: 6px; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.stripB:hover { background: none; border-bottom-color: var(--hair); }
+.stripOn, .stripOn:hover { background: none; box-shadow: none; border-bottom-color: var(--ink); }
+.stripName { font-weight: 500; color: var(--muted); }
+.stripOn .stripName { color: var(--ink); font-weight: var(--fw-strong); }
+.stripScore { font-size: 18px; }
+
+/* The two columns, side by side at desktop widths (they used to stack below a 1040px page column, i.e. at 1280). */
+.split { grid-template-columns: minmax(0, 1fr) 360px; gap: 56px; }
+.rec { padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; }
+.colHead { min-height: 40px; margin-bottom: 20px; }
+.colName { font-size: var(--fs-sm); font-weight: var(--fw-strong); letter-spacing: 0; text-transform: none; color: var(--ink); }
+.colName svg { color: var(--muted); }
+
+/* The skill's head: name and score first, then its one line. */
+.dHead { padding-bottom: 24px; margin-bottom: 24px; align-items: flex-end; }
+.dHead .h3 { font-size: 26px; line-height: 1.15; letter-spacing: -0.01em; }
+.dHead .sub { margin-top: 8px; font-size: var(--fs-body, 16px); color: var(--body); }
+.big { font-size: 40px; letter-spacing: -0.02em; }
+.recScore { gap: 8px; }
+.filter { margin-bottom: 8px; }
+.grp { margin-top: 32px; }
+.grpH { margin: 0 0 12px; font-size: var(--fs-body, 16px); }
+.cols { gap: 40px; }
+.colH { margin: 0 0 4px; padding-bottom: 8px; border-bottom: 1px solid var(--hair); font-size: var(--fs-cap); font-weight: 600; color: var(--muted); }
+.it { padding: 11px 0; }
+
+/* The professor: one paper column, nothing boxed inside it. Points are separated by space and a hairline. */
+.side { gap: 16px; }
+.prof { gap: 20px; padding: 26px 26px 28px; border: 0; border-radius: 18px; }
+.voice { font-size: 20px; line-height: 1.45; }
+.pt { margin: 0; padding: 18px 0 0; border-top: 1px solid var(--paperLine); border-radius: 0; }
+.ptOn { background: none; box-shadow: none; border-top-color: var(--learn); }
+.ptOn .ptLabel { color: var(--ink); }
+.ptDim { opacity: 0.45; }
+.ptLabel { font-size: var(--fs-cap); }
+.txt { margin-top: 8px; line-height: 1.55; }
+/* The moment that mattered leads, and reads larger than the rest. */
+.pt_moment > .txt:first-of-type { font-size: 18px; line-height: 1.45; font-weight: var(--fw-strong); color: var(--ink); }
+.show { min-height: 28px; font-size: 13px; font-weight: 500; color: var(--paperInk); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--paperInk) 35%, transparent); text-underline-offset: 3px; }
+.show:hover { text-decoration-color: currentColor; }
+.oneThing { padding: 18px 0 0; border: 0; border-top: 1px solid var(--paperLine); border-radius: 0; background: none; }
+.oneThing p { font-size: 17px; }
+.unlock { padding: 18px 0 0; border: 0; border-top: 1px solid var(--paperLine); border-radius: 0; background: none; }
+.source { padding: 0; }
+.profHx { border: 0; border-radius: 18px; padding: 24px 26px; }
+
+/* Documentation: the score split and the notes as text, not tiles and boxes. */
+.parts { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-bottom: 8px; }
+.part { padding: 0; border: 0; border-radius: 0; display: flex; align-items: baseline; gap: 8px; }
+.part .cap { display: inline; }
+.partN { font-size: 18px; }
+.soapRow { gap: 12px; padding: 22px 0; }
+.notes { gap: 32px; }
+.note { padding: 0; border-radius: 0; background: none; line-height: 1.55; }
+.noteModel .note { border: 0; color: var(--body); }
+.flag { padding: 0; background: none; margin-top: 10px; font-weight: 500; }
+.soapK { width: auto; height: auto; padding: 2px 8px; border-radius: 6px; font-size: 12px; color: var(--muted); }
+.chartTab { margin-top: 32px; padding-top: 0; border-top: 0; font-size: var(--fs-sm); color: var(--ink); }
+.chips { gap: 8px 20px; }
+.chips li { padding: 0; background: none; }
+.chips li.chipWarn { background: none; }
+
+/* History: the conversation scrolls in a quiet panel, not a bordered box inside a card. */
+.talkBox { border: 0; background: var(--s2); padding: 20px 18px; }
+.a { background: var(--surface); }
+.gap { background: var(--s2); }
+
+@container page (max-width: 1040px) {
+  .split { grid-template-columns: minmax(0, 1fr) 320px; gap: 40px; }
+  .side { position: sticky; max-height: calc(100vh - var(--demo-h, 0px) - 100px); overflow-y: auto; }
+}
+@container page (max-width: 860px) {
+  .split { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .side { position: static; max-height: none; overflow: visible; }
+}
+@container page (max-width: 640px) {
+  .dHead .h3 { font-size: 22px; }
+  .big { font-size: 32px; }
+  .prof { padding: 22px 18px; }
+  .cols, .notes { gap: 16px; }
+}
+
+/* 16 Nov · History's professor in the same frame as the other skills (HxProf). */
+.keepList { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.keepList li { display: grid; grid-template-columns: 14px 1fr; gap: 10px; align-items: start; margin: 0; padding: 0; border: 0; font-size: var(--fs-sm); line-height: 1.55; color: var(--body); }
+.keepList li.ptOn { border: 0; color: var(--ink); }
+.keepList li svg { margin-top: 4px; color: var(--ok); }
+.keepList .show { display: inline; min-height: 0; margin-left: 2px; padding: 0; }
+.lead { font-size: 18px; line-height: 1.45; font-weight: var(--fw-strong); color: var(--ink); }
+
+/* ------------------------------------------------------------------------------------------------------------------
+   16 Nov · Phone (Samyak: "I want the same feature… for being able to see what you're missing based on the professor's
+   feedback and… understand where that feedback is coming from… the same type of interaction that's happening on the
+   desktop also on the phone"). Stacked, the two columns become two tabs under a pinned bar. Following a link switches
+   tab and lights its rows; the bar then names the point and offers the way back. Touch: no hover needed, 44px targets.
+   ------------------------------------------------------------------------------------------------------------------ */
+.phoneTop, .paneBar { display: none; }
+.panesWrap { display: contents; }
+.deskTop { display: contents; }
+@container page (max-width: 860px) {
+  .phoneTop, .paneBar, .panesWrap { display: block; }
+  .panesWrap { margin-top: -32px; }
+  .split { margin-top: 24px; }
+  .deskTop { display: none; }
+  .colHead { display: none; }
+  .split[data-pane='prof'] .rec, .split[data-pane='rec'] .side { display: none; }
+  .paneBar { position: sticky; top: var(--demo-h, 0px); z-index: 4; background: var(--surface); border-bottom: 1px solid var(--hair); }
+  .panes { display: flex; }
+  .panes button { flex: 1 1 0; display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 48px; margin-bottom: -1px; padding: 0 4px; white-space: nowrap; border: 0; border-bottom: 2px solid transparent; background: none; font: inherit; font-size: var(--fs-sm); font-weight: 500; color: var(--muted); cursor: pointer; }
+  .panes button[aria-selected='true'] { color: var(--ink); font-weight: var(--fw-strong); border-bottom-color: var(--ink); }
+  .panes button:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+  .ctx { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0 10px; border-top: 1px solid var(--hair); animation: ctxIn 220ms cubic-bezier(0.16, 1, 0.3, 1); }
+  .ctxWhat { display: inline-flex; align-items: center; gap: 8px; min-width: 0; font-size: var(--fs-sm); font-weight: var(--fw-strong); color: var(--ink); }
+  .ctxWhat > span:last-child { line-height: 1.3; }
+  .ctxBack { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 1px solid var(--hair); border-radius: 999px; background: var(--surface); font: inherit; font-size: 13px; font-weight: 600; color: var(--ink); cursor: pointer; }
+  .ctxBack:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  /* The column scrolls with the page here, not on its own. */
+  .side { position: static; max-height: none; overflow: visible; }
+}
+@media (max-width: 860px) { .paneBar { top: calc(var(--demo-h, 0px) + 64px); } }
+@keyframes ctxIn { from { opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .ctx { animation: none; } }
+:root[data-motion='none'] .ctx { animation: none; }
+
+/* Touch: point numbers and question numbers keep their size but get a 44px tap area; links get room. */
+@media (pointer: coarse) {
+  .refBtn, .qNBtn { position: relative; }
+  .refBtn::after, .qNBtn::after { content: ''; position: absolute; inset: -12px; }
+  .show { min-height: 44px; }
+  .keepList .show { display: inline-block; padding: 8px 0; }
+}
+@container page (max-width: 860px) {
+  /* The skill's head on a phone: name, its line, then the score as one row. The tabs' rule closes it. */
+  .phoneTop .dHead { flex-direction: column; align-items: stretch; gap: 16px; padding-bottom: 20px; margin-bottom: 0; border-bottom: 0; }
+  .phoneTop .recScore { flex: none; flex-direction: row; align-items: center; gap: 12px; }
+  .phoneTop .recScore .bar { flex: 1 1 auto; width: auto; max-width: 180px; }
+  .phoneTop .big { font-size: 32px; }
+  .phoneTop > .sub { margin-bottom: 20px; }
+}
+
+/* 16 Nov · Breakdown groups as accordions (On arrival, Day 1 on the ward…). Each header is a full-width row: a chevron
+   that turns, the group's name as the heading, and what's in it ("2 to fix" / "All correct") so a closed group still
+   says whether it needs a look. Rows are split by hairlines; no boxes. */
+.filter { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.allBtn { min-height: 36px; padding: 0 2px; border: 0; background: none; font: inherit; font-size: 13px; font-weight: 600; color: var(--muted); text-decoration: underline; text-decoration-color: var(--hair); text-underline-offset: 3px; cursor: pointer; }
+.allBtn:hover { color: var(--ink); text-decoration-color: currentColor; }
+.allBtn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
+.acc { margin-top: 0; border-bottom: 1px solid var(--hair); }
+.filter + .acc { margin-top: 16px; border-top: 1px solid var(--hair); }
+.accH { margin: 0; font-size: inherit; }
+.accBtn { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 12px 4px; border: 0; background: none; font: inherit; text-align: left; color: var(--ink); cursor: pointer; border-radius: 8px; transition: background-color 160ms ease; }
+.accBtn:hover { background: var(--s2); }
+.accBtn:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+.accChev { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; color: var(--ink); transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1); }
+.accOpen .accChev { transform: rotate(90deg); }
+.accTitle { flex: 1; min-width: 0; font-size: 17px; font-weight: var(--fw-strong); line-height: 1.3; }
+.accSum { flex: none; font-size: 13px; font-weight: 500; color: var(--ok); }
+.accSumFix { color: var(--warnInk); }
+.accBody { padding: 4px 4px 28px 44px; }
+.accBody .cols { margin-top: 0; }
+@container page (max-width: 640px) { .accBody { padding-left: 4px; } }
+@media (prefers-reduced-motion: reduce) { .accChev, .accBtn { transition: none; } }
+:root[data-motion='none'] .accChev, :root[data-motion='none'] .accBtn { transition: none; }
+
+/* 16 Nov · Accordion motion (Samyak: "Right now it feels very abrupt… add some animation and delight"). The body
+   grows to its own height (grid rows 0fr → 1fr, so no measuring), fading in as it goes; closing is a little quicker
+   than opening. The chevron turns with a soft overshoot, and the rows of a group you just opened settle in one after
+   another. Closed content is hidden from screen readers and the tab order once it has finished closing. */
+.accBody { display: grid; grid-template-rows: 1fr; opacity: 1; padding: 0; transition: grid-template-rows 380ms cubic-bezier(0.16, 1, 0.3, 1), opacity 260ms ease-out, visibility 0s; }
+.accBody[data-open='false'] { grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows 280ms cubic-bezier(0.5, 0, 0.2, 1), opacity 180ms ease-in, visibility 0s 280ms; }
+.accClip { min-height: 0; overflow: hidden; }
+.accPad { padding: 4px 4px 28px 44px; }
+@container page (max-width: 640px) { .accPad { padding-left: 4px; } }
+.accChev { transition: transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 160ms ease; }
+.accBtn:hover .accChev { background: var(--surface); }
+.accBtn:active .accChev { transform: scale(0.94); }
+.accOpen .accBtn:active .accChev { transform: rotate(90deg) scale(0.94); }
+.accSum { transition: opacity 200ms ease; }
+.accOpen .accSum { opacity: 0.85; }
+.accFresh .it, .accFresh .colH, .accFresh .none { animation: rowIn 420ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.accFresh .list > :nth-child(1) { animation-delay: 40ms; }
+.accFresh .list > :nth-child(2) { animation-delay: 80ms; }
+.accFresh .list > :nth-child(3) { animation-delay: 120ms; }
+.accFresh .list > :nth-child(4) { animation-delay: 160ms; }
+.accFresh .list > :nth-child(5) { animation-delay: 200ms; }
+.accFresh .list > :nth-child(n + 6) { animation-delay: 240ms; }
+@keyframes rowIn { from { opacity: 0; transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) {
+  .accBody, .accBody[data-open='false'], .accChev, .accSum { transition: none; }
+  .accFresh .it, .accFresh .colH, .accFresh .none { animation: none; }
+}
+:root[data-motion='none'] .accBody, :root[data-motion='none'] .accBody[data-open='false'], :root[data-motion='none'] .accChev { transition: none; }
+:root[data-motion='none'] .accFresh .it, :root[data-motion='none'] .accFresh .colH, :root[data-motion='none'] .accFresh .none { animation: none; }
+
+/* 16 Nov (Samyak: "when I click and hold on an accordion, the whole thing shrinks… too jarring"): the site-wide press
+   scale is for small buttons; a full-width header row doesn't shrink. Pressing just deepens its tint, and the chevron
+   alone gives a small dip. */
+.accBtn:active { scale: none; background: color-mix(in srgb, var(--ink) 7%, var(--s2)); }
+.allBtn:active { scale: none; }
+.panes button:active { scale: none; }
+
+/* 16 Nov (Samyak: "inside temperature, you can see that the box is cut off"): a lit row's box reaches 10px past its
+   column (it bleeds 8px, plus a 2px ring); the accordion's clip now has that much room on each side. */
+.accClip { margin: 0 -12px; padding: 0 12px; }
+
+/* 16 Nov · A point that shows up in more than one Breakdown group lists them (Samyak: "If the same point is across
+   different accordions, can you list those points out… and let the users be able to hover on each of those points, like
+   you did for history taking"). Each is a row: the group's name (and its rows, when they differ), "Show" on the right.
+   Pointing at one opens only that group and lights only its rows; clicking opens it and goes there. */
+.where { margin-top: 14px; }
+.whereH { margin: 0 0 4px; font-size: 12px; font-weight: 600; letter-spacing: 0.01em; color: var(--muted); }
+.whereList { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--hair); }
+.whereList li { margin: 0; border-bottom: 1px solid var(--hair); }
+.whereBtn { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: calc(100% + 16px); min-height: 44px; margin: 0 -8px; padding: 8px; border: 0; border-radius: 6px; background: none; font: inherit; text-align: left; color: var(--ink); cursor: pointer; transition: background-color 160ms ease; }
+.whereBtn:active { scale: none; }
+.whereBtn:hover, .whereOn .whereBtn { background: color-mix(in srgb, var(--learn) 12%, transparent); }
+.whereBtn:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+.whereText { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.whereName { font-size: var(--fs-sm); font-weight: var(--fw-strong); line-height: 1.35; }
+.whereRows { font-size: 13px; line-height: 1.4; color: var(--muted); }
+.whereGo { flex: none; font-size: 13px; font-weight: 500; color: var(--paperInk, var(--ink)); text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 3px; }
+.whereBtn:hover .whereGo, .whereOn .whereGo { text-decoration-color: currentColor; }
+.whereOn .whereName { color: var(--learn-ink, var(--ink)); }
+@media (prefers-reduced-motion: reduce) { .whereBtn { transition: none; } }
+
+/* 16 Nov · One layout for the professor's feedback, every skill and History alike (Samyak: "make a consistent format
+   that we can use across every case"). His read; "What you did well" (left out when there's nothing real to say);
+   "What I'd change", the first leading; "For your next patient". Items are numbered across both sections, number in
+   its own column so the text lines up; each item's link to the evidence sits under it. */
+.sec { display: flex; flex-direction: column; }
+.secH { display: flex; align-items: center; gap: 8px; margin: 6px 0 0; font-size: 13px; font-weight: 700; letter-spacing: 0.01em; color: var(--paperInk); }
+.items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.items > .item { display: grid; grid-template-columns: 20px minmax(0, 1fr); column-gap: 12px; align-items: start; margin: 0; padding: 14px 0 0; }
+.items > .item:first-child { margin-top: 10px; }
+.item > .ref { margin-top: 2px; }
+.itemBody { min-width: 0; }
+.itemBody > .txt:first-child { margin-top: 0; }
+.itemBody > .show { display: inline-block; margin-top: 8px; }
+.showIn { display: inline; min-height: 0; padding: 0; margin-left: 2px; white-space: normal; }
+@media (pointer: coarse) { .showIn { display: inline-block; padding: 8px 0; } }
+
+/* 16 Nov · Documentation distilled: one closed group per chart tab, fields inside, no code badges. */
+.field { display: flex; flex-direction: column; gap: 12px; padding: 20px 0; border-top: 1px solid var(--hair); }
+.accPad > .field:first-child { padding-top: 4px; border-top: 0; }
+.fieldH { margin: 0; font-size: 15px; font-weight: var(--fw-strong); line-height: 1.35; color: var(--ink); }
+.field .notes { gap: 24px; }
+.field .els { flex-direction: column; gap: 6px; }
+.accPad > .given + .chips { margin-top: 12px; }
+@media (max-width: 640px) { .field .notes { grid-template-columns: 1fr; gap: 14px; } }
+
+.field .notes { align-items: start; }
+.filter > .grpH { margin: 0; }
+.reads { margin: 10px 0 0; font-size: var(--fs-sm); line-height: 1.55; color: var(--body); }
+.reads strong { color: var(--ink); font-weight: var(--fw-strong); }
+.accHRefs { display: flex; align-items: center; gap: 4px; }
+.accHRefs > .accBtn { flex: 1; min-width: 0; }
+.accHRefs > .refs { flex: none; align-self: center; margin: 0 4px 0 0; }
+/* Unsafe (16 Nov): a choice or a miss that could harm the patient. Red, in words, on every plan. */
+.unsafe { display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; padding: 1px 7px 1px 5px; border-radius: 999px; background: var(--badBg); color: var(--badInk); font-size: var(--fs-cap); font-weight: 700; }
+.accHarm { color: var(--badInk); font-weight: 700; }
+/* History: what the case needed that the learner didn't find out (16 Nov). */
+.notFound { margin: 0 0 20px; }
+.notFoundH { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: var(--fs-body); font-weight: var(--fw-strong); color: var(--ink); }
+.notFoundN { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--warnBg); color: var(--warnInk); font-size: var(--fs-cap); font-weight: 700; }
+.notFoundList { list-style: none; margin: 0; padding: 0; }
+.nfRow { display: flex; align-items: baseline; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--hair); font-size: var(--fs-sm); line-height: 1.45; }
+.nfText { flex: 1; min-width: 0; color: var(--ink); }
+.nfWord { flex: none; display: inline-flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; gap: 4px 10px; color: var(--warnInk); font-size: var(--fs-cap); font-weight: 600; }
+.nfQ { padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 24px; }
+.nfQ:hover { color: var(--learn-ink, var(--ink)); }
+.nfQ:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 2px; }
+.nfRow .refs { align-self: center; margin: 0; }
+@media (max-width: 560px) { .nfRow { flex-wrap: wrap; } .nfWord { justify-content: flex-start; } }
+/* 16 Nov (EPAs, 21 §3): each point names its activity; a point the score didn't mark down carries a quiet tag; his
+   read ends with the trust line. */
+.activity { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0 0 4px; font-size: var(--fs-cap); font-weight: 600; letter-spacing: 0.01em; color: var(--paperInk); }
+.itemBody > .activity + .txt { margin-top: 0; }
+.unscoredTag { display: inline-flex; align-items: center; padding: 1px 8px; border-radius: 999px; border: 1px solid currentColor; color: var(--muted, #5b5348); font-size: var(--fs-cap); font-weight: 600; line-height: 1.5; }
+.itBody .unscoredTag { margin-top: 4px; align-self: flex-start; }
+/* His read, then the trust line on its own, smaller, so the big type stays one or two sentences. */
+.readBlock { display: flex; flex-direction: column; gap: 8px; }
+.trust { margin: 0; padding-left: 12px; border-left: 1px solid var(--paperLine); font-size: var(--fs-sm); font-weight: 500; line-height: 1.5; color: var(--paperInk); }
+
+/* Whole visit (16 Nov): the visit's map and the skills table, the same six scores. Where the column is wide enough
+   (560px+, a container query, since the professor's column decides the width), they sit side by side at about the same
+   height; narrower, the map sits centred above the table. The map comes first in reading order: it is the score. */
+.wvBody { container-type: inline-size; margin-top: 16px; }
+.wvGrid { display: grid; grid-template-columns: 1fr; grid-template-areas: 'map' 'table'; gap: 8px; }
+.wvMap { grid-area: map; width: 100%; max-width: 260px; margin: 0 auto; }
+.wvTable { grid-area: table; min-width: 0; }
+.wvTable .ov { margin-top: 0; }
+.ov thead th { white-space: nowrap; }
+@container (min-width: 560px) {
+  .wvGrid { grid-template-columns: minmax(0, 1fr) clamp(220px, 34cqi, 260px); grid-template-areas: 'table map'; gap: clamp(16px, 4cqi, 32px); align-items: center; }
+  .wvTable .ov th, .wvTable .ov td { padding-left: 6px; padding-right: 6px; }
+  .wvMap { margin: 0; }
+}
+
+/* 16 Nov (Samyak: "the edges are somehow cut off"): a ring and rounded corners on a table row are painted under its
+   cells and ignored by a collapsed table. On the Whole visit table the ring is drawn on the cells instead. */
+.ov { border-collapse: separate; border-spacing: 0; }
+.ov tr.hl { box-shadow: none; background: none; border-radius: 0; }
+.ov tr.hl > * { background: var(--learn-soft); box-shadow: inset 0 2px 0 var(--learn), inset 0 -2px 0 var(--learn); border-bottom-color: transparent; }
+.ov tr.hl > :first-child { border-radius: 8px 0 0 8px; box-shadow: inset 2px 0 0 var(--learn), inset 0 2px 0 var(--learn), inset 0 -2px 0 var(--learn); }
+.ov tr.hl > :last-child { border-radius: 0 8px 8px 0; box-shadow: inset -2px 0 0 var(--learn), inset 0 2px 0 var(--learn), inset 0 -2px 0 var(--learn); }
+
+/* ------------------------------------------------------------------------------------------------------------------
+   Coached (17 Nov; distilled the same day, Samyak: "kinda hard to read the feedback and not intuitive enough… remove
+   as much ai looking design"). Each part reads like a marked answer sheet with the professor's notes in its margin:
+   no boxes, no column headings, no filler where he has nothing to say. A tick says Right on its own; only the rows
+   that aren't plainly right carry a word. The numbers stay (they link a note to its rows) but are outlined, not filled,
+   until one is in use. */
+.cgWrap { display: flex; flex-direction: column; min-width: 0; }
+.cg { display: flex; flex-direction: column; gap: 48px; min-width: 0; }
+/* The head (17 Nov): the skill's name, then the professor's read as its one summary, filling the width beside the score. */
+.cgWrap .dHead { align-items: flex-start; gap: 48px; padding-bottom: 32px; margin-bottom: 40px; }
+.dHeadL { flex: 1 1 auto; min-width: 0; }
+
+/* His read: under the skill's name, unboxed, then who said it. No measure cap: it runs to the score. */
+.cgTop { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+.cgRead { margin: 0; font-size: 19px; font-weight: 500; line-height: 1.55; letter-spacing: -0.005em; color: var(--ink); }
+.cgTrust { margin: 0; font-size: var(--fs-body, 16px); line-height: 1.5; color: var(--body); }
+.cgBy { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 4px; font-size: var(--fs-sm); color: var(--muted); }
+.cgUnlock { margin-top: 12px; }
+@container page (max-width: 640px) {
+  .cgWrap .dHead { gap: 12px; align-items: stretch; text-align: left; padding-bottom: 24px; margin-bottom: 28px; }
+  /* The score as one line above the name, so the read isn't cut off from it. */
+  .cgWrap .dHead .recScore { order: -1; flex: none; flex-direction: row; align-items: center; gap: 12px; }
+  .cgWrap .dHead .recScore .big { font-size: 28px; }
+  .cgWrap .dHead .recScore .bar { flex: 1 1 auto; width: auto; max-width: 160px; }
+  .cgRead { font-size: 17px; }
+}
+
+/* A part: its name and how it went on one line, then the two halves. */
+.cgGrp { display: flex; flex-direction: column; gap: 6px; }
+.cgHead { display: flex; align-items: baseline; gap: 6px 14px; flex-wrap: wrap; padding-bottom: 10px; border-bottom: 1px solid var(--hair); }
+.cgTitle { margin: 0; font-family: var(--head); font-weight: 600; font-size: 17px; line-height: 1.3; color: var(--ink); }
+.cgSum { font-size: var(--fs-sm); color: var(--muted); }
+.cgSumFix { color: var(--warnInk); }
+.cgHead .refs { align-self: center; margin-left: 0; padding-left: 0; }
+.cgCols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 40px; align-items: start; }
+.cgYou { min-width: 0; }
+.cgYou .it:last-child { border-bottom: 0; }
+.cgYou .list .it { padding: 12px 0; font-size: 15px; }
+
+/* The margin notes. */
+.cgProf { min-width: 0; padding: 12px 0 0 24px; border-left: 1px solid var(--hair); }
+.cgProf .none { margin: 0; display: inline-flex; align-items: center; gap: 6px; }
+/* Notes of one kind sit under one heading (17 Nov); a rule between kinds, space between notes of the same kind. */
+.cgKGroup + .cgKGroup { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--hair); }
+.cgNotes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 24px; }
+.cgNote { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; transition: opacity var(--t-fast) var(--ease); }
+.cgKind { margin: 0 0 12px; font-size: var(--fs-sm); font-weight: 600; line-height: 1.4; }
+.cgTag { margin: 1px 0 4px; font-size: var(--fs-cap); }
+.cgK_ok { color: var(--ok); }
+.cgK_fix { color: var(--warnInk); }
+.cgK_bad { color: var(--badInk); }
+.cgFrom { font-weight: 400; color: var(--muted); }
+.cgSay { margin: 0; font-size: var(--fs-body, 16px); font-weight: 500; line-height: 1.5; color: var(--ink); }
+.cgWhy { margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: var(--body); }
+.cgDo { margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: var(--ink); }
+.cgDoH { font-weight: 600; margin-right: 2px; }
+/* A note's reason and next step (17 Nov): labelled rows, the labels in a narrow column so the eye can run down them. */
+/* 17 Nov (Samyak: "fix the layout and spacing… does not seem consistent"): the label column is as wide as its longest
+   label, so the text starts right after "Next time", not 76px out. */
+.cgRows { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 16px; margin: 10px 0 0; }
+.cgRows dt { margin: 0; padding-top: 2px; font-size: 13px; font-weight: 600; line-height: 1.5; color: var(--muted); }
+.cgRows dd { margin: 0; font-size: 15px; line-height: 1.55; }
+.cgWhyD { color: var(--body); }
+.cgDoD { color: var(--ink); }
+.cgSum b { font-weight: 600; color: var(--ink); }
+@container page (max-width: 640px) {
+  .cgRows { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .cgRows dd + dt { margin-top: 8px; }
+}
+.cgDoH::after { content: ':'; }
+.cgNoteOn .cgSay { text-decoration: underline; text-decoration-color: var(--learn); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.cgSeeNote .cgWhy { margin-top: 0; }
+
+/* The numbers: an outlined numeral until it's in use. */
+.cg .ref { width: 22px; height: 22px; flex-basis: 22px; background: var(--surface); color: var(--learn); box-shadow: inset 0 0 0 1.5px var(--learn); font-size: 12px; font-variant-numeric: tabular-nums; }
+.cg .refBtn:hover, .cg .refBtn[aria-pressed='true'], .cgNoteOn > .ref { background: var(--learn); color: #fff; box-shadow: none; }
+.cg .refBtn:focus-visible { outline: 2px solid var(--learn); outline-offset: 2px; }
+
+/* What wasn't done: counted, never named. An empty dashed ring where a tick would be. */
+.cgMiss { margin: 0; border-bottom: 0; color: var(--muted); }
+.cgMiss .itText { color: var(--body); }
+.cgMiss.hl { padding-left: 8px; padding-right: 8px; margin: 0 -8px; }
+.cgGap { display: block; width: 13px; height: 13px; margin: 1px 0 0 1px; border-radius: 50%; border: 1.5px dashed var(--muted); }
+
+.cgNext { padding-top: 20px; border-top: 1px solid var(--hair); }
+.cgNext p { margin: 8px 0 0; font-size: 18px; font-weight: 500; line-height: 1.5; color: var(--ink); }
+@container page (max-width: 860px) {
+  .cgCols { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .cgProf { padding: 16px 0 0; border-left: 0; border-top: 1px dashed var(--hair); }
+}
+
+/* Coached, every skill (17 Nov): a point that lives in another part, and what the learner wrote in the chart. */
+.cgSeeNote .txt { margin-top: 2px; }
+.cgWrote { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+.cgWroteLine { display: block; font-size: var(--fs-sm); line-height: 1.5; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+.cgWroteH { display: block; font-size: var(--fs-cap); font-weight: 600; color: var(--muted); }
+.cgTalk { max-height: 560px; }
+
+/* Coached History's conversation (17 Nov). As tall as the professor's notes beside it (it scrolls inside), never
+   shorter than 420px. Your questions: the rotation's light tint, dark text, on the right, "Q6" above. The patient's
+   answers: light grey, on the left. Bubbles stop at about 60 characters a line; more space between turns than inside. */
+.cgColsChat { align-items: stretch; margin-top: 10px; }
+/* The chat's box is the divider: no rule beside it, and the professor's first line sits level with the first question. */
+.cgColsChat .cgProf { padding: 21px 0 0; border-left: 0; }
+@container page (max-width: 860px) { .cgColsChat .cgProf { padding-top: 16px; } }
+.cgColsChat .cgYou { display: flex; flex-direction: column; gap: 4px; }
+.cgChat { position: relative; list-style: none; margin: 0; flex: 1 1 0; height: 0; min-height: 420px; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 24px; padding: 20px 20px 24px; border: 1px solid var(--hair); border-radius: 14px; background: var(--surface); }
+/* The scrollbar stays clear of the rounded corners (Chromium); elsewhere a thin one. */
+.cgChat::-webkit-scrollbar { width: 10px; }
+.cgChat::-webkit-scrollbar-track { margin-block: 14px; background: transparent; }
+.cgChat::-webkit-scrollbar-thumb { border: 3px solid transparent; border-radius: 99px; background: var(--hair) padding-box; }
+.cgChat::-webkit-scrollbar-thumb:hover { background-color: var(--muted); }
+@supports not selector(::-webkit-scrollbar) { .cgChat { scrollbar-width: thin; scrollbar-color: var(--hair) transparent; } }
+.cgChat:focus-visible { outline: 2px solid var(--learn); outline-offset: 2px; }
+.cgMsg { display: flex; flex-direction: column; gap: 6px; transition: opacity var(--t-fast) var(--ease); }
+.cgMe { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; padding-left: 12%; }
+.cgMe .cgMeta { padding-right: 4px; }
+.cgThem { display: flex; justify-content: flex-start; padding-right: 12%; }
+.cgMeta { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+.cgMeta .refs { margin: 0; padding: 0; }
+.cgBub { margin: 0; max-width: 60ch; padding: 10px 14px; border-radius: 16px; font-size: 15px; line-height: 1.55; color: var(--ink); overflow-wrap: anywhere; transition: box-shadow var(--t-fast) var(--ease); }
+.cgBubMe { background: var(--learn-soft); border-bottom-right-radius: 4px; }
+.cgBubThem { background: var(--s2); border-bottom-left-radius: 4px; }
+.cgMsgOn .cgBub { box-shadow: 0 0 0 2px var(--learn); }
+.cgColsChat .cgMiss { padding-top: 10px; }
+/* What wasn't asked (17 Nov): after the last question, a divider, then empty dashed bubbles on the learner's side. */
+.cgGhostMsg { gap: 14px; }
+.cgGhostSep { display: flex; align-items: center; gap: 12px; margin: 10px 0 0; font-size: 12px; font-weight: 600; color: var(--muted); }
+.cgGhostSep::before, .cgGhostSep::after { content: ''; flex: 1; height: 1px; background: var(--hair); }
+.cgGhost { background: transparent; border: 1.5px dashed color-mix(in srgb, var(--learn) 55%, var(--hair)); color: var(--body); }
+.cgMsgOn .cgGhost { border-style: solid; border-color: var(--learn); background: var(--learn-soft); color: var(--ink); box-shadow: none; }
+@container page (max-width: 860px) {
+  .cgChat { flex: none; height: 65vh; min-height: 320px; }
+  .cgMe { padding-left: 8%; }
+  .cgThem { padding-right: 8%; }
+}
+.cgClamp { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.cgMore { display: block; width: fit-content; margin-top: 4px; padding: 0; border: 0; background: none; font: inherit; font-size: var(--fs-cap); font-weight: 600; color: var(--learn); cursor: pointer; }
+.cgMore:hover { text-decoration: underline; }
+
+/* 17 Nov: Coached parts as accordions (Samyak: "just the other version we have"), built from Current's .acc pieces. */
+.cgAccs { display: flex; flex-direction: column; border-top: 1px solid var(--hair); }
+.cgOne { display: flex; flex-direction: column; gap: 48px; }
+.cgAllRow { justify-content: flex-end; margin: -32px 0 -40px; }
+.cgAccSum { font-size: var(--fs-sm); font-weight: 500; color: var(--muted); }
+.cgAccSum.accSumFix { color: var(--warnInk); }
+.cgAcc .accPad { padding: 8px 4px 36px 44px; }
+@media (max-width: 767px) {
+  .cgAcc .accPad { padding-left: 4px; }
+  .cgAcc .accBtn { flex-wrap: wrap; row-gap: 2px; }
+  .cgAcc .accTitle { flex: 1 1 0; }
+  .cgAcc .accSum { flex: 1 0 100%; padding-left: 40px; }
+  .cgAcc .accHRefs .refs { align-self: flex-start; margin-top: 18px; }
+}
+
+/* 17 Nov: the skill head names the professor (the Whole visit badge) and ends on his rule for the next patient, in the
+   same label | text shape as a note's Why / Next time rows. */
+.cgBadge { margin-bottom: 4px; }
+.cgNextRow { display: grid; grid-template-columns: 176px minmax(0, 1fr); gap: 4px 16px; margin: 10px 0 0; padding-top: 14px; border-top: 1px solid var(--hair); }
+.cgNextRow dt { margin: 0; padding-top: 2px; font-size: var(--fs-sm); font-weight: 600; color: var(--learn); }
+.cgNextRow dd { margin: 0; font-size: 17px; font-weight: 500; line-height: 1.5; color: var(--ink); }
+@media (max-width: 767px) {
+  .cgNextRow { grid-template-columns: 1fr; }
+  .cgNextRow dd { font-size: 16px; }
+}
+
+
+/* 17 Nov: Whole visit table motion (Samyak: "add some animation and delight here"). Rows settle in one after another
+   with the radar's corners; the bar and score are driven frame by frame (GrowScore); a skill at the target turns its
+   tick green with one soft pulse as the bar passes it. */
+.ovBar { display: contents; }
+.ovRow { animation: ovIn 420ms cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(var(--row, 0) * 45ms); }
+@keyframes ovIn { from { opacity: 0; transform: translateY(6px); } }
+.barHit .bar i { background: var(--ok); animation: tickHit 640ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+@keyframes tickHit {
+  0% { transform: scaleY(1); box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 55%, transparent); }
+  35% { transform: scaleY(1.45); }
+  100% { transform: scaleY(1); box-shadow: 0 0 0 7px transparent; }
+}
+:root[data-motion='none'] .ovRow, :root[data-motion='none'] .barHit .bar i { animation: none; }
+@media (prefers-reduced-motion: reduce) { .ovRow, .barHit .bar i { animation: none; } }
+
+/* 17 Nov: Coached Whole visit, one column. The head is the case and the professor, with the radar where a skill's score
+   sits; then one list where each skill's score and his line about it share a row. */
+.wvHead { align-items: center; }
+.wvHeadMap { flex: none; width: clamp(240px, 28%, 300px); margin: 0; }
+.wvSkills { display: flex; flex-direction: column; }
+.wvSkillsHead { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 24px; flex-wrap: wrap; padding-bottom: 12px; border-bottom: 1px solid var(--hair); }
+.wvSkillsHead .cgSum b { font-weight: 600; color: var(--ink); }
+.wvList { margin: 0; padding: 0; list-style: none; }
+.wvRow { border-bottom: 1px solid var(--hair); transition: opacity 160ms ease; }
+.wvRowDim { opacity: 0.45; }
+.wvBtn { display: grid; grid-template-columns: minmax(200px, 260px) minmax(0, 1fr) auto; align-items: center; gap: 8px 32px; width: 100%; padding: 18px 8px; border: 0; border-radius: 10px; background: none; font: inherit; text-align: left; color: var(--ink); cursor: pointer; transition: background-color 160ms ease; }
+.wvBtn:hover, .wvRowOn .wvBtn { background: var(--learn-soft); }
+.wvBtn:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+.wvSkill { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.wvName { font-size: 16px; font-weight: var(--fw-strong); }
+.wvScore { display: flex; align-items: center; gap: 10px; font-size: var(--fs-sm); }
+.wvScore .ovS { width: 40px; flex: none; }
+.wvScore .bar { flex: 1 1 auto; }
+.wvLine { font-size: 16px; line-height: 1.5; color: var(--ink); }
+.wvFix { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-sm); color: var(--muted); white-space: nowrap; }
+.wvFix svg { color: var(--ink); transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1); }
+.wvBtn:hover .wvFix svg { transform: translateX(3px); }
+:root[data-motion='none'] .wvFix svg { transition: none; }
+@container page (max-width: 640px) {
+  .wvHead { flex-direction: column; align-items: stretch; }
+  .wvHeadMap { width: 100%; max-width: 280px; margin: 8px auto 0; }
+  .wvBtn { grid-template-columns: minmax(0, 1fr) auto; gap: 10px 12px; padding: 16px 4px; }
+  .wvSkill { grid-column: 1 / -1; }
+  .wvLine { grid-column: 1; font-size: 15px; }
+  .wvFix { grid-column: 2; align-self: start; }
+}
+
+.wvSkills + section { margin-top: -24px; }
+
+/* 17 Nov: the professor beside what he says. */
+.cgSays { display: flex; align-items: flex-start; gap: 14px; }
+.cgAvaL { flex: none; display: grid; place-items: center; width: 36px; height: 36px; margin-top: 2px; border-radius: 50%; background: #113358; color: #fff; }
+.cgSaysBody { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.cgSaysBy { margin: 0; font-size: var(--fs-sm); color: var(--muted); }
+.cgSaysBy b { font-weight: 600; color: var(--ink); }
+.cgSays + .cgNextRow { margin-left: 50px; }
+.cgProfBy { display: flex; align-items: center; gap: 8px; margin: 0 0 14px; font-size: var(--fs-sm); font-weight: 600; color: var(--ink); }
+.cgAva { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #113358; color: #fff; }
+@container page (max-width: 640px) {
+  .cgSays { gap: 10px; }
+  .cgAvaL { width: 30px; height: 30px; }
+  .cgSays + .cgNextRow { margin-left: 0; }
+}
+
+/* 17 Nov: motion on each skill page (Samyak: "each epa page can also have some animation and delight"). The page
+   settles in top to bottom: the head, then each part, 60 ms apart; the score counts up (HeadScore); a part that opens
+   brings its notes in one after another; History's conversation plays in, a message at a time. Calm, once, and still
+   when motion is off. */
+@keyframes cgIn { from { opacity: 0; transform: translateY(10px); } }
+.cgWrap > .dHead .dHeadL > * { animation: cgIn 520ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.cgWrap > .dHead .dHeadL > :nth-child(2) { animation-delay: 70ms; }
+.cgWrap > .dHead .dHeadL > :nth-child(3) { animation-delay: 140ms; }
+.cgTop > * { animation: cgIn 520ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.cgTop > :nth-child(1) { animation-delay: 90ms; }
+.cgTop > :nth-child(2) { animation-delay: 200ms; }
+.cgTop > :nth-child(3) { animation-delay: 280ms; }
+.cgAccs > .cgAcc, .cgOne > .cgGrp, .cgAllRow { animation: cgIn 520ms cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: 260ms; }
+.cgAccs > .cgAcc:nth-child(2) { animation-delay: 320ms; }
+.cgAccs > .cgAcc:nth-child(3) { animation-delay: 380ms; }
+.cgAccs > .cgAcc:nth-child(4) { animation-delay: 440ms; }
+.cgAccs > .cgAcc:nth-child(n + 5) { animation-delay: 500ms; }
+.accFresh .cgNote, .accFresh .cgProfBy, .accFresh .cgKind { animation: rowIn 420ms cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: 140ms; }
+.accFresh .cgNote:nth-child(2) { animation-delay: 200ms; }
+.accFresh .cgNote:nth-child(n + 3) { animation-delay: 260ms; }
+/* 17 Nov bug (Samyak: "the lazy loading you added for history taking is too slow, i can hover over 3 and it takes me to
+   the section 3 would be and after a second or two i see that conversation"): only the first messages play in, quickly;
+   everything further down is there already, so jumping to a question never waits. */
+.cgChat > .cgMsg:nth-child(-n + 4) { animation: cgIn 360ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.cgChat > .cgMsg:nth-child(1) { animation-delay: 220ms; }
+.cgChat > .cgMsg:nth-child(2) { animation-delay: 260ms; }
+.cgChat > .cgMsg:nth-child(3) { animation-delay: 300ms; }
+.cgChat > .cgMsg:nth-child(4) { animation-delay: 340ms; }
+.cgChat > .cgMsg:nth-child(n + 5) { animation: none; }
+.recScore.barHit .cap { color: var(--ok); font-weight: 600; }
+:root[data-motion='none'] .cgWrap *, :root[data-motion='none'] .cgAllRow { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .cgWrap * { animation: none !important; } }
+
+
+/* 17 Nov, /impeccable distill (Samyak: "this requires a lot of scrolling and the top part does not have enough
+   readability and is a huge wall of text"). The head had three paragraphs at one weight; now his read leads, the case
+   is a quiet caption under the title, and the gaps close. Each skill is one line: name, score and bar, his line, to fix. */
+.cgWrap > .wvHead { padding-bottom: 24px; margin-bottom: 28px; gap: 40px; }
+.wvHead .dHeadL > .sub { margin-top: 6px; font-size: var(--fs-sm); line-height: 1.5; color: var(--muted); }
+.wvHead .cgTop { margin-top: 20px; }
+.wvHead .cgNextRow { margin-top: 6px; padding-top: 12px; }
+.wvHead .cgNextRow dd { font-size: 16px; }
+.wvHeadMap { width: clamp(220px, 24%, 260px); }
+.wvSkillsHead { padding-bottom: 10px; }
+.wvBtn { grid-template-columns: minmax(300px, 340px) minmax(0, 1fr) auto; gap: 6px 28px; padding: 13px 8px; }
+.wvSkill { display: grid; grid-template-columns: 136px minmax(0, 1fr); align-items: center; gap: 12px; }
+.wvName { font-size: 15px; }
+.wvLine { font-size: 15px; line-height: 1.45; }
+@container page (max-width: 640px) {
+  .wvSkill { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .wvBtn { padding: 14px 4px; }
+}
+.wvHeadMap { width: clamp(200px, 22%, 250px); }
+.wvHead .cgNextRow { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.wvBtn { grid-template-columns: minmax(270px, 310px) minmax(0, 1fr) auto; gap: 6px 24px; }
+.wvSkill { grid-template-columns: 124px minmax(0, 1fr); }
+
+/* 17 Nov: How your chart reads as a whole. Apart from the chart's parts (it isn't one), in its own panel: what to work on
+   beside what already reads well, one line per check. */
+.rd { padding: 20px 24px 22px; border: 1px solid var(--hair); border-radius: 14px; background: var(--surface, #fff); animation: cgIn 520ms cubic-bezier(0.16, 1, 0.3, 1) 520ms both; }
+.rdHead { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 24px; flex-wrap: wrap; margin-bottom: 16px; }
+.rdCols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, 220px); gap: 20px 40px; }
+.rdH { margin: 0 0 8px; font-size: var(--fs-sm); font-weight: 600; color: var(--muted); }
+.rdTodo, .rdGood { margin: 0; padding: 0; list-style: none; }
+.rdTodo li { display: grid; grid-template-columns: 172px minmax(0, 1fr); gap: 2px 16px; padding: 7px 0; border-top: 1px solid var(--hair); font-size: var(--fs-sm); line-height: 1.5; }
+.rdTodo li:first-child { border-top: 0; padding-top: 0; }
+.rdTodo b { font-weight: 600; color: var(--warnInk); }
+.rdGood li { display: flex; align-items: center; gap: 8px; padding: 4px 0; font-size: var(--fs-sm); color: var(--ink); }
+.rdGood svg { flex: none; color: var(--ok); }
+.rdNone { margin: 0; font-size: var(--fs-sm); color: var(--muted); }
+:root[data-motion='none'] .rd { animation: none; }
+@media (prefers-reduced-motion: reduce) { .rd { animation: none; } }
+@container page (max-width: 640px) {
+  .rd { padding: 16px; }
+  .rdCols { grid-template-columns: minmax(0, 1fr); }
+  .rdTodo li { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* 17 Nov: a chart field already shown under the item above says so, instead of repeating it. */
+.cgAbove { display: block; font-size: var(--fs-sm); color: var(--muted); }
+
+/* ---------- Focused (18 Nov): Coached, with the right answers folded and the notes as messages ---------- */
+/* His note reads as one message: the headline, then why and what he'd do in one paragraph, no labels. */
+.fcBody { margin: 6px 0 0; font-size: 15px; line-height: 1.6; color: var(--ink2, var(--ink)); }
+.fc .cgNotes { gap: 22px; }
+.fcFirst { color: var(--warnInk); }
+/* What was right, folded to one line under what to change. */
+.fcRight { margin-top: 10px; }
+.fcRightLine { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0; font-size: var(--fs-sm); color: var(--muted); }
+.fcRightLine .cgMore { margin: 0; }
+.fcTick { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--okSoft, color-mix(in srgb, var(--ok) 14%, transparent)); color: var(--ok); flex: none; }
+.fcRightList { margin-top: 8px; }
+/* Parts with nothing to change, gathered at the end. */
+.fcDone { margin: 20px 0 6px; font-size: var(--fs-sm); font-weight: 600; color: var(--ok); }
+.cgAccs > .fcDone:first-child { margin-top: 0; }
+
+/* 18 Nov: his rule for the next patient inside the professor's panel (ProfWalk.tsx ProfPanel). */
+.panelNext { margin-top: 8px; padding-top: 12px; border-top-color: color-mix(in srgb, var(--learn) 14%, transparent); }
+/* The skill page's "Talk me through this" lines up with his read and rule (indented past his avatar). */
+.cgSays ~ button[aria-pressed] { margin-left: 50px; }
+@container page (max-width: 640px) { .cgSays ~ button[aria-pressed] { margin-left: 0; } }
+
+/* 19 Nov (Samyak: "distill, clarify, refine, polish, layout"): the Focused Whole visit lead, unboxed. His read is the
+   page's lead; his recommendation is set under it after a hairline. */
+.fcLead { margin: 0; font-family: var(--head); font-size: 23px; font-weight: 500; line-height: 1.45; letter-spacing: -0.01em; color: var(--ink); text-wrap: pretty; }
+.fcReco { margin: 12px 0 0; padding-top: 14px; border-top: 1px solid var(--hair); }
+.fcReco dt { margin: 0 0 4px; font-size: var(--fs-sm); font-weight: 600; color: var(--learn); }
+.fcReco dd { margin: 0; font-size: 17px; font-weight: 500; line-height: 1.5; color: var(--ink); }
+@media (max-width: 700px) { .fcLead { font-size: 19px; } .fcReco dd { font-size: 16px; } }
+/* 19 Nov (Samyak: "above the nav bar… add the word EPA 1, EPA 2… these are different EPAs"). */
+.stripEpa { font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); line-height: 1; }
+.stripOn .stripEpa { color: var(--learn); }
+
+/* 19 Nov (Samyak: "the empty space on the right… make the layout cohesive, add some information hierarchy"). The Whole
+   visit reads in three steps, top to bottom: the case (title, one muted line), his read and his recommendation side by
+   side across the full width (the read leads at 23 px, the recommendation answers it after a hairline), then the scores:
+   the competency map beside the six-skill list under one heading. Nothing floats in a corner. */
+.fcPair { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 0 40px; align-items: start; }
+.fcPair .fcReco { margin: 0; padding: 2px 0 2px 32px; border-top: 0; border-left: 1px solid var(--hair); }
+.fcPair .fcReco dd { font-size: 18px; line-height: 1.5; text-wrap: pretty; }
+.wvHead { padding-bottom: 32px; margin-bottom: 40px; }
+/* 19 Nov, second pass (Samyak: "the radar looks much smaller… the bars look that massive… still a lot of wall of text"):
+   the radar is the score here, so it's bigger and centred on the list, and the rows drop their bars: each row is the
+   skill and its score, his line, and what's left to work on, with more air between rows. */
+.wvBand { display: grid; grid-template-columns: 420px minmax(0, 1fr); gap: 0 48px; align-items: center; padding-top: 28px; }
+.wvBand .ovBar { display: none; }
+.wvBand .wvSkill { grid-template-columns: minmax(0, 1fr) auto; gap: 12px; }
+.wvBand .wvScore .ovS { width: auto; font-variant-numeric: tabular-nums; color: var(--body); }
+.wvBand .wvBtn { grid-template-columns: 190px minmax(0, 1fr) auto; gap: 6px 40px; padding: 20px 10px; }
+.wvBand .wvName { font-size: 16px; }
+.wvBand .wvLine { color: var(--body); }
+.wvBand .wvRow:last-child { border-bottom: 0; }
+.wvBandMap { margin: 0; }
+@container page (max-width: 1100px) {
+  .wvBand { grid-template-columns: 320px minmax(0, 1fr); gap: 0 32px; }
+  .wvBand .wvBtn { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; padding: 16px 8px; }
+  .wvBand .wvSkill { grid-column: 1; grid-row: 1; grid-template-columns: auto auto; justify-content: start; }
+  .wvBand .wvFix { grid-column: 2; grid-row: 1; }
+  .wvBand .wvLine { grid-column: 1 / -1; grid-row: 2; color: var(--body); }
+}
+@container page (max-width: 900px) {
+  .fcPair { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .fcPair .fcReco { padding: 16px 0 0; border-left: 0; border-top: 1px solid var(--hair); }
+  .wvBand { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .wvBandMap { justify-self: center; width: 100%; max-width: 280px; }
+}
+@media (max-width: 700px) { .fcPair .fcReco dd { font-size: 16px; } .wvHead { padding-bottom: 24px; margin-bottom: 24px; } }
+
+/* 19 Nov (Samyak: "highlight those points to say that these are the two that you need to fix while the professor is
+   talking about it"): while he names the skills furthest below target, their rows take an amber tint and say so. */
+.wvRow[data-walk-mark] .wvBtn { background: var(--warnBg); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--warnInk) 22%, transparent); transition: background 260ms var(--ease, ease); }
+.wvRow[data-walk-mark] .ovS { color: var(--warnInk); font-weight: 700; }
+/* inline-block so it can drop under a long name ("Documentation") instead of running over the score (19 Nov). */
+.wvRow[data-walk-mark] .wvName::after { content: 'Below target'; display: inline-block; margin: 2px 0 2px 10px; line-height: 1.4; padding: 2px 8px; border-radius: 999px; background: color-mix(in srgb, var(--warnInk) 12%, transparent); color: var(--warnInk); font-size: 12px; font-weight: 600; vertical-align: 1px; white-space: nowrap; }
+
+/* 19 Nov: the Reading tab, after the skills, set apart by a rule (it has no score). */
+.stripRead { position: relative; }
+.stripRead::before { content: ''; position: absolute; left: 0; top: 10px; bottom: 10px; width: 1px; background: var(--hair); }
+.stripRead .stripScore { color: var(--learn); }
+
+/* 19 Nov: the professor's face in his avatars (it was a placeholder icon). */
+.cgAvaL, .cgAva { overflow: hidden; }
+.cgAvaL img, .cgAva img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }

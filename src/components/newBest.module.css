@@ -1,0 +1,33 @@
+/* New best (11 Nov). A soft wash in the rotation's colour, the score large, one bar, one line.
+   Motion runs once: the bar steps up from the old best while the number climbs. Off with reduced motion. */
+.card { display: flex; flex-direction: column; gap: 14px; padding: 18px 20px; border-radius: var(--r-card); background: var(--learn-soft); color: var(--ink); min-width: 0; animation: nbIn 420ms cubic-bezier(.2,.7,.2,1) both; }
+
+.head { display: flex; flex-direction: column; gap: 8px; }
+.label { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: var(--fs-body); font-weight: var(--fw-strong); color: var(--learn-ink, var(--ink)); }
+.badge { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 999px; background: var(--learn); color: var(--surface); animation: nbBadge 520ms 200ms cubic-bezier(.3,1.6,.5,1) both; }
+
+.score { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin: 0; }
+.num { font-family: var(--head); font-weight: var(--fw-head); letter-spacing: var(--ls-head); font-size: 32px; line-height: 1; font-variant-numeric: tabular-nums; color: var(--ink); }
+.delta { font-size: var(--fs-sm); color: var(--body); font-variant-numeric: tabular-nums; }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* 0–100 track: the old best in a muted tone, the step up in the rotation's colour, a tick at the target. */
+.track { position: relative; height: 10px; margin-bottom: 20px; border-radius: 999px; background: var(--surface); }
+.old, .rise { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 999px; }
+.old { width: var(--from); background: color-mix(in srgb, var(--learn) 35%, var(--surface)); }
+.rise { left: var(--from); width: calc(var(--to) - var(--from)); min-width: 4px; background: var(--learn); transform-origin: left; animation: nbRise 650ms 120ms cubic-bezier(.2,.7,.2,1) both; }
+.target { position: absolute; top: -4px; bottom: -4px; left: var(--target); width: 2px; margin-left: -1px; border-radius: 1px; background: var(--ink); }
+.oldMark { position: absolute; top: 0; bottom: 0; left: var(--from); }
+.oldLabel { position: absolute; top: calc(100% + 5px); right: 4px; font-size: 12px; color: var(--body); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.oldLabelAfter { right: auto; left: 4px; }
+.targetLabel { position: absolute; top: calc(100% + 1px); left: 6px; font-size: 12px; color: var(--body); white-space: nowrap; }
+
+.line { margin: 0; font-size: var(--fs-sm); line-height: 1.55; color: var(--ink); }
+.strong { font-weight: var(--fw-strong); }
+
+@keyframes nbIn { from { opacity: 0; transform: translateY(6px); } }
+@keyframes nbBadge { from { transform: scale(.4); opacity: 0; } }
+@keyframes nbRise { from { transform: scaleX(0); } }
+
+:root[data-motion='none'] .card, :root[data-motion='none'] .badge, :root[data-motion='none'] .rise { animation: none; }
+@media (prefers-reduced-motion: reduce) { .card, .badge, .rise { animation: none; } }

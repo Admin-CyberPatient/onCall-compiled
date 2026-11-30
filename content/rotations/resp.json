@@ -1,0 +1,471 @@
+{
+  "format": "oncall-rotation",
+  "version": 1,
+  "about": "Everything about the Respirology rotation in OnCall. Upload it on Admin → Rotations; it becomes a draft change for Review and Publish. \"readOnly\" is ignored on upload. Format: docs/current/09_Content_Model_and_Authoring.md §2a.",
+  "rotation": {
+    "id": "resp",
+    "name": "Respirology",
+    "blurb": "Breathlessness and cough, from chronic airway disease to respiratory emergencies.",
+    "objectives": [
+      "Take a respiratory history: dyspnoea grading (MRC), cough and sputum, haemoptysis, smoking pack-years, occupational and TB exposure.",
+      "Examine the respiratory system and interpret oxygen saturation, peak flow and an arterial blood gas.",
+      "Interpret a chest X-ray systematically and recognise shadowing, fluid and air where they shouldn’t be.",
+      "Assess severity in acute breathlessness and in cough with fever, and start guideline-based treatment.",
+      "Recognise sudden life-threatening problems with the airway and breathing and give immediate treatment.",
+      "Plan inhaler technique review, smoking cessation and follow-up for chronic airway disease."
+    ],
+    "live": true,
+    "target": 80
+  },
+  "look": {
+    "image": "rotations/resp.png",
+    "accent": "#0062c4",
+    "learn": "#0062c4",
+    "ink": "#005dba",
+    "soft": "#e6eff9"
+  },
+  "certificateTitle": "",
+  "reading": [
+    {
+      "kind": "Guide",
+      "title": "Taking a history for cough and breathlessness",
+      "note": "What to ask, in order.",
+      "skills": [
+        "History taking"
+      ]
+    },
+    {
+      "kind": "Reading",
+      "title": "Common respirology presentations",
+      "note": "Cough for over a month, Breathlessness over months, Cough and fever.",
+      "skills": [
+        "Decision making"
+      ]
+    },
+    {
+      "kind": "Video",
+      "title": "Examining the chest",
+      "note": "Inspect, palpate, percuss, listen.",
+      "skills": [
+        "Physical examination"
+      ]
+    },
+    {
+      "kind": "Grading",
+      "title": "How this rotation is graded",
+      "note": "The seven skills and the 80% target."
+    }
+  ],
+  "patients": [
+    {
+      "id": "mark-warleggan",
+      "name": "Mark Warleggan",
+      "age": 21,
+      "sex": "Male",
+      "presentation": "Cough for over a month",
+      "complaint": "I have been coughing for more than a month now.",
+      "setting": "Clinic room 4",
+      "inpatient": false,
+      "portrait": "patients/mark-warleggan.png",
+      "caseId": "65c3dd09a0dfa56faf547160",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Guided 1",
+        "diagnosis": "Asthma Exacerbation",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "tom-simpson",
+      "name": "Tom Simpson",
+      "age": 57,
+      "sex": "Male",
+      "presentation": "Breathlessness over months",
+      "complaint": "I've had some difficulty breathing over the past 3 months.",
+      "setting": "Clinic room 5",
+      "inpatient": false,
+      "portrait": "patients/tom-simpson.png",
+      "caseId": "65bae04b0ee11689d9d0a39b",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Guided 2",
+        "diagnosis": "Chronic Obstructive Pulmonary Disease",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "anthony-baker",
+      "name": "Anthony Baker",
+      "age": 67,
+      "sex": "Male",
+      "presentation": "Cough and fever",
+      "complaint": "I have had a nasty cough and a fever for a week now.",
+      "setting": "Ward 4A, Bed 9",
+      "inpatient": true,
+      "portrait": "patients/anthony-baker.png",
+      "caseId": "65fb3bd92e4a66c49edc6e05",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Supervised 1",
+        "diagnosis": "Pneumonia",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "adam-beach",
+      "name": "Adam Beach",
+      "age": 32,
+      "sex": "Male",
+      "presentation": "Cough for several weeks",
+      "complaint": "I have been coughing for a few weeks.",
+      "setting": "Clinic, Side room 1",
+      "inpatient": false,
+      "portrait": "patients/adam-beach.png",
+      "caseId": "65f0780491a934d42517c421",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Supervised 2",
+        "diagnosis": "Tuberculosis",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "hadi-derakhshani",
+      "name": "Hadi Derakhshani",
+      "age": 34,
+      "sex": "Male",
+      "presentation": "Sudden chest pain and breathlessness",
+      "complaint": "My chest is really sore and I can't breathe properly since this morning.",
+      "setting": "Emergency, Bay 6",
+      "inpatient": true,
+      "portrait": "patients/hadi-derakhshani.png",
+      "caseId": "65f884b0847d2d0280cbf6de",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Independent 1",
+        "diagnosis": "Spontaneous Pneumothorax",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "roy-mendez",
+      "name": "Roy Mendez",
+      "age": 20,
+      "sex": "Male",
+      "presentation": "Breathing difficulty after a sting",
+      "complaint": "I got stung by a bee an hour ago and I am having difficulty breathing .",
+      "setting": "Emergency, Resus 2",
+      "inpatient": true,
+      "portrait": "patients/roy-mendez.png",
+      "caseId": "65f874da847d2d0280cbcbd4",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Independent 2",
+        "diagnosis": "Anaphylaxis Reaction",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    }
+  ],
+  "pool": [
+    {
+      "id": "jack-robinson",
+      "name": "Jack Robinson",
+      "age": 26,
+      "sex": "Male",
+      "presentation": null,
+      "complaint": "I can't breathe properly and it's getting worse.",
+      "setting": "Emergency, Bay 4",
+      "inpatient": true,
+      "portrait": "patients/jack-robinson.png",
+      "caseId": "65f87d23847d2d0280cbd759",
+      "debrief": {
+        "happened": "Jack Robinson was having an acute severe asthma attack. He improved with nebulised salbutamol and ipratropium and oral prednisolone.",
+        "worked": [
+          "You saw him first, and he was the most urgent.",
+          "You gave salbutamol early and checked his oxygen saturation."
+        ],
+        "didnt": [
+          {
+            "chose": "You didn't record a peak flow before treatment.",
+            "why": "Peak flow against his best or predicted value sets the severity and guides escalation.",
+            "should": "Record peak flow (or note he can't do it), oxygen saturation, respiratory rate, heart rate and whether he can finish sentences."
+          },
+          {
+            "chose": "You didn't give a steroid.",
+            "why": "Early steroids reduce relapse and admission.",
+            "should": "Oral prednisolone 40–50 mg within the first hour, continued for at least 5 days."
+          }
+        ],
+        "better": [
+          "Grade asthma severity out loud before you treat.",
+          "Practise next: escalation in acute asthma."
+        ],
+        "reading": [
+          {
+            "title": "Acute asthma in adults",
+            "note": "Severity, treatment and when to call for help.",
+            "skills": [
+              "Treatment",
+              "Management"
+            ]
+          }
+        ]
+      },
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Asthmatic Attack",
+        "onFirstShift": true,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "charlotte-heys",
+      "name": "Charlotte Heys",
+      "age": 39,
+      "sex": "Female",
+      "presentation": null,
+      "complaint": "I have severe pain in my chest.",
+      "setting": "Ward 3B, Bed 12",
+      "inpatient": true,
+      "portrait": "patients/charlotte-heys.png",
+      "caseId": "65f88f5e847d2d0280cc18ce",
+      "debrief": {
+        "happened": "Charlotte Heys had a pulmonary embolism. CT pulmonary angiography confirmed it and she started anticoagulation.",
+        "worked": [
+          "You asked about recent travel, surgery and the combined pill.",
+          "You calculated a Wells score."
+        ],
+        "didnt": [
+          {
+            "chose": "You ordered a D-dimer when the Wells score was high.",
+            "why": "When PE is likely, a negative D-dimer doesn't reliably rule it out and delays imaging.",
+            "should": "With a Wells score above 4, request CTPA straight away and start anticoagulation if there will be a delay."
+          }
+        ],
+        "better": [
+          "Let the pre-test probability choose the test.",
+          "Practise next: chest pain differentials that can't wait."
+        ],
+        "reading": [
+          {
+            "title": "Suspected pulmonary embolism",
+            "note": "Wells score, D-dimer and imaging.",
+            "skills": [
+              "Decision making"
+            ]
+          }
+        ]
+      },
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Pulmonary Embolism",
+        "onFirstShift": true,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "ali-abbas",
+      "name": "Ali Abbas",
+      "age": 65,
+      "sex": "Male",
+      "presentation": null,
+      "complaint": "I've had a nasty cough and fever, and it's keeping me up at night.",
+      "setting": "Clinic room 2",
+      "inpatient": false,
+      "portrait": "patients/ali-abbas.png",
+      "caseId": "65f088e491a934d42517d1bd",
+      "debrief": {
+        "happened": "Ali Abbas had community-acquired pneumonia. Chest X-ray showed right lower lobe consolidation.",
+        "worked": [
+          "You examined the chest and found focal crackles.",
+          "You asked for a chest X-ray."
+        ],
+        "didnt": [
+          {
+            "chose": "You didn't score severity.",
+            "why": "Severity decides where he is treated and which antibiotic he gets.",
+            "should": "Use CURB-65: confusion, urea above 7, respiratory rate 30 or more, low blood pressure, age 65 or over. At 65 he scores at least 1."
+          }
+        ],
+        "better": [
+          "Score severity before choosing where to treat.",
+          "Practise next: matching antibiotic choice to severity."
+        ],
+        "reading": [
+          {
+            "title": "Community-acquired pneumonia",
+            "note": "CURB-65 and first-line antibiotics.",
+            "skills": [
+              "Decision making",
+              "Treatment"
+            ]
+          }
+        ]
+      },
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Community-Acquired Pneumonia",
+        "onFirstShift": true,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "alexandra-brandon",
+      "name": "Alexandra Brandon",
+      "age": 30,
+      "sex": "Female",
+      "presentation": null,
+      "complaint": "I have a cough and I am finding it difficult to breathe properly.",
+      "setting": "Clinic room 8",
+      "inpatient": false,
+      "portrait": "patients/alexandra-brandon.png",
+      "caseId": "65f085b091a934d42517cce5",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Sarcoidosis",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "ali-nazar",
+      "name": "Ali Nazar",
+      "age": 40,
+      "sex": "Male",
+      "presentation": null,
+      "complaint": "I was coughing and noticed some a little blood on my hand.",
+      "setting": "Clinic room 6",
+      "inpatient": false,
+      "portrait": "patients/ali-nazar.png",
+      "caseId": "65f08d3891a934d42517d6a0",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Bronchiectasis",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "john-wilson",
+      "name": "John Wilson",
+      "age": 49,
+      "sex": "Male",
+      "presentation": null,
+      "complaint": "I am feeling very short of breath.",
+      "setting": "Clinic room 1",
+      "inpatient": false,
+      "portrait": "patients/john-wilson.png",
+      "caseId": "65f090d991a934d42517db84",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Interstitial Lung Disease",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "mary-james",
+      "name": "Mary James",
+      "age": 32,
+      "sex": "Female",
+      "presentation": null,
+      "complaint": "I can't stop coughing.",
+      "setting": "Clinic room 5",
+      "inpatient": false,
+      "portrait": "patients/mary-james.png",
+      "caseId": "65f097db91a934d42517eb9a",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Medication (ACE Inhibitor) induced cough",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "sara-ray",
+      "name": "Sara Ray",
+      "age": 65,
+      "sex": "Female",
+      "presentation": null,
+      "complaint": "I have had some difficulty breathing since this morning.",
+      "setting": "Emergency, Bay 5",
+      "inpatient": true,
+      "portrait": "patients/sara-ray.png",
+      "caseId": "65bad5970ee11689d9d082b9",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "COPD Exacerbation",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "sean-cooper",
+      "name": "Sean Cooper",
+      "age": 37,
+      "sex": "Male",
+      "presentation": null,
+      "complaint": "I have had a cough and fever for a week now.",
+      "setting": "Ward 5A, Side room 1",
+      "inpatient": true,
+      "portrait": "patients/sean-cooper.png",
+      "caseId": "65f866d3847d2d0280cbbb02",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Pneumocystis pneumonia",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "selby-martin",
+      "name": "Selby Martin",
+      "age": 55,
+      "sex": "Male",
+      "presentation": null,
+      "complaint": "I have an annoying dry cough that started a month ago.",
+      "setting": "Clinic room 7",
+      "inpatient": false,
+      "portrait": "patients/selby-martin.png",
+      "caseId": "65f09bdb91a934d42517f58b",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Asbestosis",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "joshua-jameson",
+      "name": "Joshua Jameson",
+      "age": 29,
+      "sex": "Male",
+      "presentation": null,
+      "complaint": "I'm having difficulty breathing.",
+      "setting": "Ward 4A, Bed 15",
+      "inpatient": true,
+      "portrait": "patients/joshua-jameson.png",
+      "caseId": "65f096be91a934d42517e9f6",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Parapneumonic Effusion",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+/* Patient page, distilled 11 Nov 2026 (Samyak: "distill and clarify the patient pages"). Who the patient is, what kind of
+   visit this is, and what happened on past visits: three cards at most, one action in the bar. */
+
+/* On arrival: the face, their words, three facts. */
+.head { container-type: inline-size; display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 18px 24px; align-items: center; }
+.img { display: block; overflow: hidden; align-self: start; }
+.about { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+/* Who: where they belong, then the name and age, right beside the face. */
+.who { display: flex; flex-direction: column; gap: 4px; }
+.where, .whereOnCall { font-size: var(--fs-sm); font-weight: var(--fw-strong); }
+.where { color: var(--learn-ink, var(--learn)); }
+.whereOnCall { color: var(--perform); }
+.name { font-family: var(--head); font-weight: var(--fw-head); letter-spacing: var(--ls-head); font-size: 30px; line-height: 1.15; color: var(--ink); }
+.age { color: var(--body); font-weight: 500; }
+/* Their words, under the name. */
+.say { margin: 0; display: flex; flex-direction: column; gap: 4px; }
+.quote { margin: 0; font-size: var(--fs-body, 16px); line-height: 1.5; color: var(--ink); }
+.facts { display: flex; flex-wrap: wrap; gap: 10px 36px; margin: 0; padding-top: 16px; border-top: 1px solid var(--hair); }
+.facts > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.facts dt { font-size: var(--fs-cap); color: var(--muted); }
+.facts dd { margin: 0; font-size: var(--fs-sm); font-weight: var(--fw-strong); color: var(--ink); }
+@media (min-width: 700px) {
+  .head { grid-template-columns: 184px minmax(0, 1fr); gap: 28px 36px; }
+  .name { font-size: 34px; }
+}
+@media (max-width: 480px) {
+  .head { grid-template-columns: 76px minmax(0, 1fr); gap: 14px 16px; }
+  .name { font-size: 24px; }
+  .about { display: contents; }
+  .img { align-self: center; }
+  .say, .facts { grid-column: 1 / -1; }
+  .facts { gap: 10px 24px; }
+}
+
+/* The kind of visit: name, two or three facts, one note, the optional reading. */
+.visit { gap: 14px; }
+.visitHead { display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; }
+/* 24 Nov: how this visit works, as three statements. Icon in a small disc, the statement, one line under it. */
+.rules { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); border: 1px solid var(--hair); border-radius: var(--r-small, 10px); overflow: hidden; }
+.rules li { display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; min-width: 0; }
+.rules li + li { border-left: 1px solid var(--hair); }
+.ruleIcon { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--learn-soft); color: var(--learn-ink, var(--learn)); }
+.ruleText { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.ruleText strong { font-size: var(--fs-sm); font-weight: var(--fw-strong); color: var(--ink); line-height: 1.35; text-wrap: balance; }
+.ruleText span { font-size: var(--fs-cap); color: var(--body); line-height: 1.45; }
+.ruleOff .ruleIcon { background: var(--s2); color: var(--muted); }
+@media (max-width: 760px) { .rules { grid-template-columns: minmax(0, 1fr); } .rules li + li { border-left: 0; border-top: 1px solid var(--hair); } }
+.read { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 12px 14px; border: 1px solid var(--hair); border-radius: var(--r-small, 10px); background: var(--surface); font: inherit; color: var(--ink); text-align: left; cursor: pointer; }
+.read:hover { border-color: var(--muted); }
+.read:focus-visible { outline: 2px solid var(--learn); outline-offset: 2px; }
+.readText { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.readTitle { font-size: var(--fs-sm); font-weight: var(--fw-strong); }
+
+/* After a visit: the map beside the score, what to work on, and the visits. */
+.done { gap: 16px; container-type: inline-size; }
+.doneBody { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: center; }
+/* Wide: the map and the summary side by side, centred on each other, so neither column leaves a hole. */
+/* Narrow: the score first, the map under it. */
+.side { order: -1; }
+@container (min-width: 640px) { .doneBody { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 44px; } .side { order: 0; } }
+.map { display: flex; justify-content: center; min-width: 0; }
+.side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.best { display: flex; align-items: center; gap: 18px; }
+.bestText { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.numShift { color: var(--perform); }
+.barShift > span { background: var(--perform); }
+.focus { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'cap cap' 'name pct'; gap: 2px 12px; padding: 12px 14px; border-radius: var(--r-small, 10px); background: var(--s2); }
+.focus > :first-child { grid-area: cap; }
+.focus strong { grid-area: name; font-size: var(--fs-body, 16px); color: var(--ink); }
+.focusPct { grid-area: pct; font-size: var(--fs-sm); font-weight: var(--fw-strong); color: var(--ink); font-variant-numeric: tabular-nums; }
+/* Visit history (11 Nov): full width under the summary. The trend line of every visit, then five rows a page. */
+.every { display: flex; flex-direction: column; gap: 12px; padding-top: 20px; border-top: 1px solid var(--hair); }
+.everyHead { display: flex; align-items: baseline; gap: 10px; }
+.everyTitle { margin: 0; font-size: var(--fs-body, 16px); font-weight: var(--fw-strong); color: var(--ink); }
+.trend { margin: 0; display: flex; flex-direction: column; gap: 6px; color: var(--learn); }
+.trendShift { color: var(--perform); }
+.trendPlot { position: relative; width: 100%; }
+.trendPlot svg { position: absolute; inset: 0; display: block; overflow: visible; }
+.trendTarget { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.trendTargetText { position: absolute; left: 14px; font-size: var(--fs-cap, 12px); color: var(--muted); pointer-events: none; }
+.trendLine { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; opacity: .5; }
+.trendDot { fill: var(--surface); stroke: currentColor; stroke-width: 2; }
+.trendBest { fill: currentColor; stroke: var(--surface); stroke-width: 1.5; }
+.trendRing { fill: none; stroke: currentColor; stroke-width: 1.5; opacity: .45; }
+.trendTip { position: absolute; transform: translateX(-50%); font-size: var(--fs-cap, 12px); font-weight: var(--fw-strong); color: var(--ink); white-space: nowrap; pointer-events: none; font-variant-numeric: tabular-nums; }
+.trendHit { position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
+.trendHit:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+.trendHit:focus-visible { outline: 2px solid currentColor; outline-offset: 0; }
+.trendAxis { display: flex; justify-content: space-between; gap: 12px; font-size: var(--fs-cap, 12px); color: var(--muted); }
+.trendAxis > :nth-child(2) { text-align: center; }
+.visits { list-style: none; margin: 0 -10px; padding: 0; border-top: 1px solid var(--hair); } .every > .visits:first-child { border-top: 0; }
+.visitRow { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 16px; padding: 8px 10px; border-bottom: 1px solid var(--hair); border-radius: 0; }
+.visitSel { background: var(--learn-soft); }
+.visitWhen { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; font-size: var(--fs-sm); color: var(--ink); min-width: 0; }
+.visitWhen strong { font-weight: var(--fw-strong); }
+.visitScore { display: inline-flex; align-items: center; gap: 10px; font-size: var(--fs-sm); color: var(--ink); font-variant-numeric: tabular-nums; }
+.visitPct { min-width: 4ch; text-align: right; }
+.delta { font-size: 12px; font-weight: var(--fw-strong); color: var(--body); min-width: 3ch; text-align: right; }
+.up { color: var(--learn-ink); }
+.pager { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.pagerBtns { display: inline-flex; gap: 8px; }
+@media (max-width: 480px) { .trendAxis > :nth-child(2) { display: none; } .visitWhen { flex-direction: column; gap: 0; } .pagerBtns { margin-left: auto; } }
+
+/* Before a finished visit: the empty map and one line. */
+.later { flex-direction: row; align-items: center; gap: 20px; }
+.laterMap { flex: none; width: 72px; height: 72px; }
+.laterMap polygon { fill: none; stroke: var(--hair); stroke-width: 1.5; }
+.laterMap polygon:first-child { stroke: var(--muted); stroke-dasharray: 3 3; }
+.laterText { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+

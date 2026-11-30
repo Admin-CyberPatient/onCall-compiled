@@ -1,0 +1,268 @@
+{
+  "format": "oncall-rotation",
+  "version": 1,
+  "about": "Everything about the Endocrinology rotation in OnCall. Upload it on Admin → Rotations; it becomes a draft change for Review and Publish. \"readOnly\" is ignored on upload. Format: docs/current/09_Content_Model_and_Authoring.md §2a.",
+  "rotation": {
+    "id": "endo",
+    "name": "Endocrinology",
+    "blurb": "Thyroid disease: tiredness, weight change, a racing heart and a swelling in the neck.",
+    "objectives": [
+      "Take a history that screens for symptoms of thyroid over- and underactivity, pressure symptoms in the neck and family history.",
+      "Examine the thyroid and look for eye signs and peripheral signs of thyroid dysfunction.",
+      "Interpret thyroid function tests (TSH, free T4, free T3) and thyroid antibodies.",
+      "Choose imaging appropriately (thyroid ultrasound, uptake scan) for a neck swelling.",
+      "Start and adjust thyroid treatment (levothyroxine, beta-blockers, antithyroid drugs) and know the side effects to counsel on.",
+      "Plan monitoring and follow-up for chronic thyroid disease."
+    ],
+    "live": true,
+    "target": 80
+  },
+  "look": {
+    "image": null
+  },
+  "certificateTitle": "",
+  "reading": [
+    {
+      "kind": "Guide",
+      "title": "Taking a thyroid history",
+      "note": "What to ask, in order.",
+      "skills": [
+        "History taking"
+      ]
+    },
+    {
+      "kind": "Reading",
+      "title": "Common endocrinology presentations",
+      "note": "Tiredness and weight gain, Swelling in the neck, Weight loss and a racing heart.",
+      "skills": [
+        "Decision making"
+      ]
+    },
+    {
+      "kind": "Video",
+      "title": "Examining the thyroid",
+      "note": "Inspect, palpate, percuss, listen.",
+      "skills": [
+        "Physical examination"
+      ]
+    },
+    {
+      "kind": "Grading",
+      "title": "How this rotation is graded",
+      "note": "The seven skills and the 80% target."
+    }
+  ],
+  "patients": [
+    {
+      "id": "emily-johnson",
+      "name": "Emily Johnson",
+      "age": 38,
+      "sex": "Female",
+      "presentation": "Tiredness and weight gain",
+      "complaint": "I've been feeling exhausted for months. I've also gained weight without really changing my diet, and my periods have become irregular and heavier than they used to be",
+      "setting": "Clinic room 1",
+      "inpatient": false,
+      "portrait": "patients/emily-johnson.png",
+      "caseId": "6a3ac398db8a5a85fe745fc7",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Guided 1",
+        "diagnosis": "Primary Hypothyroidism due to Hashimoto's thyroiditis",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "ahmad-khan",
+      "name": "Ahmad Khan",
+      "age": 35,
+      "sex": "Male",
+      "presentation": "Swelling in the neck",
+      "complaint": "I noticed a swelling in my neck about three months ago, and it seems to be getting bigger.",
+      "setting": "Clinic room 2",
+      "inpatient": false,
+      "portrait": "patients/ahmad-khan.png",
+      "caseId": "6a2c5d26db8a5a85fe7420eb",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Guided 2",
+        "diagnosis": "Diffuse Non-toxic Goiter (Euthyroid Simple Goiter)",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "jessica-martinez",
+      "name": "Jessica Martinez",
+      "age": 28,
+      "sex": "Female",
+      "presentation": "Weight loss and a racing heart",
+      "complaint": "Over the last two months, I’ve lost weight without trying, my heart keeps racing even when I’m resting, and my hands have started shaking.",
+      "setting": "Clinic room 3",
+      "inpatient": false,
+      "portrait": "patients/jessica-martinez.png",
+      "caseId": "6a2c4b05db8a5a85fe741ce6",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Supervised 1",
+        "diagnosis": "Graves’ disease",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "maria-gonzalez",
+      "name": "Maria Gonzalez",
+      "age": 52,
+      "sex": "Male",
+      "presentation": "Neck swelling with trouble swallowing",
+      "complaint": "I noticed a swelling in my neck about three months ago, and it seems to be getting bigger.",
+      "setting": "Clinic room 4",
+      "inpatient": false,
+      "portrait": "patients/maria-gonzalez.png",
+      "caseId": "6a2c8cafdb8a5a85fe7423f3",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Supervised 2",
+        "diagnosis": "Multinodular goiter (MNG) with compressive symptoms",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "jane-doe",
+      "name": "Jane Doe",
+      "age": 52,
+      "sex": "Female",
+      "presentation": "Fatigue and feeling cold",
+      "complaint": "I started feeling fatigued and cold about six months ago.",
+      "setting": "Clinic room 5",
+      "inpatient": false,
+      "portrait": "patients/jane-doe.png",
+      "caseId": "6973dd23dce1265e3134073c",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Independent 1",
+        "diagnosis": "Primary hypothyroidism (Hashimoto’s)",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "sarah-thompson",
+      "name": "Sarah Thompson",
+      "age": 30,
+      "sex": "Female",
+      "presentation": "Weight loss and palpitations",
+      "complaint": "I’ve been losing weight without trying, my heart sometimes feels like it’s pounding even when I’m resting, and I’ve been feeling unusually anxious and sweaty for the past few months.",
+      "setting": "Clinic room 6",
+      "inpatient": false,
+      "portrait": "patients/sarah-thompson.png",
+      "caseId": "6a21f502619bfc1931a2374b",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Independent 2",
+        "diagnosis": "Graves’ disease",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    }
+  ],
+  "pool": [
+    {
+      "id": "daniel-carter",
+      "name": "Daniel Carter",
+      "age": 35,
+      "sex": "Male",
+      "presentation": null,
+      "complaint": "For an annual routine examination",
+      "setting": "Clinic room 1",
+      "inpatient": false,
+      "portrait": "patients/daniel-carter.png",
+      "caseId": "6a0f7952619bfc1931a20a66",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Euthyroid state in an asymptomatic adult",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "john-smith",
+      "name": "John Smith",
+      "age": 45,
+      "sex": "Male",
+      "presentation": null,
+      "complaint": "I've been feeling tired for the past few months, have gained weight without changing my diet, and have been constipated.",
+      "setting": "Clinic room 3",
+      "inpatient": false,
+      "portrait": "patients/john-smith.png",
+      "caseId": "6a0f4e3e619bfc1931a20376",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Primary Hypothyroidism",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "maria-hernandez",
+      "name": "Maria Hernandez",
+      "age": 45,
+      "sex": "Female",
+      "presentation": null,
+      "complaint": "Well, about six months ago, I noticed a bit of swelling in my neck.",
+      "setting": "Clinic room 4",
+      "inpatient": false,
+      "portrait": "patients/maria-hernandez.png",
+      "caseId": "6a2c91efdb8a5a85fe7424f1",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Diffuse euthyroid goiter\t\t",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "tamar-pirveli",
+      "name": "Tamar Pirveli",
+      "age": 26,
+      "sex": "Female",
+      "presentation": null,
+      "complaint": "I’ve been feeling extremely tired for the past six months.",
+      "setting": "Clinic room 6",
+      "inpatient": false,
+      "portrait": "patients/tamar-pirveli.png",
+      "caseId": "687979d504853756609246fd",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Hashimoto's thyroiditis",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "jessica-parker",
+      "name": "Jessica Parker",
+      "age": 32,
+      "sex": "Female",
+      "presentation": null,
+      "complaint": "In the past couple of months, I’ve been feeling like my body’s constantly on overdrive.",
+      "setting": "Clinic room 7",
+      "inpatient": false,
+      "portrait": "patients/jessica-parker.png",
+      "caseId": "6a2c553bdb8a5a85fe741f55",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Graves’ disease",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+# Rebuilt from the code
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Raw ElevenLabs recordings (the cut clips are in public/audio/prof/)
+audio-raw/
+
+# Design-tool settings
+.impeccable/
+
+# OS and editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.env
+.env.*
+
+# Merged-in from app-v2
+dist-debrief/
+.admin-sync.json

@@ -1,0 +1,154 @@
+/* AI history taking in the OnCall look (24 Nov). steps.tsx → AiHistoryStep, the `oc` branch. */
+.oc-ai { display: flex; flex-direction: column; overflow: hidden; }
+.oc-ai-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px 14px; border-bottom: 1px solid var(--o-hair); flex: none; }
+.oc-ai-top h2 { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.3; color: var(--o-ink); }
+.oc-ai-top p { margin: 2px 0 0; font-size: 14px; color: var(--o-muted); }
+.oc-ai-left { flex: none; padding: 3px 10px; border-radius: var(--r-chip); background: var(--o-s2); font-size: 13px; color: var(--o-muted); white-space: nowrap; }
+.oc-ai-left strong { color: var(--o-ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+.oc-ai-low { background: var(--warn-soft); color: var(--warn); }
+.oc-ai-low strong { color: var(--warn); }
+
+.oc-ai-log { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 16px 20px; display: flex; flex-direction: column; gap: 10px; }
+
+/* Before the first question: his face, his name, how many questions you have. */
+.oc-ai-start { margin: auto 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 8px 0; }
+.oc-ai-start img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: center 18%; background: var(--o-s2); margin-bottom: 6px; }
+.oc-ai-start-h { margin: 0; font-size: 17px; font-weight: 600; color: var(--o-ink); }
+.oc-ai-start-s { margin: 0 0 8px; max-width: 30ch; font-size: 14px; line-height: 1.45; color: var(--o-muted); }
+
+/* Messages: his on the left beside his face, yours on the right in the tint. */
+.oc-msg { display: flex; align-items: flex-end; gap: 8px; max-width: 88%; }
+.oc-msg > img, .oc-msg-pad { width: 28px; height: 28px; flex: none; border-radius: 50%; object-fit: cover; object-position: center 18%; background: var(--o-s2); }
+.oc-msg > div { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.oc-msg-who { font-size: 12px; font-weight: 600; color: var(--o-muted); padding: 0 4px; }
+.oc-msg p { margin: 0; padding: 9px 13px; font-size: 15px; line-height: 1.45; overflow-wrap: anywhere; }
+.oc-msg-patient p { background: var(--o-s2); color: var(--o-ink); border-radius: 4px 16px 16px 16px; }
+.oc-msg-you { align-self: flex-end; justify-content: flex-end; }
+.oc-msg-you > div { align-items: flex-end; }
+.oc-msg-you p { background: var(--learn); color: #fff; border-radius: 16px 4px 16px 16px; }
+.oc-msg-more { margin-top: -6px; }
+.oc-typing { display: inline-flex; gap: 4px; padding: 13px 14px !important; }
+.oc-typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--o-muted); animation: oc-dot 1s infinite ease-in-out; }
+.oc-typing i:nth-child(2) { animation-delay: 0.15s; }
+.oc-typing i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes oc-dot { 0%, 80%, 100% { opacity: 0.3; transform: none; } 40% { opacity: 1; transform: translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) { .oc-typing i { animation: none; opacity: 0.6; } }
+
+
+/* Composer: the question on top, the controls under it. */
+.oc-ai-foot { position: relative; flex: none; display: flex; flex-direction: column; gap: 12px; padding: 12px 20px 20px; border-top: 1px solid var(--o-hair); }
+.oc-composer { display: flex; align-items: flex-end; gap: 8px; padding: 8px 8px 8px 14px; border: 1px solid #b7c3d2; border-radius: var(--r-inner); background: var(--o-surface); transition: border-color var(--t-fast), box-shadow var(--t-fast); }
+.oc-composer:focus-within { border-color: var(--learn); box-shadow: 0 0 0 3px var(--learn-soft); }
+.oc-composer textarea { width: 100%; min-height: 26px; max-height: 120px; border: 0; outline: 0; padding: 6px 0; resize: none; field-sizing: content; font: inherit; font-size: 16px; line-height: 1.45; color: var(--o-ink); background: transparent; }
+.oc-composer textarea::placeholder { color: #6b7686; }
+.oc-icon-btn { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: 50%; color: var(--o-body); }
+.oc-icon-btn:hover { background: var(--o-s2); }
+.oc-toggle { display: inline-flex; align-items: center; gap: 8px; min-width: 0; font-size: 13px; color: var(--o-body); cursor: pointer; }
+.oc-toggle input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.oc-toggle > span { position: relative; width: 36px; height: 22px; flex: none; border-radius: var(--r-chip); background: #b7c3d2; transition: background var(--t-fast); }
+.oc-toggle > span::after { content: ''; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2); transition: transform var(--t-fast) var(--ease); }
+.oc-toggle input:checked + span { background: var(--learn); }
+.oc-toggle input:checked + span::after { transform: translateX(14px); }
+.oc-toggle input:focus-visible + span { outline: 2px solid var(--o-ink); outline-offset: 2px; }
+.oc-send { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border-radius: var(--r-btn); background: var(--learn); color: #fff; font-size: 14px; font-weight: 600; }
+.oc-send:disabled { background: var(--o-s2); color: var(--o-muted); cursor: not-allowed; }
+.oc-ai-note { margin: 0; padding: 10px 12px; border-radius: var(--r-btn); background: var(--o-s2); font-size: 13px; line-height: 1.45; color: var(--o-body); }
+.oc-ai .cp-confirm { bottom: 76px; }
+@media (pointer: coarse) { .oc-icon-btn, .oc-send { min-height: 44px; } .oc-icon-btn { width: 44px; height: 44px; } }
+
+/* ---------- Talking hands-free (25 Nov) ---------- */
+.oc-talk { display: flex; flex-direction: column; gap: 8px; }
+.oc-talk-go { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 18px; border: 1.5px solid var(--learn); border-radius: 999px; background: var(--learn-soft); color: var(--learn-ink); font-size: 16px; font-weight: 600; transition: background var(--t-fast), transform var(--t-fast) var(--ease); }
+.oc-talk-go:hover:not(:disabled) { background: var(--o-surface); }
+.oc-talk-go:active:not(:disabled) { transform: scale(0.98); }
+.oc-talk-go:disabled { border-color: var(--o-hair); background: var(--o-s2); color: var(--o-muted); }
+.oc-talk-how { margin: 0; font-size: 13px; color: var(--o-muted); }
+
+/* On a call: one status line, then Mute · Type · End. */
+.oc-call { display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: var(--r-inner); background: var(--learn-soft); }
+.oc-call-status { display: flex; align-items: center; gap: 10px; min-height: 28px; font-size: 15px; font-weight: 600; color: var(--learn-ink); }
+.oc-call-muted .oc-call-status { color: var(--o-muted); }
+.oc-bars { --lv: 0; display: inline-flex; align-items: center; gap: 3px; height: 22px; }
+.oc-bars i { width: 4px; height: calc(5px + var(--lv) * 17px); border-radius: 2px; background: currentColor; transition: height 90ms linear; }
+.oc-bars i:nth-child(2), .oc-bars i:nth-child(4) { height: calc(5px + var(--lv) * 12px); }
+.oc-bars i:nth-child(1), .oc-bars i:nth-child(5) { height: calc(5px + var(--lv) * 7px); }
+.oc-call-answering .oc-bars i { animation: oc-wait 1.1s ease-in-out infinite; }
+.oc-call-answering .oc-bars i:nth-child(2) { animation-delay: 0.1s; } .oc-call-answering .oc-bars i:nth-child(3) { animation-delay: 0.2s; }
+.oc-call-answering .oc-bars i:nth-child(4) { animation-delay: 0.3s; } .oc-call-answering .oc-bars i:nth-child(5) { animation-delay: 0.4s; }
+@keyframes oc-wait { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.8); } }
+.oc-call-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; border-radius: 10px; background: var(--o-surface); color: var(--o-ink); font-size: 14px; font-weight: 600; }
+.oc-call-btn:hover { box-shadow: inset 0 0 0 1px var(--o-ink); }
+.oc-call-btn[aria-pressed='true'] { background: var(--o-ink); color: #fff; }
+.oc-call-end { color: #b42318; }
+
+/* What you're saying, as it's heard: outlined, lighter than a sent question. */
+.oc-live p { background: var(--o-surface) !important; color: var(--learn-ink) !important; box-shadow: inset 0 0 0 1.5px var(--learn); transition: background 240ms cubic-bezier(0.16, 1, 0.3, 1), color 240ms ease-out; }
+/* It went: it fills in like a sent question. Talking again takes it back to the outline. */
+.oc-live-sent p { background: var(--learn) !important; color: #fff !important; }
+.oc-live-acts { display: flex; gap: 4px; justify-content: flex-end; }
+.oc-live-acts button { min-height: 32px; padding: 0 10px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--o-body); }
+.oc-live-acts button:hover { background: var(--o-s2); }
+@media (prefers-reduced-motion: reduce) { .oc-call-answering .oc-bars i { animation: none; } .oc-bars i, .oc-live p { transition: none; } }
+.oc-live-acts button[aria-pressed='true'] { background: var(--learn-soft); color: var(--learn-ink); }
+
+/* Your question as a draft (25 Nov): nothing is asked until you press Ask. */
+.oc-draft { display: flex; flex-direction: column; gap: 8px; padding: 10px 10px 8px 12px; border-radius: var(--r-inner); background: var(--o-surface); box-shadow: inset 0 0 0 1.5px var(--learn); }
+.oc-draft textarea { width: 100%; min-height: 48px; max-height: 140px; border: 0; outline: 0; padding: 2px 0; resize: none; field-sizing: content; font: inherit; font-size: 16px; line-height: 1.45; color: var(--o-ink); background: transparent; }
+.oc-draft textarea::placeholder { color: #6b7686; }
+.oc-draft-acts { display: flex; align-items: center; gap: 8px; }
+.oc-draft-again { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 10px; border-radius: var(--r-btn); font-size: 14px; font-weight: 600; color: var(--o-body); }
+.oc-draft-again:hover:not(:disabled) { background: var(--o-s2); }
+.oc-draft-again:disabled { color: var(--o-muted); opacity: 0.6; }
+.oc-draft-ask { min-height: 40px; }
+.oc-auto { align-self: flex-start; }
+.oc-lang { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--o-ink); }
+.oc-lang select { min-height: 40px; padding: 0 10px; border: 1px solid #b7c3d2; border-radius: 10px; background: #fff; font: inherit; font-size: 14px; font-weight: 400; color: var(--o-ink); }
+.oc-lang small { flex-basis: 100%; font-size: 13px; font-weight: 400; color: var(--o-muted); }
+@media (pointer: coarse) { .oc-draft-again, .oc-draft-ask { min-height: 44px; } }
+
+/* ---------- Talk | Type (25 Nov) ---------- */
+/* One switch. The thumb slides to the mode; what's below enters from that side. */
+.oc-mode { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 3px; border-radius: 999px; background: var(--o-s2); isolation: isolate; }
+.oc-mode-thumb { position: absolute; z-index: -1; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); border-radius: 999px; background: var(--o-surface); box-shadow: 0 1px 2px rgba(17, 51, 88, 0.12), 0 2px 6px rgba(17, 51, 88, 0.08); transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1); }
+.oc-mode[data-mode='type'] .oc-mode-thumb { transform: translateX(100%); }
+.oc-mode button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--o-muted); transition: color 200ms ease-out; }
+.oc-mode button[aria-pressed='true'] { color: var(--learn-ink); }
+.oc-mode button:hover:not([aria-pressed='true']) { color: var(--o-ink); }
+.oc-mode button:focus-visible { outline: 2px solid var(--learn); outline-offset: 1px; }
+.oc-mode-body { display: flex; flex-direction: column; gap: 10px; animation: oc-mode-in 300ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.oc-mode-in-talk { --from: -10px; }
+.oc-mode-in-type { --from: 10px; }
+@keyframes oc-mode-in { from { opacity: 0; transform: translateX(var(--from)); filter: blur(3px); } }
+
+/* Typing: the send button sits in the box, and lights up once there's a question. */
+.oc-composer-send { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--learn); color: #fff; transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), background 160ms ease-out; }
+.oc-composer-send:disabled { background: var(--o-s2); color: var(--o-muted); transform: scale(0.88); cursor: not-allowed; }
+.oc-composer-send:not(:disabled):hover { background: var(--learn-ink); }
+.oc-composer-send:not(:disabled):active { transform: scale(0.92); }
+
+/* Talk, before the call: the mic sits in its own circle. */
+.oc-talk-go { width: 100%; }
+.oc-talk-mic { display: grid; place-items: center; width: 32px; height: 32px; margin-left: -8px; border-radius: 50%; background: var(--learn); color: #fff; }
+.oc-talk-go:disabled .oc-talk-mic { background: var(--o-hair); color: var(--o-muted); }
+.oc-talk-how { text-align: center; }
+
+/* The call card grows out of where the Talk button was. */
+.oc-call { animation: oc-call-in 340ms cubic-bezier(0.16, 1, 0.3, 1) both; transform-origin: 50% 100%; }
+@keyframes oc-call-in { from { opacity: 0; transform: scale(0.96); border-radius: 999px; } }
+.oc-call-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.oc-call-acts { display: flex; gap: 6px; }
+.oc-call-btn { min-width: 44px; padding: 0 14px; }
+.oc-call-end { background: #b42318; color: #fff; }
+.oc-call-end:hover { box-shadow: none; background: #912018; }
+/* While you speak, the status line takes the brighter blue. */
+.oc-call-sending .oc-call-status { color: var(--learn); }
+
+@media (prefers-reduced-motion: reduce) {
+  .oc-mode-thumb, .oc-composer-send { transition: none; }
+  .oc-mode-body, .oc-call { animation: none; }
+}
+
+/* The box around the text shows focus (ring on focus-within), so the text area itself needs no outline of its own. */
+[data-look='oncall'] .oc-composer textarea:focus-visible, [data-look='oncall'] .oc-draft textarea:focus-visible { outline: none; }
+.oc-draft { transition: box-shadow var(--t-fast); }
+.oc-draft:focus-within { box-shadow: inset 0 0 0 1.5px var(--learn), 0 0 0 3px var(--learn-soft); }

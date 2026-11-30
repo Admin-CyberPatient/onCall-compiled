@@ -1,0 +1,47 @@
+/* What this rotation covers / Preview (11 Nov): facts first, the path as four steps, then the objectives in two columns. */
+.wrap { display: flex; flex-direction: column; gap: 28px; }
+.head { display: flex; flex-direction: column; gap: 8px; padding-right: 32px; }
+.title:focus { outline: none; }
+.title { display: flex; align-items: center; gap: 12px; margin: 0; font-family: var(--head); font-weight: var(--fw-head); letter-spacing: var(--ls-head); font-size: clamp(24px, 3vw, 30px); line-height: 1.15; color: var(--ink); }
+.blurb { margin: 0; font-size: var(--fs-body, 16px); color: var(--body); }
+
+.facts { margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
+.facts > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 2px; padding: 12px 14px 12px 0; }
+.facts > div + div { padding-left: 14px; border-left: 1px solid var(--hair); }
+.facts dt { font-size: var(--fs-cap, 13px); line-height: 1.35; color: var(--muted); }
+.facts dd { margin: 0; font-family: var(--head); font-weight: var(--fw-head); font-size: 20px; line-height: 1.2; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+.sec { display: flex; flex-direction: column; gap: 14px; }
+.secTitle { margin: 0; font-family: var(--head); font-weight: var(--fw-head); letter-spacing: var(--ls-head); font-size: var(--fs-h3, 17px); color: var(--ink); }
+
+/* The path: three phases and the certificate, left to right, joined by a rule along the top. */
+.path { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 0.8fr); gap: 16px; }
+.step { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding-top: 12px; border-top: 3px solid var(--learn-soft); }
+.stepNow { border-top-color: var(--learn); }
+.stepName { margin: 0; font-size: var(--fs-body, 16px); font-weight: var(--fw-strong); color: var(--ink); }
+.stepRule { margin: -6px 0 0; font-size: var(--fs-cap, 13px); line-height: 1.45; color: var(--muted); }
+.pts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.pt { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 10px; align-items: start; }
+.face { width: 44px; height: 44px; border-radius: 50%; overflow: hidden; background: var(--s2); display: block; }
+.ptText { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.ptName { font-size: var(--fs-sm); font-weight: var(--fw-strong); color: var(--ink); }
+.ptWhy { font-size: var(--fs-cap, 13px); color: var(--body); }
+.ptState { display: inline-flex; align-items: center; gap: 4px; margin-top: 2px; font-size: 12px; font-weight: var(--fw-strong); color: var(--learn-ink); }
+.finish { border-top-style: dashed; border-top-color: var(--hair); }
+.finishBox { display: flex; flex-direction: column; gap: 6px; padding: 12px; border-radius: var(--r-inner, 12px); background: var(--s2); font-size: var(--fs-cap, 13px); line-height: 1.45; color: var(--body); }
+.finishBox strong { font-size: var(--fs-sm); color: var(--ink); }
+
+/* Objectives: two columns, the action first in each. */
+.objs { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; counter-reset: obj; }
+.obj { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; padding: 10px 0; border-top: 1px solid var(--hair); font-size: var(--fs-sm); line-height: 1.5; color: var(--body); counter-increment: obj; }
+.obj::before { content: counter(obj); font-size: 13px; line-height: 1.6; font-weight: var(--fw-strong); color: var(--learn-ink); font-variant-numeric: tabular-nums; padding-top: 1px; }
+
+.actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+@media (max-width: 760px) {
+  .path { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .objs { grid-template-columns: minmax(0, 1fr); }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .facts > div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .facts > div:nth-child(n + 3) { border-top: 1px solid var(--hair); }
+}

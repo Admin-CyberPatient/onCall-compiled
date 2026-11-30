@@ -1,0 +1,272 @@
+{
+  "format": "oncall-rotation",
+  "version": 1,
+  "about": "Everything about the Surgery rotation in OnCall. Upload it on Admin → Rotations; it becomes a draft change for Review and Publish. \"readOnly\" is ignored on upload. Format: docs/current/09_Content_Model_and_Authoring.md §2a.",
+  "rotation": {
+    "id": "surgery",
+    "name": "Surgery",
+    "blurb": "The acute abdomen and surgical emergencies.",
+    "objectives": [
+      "Take a focused history of acute abdominal pain and recognise surgical red flags.",
+      "Examine the abdomen for peritonism, hernial orifices and signs of shock.",
+      "Choose investigations for the acute abdomen (bloods including lactate, erect chest X-ray, ultrasound, CT) and interpret key findings.",
+      "Resuscitate the unwell surgical patient: fluids, analgesia, antibiotics, nil by mouth and when to call the senior surgeon.",
+      "Recognise must-not-miss vascular emergencies.",
+      "Plan peri-operative care, consent and discharge."
+    ],
+    "live": true,
+    "target": 80
+  },
+  "look": {
+    "image": "rotations/surgery.png",
+    "accent": "#3f9696",
+    "learn": "#357f7f",
+    "ink": "#2d6b6b",
+    "soft": "#ecf4f4"
+  },
+  "certificateTitle": "",
+  "reading": [
+    {
+      "kind": "Guide",
+      "title": "The acute abdomen: history",
+      "note": "What to ask, in order.",
+      "skills": [
+        "History taking"
+      ]
+    },
+    {
+      "kind": "Reading",
+      "title": "Common surgery presentations",
+      "note": "Right lower abdominal pain, Right upper abdominal pain, Painful groin lump.",
+      "skills": [
+        "Decision making"
+      ]
+    },
+    {
+      "kind": "Video",
+      "title": "Examining a lump and a hernia",
+      "note": "Inspect, palpate, percuss, listen.",
+      "skills": [
+        "Physical examination"
+      ]
+    },
+    {
+      "kind": "Grading",
+      "title": "How this rotation is graded",
+      "note": "The seven skills and the 80% target."
+    }
+  ],
+  "patients": [
+    {
+      "id": "devin-atkins",
+      "name": "Devin Atkins",
+      "age": 31,
+      "sex": "Male",
+      "presentation": "Right lower abdominal pain",
+      "complaint": "I have a bad pain in my stomach and I don't feel good.",
+      "setting": "Emergency, Bay 10",
+      "inpatient": true,
+      "portrait": "patients/devin-atkins.png",
+      "caseId": "65c5747e0126afc6f337ae67",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Guided 1",
+        "diagnosis": "Acute Appendicitis",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "lillian-mckay",
+      "name": "Lillian McKay",
+      "age": 52,
+      "sex": "Female",
+      "presentation": "Right upper abdominal pain",
+      "complaint": "I am experiencing uncomfortable pain in my stomach area.",
+      "setting": "Ward 3A, Bed 18",
+      "inpatient": true,
+      "portrait": "patients/lillian-mckay.png",
+      "caseId": "657a201199c9ca2295d21b75",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Guided 2",
+        "diagnosis": "Acute Cholecystitis",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "ron-chan",
+      "name": "Ron Chan",
+      "age": 50,
+      "sex": "Male",
+      "presentation": "Painful groin lump",
+      "complaint": "I have an uncomfortable pain in my groin, on the right side.",
+      "setting": "Emergency, Bay 11",
+      "inpatient": false,
+      "portrait": "patients/ron-chan.png",
+      "caseId": "66034df7b993ea9d178ce587",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Supervised 1",
+        "diagnosis": "Incarcerated Inguinal Hernia",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "jay-garret",
+      "name": "Jay Garret",
+      "age": 37,
+      "sex": "Male",
+      "presentation": "Sudden severe abdominal pain",
+      "complaint": "I have a severe pain in my belly.",
+      "setting": "Emergency, Resus 3",
+      "inpatient": false,
+      "portrait": "patients/jay-garret.png",
+      "caseId": "66034a41b993ea9d178cd03b",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Supervised 2",
+        "diagnosis": "Perforated peptic ulcer",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "clayton-todd",
+      "name": "Clayton Todd",
+      "age": 75,
+      "sex": "Male",
+      "presentation": "Abdominal pain and fever",
+      "complaint": "I have had a fever and severe abdominal pain for four hours now.",
+      "setting": "Emergency, Bay 12",
+      "inpatient": true,
+      "portrait": "patients/clayton-todd.png",
+      "caseId": "65c575d50126afc6f337afe8",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Independent 1",
+        "diagnosis": "Perforated Diverticulitis",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "isabella-johnson",
+      "name": "Isabella Johnson",
+      "age": 55,
+      "sex": "Female",
+      "presentation": "Sudden severe chest pain",
+      "complaint": "I have a severe sudden chest pain.",
+      "setting": "Emergency, Resus 2",
+      "inpatient": true,
+      "portrait": "patients/isabella-johnson.png",
+      "caseId": "65fb0bdb2e4a66c49edbf17f",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Independent 2",
+        "diagnosis": "Aortic Dissection",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    }
+  ],
+  "pool": [
+    {
+      "id": "kevin-whinery",
+      "name": "Kevin Whinery",
+      "age": 1.5,
+      "sex": "Male",
+      "presentation": null,
+      "complaint": "He woke up with signs of tummy pain and has been crying in pain.",
+      "setting": "Emergency, Bay 6",
+      "inpatient": false,
+      "portrait": "patients/kevin-whinery.png",
+      "caseId": "6610259a60f8af99501c8ebd",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Intussusception",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "leon-sheldon",
+      "name": "Leon Sheldon",
+      "age": 31,
+      "sex": "Male",
+      "presentation": null,
+      "complaint": "My stomach is killing me. I am in so much pain.",
+      "setting": "Emergency, Bay 10",
+      "inpatient": false,
+      "portrait": "patients/leon-sheldon.png",
+      "caseId": "66034c67b993ea9d178cdf38",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Acute Appendicitis",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "michael-jefferson",
+      "name": "Michael Jefferson",
+      "age": 1,
+      "sex": "Male",
+      "presentation": null,
+      "complaint": "My son has been vomiting for the past week.",
+      "setting": "Emergency, Bay 11",
+      "inpatient": false,
+      "portrait": "patients/michael-jefferson.png",
+      "caseId": "66159ccbe7575154125a8d9f",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Hyperthrophic Pyloric Stenosis",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "steven-foster",
+      "name": "Steven Foster",
+      "age": 27,
+      "sex": "Male",
+      "presentation": null,
+      "complaint": "I am pretty sure it looks quite obvious, but I definitely think my leg is broken.",
+      "setting": "Emergency, Resus 3",
+      "inpatient": false,
+      "portrait": "patients/steven-foster.png",
+      "caseId": "66034efab993ea9d178ceb19",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Open Tibiofibular Fracture",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "javad-banivand",
+      "name": "Javad Banivand",
+      "age": 59,
+      "sex": "Male",
+      "presentation": null,
+      "complaint": "I have severe abdominal pain. It's the worst pain I have ever had in my life.",
+      "setting": "Emergency, Resus 1",
+      "inpatient": true,
+      "portrait": "patients/javad-banivand.png",
+      "caseId": "65fb24c12e4a66c49edc2de0",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Occlusive Mesenteric Ischemia",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    }
+  ]
+}

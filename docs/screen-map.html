@@ -1,0 +1,510 @@
+<title>OnCall Screen Map</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: a working map. Sitemap overview, then journeys as step rows, then every screen as a card listing its states. Green = Rotations (learning), navy = OnCall (performing), as in the product. */
+:root {
+  --bg: #f6f7f6; --surface: #ffffff; --ink: #17201b; --muted: #56615b; --line: #dde3df; --chip: #eef1ef;
+  --learn: #166c3e; --learn-soft: #e6f3eb; --perform: #1e2b58; --perform-soft: #e8ecf6;
+  --later: #7a5b10; --later-soft: #f6eed9; --open: #9b3426; --open-soft: #f8e6e2; --hl: #fff4c2;
+  --display: 'Bricolage Grotesque', 'Hanken Grotesk', system-ui, sans-serif;
+  --body: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111513; --surface: #181e1b; --ink: #e7ece9; --muted: #9ba6a0; --line: #2b3430; --chip: #222a26;
+  --learn: #63c591; --learn-soft: #173022; --perform: #a9bbef; --perform-soft: #1d2542;
+  --later: #e3c06a; --later-soft: #34290f; --open: #f0907f; --open-soft: #3a1c17; --hl: #4a4115; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #111513; --surface: #181e1b; --ink: #e7ece9; --muted: #9ba6a0; --line: #2b3430; --chip: #222a26;
+  --learn: #63c591; --learn-soft: #173022; --perform: #a9bbef; --perform-soft: #1d2542;
+  --later: #e3c06a; --later-soft: #34290f; --open: #f0907f; --open-soft: #3a1c17; --hl: #4a4115; color-scheme: dark }
+
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 40px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 56px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(32px, 5vw, 48px); font-weight: 650; letter-spacing: -0.02em; line-height: 1.05; }
+h2 { font-size: 24px; font-weight: 650; letter-spacing: -0.01em; }
+h3 { font-size: 18px; font-weight: 650; }
+p { margin: 0; }
+.lede { max-width: 66ch; color: var(--muted); font-size: 17px; }
+header { display: flex; flex-direction: column; gap: 16px; }
+.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.stats { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px; color: var(--muted); }
+.stats b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); }
+section { display: flex; flex-direction: column; gap: 20px; }
+.sec-head { display: flex; flex-direction: column; gap: 6px; }
+.sec-head p { color: var(--muted); max-width: 70ch; }
+
+.tag { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; background: var(--chip); color: var(--muted); }
+.tag.learn { background: var(--learn-soft); color: var(--learn); }
+.tag.perform { background: var(--perform-soft); color: var(--perform); }
+.tag.later { background: var(--later-soft); color: var(--later); }
+.tag.open { background: var(--open-soft); color: var(--open); }
+.code { font-family: var(--mono); font-size: 12px; font-weight: 500; }
+
+/* Sitemap overview */
+.tree { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+.col { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.col h3 { font-size: 15px; }
+.col p.note { font-size: 13px; color: var(--muted); }
+.node { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; text-align: left; cursor: pointer; }
+.node:hover { border-color: var(--muted); }
+.node:focus-visible, .step:focus-visible, .filter:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.node .n { font-family: var(--mono); font-size: 12px; color: var(--muted); font-weight: 500; }
+.node.learn { box-shadow: inset 3px 0 0 var(--learn); }
+.node.perform { box-shadow: inset 3px 0 0 var(--perform); }
+.layer { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 12px 16px; border: 1px dashed var(--muted); border-radius: 12px; font-size: 14px; color: var(--muted); }
+.layer b { color: var(--ink); }
+
+/* Journeys */
+.journeys { display: flex; flex-direction: column; gap: 12px; }
+.journey { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 16px; align-items: start; }
+.journey .jt { display: flex; flex-direction: column; gap: 4px; }
+.journey .jt h3 { font-size: 16px; }
+.journey .jt p { font-size: 13px; color: var(--muted); }
+.steps { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+.step { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit; font-size: 13px; cursor: pointer; text-align: left; }
+.step:hover { border-color: var(--muted); }
+.step .code { color: var(--muted); }
+.arrow { color: var(--muted); font-size: 13px; }
+.branch { font-size: 12px; color: var(--muted); font-style: italic; }
+
+/* Inventory */
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.filter { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.filter[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.search { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 14px; flex: 1 1 200px; max-width: 320px; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; scroll-margin-top: 16px; min-width: 0; }
+.card-h { padding: 16px 18px 12px; display: flex; flex-direction: column; gap: 6px; border-bottom: 1px solid var(--line); }
+.card-h .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.card-h .row h3 { margin-right: auto; }
+.card-h p { font-size: 13px; color: var(--muted); }
+.card.learn .card-h { box-shadow: inset 0 3px 0 var(--learn); }
+.card.perform .card-h { box-shadow: inset 0 3px 0 var(--perform); }
+.states { list-style: none; margin: 0; padding: 4px 0; }
+.states li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 10px; padding: 9px 18px; scroll-margin-top: 80px; transition: background-color 0.6s; }
+.states li + li { border-top: 1px solid var(--line); }
+.states li .code { color: var(--muted); padding-top: 2px; }
+.states li .t { display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; }
+.states li .t b { font-weight: 600; }
+.states li p { font-size: 13px; color: var(--muted); }
+.states li.flash { background: var(--hl); }
+.empty { color: var(--muted); font-size: 14px; }
+
+/* Lists */
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.panel ol, .panel ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+.panel li { font-size: 14px; }
+.panel li span { color: var(--muted); }
+
+@media (max-width: 1100px) { .tree { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .tree { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grid, .two { grid-template-columns: minmax(0, 1fr); } .journey { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 520px) { .tree { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .states li { transition: none; } html { scroll-behavior: auto; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>OnCall screen map</h1>
+    <p class="lede">Every page a learner can reach, every version of it they can see, and the journeys that join them. Built from the agreed pages and rules, with the five open states decided on 8 Nov 2026. Free and Premium are a first proposal. We design from this list, page by page.</p>
+    <div class="stats" id="stats"></div>
+    <div class="legend">
+      <span class="tag learn">Rotations · learning</span>
+      <span class="tag perform">OnCall · performing</span>
+      <span class="tag">Neutral</span>
+      <span class="tag later">Later</span>
+      <span class="tag">Free tier: states marked "Free learner"</span>
+      <span class="tag open">Open question</span>
+    </div>
+  </header>
+
+  <section aria-labelledby="map-h">
+    <div class="sec-head">
+      <h2 id="map-h">Sitemap</h2>
+      <p>Where each page sits. Select a page to jump to its states.</p>
+    </div>
+    <div class="tree" id="tree"></div>
+  </section>
+
+  <section aria-labelledby="j-h">
+    <div class="sec-head">
+      <h2 id="j-h">Journeys</h2>
+      <p>The paths a learner actually takes. Each step is one screen state; select it to see that state below.</p>
+    </div>
+    <div class="journeys" id="journeys"></div>
+  </section>
+
+  <section aria-labelledby="inv-h">
+    <div class="sec-head">
+      <h2 id="inv-h">Every screen and its states</h2>
+      <p>Each state is a version of the page we need to design. Every one also needs a 390 px phone version.</p>
+    </div>
+    <div class="toolbar" role="group" aria-label="Filter screens">
+      <button class="filter" type="button" data-f="all" aria-pressed="true">All</button>
+      <button class="filter" type="button" data-f="pre" aria-pressed="false">Before sign-up</button>
+      <button class="filter" type="button" data-f="learn" aria-pressed="false">Rotations</button>
+      <button class="filter" type="button" data-f="perform" aria-pressed="false">OnCall</button>
+      <button class="filter" type="button" data-f="plans" aria-pressed="false">Free and Premium</button>
+      <label class="sr" for="q" style="position:absolute;left:-9999px">Search states</label>
+      <input class="search" id="q" type="search" placeholder="Search states, e.g. paused">
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="none" hidden>No states match that search.</p>
+  </section>
+
+  <section aria-labelledby="x-h">
+    <div class="sec-head">
+      <h2 id="x-h">On every screen</h2>
+    </div>
+    <div class="two">
+      <div class="panel">
+        <h3>States every page needs</h3>
+        <ul>
+          <li>Phone, 390 px <span>(designed alongside 1280, not after)</span></li>
+          <li>Loading <span>(skeletons, no spinners over content)</span></li>
+          <li>Error and offline <span>(says what failed and what to do)</span></li>
+          <li>Nurse closed <span>(every screen works without her)</span></li>
+          <li>Reduced motion <span>(the nurse fades instead of travelling)</span></li>
+          <li>Page not found <span>(one screen for the whole site)</span></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Suggested design order</h3>
+        <ol>
+          <li>Home <span>(the dashboard work we've started)</span></li>
+          <li>Patient page and patient card</li>
+          <li>Simulation overlay, Stop and Resume</li>
+          <li>Debrief and milestone overlays</li>
+          <li>Rotations</li>
+          <li>OnCall: shift board, shift report</li>
+          <li>Progress, Portfolio and e-portfolio</li>
+          <li>Onboarding, Your plan, Sign up</li>
+          <li>Settings, then Library and Landing when their content is ready</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+// area: pre | learn | perform | neutral. s: [code, name, what's on screen, flag] where flag is 'later' or 'open'.
+var SCREENS = [
+  { id: 'LP', name: 'Landing', area: 'pre', status: 'later', desc: 'Public front page. Message: lifelong learning, getting better and more confident.', s: [
+    ['LP1', 'Landing page', 'The pitch and one way in: Get started.', 'later'] ] },
+  { id: 'OB', name: 'Onboarding', area: 'pre', desc: 'One question per screen, asked by the nurse with one line on why. Progress: You · Why · Your week · Your plan. Skip, Enter, Continue, number keys.', s: [
+    ['OB1', 'Career question', 'Eight options plus type your own.'],
+    ['OB2', 'Career answered', 'The nurse replies with one line tailored to that career.'],
+    ['OB3', 'Why question', 'Five reasons: career, exam, placement, development, something else.'],
+    ['OB4', 'Placement follow-up', 'Picked "Upcoming placement": which rotation is it?'],
+    ['OB5', 'Time per week', 'Four ranges, from under 1 hour to more than 6.'],
+    ['OB6', 'Weekly goal suggested', 'The nurse turns time into visits: "That\'s about 3 patients a week."'],
+    ] },
+  { id: 'YP', name: 'Your plan', area: 'pre', desc: 'Shown before sign-up: rotation, first patient, weekly goal.', s: [
+    ['YP1', 'Default plan', 'Cardiology with its reason line, first patient\'s name, age and opening words, weekly goal.'],
+    ['YP2', 'Plan from a placement', 'The rotation they named, if it\'s open.'],
+    ['YP3', 'Placement rotation not open', 'Falls back to Cardiology and says why.'],
+    ['YP4', 'Choose another rotation', 'Picker over the plan; the first patient updates.'],
+    ['YP5', 'Free or trial choice', 'After the plan: start a free Premium trial, or continue free. Both lead to sign-up.'] ] },
+  { id: 'SU', name: 'Sign up and sign in', area: 'pre', desc: 'Google, Apple, email. Onboarding answers carry into the account.', s: [
+    ['SU1', 'Sign up', 'Plan summary on the side, three ways in.'],
+    ['SU2', 'Sign in', 'Returning learner.'],
+    ['SU3', 'Errors', 'Email already used, wrong password, Google or Apple failed.'],
+    ['SU4', 'Forgot password', 'Request and reset.', 'later'],
+    ['SU5', 'Verify email', 'Check your inbox, resend.', 'later'] ] },
+  { id: 'PL', name: 'Plans', area: 'neutral', status: 'proposal', desc: 'Proposal, a starting point. Free: the Guided phase of every rotation. Premium: everything. Monthly or yearly.', s: [
+    ['PL1', 'Public plans page', 'Free and Premium side by side, a feature table, monthly or yearly with the saving.'],
+    ['PL2', 'Plans inside the app', 'Same comparison, with Current plan on the free column.'],
+    ['PL3', 'Institution access', 'Learners whose school pays: no plans shown, a line saying who provides access.'] ] },
+  { id: 'UP', name: 'Upgrade moments', area: 'neutral', status: 'proposal', desc: 'Shown only where a free learner reaches something Premium. One calm overlay, See plans and Not now. Never mid-patient.', s: [
+    ['UP1', 'Supervised phase', 'After Guided: what Supervised and Independent add, and the certificate at the end.'],
+    ['UP2', 'OnCall', 'Shifts are Premium.'],
+    ['UP3', 'Breakdown tab', 'Your answer next to the correct one, for every competency.'],
+    ['UP4', 'Progress tools', 'Compare with where you started, Play, Table.'] ] },
+  { id: 'CO', name: 'Checkout', area: 'neutral', status: 'proposal', desc: 'Card payment, likely a payment provider\'s hosted page.', s: [
+    ['CO1', 'Choose monthly or yearly', 'Price, what renews when, cancel any time.'],
+    ['CO2', 'Payment', 'Card form or the provider\'s page.'],
+    ['CO3', 'Payment failed', 'What went wrong and how to fix it; nothing is lost.'],
+    ['CO4', 'Welcome to Premium', 'What just opened, and the next patient.'],
+    ['CO5', 'Trial started', 'Premium now; when the trial ends and what happens then.'] ] },
+  { id: 'BL', name: 'Billing', area: 'neutral', status: 'proposal', desc: 'Lives in Settings.', s: [
+    ['BL1', 'Your plan', 'Plan, price, next payment date, payment method, receipts.'],
+    ['BL2', 'Change plan', 'Monthly to yearly and back.'],
+    ['BL3', 'Cancel', 'What they keep (all progress, certificates) and what locks; Premium stays until the paid period ends.'],
+    ['BL4', 'Trial ending', 'A quiet note a few days before: keep Premium or go back to free.'],
+    ['BL5', 'Back on free', 'After a trial or cancellation: progress kept, Premium patients locked, a paused Premium patient stays paused.'],
+    ['BL6', 'Payment problem', 'Card declined on renewal: update the card.'] ] },
+  { id: 'HM', name: 'Home', area: 'learn', desc: 'Top card, Your first week, Rotations lane, OnCall lane, this week, competency map, nurse.', s: [
+    ['HM1', 'First visit: first-patient overlay', 'Over Home right after sign-up. Patient card and one button: Meet Ms Hunt.'],
+    ['HM2', 'Week 1, first visit', 'Overlay closed. Home opens on the rotation card (the Your first week checklist was removed 20 Nov).'],
+    ['HM3', 'Week 1, covers seen', 'As HM2 (the checklist it showed was removed 20 Nov).'],
+    ['HM4', 'Patient paused', 'Top card: Resume · Paused at the physical exam · View patient.'],
+    ['HM5', 'Nothing paused', 'Top card is the nurse\'s next step: the next patient in the rotation.'],
+    ['HM6', 'OnCall locked', 'OnCall lane tells the lock story and what unlocks it.'],
+    ['HM7', 'Shift ready, nothing paused', 'OnCall lane: 3 patients waiting.'],
+    ['HM8', 'Shift ready, patient paused', 'OnCall lane: "Finish Ms Hunt first to keep her progress."'],
+    ['HM9', 'Back after a break', 'Calm welcome back, no guilt; resume or next patient.'],
+    ['HM10', 'Weekly goal met', 'This week: 3 of 3 visits.'],
+    ['HM11', 'Rotation finished, on call', 'Certificate earned; it puts you on call. Choose your next rotation or open shifts.'],
+    ['HM12', 'Rotation finished, below target', 'Names the skills under 80% and who to see again.'],
+    ['HM13', 'Home in OnCall mode', 'The Rotations | OnCall switch set to OnCall: shift board up front.'],
+    ['HM14', 'Free learner, Guided finished', 'Top card: Supervised is part of Premium, with what it adds and See plans.'],
+    ['HM15', 'Trial running', 'Quiet line in the sidebar: Premium trial, ends on [date].'] ] },
+  { id: 'PP', name: 'Patient page', area: 'learn', desc: 'Each patient\'s permanent home. Every patient card links here.', s: [
+    ['PP1', 'First patient, not met', 'Doctor\'s voice choice (default picked), Start.'],
+    ['PP2', 'Guided patient, not met', 'Before you start: optional reading by presentation, collapsed.'],
+    ['PP3', 'Supervised or Independent, not met', 'No reading, Start.'],
+    ['PP4', 'Paused', 'Resume and where you stopped.'],
+    ['PP5', 'Seen', 'Best score, number of visits, every debrief, See again.'],
+    ['PP6', 'Start over confirmation', 'Guided and Supervised only.'],
+    ['PP7', 'Another patient is paused', 'Warning before starting; main button "Finish Ms Hunt first".'],
+    ['PP8', 'Later-phase patient, locked', 'Visible with portrait, name and opening words; "Opens after Guided". No Start.'],
+    ['PP9', 'Shift patient, not seen', 'Setting instead of rotation; no rotation or body system anywhere.'],
+    ['PP10', 'Shift patient, seen', 'Debrief only, no replay; "Comes back around [date]" if it went badly.'],
+    ['PP13', 'Free learner, Premium patient', 'Supervised or Independent patient: portrait and opening words show, Start becomes See plans.'] ] },
+  { id: 'SM', name: 'Simulation: professor overlay', area: 'neutral', desc: 'We don\'t redesign the simulation. The professor sits on top of it.', s: [
+    ['SM1', 'Professor in the corner', 'Quiet; speaks only when something happened.'],
+    ['SM2', 'First patient tip', '"You can stop any time. Just click me."'],
+    ['SM3', 'Menu open', '"Stop for today" is the first item.'],
+    ['SM4', 'Mistake, Guided', 'Says it was a mistake, gives a short reason, case continues correctly.'],
+    ['SM5', 'Mistake, Supervised or Independent', 'Says it was a mistake, no reason.'],
+    ['SM6', 'Break nudge', 'Once, after about an hour in one sitting.'],
+    ['SM7', 'Stopping', '"What\'s your leading thought so far?" and a reminder to save the chart.'],
+    ['SM8', 'Resume catch-up', 'Where you stopped, last things said, vitals, your leading thought.'],
+    ['SM9', 'Closed the tab mid-patient', 'Treated as paused at the last saved point; the catch-up skips the leading thought. Assumption until the devs answer D18.'] ] },
+  { id: 'DB', name: 'Debrief', area: 'learn', desc: 'Two tabs. Always ends with See [patient] again and Next patient. No Session done page.', s: [
+    ['DB1', 'Debrief tab', 'What happened, what worked, what didn\'t, what to do better, radar before and after, reading.'],
+    ['DB2', 'Breakdown tab', 'Your answer next to the correct answer, by competency.'],
+    ['DB3', 'Replay debrief', 'Whether this attempt became your best.'],
+    ['DB4', 'Weekly line', '"That\'s 2 of 3 visits this week", or goal met.'],
+    ['DB5', 'Last patient of a phase', 'Leads into the phase stamp.'],
+    ['DB6', 'Sixth patient', 'Leads into the certificate or the below-target overlay.'],
+    ['DB7', 'Shift patient debrief', 'No See again; back to the shift: 2 waiting.'],
+    ['DB8', 'Last shift patient', 'Leads into the shift report.'],
+    ['DB10', 'Free learner, Breakdown tab', 'Breakdown preview with the first competency open and Premium for the rest.'] ] },
+  { id: 'MO', name: 'Milestone overlays', area: 'learn', desc: 'Shown after the debrief. Only the certificate is full screen.', s: [
+    ['MO1', 'Phase finished', 'Small stamp: "Gastroenterology · Guided ✓" and a line about the next phase.'],
+    ['MO2', 'All 6 done, below target', 'Names the competencies under 80%; each opens its side panel.'],
+    ['MO3', 'Certificate', 'The one full-screen moment. Confirm the name once; verification ID.'],
+    ['MO4', 'Share the certificate', 'Add to LinkedIn, Copy link, Download PDF, Not now.'],
+    ['MO8', 'First certificate: shifts open', 'The certificate overlay for a first rotation: "Shifts are open".'],
+    ['MO7', 'Free learner, Guided finished', 'The phase stamp, then what Supervised adds and See plans. Not now keeps them on the free path.'] ] },
+  { id: 'RT', name: 'Rotations', area: 'learn', desc: 'Tabs: Current rotation · All rotations.', s: [
+    ['RT1', 'Current rotation, Guided', 'Path, all six patients by phase, radar, reading.'],
+    ['RT2', 'Current rotation, patient paused', 'Supervised phase with Ms Hunt paused.'],
+    ['RT3', 'Current rotation, Independent', 'Last two patients.'],
+    ['RT4', 'Current rotation finished', 'Certificate earned and on call, with Open shifts.'],
+    ['RT5', 'Competency side panel', 'Score vs target, what it means, who to see again with the nurse\'s reason, reading.'],
+    ['RT6', 'What this rotation covers', 'Overlay: competencies and presentations.'],
+    ['RT7', 'All rotations', 'Grid: not started, in progress, finished, on call ✓.'],
+    ['RT8', 'Preview a rotation', 'Competencies, presentations, opening words by phase. No diagnoses.'],
+    ['RT9', 'Switch rotation', 'Confirmation: your progress here is kept, and Ms Hunt stays paused.'],
+    ['RT10', 'Free learner', 'Guided open in every rotation; Supervised and Independent marked Premium.'] ] },
+  { id: 'OC', name: 'OnCall', area: 'perform', desc: 'Shifts never show the rotation or body system. You choose the order, one patient at a time.', s: [
+    ['OC1', 'Locked', 'Nurse\'s story: finish a rotation, then see one last patient on your own.'],
+    ['OC2', 'New rotation on call', 'A second rotation finished; its patients join the shift pool.'],
+    ['OC3', 'Shift board', '"You\'re on call: 3 patients waiting. You choose the order."'],
+    ['OC4', 'Shift in progress', '1 seen, 2 waiting.'],
+    ['OC5', 'Blocked by a paused patient', '"Finish Ms Hunt first to keep her progress."'],
+    ['OC6', 'Shift report', 'Who you saw first vs most urgent, did you spot the problem, safety, one fix, debrief links.'],
+    ['OC7', 'Past shifts', 'Reports and debriefs; "Comes back around [date]" on weak patients.'],
+    ['OC8', 'Returning patient on the board', 'A patient you did badly with, back after about 30 days.'],
+    ['OC9', 'Patient seen by another team', 'An unseen patient swapped out, no penalty.'],
+    ['OC10', 'Week\'s shifts done', 'Nurse congratulates: "I can assign you more patients, or you can come back next week." The learner decides.'],
+    ['OC11', 'On-call pool used up', 'Finish another rotation to add more patients.'],
+    ['OC12', 'Free learner', 'Lock story plus: shifts are part of Premium, because they follow a finished rotation.'] ] },
+  { id: 'PG', name: 'Progress', area: 'neutral', desc: 'Now and improving (18 Nov): Skills (map, Better with each visit), Visit history, Habits. Certificates moved to Portfolio.', s: [
+    ['PG1', 'Overview', 'Combined radar, where you started vs now, headline from the biggest gain.'],
+    ['PG2', 'Show: Rotations, Shifts or one rotation', 'Same radar, filtered.'],
+    ['PG3', 'Compare with a date', 'Instead of where you started.'],
+    ['PG4', 'Table view', 'Same numbers as a table.'],
+    ['PG5', 'Play', 'The shape grows over time.'],
+    ['PG6', 'Competency side panel', 'Same panel as Rotations.'],
+    ['PG7', 'Early days', 'One patient seen: dotted points, little to compare.'],
+    ['PG8', 'My patients', 'Everyone seen, filter by rotation or shifts, paused patient on top.'],
+    ['PG9', 'Habits', 'Clinical habits: hours chart and the month. Private.'],
+    ['PG10', 'Habits, goal met', 'Strong, Steady, Building or Getting started vs your own goal.'],
+    ['PG11', 'Better with each visit: one patient', 'Score at each visit with Shadi Maha, with the table beside it.'],
+    ['PG13', '110 visits: better with each visit', 'The busy learner: the average of patients seen again.'],
+    ['PG14', 'One patient seen ten times', 'Nino Akobia: best on the 9th ringed, Best tag, table scrolls.'],
+    ['PG15', 'One patient seen six times, best is latest', 'Tom Simpson: a dip on the 4th, best on the 6th.'],
+    ['PG17', 'One patient seen eight times', 'Mark Warleggan: eight visits, best on the 7th.'],
+    ['PG16', '110 visits: visit history', 'Visit N on every row, Best tags.'],
+    ['PG12', 'Free learner', 'Radar and My patients open; Compare, Play and Table marked Premium.'] ] },
+  { id: 'PF', name: 'Portfolio', area: 'neutral', desc: 'The whole account (18 Nov): e-portfolio public or private, account totals, certificates, every visit over time (score and time, with trend lines).', s: [
+    ['PF1', 'Private, rotation in progress', 'Switch off, a blank certificate filling in, the charts.'],
+    ['PF2', 'Public, certificates and on call', 'Switch on, Copy link, See it as a visitor.'],
+    ['PF3', 'Early days', 'Few visits: the trend line waits for two weeks.'],
+    ['PF4', 'One rotation over time', 'Showing: Gastroenterology.'],
+    ['PF5', 'Free learner: making it public', 'The upgrade overlay for sharing.'],
+    ['PF6', '110 visits since July', 'The busy learner: three rotations done, a fourth under way.'],
+    ['PF7', '110 visits, one patient', 'Filtered to Mark Warleggan: his visits only, in the tiles and both charts.'],
+    ['PF8', '110 visits, one patient seen ten times', 'Filtered to Nino Akobia: ten dots, her trend.'] ] },
+  { id: 'EP', name: 'E-portfolio', area: 'neutral', desc: 'Public page (page id eportfolio since 18 Nov). Private until the learner turns sharing on. Never patient names or diagnoses.', s: [
+    ['EP1', 'Owner view, private', 'What others would see, and the switch to share it.'],
+    ['EP2', 'Public page', 'Name, training stage, radar, certificates with verification, stamps, totals.'],
+    ['EP3', 'Public, no certificates yet', 'Radar and totals only.'],
+    ['EP4', 'Not shared or link off', 'What a visitor sees when sharing is off.'] ] },
+  { id: 'LB', name: 'Library', area: 'neutral', desc: 'Supplementary reading and videos, built 20 Nov from the library export: home, collection, article.', s: [
+    ['LB1', 'Library home', 'Search, the rotation shelf, collections, other professions.'],
+    ['LB2', 'First time: the note', 'The one-line note with Got it.'],
+    ['LB3', 'Search results', 'Articles for a word, with the collection each is in.'],
+    ['LB4', 'Search: nothing found', 'A hint and Clear search.'],
+    ['LB5', 'Collection with collections inside', 'Cards for the collections inside it.'],
+    ['LB6', 'Collection of articles', 'Rows: title, opening line, Video or Reading, size.'],
+    ['LB7', 'Article: reading with a table', 'Sections, contents list, next article.'],
+    ['LB8', 'Article: several videos', 'Each video is a poster that becomes the player.'],
+    ['LB9', 'Article: video only', 'No contents list.'],
+    ['LB10', 'Article: pictures', 'Pictures inside the text.'],
+    ['LB11', 'Article: a lost image', 'Says Image unavailable.'],
+    ['LB12', 'Article: long, with contents', '22 sections.'],
+    ['LB13', 'Page not found', 'Back to the Library.'] ] },
+  { id: 'SE', name: 'Settings', area: 'neutral', desc: 'Voice, weekly goal, career, nurse tips, e-portfolio visibility, account.', s: [
+    ['SE1', 'Settings', 'All sections on one page.'],
+    ['SE2', 'Name on certificates', 'Edit with a confirmation; it\'s printed on certificates.'],
+    ['SE3', 'Sign out', 'Confirmation.'],
+    ['SE4', 'Notifications and emails', 'Not designed yet.', 'later'] ] },
+  { id: 'NR', name: 'Charge nurse', area: 'neutral', desc: 'A layer on every page outside the simulation. Platform help and patient routing only.', s: [
+    ['NR1', 'Corner avatar with a status bubble', '"Ms Hunt is still waiting."'],
+    ['NR2', 'Chat open', 'Compact, grows with the conversation; "?" opens it.'],
+    ['NR3', 'First-time tip on a page', 'One line with Got it or Show me around.'],
+    ['NR4', 'Show me around', 'Spotlight on one area at a time, Back, Next, Stop, up to 5 stops.'],
+    ['NR5', 'Out of scope', '"That\'s one for your professor."'],
+    ['NR6', 'Moved or quiet', 'Moved to another corner, or tips set to quiet.'] ] }
+];
+
+var JOURNEYS = [
+  { t: 'First visit', d: 'From the landing page to the first debrief.', steps: ['LP1', 'OB1', 'OB3', 'OB5', 'OB6', 'YP1', 'SU1', 'HM1', 'PP1', 'SM2', 'DB1', 'DB4', 'HM3'] },
+  { t: 'Stop and come back', d: 'Pausing a patient and resuming another day.', steps: ['SM3', 'SM7', 'HM4', 'NR1', 'SU2', 'HM9', 'PP4', 'SM8'] },
+  { t: 'Start someone else while paused', d: 'Only one paused patient is kept.', steps: ['HM4', 'RT2', 'PP3', 'PP7', '|Finish first|', 'SM8', '|or start anyway, pause cleared|', 'SM1'] },
+  { t: 'See a patient again', d: 'Replays count by the best attempt.', steps: ['PP5', 'SM1', 'DB1', 'DB3', 'PP5'] },
+  { t: 'Finish a phase', d: 'Guided to Supervised, Supervised to Independent.', steps: ['DB5', 'MO1', 'RT2', 'PP3'] },
+  { t: 'Finish a rotation below target', d: 'All six done, some skills under 80%.', steps: ['DB6', 'MO2', 'RT5', 'PP5', 'SM1', 'DB3'] },
+  { t: 'Earn a certificate', d: 'All six done, every skill at target: on call for that rotation.', steps: ['DB6', 'MO3', 'MO4', 'EP1', 'HM11', 'OC2'] },
+  { t: 'Work a shift', d: 'Three patients, your order, one at a time.', steps: ['HM7', 'OC3', 'PP9', 'SM1', 'DB7', 'OC4', 'PP9', 'DB8', 'OC6', 'OC10', '|more now, or next week|', 'OC3'] },
+  { t: 'Shift while a patient is paused', d: 'OnCall waits for the paused patient.', steps: ['HM8', 'OC5', 'PP4', 'SM8', 'DB1', 'OC3'] },
+  { t: 'Change rotation', d: 'Looking at what else there is.', steps: ['RT7', 'RT8', 'RT9', 'RT1', 'HM4'] },
+  { t: 'Check progress and share', d: 'Seeing growth and showing it off.', steps: ['PG1', 'PG6', 'PG11', 'PG8', 'PF1', 'PF2', 'EP2'] },
+  { t: 'Free learner upgrades', d: 'Reaching the end of the free path.', steps: ['DB5', 'MO7', 'UP1', 'PL2', 'CO1', 'CO2', 'CO4', 'PP3'] },
+  { t: 'Trial from onboarding', d: 'Starting Premium on day one.', steps: ['YP1', 'YP5', 'SU1', 'CO5', 'HM1', 'HM15', 'BL4', '|keep it|', 'CO1', '|or|', 'BL5'] },
+  { t: 'Cancel Premium', d: 'Leaving without losing anything.', steps: ['SE1', 'BL1', 'BL3', 'BL5', 'RT10'] },
+  { t: 'Getting help from the nurse', d: 'On any page.', steps: ['NR3', 'NR4', 'NR2', 'NR5'] }
+];
+
+var TREE = [
+  { h: 'Before sign-up', note: 'Public. No nav yet.', items: ['LP', 'OB', 'YP', 'SU'] },
+  { h: 'Main navigation', note: 'Home · Rotations · Shifts · Progress · Portfolio · Library · Settings', items: ['HM', 'RT', 'OC', 'PG', 'PF', 'LB', 'SE'] },
+  { h: 'Patient flow', note: 'Reached from any patient card.', items: ['PP', 'SM', 'DB', 'MO'] },
+  { h: 'Outside the app', note: 'Shared with anyone.', items: ['EP'] },
+  { h: 'Plans and billing', note: 'Proposal: free and Premium.', items: ['PL', 'UP', 'CO', 'BL'] }
+];
+
+var byId = {}; SCREENS.forEach(function (s) { byId[s.id] = s; });
+var stateIndex = {}; SCREENS.forEach(function (s) { s.s.forEach(function (st) { stateIndex[st[0]] = { screen: s, st: st }; }); });
+function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function areaClass(a) { return a === 'learn' ? 'learn' : a === 'perform' ? 'perform' : ''; }
+function areaLabel(a) { return a === 'learn' ? 'Rotations' : a === 'perform' ? 'OnCall' : a === 'pre' ? 'Before sign-up' : 'Neutral'; }
+
+// Stats
+var nStates = 0, nOpen = 0, nLater = 0;
+SCREENS.forEach(function (s) { s.s.forEach(function (st) { nStates++; if (st[3] === 'open') nOpen++; if (st[3] === 'later') nLater++; }); });
+document.getElementById('stats').innerHTML = '<span><b>' + SCREENS.length + '</b> pages and layers</span><span><b>' + nStates + '</b> states to design</span><span><b>' + JOURNEYS.length + '</b> journeys</span><span><b>' + nOpen + '</b> waiting on a decision</span><span><b>' + nLater + '</b> later</span>';
+
+// Sitemap
+var tree = document.getElementById('tree');
+TREE.forEach(function (c) {
+  var col = el('div', 'col'); col.appendChild(el('h3', null, c.h)); col.appendChild(el('p', 'note', c.note));
+  c.items.forEach(function (id) {
+    var s = byId[id]; var b = el('button', 'node ' + areaClass(s.area)); b.type = 'button';
+    b.appendChild(el('span', null, s.name + (s.status === 'later' ? ' (later)' : s.status === 'proposal' ? ' (proposal)' : '')));
+    b.appendChild(el('span', 'n', s.s.length + ' states'));
+    b.addEventListener('click', function () { go(id); }); col.appendChild(b);
+  });
+  tree.appendChild(col);
+});
+var layer = el('div', 'layer');
+layer.innerHTML = '<b>On top of every page:</b> the charge nurse (' + byId.NR.s.length + ' states) outside the simulation, the professor inside it.';
+var nb = el('button', 'node'); nb.type = 'button'; nb.style.width = 'auto'; nb.appendChild(el('span', null, 'Charge nurse')); nb.appendChild(el('span', 'n', 'NR'));
+nb.addEventListener('click', function () { go('NR'); }); layer.appendChild(nb);
+tree.appendChild(layer);
+
+// Journeys
+var jw = document.getElementById('journeys');
+JOURNEYS.forEach(function (j) {
+  var row = el('article', 'journey');
+  var jt = el('div', 'jt'); jt.appendChild(el('h3', null, j.t)); jt.appendChild(el('p', null, j.d)); row.appendChild(jt);
+  var steps = el('div', 'steps');
+  j.steps.forEach(function (code, i) {
+    if (code.charAt(0) === '|') { steps.appendChild(el('span', 'branch', code.slice(1, -1))); return; }
+    if (i > 0 && j.steps[i - 1].charAt(0) !== '|') steps.appendChild(el('span', 'arrow', '→'));
+    var info = stateIndex[code]; var b = el('button', 'step'); b.type = 'button';
+    b.appendChild(el('span', 'code', code)); b.appendChild(el('span', null, info ? info.st[1] : code));
+    b.setAttribute('aria-label', code + ': ' + (info ? info.screen.name + ', ' + info.st[1] : code));
+    b.addEventListener('click', function () { go(code); }); steps.appendChild(b);
+  });
+  row.appendChild(steps); jw.appendChild(row);
+});
+
+// Inventory
+var grid = document.getElementById('grid');
+SCREENS.forEach(function (s) {
+  var card = el('article', 'card ' + areaClass(s.area)); card.id = 's-' + s.id; card.dataset.area = s.area;
+  var h = el('div', 'card-h'); var row = el('div', 'row');
+  row.appendChild(el('span', 'code', s.id)); row.appendChild(el('h3', null, s.name));
+  row.appendChild(el('span', 'tag ' + areaClass(s.area), areaLabel(s.area)));
+  if (s.status === 'later') row.appendChild(el('span', 'tag later', 'Later'));
+  if (s.status === 'proposal') row.appendChild(el('span', 'tag open', 'Proposal'));
+  h.appendChild(row); h.appendChild(el('p', null, s.desc)); card.appendChild(h);
+  var ul = el('ul', 'states');
+  s.s.forEach(function (st) {
+    var li = el('li'); li.id = 'st-' + st[0]; li.dataset.flag = st[3] || '';
+    li.dataset.text = (st[0] + ' ' + st[1] + ' ' + st[2] + ' ' + s.name).toLowerCase();
+    li.appendChild(el('span', 'code', st[0]));
+    var body = el('div'); var t = el('div', 't'); t.appendChild(el('b', null, st[1]));
+    if (st[3] === 'open') t.appendChild(el('span', 'tag open', 'Open question'));
+    if (st[3] === 'later') t.appendChild(el('span', 'tag later', 'Later'));
+    body.appendChild(t); body.appendChild(el('p', null, st[2])); li.appendChild(body); ul.appendChild(li);
+  });
+  card.appendChild(ul); grid.appendChild(card);
+});
+
+var filter = 'all';
+function apply() {
+  var q = document.getElementById('q').value.trim().toLowerCase(); var any = false;
+  document.querySelectorAll('.card').forEach(function (card) {
+    var areaOk = filter === 'all' || filter === 'plans' || card.dataset.area === filter;
+    var shown = 0;
+    card.querySelectorAll('.states li').forEach(function (li) {
+      var isPlan = /free learner|trial|premium/.test(li.dataset.text) || ['PL', 'UP', 'CO', 'BL'].indexOf(card.id.slice(2)) !== -1;
+      var ok = areaOk && (filter !== 'plans' || isPlan) && (!q || li.dataset.text.indexOf(q) !== -1);
+      li.hidden = !ok; if (ok) shown++;
+    });
+    card.hidden = shown === 0; if (shown) any = true;
+  });
+  document.getElementById('none').hidden = any;
+}
+document.querySelectorAll('.filter').forEach(function (b) {
+  b.addEventListener('click', function () {
+    filter = b.dataset.f;
+    document.querySelectorAll('.filter').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    apply();
+  });
+});
+document.getElementById('q').addEventListener('input', apply);
+
+function go(code) {
+  filter = 'all'; document.getElementById('q').value = '';
+  document.querySelectorAll('.filter').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.f === 'all' ? 'true' : 'false'); });
+  apply();
+  var target = document.getElementById('st-' + code) || document.getElementById('s-' + code);
+  if (!target) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+  if (target.tagName === 'LI') { target.classList.add('flash'); setTimeout(function () { target.classList.remove('flash'); }, 1600); }
+}
+</script>

@@ -1,0 +1,253 @@
+<title>OnCall wording review</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+<style>
+/* Layout: a left index of who speaks and where, a long review list on the right; each line pairs what it says now with your wording. */
+:root {
+  --bg: #f5f7fa; --surface: #ffffff; --ink: #14243a; --body: #3d4d63; --muted: #556479; --hair: #dde4ec;
+  --accent: #113358; --accent-soft: #e8eef6; --done: #1f6b47; --done-soft: #e3f2ea; --off: #8a5a12; --off-soft: #fbf0dc;
+  --chip: #eef2f7; --focus: #3b6fb3;
+  --f-ui: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-voice: "Newsreader", Georgia, "Times New Roman", serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1722; --surface: #172231; --ink: #e8eef6; --body: #c3cedb; --muted: #8b9aae; --hair: #2a3a4f;
+  --accent: #9cc3f5; --accent-soft: #1e3350; --done: #7fd3a6; --done-soft: #183a2b; --off: #f0c27a; --off-soft: #3a2c14;
+  --chip: #22324a; --focus: #9cc3f5; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f1722; --surface: #172231; --ink: #e8eef6; --body: #c3cedb; --muted: #8b9aae; --hair: #2a3a4f;
+  --accent: #9cc3f5; --accent-soft: #1e3350; --done: #7fd3a6; --done-soft: #183a2b; --off: #f0c27a; --off-soft: #3a2c14;
+  --chip: #22324a; --focus: #9cc3f5; color-scheme: dark }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--body); font-family: var(--f-ui); font-size: 15px; line-height: 1.5; }
+::selection { background: var(--accent-soft); color: var(--ink); }
+button, input, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 28px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+h1 { margin: 0; color: var(--ink); font-size: 28px; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
+.lede { margin: 6px 0 0; max-width: 62ch; color: var(--body); }
+.tally { display: flex; align-items: center; gap: 12px; }
+.tally b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.bar { width: 160px; height: 6px; border-radius: 3px; background: var(--hair); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--done); transition: width 300ms ease-out; }
+
+.tools { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 10px 0; margin-bottom: 8px; background: var(--bg); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.who { display: inline-flex; padding: 3px; border-radius: 10px; background: var(--chip); }
+.who button { height: 34px; padding: 0 14px; border: 0; border-radius: 8px; background: none; color: var(--muted); font-weight: 600; cursor: pointer; }
+.who button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(9, 20, 36, 0.12); }
+.search { flex: 1 1 220px; min-width: 0; height: 40px; padding: 0 12px; border: 1px solid var(--hair); border-radius: 10px; background: var(--surface); }
+.toggle { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; border: 1px solid var(--hair); border-radius: 10px; background: var(--surface); cursor: pointer; font-weight: 500; }
+.btn { height: 40px; padding: 0 14px; border: 0; border-radius: 10px; background: var(--accent); color: var(--surface); font-weight: 600; cursor: pointer; }
+:root .btn { color: #fff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn { color: #0f1722; } }
+:root[data-theme="dark"] .btn { color: #0f1722; }
+.status { min-height: 20px; color: var(--muted); font-size: 13px; }
+
+.layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 32px; align-items: start; }
+nav.index { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 70px); max-height: calc(100vh - 90px); overflow: auto; padding-right: 4px; }
+nav.index h2 { margin: 14px 0 6px; color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+nav.index a { display: flex; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; color: var(--body); text-decoration: none; font-size: 14px; }
+nav.index a:hover { background: var(--chip); color: var(--ink); }
+nav.index a span:last-child { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+nav.index a.has span:last-child { color: var(--done); font-weight: 600; }
+
+section.sec { margin-bottom: 40px; scroll-margin-top: 80px; }
+.sec-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin-bottom: 4px; }
+.sec-h h2 { margin: 0; color: var(--ink); font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
+.sec-who { color: var(--muted); font-size: 13px; font-weight: 500; }
+.pill-off { padding: 2px 8px; border-radius: 6px; background: var(--off-soft); color: var(--off); font-size: 12px; font-weight: 600; }
+.where { margin: 0 0 14px; color: var(--muted); max-width: 70ch; }
+h3.grp { margin: 22px 0 8px; color: var(--ink); font-size: 14px; font-weight: 600; }
+
+.row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; padding: 14px 16px; border: 1px solid var(--hair); border-radius: 12px; background: var(--surface); }
+.row + .row { margin-top: 8px; }
+.row.changed { border-color: color-mix(in srgb, var(--done) 45%, var(--hair)); }
+.now { min-width: 0; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 6px; color: var(--muted); font-size: 12px; }
+.kind { padding: 1px 7px; border-radius: 6px; background: var(--chip); color: var(--body); font-weight: 600; }
+.src { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 11px; overflow-wrap: anywhere; }
+.line { margin: 0; color: var(--ink); font-family: var(--f-voice); font-size: 18px; line-height: 1.45; overflow-wrap: anywhere; }
+.line .ph { padding: 0 5px; border-radius: 5px; background: var(--accent-soft); color: var(--accent); font-family: var(--f-ui); font-size: 13px; font-weight: 600; white-space: nowrap; }
+.yours { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.yours label { color: var(--muted); font-size: 12px; font-weight: 600; }
+.yours textarea { width: 100%; min-height: 44px; padding: 9px 11px; border: 1px solid var(--hair); border-radius: 10px; background: var(--bg); resize: vertical; line-height: 1.45; field-sizing: content; }
+.yours textarea.voice { font-family: var(--f-voice); font-size: 17px; color: var(--ink); }
+.yours textarea:focus { border-color: var(--focus); background: var(--surface); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 22%, transparent); }
+.yours .note { min-height: 36px; font-size: 13.5px; }
+.saved { min-height: 16px; color: var(--done); font-size: 12px; font-weight: 600; }
+.empty { padding: 40px 0; color: var(--muted); text-align: center; }
+.banner { margin: 0 0 16px; padding: 10px 14px; border-radius: 10px; background: var(--off-soft); color: var(--off); font-size: 14px; }
+
+@media (max-width: 860px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  nav.index { display: none; }
+  .row { grid-template-columns: minmax(0, 1fr); }
+  h1 { font-size: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>OnCall wording review</h1>
+      <p class="lede">Every line Professor Bailey and Grace say, in the prototypes as they are today. Write your wording next to any line, in your own words. It saves as you type, and Claude reads it from here to tidy the grammar and put it in.</p>
+    </div>
+    <div class="tally" aria-live="polite"><span><b id="n-done">0</b> of <b id="n-all">0</b> rewritten</span><span class="bar" aria-hidden="true"><i id="bar"></i></span></div>
+  </header>
+
+  <p class="banner" id="banner" hidden></p>
+
+  <div class="tools">
+    <div class="who" role="group" aria-label="Who speaks">
+      <button type="button" id="who-all" aria-pressed="true">Both</button>
+      <button type="button" id="who-p" aria-pressed="false">Professor</button>
+      <button type="button" id="who-n" aria-pressed="false">Nurse</button>
+    </div>
+    <input class="search" id="q" type="search" placeholder="Find a line" aria-label="Find a line">
+    <label class="toggle"><input type="checkbox" id="only"> Only my changes</label>
+    <button type="button" class="btn" id="copy">Copy my changes</button>
+    <span class="status" id="status" role="status"></span>
+  </div>
+
+  <div class="layout">
+    <nav class="index" id="index" aria-label="Sections"></nav>
+    <main id="list"><p class="empty">Loading the lines…</p></main>
+  </div>
+</div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  let DATA = null, db = null;
+  const edits = {};            // id -> {text, note}
+  const pending = {};          // id -> timer
+  const writing = {};          // id -> promise chain
+  let who = 'all', query = '', only = false;
+
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  // {patient} and other parts that change show as small chips.
+  const lineHtml = (t) => esc(t).replace(/\{([^{}]{1,40})\}/g, (_, n) => '<span class="ph">' + (n.length > 18 ? 'changes' : n) + '</span>');
+  const isChanged = (id) => !!(edits[id] && ((edits[id].text || '').trim() || (edits[id].note || '').trim()));
+  const sectionOf = (id) => DATA.sections.find((s) => s.id === id);
+
+  function tally() {
+    const n = DATA.items.filter((i) => isChanged(i.id)).length;
+    $('n-done').textContent = n; $('n-all').textContent = DATA.items.length;
+    $('bar').style.width = (100 * n / DATA.items.length) + '%';
+    for (const a of document.querySelectorAll('nav.index a')) {
+      const c = DATA.items.filter((i) => i.sec === a.dataset.sec && isChanged(i.id)).length;
+      a.classList.toggle('has', c > 0);
+      a.lastElementChild.textContent = c ? c + ' / ' + sectionOf(a.dataset.sec).n : String(sectionOf(a.dataset.sec).n);
+    }
+  }
+
+  function visible(i) {
+    const s = sectionOf(i.sec);
+    if (who === 'p' && !s.who.startsWith('Professor')) return false;
+    if (who === 'n' && s.who.startsWith('Professor')) return false;
+    if (only && !isChanged(i.id)) return false;
+    if (query) { const q = query.toLowerCase(); const e = edits[i.id] || {}; if (![i.text, i.group, i.kind, e.text || '', e.note || ''].some((x) => (x || '').toLowerCase().includes(q))) return false; }
+    return true;
+  }
+
+  function render() {
+    const list = $('list'), nav = $('index');
+    let html = '', navHtml = '', lastWho = '';
+    for (const s of DATA.sections) {
+      const rows = DATA.items.filter((i) => i.sec === s.id && visible(i));
+      if (!rows.length) continue;
+      if (s.who !== lastWho) { navHtml += '<h2>' + esc(s.who) + '</h2>'; lastWho = s.who; }
+      navHtml += '<a href="#' + s.id + '" data-sec="' + s.id + '"><span>' + esc(s.title) + '</span><span></span></a>';
+      html += '<section class="sec" id="' + s.id + '"><div class="sec-h"><h2>' + esc(s.title) + '</h2><span class="sec-who">' + esc(s.who) + '</span>' + (s.status === 'off' ? '<span class="pill-off">Switched off</span>' : '') + '</div><p class="where">' + esc(s.where) + '</p>';
+      let lastG = null;
+      for (const i of rows) {
+        if (i.group && i.group !== lastG) { html += '<h3 class="grp">' + esc(i.group) + '</h3>'; lastG = i.group; }
+        const e = edits[i.id] || {};
+        const voice = !/Button|label|Question|Text|Title/.test(i.kind);
+        html += '<div class="row' + (isChanged(i.id) ? ' changed' : '') + '" data-id="' + i.id + '">' +
+          '<div class="now"><div class="meta">' + (i.kind ? '<span class="kind">' + esc(i.kind) + '</span>' : '') + '<span class="src">' + esc(i.src) + '</span></div>' +
+          '<p class="line">' + lineHtml(i.text) + '</p></div>' +
+          '<div class="yours"><label for="t-' + i.id + '">Your wording</label>' +
+          '<textarea id="t-' + i.id + '" class="' + (voice ? 'voice' : '') + '" data-f="text" rows="1" placeholder="Leave empty to keep it">' + esc(e.text || '') + '</textarea>' +
+          '<textarea id="n-' + i.id + '" class="note" data-f="note" rows="1" placeholder="Note for Claude (optional)" aria-label="Note for Claude">' + esc(e.note || '') + '</textarea>' +
+          '<span class="saved" id="s-' + i.id + '"></span></div></div>';
+      }
+      html += '</section>';
+    }
+    list.innerHTML = html || '<p class="empty">' + (only ? 'No changes yet. Write your wording next to any line and it shows up here.' : 'No line matches that.') + '</p>';
+    nav.innerHTML = navHtml;
+    tally();
+  }
+
+  // Saving: one write at a time per line, a moment after you stop typing.
+  function queue(id) {
+    clearTimeout(pending[id]);
+    $('s-' + id) && ($('s-' + id).textContent = '');
+    pending[id] = setTimeout(() => save(id), 700);
+  }
+  function save(id) {
+    if (!db) { $('status').textContent = 'Not saved: sign in to claude.ai to save.'; return; }
+    const e = edits[id] || {};
+    const empty = !(e.text || '').trim() && !(e.note || '').trim();
+    const item = DATA.items.find((i) => i.id === id);
+    const ref = db.collection('edits').doc(id);
+    const run = () => (empty ? ref.delete() : ref.set({ text: e.text || '', note: e.note || '', was: item.text, section: item.sec, src: item.src, at: new Date().toISOString() }))
+      .then(() => { const s = $('s-' + id); if (s) s.textContent = empty ? '' : 'Saved'; $('status').textContent = ''; })
+      .catch(() => { $('status').textContent = 'Could not save that line. Your words are still in the box; try again in a moment.'; });
+    writing[id] = (writing[id] || Promise.resolve()).then(run, run);
+  }
+
+  document.addEventListener('input', (ev) => {
+    const t = ev.target.closest('.yours textarea'); if (!t) return;
+    const id = t.closest('.row').dataset.id;
+    edits[id] = Object.assign({}, edits[id], { [t.dataset.f]: t.value });
+    t.closest('.row').classList.toggle('changed', isChanged(id));
+    tally(); queue(id);
+  });
+
+  const setWho = (w) => { who = w; for (const [b, v] of [['who-all', 'all'], ['who-p', 'p'], ['who-n', 'n']]) $(b).setAttribute('aria-pressed', String(v === w)); render(); };
+  $('who-all').onclick = () => setWho('all'); $('who-p').onclick = () => setWho('p'); $('who-n').onclick = () => setWho('n');
+  let qt = 0; $('q').addEventListener('input', (e) => { clearTimeout(qt); qt = setTimeout(() => { query = e.target.value.trim(); render(); }, 150); });
+  $('only').addEventListener('change', (e) => { only = e.target.checked; render(); });
+
+  $('copy').onclick = () => {
+    const out = [];
+    for (const s of DATA.sections) for (const i of DATA.items.filter((x) => x.sec === s.id && isChanged(x.id))) {
+      const e = edits[i.id];
+      out.push('[' + s.title + (i.group ? ' / ' + i.group : '') + '] ' + i.src + '\nNow: ' + i.text + (e.text ? '\nMine: ' + e.text : '') + (e.note ? '\nNote: ' + e.note : ''));
+    }
+    const text = out.join('\n\n') || 'No changes yet.';
+    navigator.clipboard.writeText(text).then(() => { $('status').textContent = out.length + ' changes copied.'; })
+      .catch(() => { $('status').textContent = 'Copy is blocked here. Claude can read your changes straight from this page.'; });
+  };
+
+  fetch('lines.json').then((r) => r.json()).then((d) => { DATA = d; render(); connect(); })
+    .catch(() => { $('list').innerHTML = '<p class="empty">The lines did not load. Reload the page.</p>'; });
+
+  async function connect() {
+    db = window.claude ? await window.claude.use('db') : null;
+    if (!db) { const b = $('banner'); b.hidden = false; b.textContent = 'Saving is off in this view. Open the page on claude.ai while signed in, and your wording will save.'; return; }
+    let first = true;
+    const timer = setTimeout(() => { $('status').textContent = 'Still loading your saved wording…'; }, 10000);
+    db.collection('edits').onSnapshot((snap) => {
+      clearTimeout(timer);
+      for (const ch of snap.docChanges()) {
+        const id = ch.doc.id;
+        if (ch.type === 'removed') { delete edits[id]; continue; }
+        if (pending[id]) continue; // you're typing in it right now
+        const v = ch.doc.data() || {};
+        edits[id] = { text: v.text || '', note: v.note || '' };
+      }
+      if (first || !document.activeElement || !document.activeElement.closest('.yours')) render(); else tally();
+      first = false;
+      if (!snap.metadata.fromCache) $('status').textContent = '';
+    }, () => { clearTimeout(timer); $('status').textContent = 'Saved wording could not load. What you type still saves.'; });
+  }
+})();
+</script>

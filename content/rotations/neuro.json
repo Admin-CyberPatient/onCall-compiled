@@ -1,0 +1,272 @@
+{
+  "format": "oncall-rotation",
+  "version": 1,
+  "about": "Everything about the Neurology rotation in OnCall. Upload it on Admin → Rotations; it becomes a draft change for Review and Publish. \"readOnly\" is ignored on upload. Format: docs/current/09_Content_Model_and_Authoring.md §2a.",
+  "rotation": {
+    "id": "neuro",
+    "name": "Neurology",
+    "blurb": "Headache, dizziness, weakness and the neurological emergency.",
+    "objectives": [
+      "Take a neurological history with a clear time course (sudden, progressive, relapsing).",
+      "Perform cranial nerve, upper and lower limb and cerebellar examinations.",
+      "Recognise headache red flags and investigate thunderclap headache (CT, lumbar puncture).",
+      "Use bedside tests for vertigo (Dix-Hallpike) and localise a lesion from the examination.",
+      "Recognise sudden weakness or a sudden severe headache as an emergency and escalate.",
+      "Plan long-term management and support for chronic neurological disease."
+    ],
+    "live": true,
+    "target": 80
+  },
+  "look": {
+    "image": "rotations/neuro.png",
+    "accent": "#1f9bd6",
+    "learn": "#197cac",
+    "ink": "#15678f",
+    "soft": "#e9f5fb"
+  },
+  "certificateTitle": "",
+  "reading": [
+    {
+      "kind": "Guide",
+      "title": "Taking a headache history",
+      "note": "What to ask, in order.",
+      "skills": [
+        "History taking"
+      ]
+    },
+    {
+      "kind": "Reading",
+      "title": "Common neurology presentations",
+      "note": "Headache for three days, Dizziness when turning, Double vision.",
+      "skills": [
+        "Decision making"
+      ]
+    },
+    {
+      "kind": "Video",
+      "title": "The neurological examination",
+      "note": "Inspect, palpate, percuss, listen.",
+      "skills": [
+        "Physical examination"
+      ]
+    },
+    {
+      "kind": "Grading",
+      "title": "How this rotation is graded",
+      "note": "The seven skills and the 80% target."
+    }
+  ],
+  "patients": [
+    {
+      "id": "melissa-moore",
+      "name": "Melissa Moore",
+      "age": 28,
+      "sex": "Female",
+      "presentation": "Headache for three days",
+      "complaint": "I have had an annoying headache for the past 3 days.",
+      "setting": "Clinic room 1",
+      "inpatient": false,
+      "portrait": "patients/melissa-moore.png",
+      "caseId": "65c380315b6e88f7ac02a175",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Guided 1",
+        "diagnosis": "Migraine Headache",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "diane-james",
+      "name": "Diane James",
+      "age": 50,
+      "sex": "Female",
+      "presentation": "Dizziness when turning",
+      "complaint": "I have been feeling rather dizzy over the past few days.",
+      "setting": "Clinic room 2",
+      "inpatient": false,
+      "portrait": "patients/diane-james.png",
+      "caseId": "65b979f9aa98d1b8e35215b2",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Guided 2",
+        "diagnosis": "BPPV (Benign paroxysmal positional vertigo)",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "alicia-bolts",
+      "name": "Alicia Bolts",
+      "age": 29,
+      "sex": "Female",
+      "presentation": "Double vision",
+      "complaint": "I am experiencing double vision.",
+      "setting": "Clinic room 3",
+      "inpatient": false,
+      "portrait": "patients/alicia-bolts.png",
+      "caseId": "65b96f6caa98d1b8e351fa0f",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Supervised 1",
+        "diagnosis": "Multiple Sclerosis",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "john-oak",
+      "name": "John Oak",
+      "age": 62,
+      "sex": "Male",
+      "presentation": "Tremor and slowness",
+      "complaint": "My hand is shaking a lot recently.",
+      "setting": "Clinic room 4",
+      "inpatient": false,
+      "portrait": "patients/john-oak.png",
+      "caseId": "65c0e0a70ee11689d9d37b70",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Supervised 2",
+        "diagnosis": "Parkinson Disease",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "lita-damokosh",
+      "name": "Lita Damokosh",
+      "age": 65,
+      "sex": "Female",
+      "presentation": "Sudden severe headache",
+      "complaint": "I have a severe headache and it's making me feel terrible.",
+      "setting": "Emergency, Resus 3",
+      "inpatient": true,
+      "portrait": "patients/lita-damokosh.png",
+      "caseId": "65eb8b7191a934d42514d21c",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Independent 1",
+        "diagnosis": "Acute Subarachnoid Hemorrhage",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "andrew-evans",
+      "name": "Andrew Evans",
+      "age": 68,
+      "sex": "Male",
+      "presentation": "Sudden weakness",
+      "complaint": "I am feeling a strange weakness on my right side that started this morning.",
+      "setting": "Emergency, Resus 1",
+      "inpatient": true,
+      "portrait": "patients/andrew-evans.png",
+      "caseId": "65b9724caa98d1b8e351fea8",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Independent 2",
+        "diagnosis": "Small Basal ganglion Hypertensive Hemorrhage",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    }
+  ],
+  "pool": [
+    {
+      "id": "alex-johnson",
+      "name": "Alex Johnson",
+      "age": 45,
+      "sex": "Male",
+      "presentation": null,
+      "complaint": "I am having trouble keeping my balance.",
+      "setting": "Clinic room 3",
+      "inpatient": false,
+      "portrait": "patients/alex-johnson.png",
+      "caseId": "65b96aa6aa98d1b8e351e6cc",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Cerebellar Ataxia due to Alcohol",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "dave-mark",
+      "name": "Dave Mark",
+      "age": 57,
+      "sex": "Male",
+      "presentation": null,
+      "complaint": "My hands and feet are numb.",
+      "setting": "Ward 4B, Bed 3",
+      "inpatient": true,
+      "portrait": "patients/dave-mark.png",
+      "caseId": "65a5c6a20ef155c1c3b4a954",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Diabetic Neuropathy",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "john-gorgin",
+      "name": "John Gorgin",
+      "age": 45,
+      "sex": "Male",
+      "presentation": null,
+      "complaint": "I have severe sharp pain on my face. It shoots to my ear and it's painful to touch my face or chew anything.",
+      "setting": "Clinic room 4",
+      "inpatient": false,
+      "portrait": "patients/john-gorgin.png",
+      "caseId": "65b97bd2aa98d1b8e35219c5",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Trigeminal Neuralgia",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "peter-white",
+      "name": "Peter White",
+      "age": 37,
+      "sex": "Male",
+      "presentation": null,
+      "complaint": "I have had a severe headache for the past week and it's making me feel terrible.",
+      "setting": "Emergency, Bay 1",
+      "inpatient": false,
+      "portrait": "patients/peter-white.png",
+      "caseId": "65c56c7c0126afc6f3376e35",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Cluster headache",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "catty-mars",
+      "name": "Catty Mars",
+      "age": 22,
+      "sex": "Female",
+      "presentation": null,
+      "complaint": "I'm seeing double, and it's so weird!",
+      "setting": "Clinic room 5",
+      "inpatient": false,
+      "portrait": "patients/catty-mars.png",
+      "caseId": "65b976bcaa98d1b8e3521209",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Myasthenia Gravis",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    }
+  ]
+}

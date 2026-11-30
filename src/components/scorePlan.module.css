@@ -1,0 +1,39 @@
+/* How to score higher. Distilled 11 Nov: one flat list, hairlines between skills, no boxes inside the card. */
+.wrap { display: flex; flex-direction: column; gap: 16px; }
+.list { display: flex; flex-direction: column; list-style: none; padding: 0; margin: 0; }
+.skill { display: flex; flex-direction: column; gap: 10px; padding-block: 14px; border-top: 1px solid var(--hair); }
+.skill:first-child { border-top: 0; padding-top: 0; }
+.skill:last-child { padding-bottom: 0; }
+.head { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 1px; align-items: baseline; }
+.name { font-weight: var(--fw-strong); color: var(--ink); font-size: var(--fs-body); }
+.score { font-weight: var(--fw-strong); color: var(--ink); font-size: var(--fs-body); font-variant-numeric: tabular-nums; }
+.gap { grid-column: 1 / -1; font-size: 13px; color: var(--body); }
+.take { font-size: var(--fs-sm); color: var(--ink); line-height: 1.5; }
+.steps { display: flex; flex-direction: column; gap: 4px; padding: 0; margin: 0; list-style: none; font-size: var(--fs-sm); color: var(--ink); line-height: 1.5; }
+.kind { font-weight: var(--fw-strong); }
+.stepNote { display: block; color: var(--body); }
+.coach { font-size: var(--fs-sm); color: var(--ink); line-height: 1.5; }
+.read { display: inline-flex; align-items: flex-start; gap: 8px; min-height: 32px; padding: 4px 0; border: 0; background: none; color: var(--ink); font: inherit; font-size: var(--fs-sm); font-weight: var(--fw-strong); line-height: 1.45; text-align: left; cursor: pointer; }
+.read > svg { flex: none; margin-top: 2px; color: var(--body); }
+.readT { text-decoration: underline; text-decoration-color: var(--hair); text-underline-offset: 4px; }
+.read:hover .readT { text-decoration-color: currentColor; }
+.read:focus-visible, .link:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
+.readNote { display: block; margin-top: 2px; font-weight: 400; color: var(--body); }
+.lock { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 13px; color: var(--body); }
+.link { min-height: 36px; border: none; background: none; padding: 0; color: var(--ink); font: inherit; font-weight: var(--fw-strong); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.more { display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 1px solid var(--hair); }
+.moreH { font-size: var(--fs-sm); font-weight: var(--fw-strong); color: var(--ink); }
+.moreList { display: flex; flex-direction: column; gap: 6px; padding: 0; margin: 0; list-style: none; }
+.none { font-size: var(--fs-sm); color: var(--body); }
+.hintsLine { font-size: 13px; color: var(--body); line-height: 1.45; }
+
+/* Skills after the first, folded to one row with a chevron. */
+.fold { display: flex; flex-direction: column; gap: 10px; }
+.fold > summary { display: flex; align-items: center; gap: 12px; list-style: none; cursor: pointer; min-height: 44px; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary .head { flex: 1; }
+.fold > summary > svg { flex: none; color: var(--body); transform: rotate(90deg); transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
+.fold[open] > summary > svg { transform: rotate(-90deg); }
+.fold > summary:focus-visible { outline: 2px solid var(--learn); outline-offset: 2px; border-radius: 6px; }
+@media (prefers-reduced-motion: reduce) { .fold > summary > svg { transition: none; } }
+@media (pointer: coarse) { .read, .link { min-height: 44px; } }

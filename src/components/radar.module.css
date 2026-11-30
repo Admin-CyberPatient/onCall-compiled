@@ -1,0 +1,92 @@
+.fig { width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 6px; }
+.box { position: relative; width: 100%; }
+.svg { display: block; width: 100%; height: auto; overflow: visible; }
+/* Load (11 Nov): the grid fades in, the 80% target ring draws round, then each skill climbs to its score (Radar.tsx). */
+.gridIn { animation: fade var(--t-med) var(--ease) backwards; }
+.targetDraw { stroke-dasharray: 1; animation: rdDraw 550ms var(--ease) 40ms backwards; }
+.startIn { animation: fade var(--t-med) var(--ease) 400ms backwards; }
+@keyframes rdDraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+:root[data-motion='none'] .gridIn, :root[data-motion='none'] .targetDraw, :root[data-motion='none'] .startIn { animation: none; }
+@media (prefers-reduced-motion: reduce) { .gridIn, .targetDraw, .startIn { animation: none; } }
+.label { position: absolute; display: flex; flex-direction: column; font-size: 12px; line-height: 1.2; width: max-content; pointer-events: none; }
+.labelName { color: var(--body); }
+.labelOn { color: var(--ink); font-weight: 700; }
+.pct { color: var(--ink); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+/* A score of 0 (17 Nov): amber, the missed colour, so a line dipping to the centre reads as a real 0. */
+.pctZero { color: #8a4f00; }
+.hit { position: absolute; transform: translate(-50%, -50%); width: 36px; height: 36px; border-radius: 50%; border: none; padding: 0; background: transparent; cursor: pointer; }
+span.hit { cursor: default; }
+.hit:hover, .hit:focus-visible { background: rgba(74, 74, 74, 0.14); }
+.tip { position: absolute; z-index: 3; white-space: nowrap; padding: 8px 10px; border-radius: 6px; background: var(--surface); border: 1px solid var(--hair); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12); pointer-events: none; display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--ink); animation: fade var(--t-fast) var(--ease) both; }
+.tipNote { color: var(--muted); }
+.legend { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--body); }
+.legend li { display: flex; align-items: center; gap: 6px; }
+
+.bars { display: flex; flex-direction: column; gap: 4px; width: 100%; }
+.barBtn { display: flex; flex-direction: column; gap: 4px; width: 100%; min-height: 44px; justify-content: center; padding: 4px 6px; border: none; background: none; text-align: left; border-radius: 6px; font-size: var(--fs-cap); color: var(--body); }
+button.barBtn { cursor: pointer; }
+button.barBtn:hover { background: var(--s2); }
+.barHead { display: flex; justify-content: space-between; gap: 8px; }
+.barPct { font-weight: var(--fw-strong); color: var(--ink); font-variant-numeric: tabular-nums; }
+.barTrack { position: relative; height: 8px; border-radius: 6px; background: var(--hair); }
+.barFill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; }
+.barTarget { position: absolute; left: 80%; top: -3px; bottom: -3px; width: 2px; background: var(--ink); animation: barTick 200ms var(--ease) backwards; }
+@keyframes barTick { from { opacity: 0; transform: translateY(-5px); } }
+:root[data-motion='none'] .barTarget { animation: none; }
+@media (prefers-reduced-motion: reduce) { .barTarget { animation: none; } }
+
+/* Summary row above the chart */
+.stats { display: grid; gap: 1px; border-radius: var(--r-small); overflow: hidden; background: var(--hair); border: 1px solid var(--hair); }
+.stats > div { background: var(--surface); padding: 8px 12px; display: flex; flex-direction: column; gap: 0; }
+.stats dt { font-size: 12px; color: var(--muted); }
+.stats dd { margin: 0; font-size: 20px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1.3; }
+
+/* Strongest / Focus next under the chart */
+.his { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.hi { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; min-height: 44px; border-radius: var(--r-small); border: 1px solid var(--hair); background: var(--surface); text-align: left; font: inherit; color: var(--body); }
+button.hi { cursor: pointer; transition: border-color var(--t-fast) var(--ease); }
+button.hi:hover { border-color: var(--learn); }
+.hiFocus { background: var(--learn-soft); border-color: transparent; }
+.hiKind { font-size: 12px; font-weight: var(--fw-strong); color: var(--learn-ink); }
+.hiName { display: flex; justify-content: space-between; gap: 8px; font-size: var(--fs-sm); font-weight: var(--fw-strong); color: var(--ink); }
+.hiPct { font-variant-numeric: tabular-nums; }
+.hiNote { font-size: 12px; color: var(--muted); }
+@media (max-width: 480px) { .his { grid-template-columns: minmax(0, 1fr); } }
+.statNote { font-size: 12px; color: var(--muted); }
+.hisStack { display: flex; flex-direction: column; gap: 8px; }
+@media (max-width: 560px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+
+/* Change since you started */
+.changes { display: flex; flex-direction: column; }
+.change { display: grid; grid-template-columns: minmax(0, 1fr) auto 44px; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 4px 6px; border: none; border-bottom: 1px solid var(--hair); background: none; font: inherit; font-size: var(--fs-cap); color: var(--body); text-align: left; border-radius: 0; }
+.changes li:last-child .change { border-bottom: none; }
+button.change:not(:disabled) { cursor: pointer; }
+button.change:not(:disabled):hover { background: var(--s2); }
+.changeNow { font-weight: var(--fw-strong); color: var(--ink); font-variant-numeric: tabular-nums; }
+.chip, .chipUp { justify-self: end; padding: 1px 6px; border-radius: 10px; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; background: var(--s2); color: var(--muted); }
+.chipUp { background: var(--learn-soft); color: var(--learn-ink); }
+
+/* Touch screens: 44px skill targets (critique 10 Nov). */
+@media (pointer: coarse) { .hit { width: 44px; height: 44px; } .change { min-height: 44px; } }
+
+/* Bars sized to their box (Home, 12 Nov): rows split the height evenly, tighter padding, so switching Radar/Bars never changes the card's height. */
+.barsFit { height: 100%; gap: 0; justify-content: space-between; }
+.barsFit > li { flex: 1 1 0; min-height: 0; display: flex; }
+.barsFit .barBtn { min-height: 0; padding: 2px 6px; gap: 3px; }
+/* The pointed-at skill (16 Nov): spoke, larger dot, label and score in the app colour. */
+.focus { animation: focusIn var(--t-fast, 150ms) var(--ease, ease-out) both; }
+@keyframes focusIn { from { opacity: 0; } }
+.labelOn, .pctOn { color: var(--learn); }
+@media (prefers-reduced-motion: reduce) { .focus { animation: none; } }
+.label { transition: opacity var(--t-fast, 150ms) var(--ease, ease); }
+.labelDim { opacity: 0.4; }
+/* A narrow radar (phones, the Home card): the EPA number on its own line above the name, so the side labels stay inside
+   the card. Measured on the radar itself, not the screen. */
+.fig { container-type: inline-size; }
+@container (max-width: 420px) { .epaNo { display: block; } }
+
+/* 19 Nov: a corner the professor names during his walkthrough (ProfWalk Step.mark): its dot grows in amber and its
+   label turns bold, so the skills he says are below target stand out on the map. */
+.svg circle[data-walk-mark] { r: 6.5px; fill: var(--warnInk, #8a4f00); stroke: var(--surface, #fff); stroke-width: 2px; transition: r 260ms var(--ease, ease), fill 260ms ease; }
+.label[data-walk-mark] .labelName, .label[data-walk-mark] .pct { color: var(--ink); font-weight: 700; }
+.label[data-walk-mark] .pct { color: var(--warnInk, #8a4f00); }

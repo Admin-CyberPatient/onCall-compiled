@@ -1,0 +1,89 @@
+/* Base reset and the motion system. Every colour, size and radius comes from theme variables (themes.ts). */
+:root {
+  color-scheme: light;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --t-fast: 140ms;
+  --t-med: 240ms;
+  --t-slow: 520ms;
+  --lift: -2px;
+  --enter-y: 8px;
+  /* Ease-in-out for things that change in place (hover, focus, press, colour); --ease (an ease-out) for things arriving. */
+  --ease-io: cubic-bezier(0.45, 0, 0.25, 1);
+  --t-page: 220ms;   /* page content arriving */
+  --stagger: 35ms;   /* gap between blocks arriving on a page; capped at six steps so the page never waits */
+  --press: 0.98;     /* buttons settle slightly while pressed */
+}
+:root[data-motion='lively'] { --t-fast: 180ms; --t-med: 320ms; --t-slow: 800ms; --lift: -4px; --enter-y: 16px; --ease: cubic-bezier(0.34, 1.4, 0.5, 1); --t-page: 300ms; --stagger: 50ms; --press: 0.96; }
+:root[data-motion='none'] { --t-fast: 0ms; --t-med: 0ms; --t-slow: 0ms; --lift: 0px; --enter-y: 0px; --t-page: 0ms; --stagger: 0ms; --press: 1; }
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-fast: 0ms !important; --t-med: 0ms !important; --t-slow: 0ms !important; --lift: 0px !important; --enter-y: 0px !important; --t-page: 0ms !important; --stagger: 0ms !important; --press: 1 !important; }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+/* Phones: no scrollbars anywhere (Samyak, 12 Nov: "it's taking up too much space… we understand that this whole thing is
+   scrollable"). Everything still scrolls by touch, wheel and keyboard. !important so no component's own scrollbar rule wins. */
+@media (max-width: 640px) {
+  * { scrollbar-width: none !important; }
+  *::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
+}
+body {
+  background: var(--canvas, #ffffff);
+  color: var(--body);
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  line-height: var(--lh, 1.5);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, p, ul, ol, blockquote, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+/* Entrances wait until their part of the page is on screen, at every width (components/motion.ts, 12 Nov). */
+[data-wait], [data-wait] *, [data-wait] *::before, [data-wait] *::after { animation-play-state: paused !important; }
+@keyframes enter { from { opacity: 0; transform: translateY(var(--enter-y)); } to { opacity: 1; transform: none; } }
+@keyframes pop { from { opacity: 0; transform: scale(0.96) translateY(var(--enter-y)); } to { opacity: 1; transform: none; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes stamp { 0% { opacity: 0; transform: scale(1.35) rotate(-6deg); } 60% { opacity: 1; transform: scale(0.96) rotate(-2deg); } 100% { transform: scale(1) rotate(-2deg); } }
+@keyframes grow { from { transform: scale(0.2); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes slideIn { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* 30 Nov (merge): none of these six reach the simulation (html[data-sim] while a visit is open, simulation/Simulation.tsx),
+   which keeps its own motion exactly as it was designed. */
+/* Subtle ease on everything (11 Nov, Samyak, /impeccable: "very subtle easy ease to everything… looks smoother… loads
+   faster"). All of it sits in :where(), so it has no specificity: any component that sets its own transition or
+   animation keeps it. Durations come from the motion tokens, so Settings → Motion "none" and reduced motion turn it off. */
+
+/* 1. Everything you can point at or tab to eases between states instead of snapping. */
+:where(:root:not([data-sim])) :where(a, button, summary, input, select, textarea, label, [role='tab'], [role='menuitem'], [role='option'], [tabindex]:not([tabindex='-1'])) {
+  transition-property: color, background-color, border-color, outline-color, text-decoration-color, box-shadow, opacity, fill, stroke, scale;
+  transition-duration: var(--t-fast);
+  transition-timing-function: var(--ease-io);
+}
+/* 2. Buttons settle slightly while pressed (scale, so it never fights a component's own transform). */
+:where(:root:not([data-sim])) :where(button, [role='button'], [role='tab'], summary):where(:not(:disabled)):active { scale: var(--press); }
+
+/* 3. Opening a fold: its content fades and drops in. */
+:where(:root:not([data-sim])) :where(details[open]) > :where(:not(summary)) { animation: enter var(--t-med) var(--ease) backwards; }
+
+/* 4. Switching tabs: the content under a tab row fades in. */
+:where(:root:not([data-sim])) :where([role='tablist']) + :where(*) { animation: fade var(--t-med) var(--ease) backwards; }
+
+/* 5. Menus and popups arrive instead of appearing. */
+:where(:root:not([data-sim])) :where([role='menu'], [role='listbox'], [role='tooltip']) { animation: pop var(--t-fast) var(--ease) backwards; }
+
+/* 6. Pictures fade in as they decode (portraits, covers), so nothing pops in half-drawn. */
+@keyframes imgIn { from { opacity: 0; } }
+:where(:root:not([data-sim])) :where(img) { animation: imgIn var(--t-med) var(--ease-io) backwards; }
+
+/* Onboarding intro -> first question (10 Nov): her face and words glide into place. */
+::view-transition-group(nurse-face), ::view-transition-group(nurse-words) { animation-duration: 620ms; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 360ms; }
+
+
+/* Phone pass (12 Nov): on phones the logo bar is pinned to the top (64px), so anything the app scrolls to lands below it. */
+@media (max-width: 860px) { html { scroll-padding-top: calc(var(--demo-h, 0px) + 72px); } }

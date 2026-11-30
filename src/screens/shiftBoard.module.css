@@ -1,0 +1,8 @@
+/* Shift board intro. 11 Nov: where the patients come from, how many are seen, and how a shift works, in one quiet block. */
+.intro { display: flex; flex-direction: column; gap: 8px; }
+.from { font-size: var(--fs-sm); color: var(--body); }
+.from strong { color: var(--ink); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 24px; list-style: none; margin: 0; padding: 0; font-size: var(--fs-sm); line-height: 1.45; color: var(--ink); }
+.rules li { display: inline-flex; align-items: flex-start; gap: 8px; min-width: 0; }
+.rules svg { margin-top: 2px; color: var(--perform); }
+@media (max-width: 960px) { .rules { grid-template-columns: minmax(0, 1fr); } }

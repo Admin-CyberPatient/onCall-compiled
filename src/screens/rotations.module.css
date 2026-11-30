@@ -1,0 +1,13 @@
+/* Rotations (11 Nov). Wide: the path bar labels the three pairs of patients. Phone: the pairs stack, so each pair gets its own heading and the bar goes. */
+.phaseHead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+@container page (max-width: 760px) { /* page column, not the window (12 Nov) */
+  .path { display: none; }
+  .phaseHead { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; font-size: var(--fs-cap, 13px); font-weight: var(--fw-strong); color: var(--learn-ink); }
+}
+.mapFoot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; margin-top: auto; }
+.mapFoot > p { margin: 0; }
+
+/* Map card (12 Nov): Radar and Bars stacked in one cell; the hidden one holds its space so switching never changes height. */
+.chartStack { display: grid; min-width: 0; }
+.chartStack > * { grid-area: 1 / 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
+.chartHidden { visibility: hidden; pointer-events: none; }

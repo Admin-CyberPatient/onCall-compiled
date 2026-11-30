@@ -1,0 +1,834 @@
+/* ---------- The professor in the visit's top bar (professor.tsx, 25 Nov) ----------
+   His avatar and name sit in the top bar's right corner. What he says drops from him as a bubble; clicking him opens
+   his menu (Stop for today first, How do I…, Help me think in Guided 2, Quiet). Neither ever covers the left panel's
+   Submit button. On a phone both run the full width under the top bar. */
+.oc-prof { position: relative; margin-left: auto; flex: none; }
+.oc-prof-btn { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 3px 10px 3px 3px; border: var(--o-border); border-radius: 999px; background: var(--o-surface); color: var(--o-muted); font: inherit; text-align: left; cursor: pointer; transition: border-color 140ms ease-out, background 140ms ease-out; }
+.oc-prof-btn:hover, .oc-prof-btn[aria-expanded='true'] { border-color: var(--learn); background: var(--learn-soft); }
+.oc-prof-btn:focus-visible { outline: 2px solid var(--learn); outline-offset: 2px; }
+/* A dark circle behind him, so the white coat doesn't vanish (01 §2, avatar rules). */
+.oc-prof-btn img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; object-position: center 20%; background: var(--learn, #113358); flex: none; }
+.oc-prof-who { display: flex; flex-direction: column; line-height: 1.2; }
+.oc-prof-who strong { font-size: 14px; font-weight: 600; color: var(--o-ink); }
+.oc-prof-who small { display: none; }
+.oc-prof-btn > svg { transform: rotate(90deg); transition: transform 160ms ease-out; }
+.oc-prof-btn[aria-expanded='true'] > svg { transform: rotate(-90deg); }
+/* While he has something to say, his circle carries a ring. */
+.oc-prof-talking img { box-shadow: 0 0 0 2px var(--o-surface), 0 0 0 4px var(--learn); animation: oc-prof-ring 1.6s ease-out 1; }
+
+/* What he says */
+.oc-prof-say, .oc-prof-menu { position: absolute; right: 0; top: calc(100% + 12px); z-index: 60; width: min(360px, calc(100vw - 24px)); border: var(--o-border); border-radius: 14px; background: var(--o-surface); box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 12px 32px rgba(16, 24, 40, 0.16); color: var(--o-body); }
+.oc-prof-say { padding: 14px 44px 14px 16px; animation: oc-prof-in 280ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+/* The tail points up at him. */
+.oc-prof-say::before, .oc-prof-menu::before { content: ''; position: absolute; top: -7px; right: 30px; width: 12px; height: 12px; border-left: var(--o-border); border-top: var(--o-border); background: var(--o-surface); transform: rotate(45deg); }
+.oc-prof-say p { margin: 0; }
+.oc-prof-say-t { font-size: 16px; font-weight: 600; line-height: 1.35; color: var(--o-ink); }
+.oc-prof-say-h { margin-top: 8px !important; padding-top: 8px; border-top: 1px solid var(--o-hair); font-size: 15px; line-height: 1.4; color: var(--o-body); }
+.oc-prof-x { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 8px; background: none; color: var(--o-muted); cursor: pointer; }
+.oc-prof-x:hover { background: var(--o-s2); color: var(--o-ink); }
+
+/* His menu: Ask Professor Bailey, the page's questions (each opens in place), Stop for today at the foot. */
+.oc-prof-menu { max-height: calc(100dvh - 96px); overflow-y: auto; padding: 0; transform-origin: calc(100% - 36px) -8px; animation: oc-menu-in 220ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.oc-prof-mh { padding: 16px 18px 8px; }
+.oc-prof-mh h2 { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.3; color: var(--o-ink); }
+.oc-prof-mh p { margin: 2px 0 0; font-size: 13.5px; color: var(--o-muted); }
+.oc-prof-qs { margin: 0; padding: 0 6px 6px; list-style: none; }
+.oc-prof-qs li { border-radius: 10px; transition: background 180ms ease-out; animation: oc-row-in 260ms cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(40ms + var(--i, 0) * 30ms); }
+.oc-prof-qs li.oc-prof-on { background: var(--o-s2); }
+.oc-prof-q { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 44px; padding: 8px 12px; border: 0; border-radius: 10px; background: none; font: inherit; font-size: 15px; color: var(--o-ink); text-align: left; cursor: pointer; transition: background 140ms ease-out; }
+.oc-prof-q:hover { background: var(--o-s2); }
+.oc-prof-on .oc-prof-q { font-weight: 600; }
+.oc-prof-q > svg { flex: none; color: var(--o-muted); transform: rotate(90deg); transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1); }
+.oc-prof-q[aria-expanded='true'] > svg { transform: rotate(-90deg); }
+.oc-prof-q:focus-visible, .oc-prof-show:focus-visible, .oc-prof-stop:focus-visible { outline: 2px solid var(--learn); outline-offset: -2px; }
+/* The answer opens to its own height. */
+.oc-prof-a-w { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 260ms cubic-bezier(0.16, 1, 0.3, 1); }
+.oc-prof-on .oc-prof-a-w { grid-template-rows: 1fr; }
+.oc-prof-a { min-height: 0; overflow: hidden; opacity: 0; transform: translateY(-4px); transition: opacity 200ms ease-out, transform 260ms cubic-bezier(0.16, 1, 0.3, 1); }
+.oc-prof-on .oc-prof-a { opacity: 1; transform: none; }
+.oc-prof-a p { margin: 0; padding: 0 12px; font-size: 14.5px; line-height: 1.45; color: var(--o-body); }
+.oc-prof-show { display: inline-flex; align-items: center; gap: 6px; height: 32px; margin: 10px 12px 12px; padding: 0 12px; border: 1px solid var(--learn); border-radius: 999px; background: var(--o-surface); color: var(--learn-ink); font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: background 140ms ease-out; }
+.oc-prof-show:hover { background: var(--learn-soft); }
+.oc-prof-on .oc-prof-a > p:last-child { padding-bottom: 12px; }
+.oc-prof-mf { padding: 10px 12px 12px; border-top: 1px solid var(--o-hair); }
+.oc-prof-stop { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 42px; padding: 0 14px; border: var(--o-border); border-radius: 10px; background: var(--o-surface); font: inherit; font-size: 15px; font-weight: 600; color: var(--o-ink); cursor: pointer; transition: background 140ms ease-out, border-color 140ms ease-out; }
+.oc-prof-stop:hover { background: var(--o-s2); border-color: var(--o-muted); }
+.oc-prof-think-b { margin: 4px 12px 12px; }
+
+/* Stop for today asks first. */
+.oc-confirm { position: fixed; inset: 0; z-index: 95; display: grid; place-items: center; padding: 16px; background: rgba(9, 20, 36, 0.45); animation: oc-fade 200ms ease-out both; }
+.oc-confirm-box { width: min(400px, 100%); padding: 24px; border-radius: 16px; background: var(--o-surface); box-shadow: 0 24px 60px rgba(9, 20, 36, 0.3); text-align: center; animation: oc-confirm-in 260ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.oc-confirm-box img { display: block; width: 52px; height: 52px; margin: 0 auto 12px; border-radius: 50%; object-fit: cover; object-position: center 20%; background: var(--learn, #113358); }
+.oc-confirm-box h2 { margin: 0; font-size: 19px; font-weight: 600; line-height: 1.3; color: var(--o-ink); }
+.oc-confirm-box p { margin: 8px 0 20px; font-size: 15px; line-height: 1.45; color: var(--o-body); }
+.oc-confirm-f { display: flex; gap: 10px; }
+.oc-confirm-f button { flex: 1; height: 44px; padding: 0 14px; border-radius: 10px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; transition: background 140ms ease-out, filter 140ms ease-out; }
+.oc-confirm-keep { border: var(--o-border); background: var(--o-surface); color: var(--o-ink); }
+.oc-confirm-keep:hover { background: var(--o-s2); }
+.oc-confirm-stop { border: 0; background: var(--learn, #113358); color: #fff; }
+.oc-confirm-stop:hover { filter: brightness(1.15); }
+.oc-confirm-f button:focus-visible { outline: 2px solid var(--learn); outline-offset: 2px; }
+@media (max-width: 420px) { .oc-confirm-f { flex-direction: column-reverse; } }
+
+/* Show me: one stop, closed with Got it or a click anywhere. */
+.oc-tour-got { margin-left: auto; height: 30px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--learn, #113358); color: #fff; font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+.oc-tour-got:focus-visible { outline: 2px solid var(--learn); outline-offset: 2px; }
+.oc-tour-n + .oc-tour-got { margin-left: 8px; }
+
+@keyframes oc-menu-in { from { opacity: 0; transform: scale(0.96) translateY(-4px); } to { opacity: 1; transform: none; } }
+@keyframes oc-row-in { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
+@keyframes oc-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes oc-confirm-in { from { opacity: 0; transform: scale(0.95) translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* The tries line by Submit */
+[data-look='oncall'] .oc-tries { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0 0 10px; font-size: 13.5px; color: var(--o-muted); }
+[data-look='oncall'] .oc-tries-miss { font-weight: 600; color: var(--o-ink); animation: oc-prof-shake 360ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
+[data-look='oncall'] .oc-tries-miss::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--warn, #b26a00); }
+
+
+@keyframes oc-prof-in { from { opacity: 0; transform: translateY(-6px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes oc-prof-ring { 0% { box-shadow: 0 0 0 2px var(--o-surface), 0 0 0 4px var(--learn), 0 0 0 4px var(--learn-soft); } 60% { box-shadow: 0 0 0 2px var(--o-surface), 0 0 0 4px var(--learn), 0 0 0 12px transparent; } 100% { box-shadow: 0 0 0 2px var(--o-surface), 0 0 0 4px var(--learn); } }
+@keyframes oc-prof-shake { 0%, 100% { transform: none; } 25% { transform: translateX(-4px); } 55% { transform: translateX(3px); } 80% { transform: translateX(-1px); } }
+@keyframes oc-spot { 0% { box-shadow: 0 0 0 0 transparent; } 12% { box-shadow: 0 0 0 4px var(--learn); } 80% { box-shadow: 0 0 0 4px var(--learn); } 100% { box-shadow: 0 0 0 0 transparent; } }
+
+@media (max-width: 640px) {
+  .oc-prof-btn { padding: 3px; }
+  .oc-prof-who, .oc-prof-btn > svg { display: none; }
+  .oc-prof-say, .oc-prof-menu { position: fixed; left: 8px; right: 8px; top: 68px; width: auto; }
+  .oc-prof-say::before, .oc-prof-menu::before { right: 26px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.oc-prof-say, .oc-prof-menu, .oc-prof-think, .oc-prof-talking img, .oc-spot), [data-look='oncall'] .oc-tries-miss { animation: none; }
+  .oc-spot { box-shadow: 0 0 0 4px var(--learn); }
+}
+
+/* A line said as the last step ended (a wrong answer moved on, a recovery, a clean section), above the new one. */
+.oc-prof-say-pre { margin: 0 0 8px !important; padding-bottom: 8px; border-bottom: 1px solid var(--o-hair); font-size: 14.5px; line-height: 1.4; color: var(--o-body); }
+.oc-prof-say .oc-prof-think-b { margin: 10px 0 0; }
+.oc-prof-say-t .oc-link { font-size: inherit; }
+
+/* ---------- With you: a small card of his own (Guided patient 2) ----------
+   Floats over the page, so nothing moves when he says more. Drag it anywhere; – folds him down to his face. */
+.oc-coach { position: fixed; z-index: 76; left: 50%; bottom: 20px; transform: translateX(-50%); width: min(372px, calc(100vw - 16px)); max-height: calc(100vh - 96px); overflow: auto; padding: 12px 14px 12px; border: 1px solid var(--o-hair); border-radius: 14px; background: var(--o-surface); box-shadow: 0 10px 30px rgba(9, 20, 36, 0.16), 0 1px 3px rgba(9, 20, 36, 0.08); color: var(--o-body); cursor: grab; touch-action: none; user-select: none; animation: oc-coach-pop 240ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.oc-coach:active { cursor: grabbing; }
+/* Clear of the prototype bar while it shows (prototype only). */
+body:has(.cp-jump) .oc-coach { bottom: 64px; }
+.oc-coach:focus-visible { outline: 2px solid var(--learn); outline-offset: 2px; }
+/* v53 (25 Nov): he talks, and the card shows only the sentence he's saying, like a caption. His portrait is the one
+   moving thing: a soft ring and three small bars while he speaks, still when he's quiet. */
+.oc-coach-row { display: flex; align-items: flex-start; gap: 12px; }
+.oc-coach-me { position: relative; flex: none; width: 44px; height: 44px; margin-top: 2px; }
+.oc-coach-me img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: center 20%; background: var(--learn, #113358); pointer-events: none; }
+.oc-coach-me::after { content: ''; position: absolute; inset: -3px; border-radius: 50%; box-shadow: 0 0 0 2px var(--learn, #113358); opacity: 0; transition: opacity 200ms ease-out; pointer-events: none; }
+.oc-coach-talking::after { opacity: 0.9; animation: oc-coach-ring 1600ms ease-in-out infinite; }
+.oc-coach-wave { position: absolute; right: -4px; bottom: -3px; display: flex; align-items: center; gap: 2px; height: 16px; padding: 0 4px; border-radius: 999px; background: var(--learn, #113358); box-shadow: 0 0 0 2px var(--o-surface); opacity: 0; transform: scale(0.6); transition: opacity 160ms ease-out, transform 200ms cubic-bezier(0.16, 1, 0.3, 1); }
+.oc-coach-wave b { display: block; width: 2px; height: 8px; border-radius: 2px; background: #fff; transform-origin: center; transform: scaleY(0.35); }
+.oc-coach-talking .oc-coach-wave { opacity: 1; transform: none; }
+.oc-coach-talking .oc-coach-wave b { animation: oc-coach-bar 900ms ease-in-out infinite; }
+.oc-coach-talking .oc-coach-wave b:nth-child(2) { animation-delay: -300ms; }
+.oc-coach-talking .oc-coach-wave b:nth-child(3) { animation-delay: -600ms; }
+.oc-coach-main { flex: 1; min-width: 0; }
+.oc-coach-head { display: flex; align-items: center; gap: 8px; min-height: 24px; }
+.oc-coach-who { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 8px; margin: 0; font-size: 13px; line-height: 1.3; }
+.oc-coach-who strong { font-weight: 600; color: var(--o-ink); }
+.oc-coach-who span { color: var(--o-muted); }
+.oc-coach-say { margin: 4px 0 0; min-height: 2.9em; font-size: 15px; line-height: 1.45; color: var(--o-ink); user-select: text; cursor: auto; animation: oc-coach-say 320ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.oc-coach-rest .oc-coach-say { min-height: 0; color: var(--o-body); }
+.oc-coach-miss .oc-coach-say::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 50%; background: var(--warn, #b26a00); vertical-align: 1px; }
+.oc-coach-tools { display: flex; flex: none; gap: 2px; margin: -6px -8px -6px 0; }
+.oc-coach-icon { display: grid; place-items: center; flex: none; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--o-muted); cursor: pointer; transition: background 140ms ease-out, color 140ms ease-out; }
+.oc-coach-icon:hover { background: var(--o-s2); color: var(--o-ink); }
+.oc-coach-fold { width: 12px; height: 2px; border-radius: 2px; background: currentColor; }
+.oc-coach-foot { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding-left: 56px; }
+.oc-coach-foot .oc-coach-again[aria-pressed="true"] { background: var(--o-s2); color: var(--o-ink); }
+.oc-coach-dots { display: flex; gap: 5px; margin: 0 auto 0 0; padding: 0; list-style: none; }
+.oc-coach-dots li { width: 6px; height: 6px; border-radius: 3px; background: var(--o-hair); transition: width 260ms cubic-bezier(0.16, 1, 0.3, 1), background 200ms ease-out; }
+.oc-coach-dots .oc-dot-done { background: var(--learn, #113358); opacity: 0.45; }
+.oc-coach-dots .oc-dot-on { width: 16px; background: var(--learn, #113358); }
+.oc-coach-btn { height: 30px; padding: 0 12px; border: 1px solid var(--learn); border-radius: 999px; background: var(--o-surface); color: var(--learn-ink); font: inherit; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background 140ms ease-out; }
+.oc-coach-btn:hover { background: var(--learn-soft); }
+.oc-coach-go { border-color: var(--learn); background: var(--learn); color: #fff; }
+.oc-coach-go:hover { background: var(--learn-ink, #0b2440); }
+.oc-coach-again { display: inline-flex; align-items: center; gap: 5px; height: 30px; margin-left: auto; padding: 0 8px; border: 0; border-radius: 8px; background: none; color: var(--o-muted); font: inherit; font-size: 12.5px; cursor: pointer; }
+.oc-coach-again:hover { background: var(--o-s2); color: var(--o-ink); }
+.oc-coach-icon:focus-visible, .oc-coach-btn:focus-visible, .oc-coach-again:focus-visible, .oc-coach-face:focus-visible { outline: 2px solid var(--learn); outline-offset: 2px; }
+
+.oc-coach-min { left: auto; right: 16px; transform: none; width: auto; padding: 0; border: 0; border-radius: 50%; background: none; box-shadow: none; overflow: visible; }
+.oc-coach-face { display: block; width: 48px; height: 48px; padding: 0; border: 2px solid var(--o-surface); border-radius: 50%; background: var(--learn, #113358); box-shadow: 0 6px 18px rgba(9, 20, 36, 0.25); cursor: pointer; transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1); }
+.oc-coach-face:hover { transform: scale(1.06); }
+.oc-coach-face img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: center 20%; pointer-events: none; }
+.oc-prof-kicker { margin: 0 0 4px !important; font-size: 12px; font-weight: 600; color: var(--o-muted); }
+@keyframes oc-coach-say { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes oc-coach-ring { 0%, 100% { transform: scale(1); opacity: 0.9; } 50% { transform: scale(1.06); opacity: 0.35; } }
+@keyframes oc-coach-bar { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
+@keyframes oc-coach-pop { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
+
+/* ---------- The first patient's tour (Guided patient 1) ---------- */
+.oc-tour { position: fixed; inset: 0; z-index: 90; }
+/* The page dims everywhere except what he's pointing at. */
+/* Same as the debrief's walkthrough (app-v2 profWalk.module.css, Samyak 25 Nov: "we need to be consistent with how the
+   highlighting works… I like the way we do it in debrief"): a light slate dim, 10 px of room, 16 px corners, no outline,
+   a soft shadow at the edge. */
+.oc-tour-dim { position: fixed; border-radius: 16px; box-shadow: 0 0 0 200vmax rgba(15, 23, 42, 0.38); transition: left 320ms cubic-bezier(0.65, 0, 0.35, 1), top 320ms cubic-bezier(0.65, 0, 0.35, 1), width 320ms cubic-bezier(0.65, 0, 0.35, 1), height 320ms cubic-bezier(0.65, 0, 0.35, 1); pointer-events: none; }
+.oc-tour::before { content: ''; position: fixed; inset: 0; }
+.oc-tour-dim::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 28px 6px rgba(15, 23, 42, 0.22); }
+.oc-tour-dim-none::after { display: none; }
+.oc-tour-card { position: fixed; padding: 16px; border-radius: 16px; background: var(--o-surface); box-shadow: 0 20px 48px rgba(9, 20, 36, 0.35); color: var(--o-body); animation: oc-prof-in 280ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.oc-tour-h { display: flex; align-items: center; gap: 10px; }
+.oc-tour-h img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; object-position: center 20%; background: var(--learn, #113358); }
+.oc-tour-h strong { font-size: 14px; font-weight: 600; color: var(--o-ink); }
+.oc-tour-n { margin-left: auto; font-size: 12.5px; color: var(--o-muted); font-variant-numeric: tabular-nums; }
+.oc-tour-card > p { margin: 12px 0 14px; font-size: 16px; line-height: 1.45; color: var(--o-ink); }
+.oc-tour-pause { display: grid; place-items: center; flex: none; width: 30px; height: 30px; padding: 0; border: var(--o-border); border-radius: 50%; background: var(--o-surface); color: var(--o-ink); cursor: pointer; }
+.oc-tour-pause:hover { background: var(--o-s2); }
+.oc-tour-pause:focus-visible { outline: 2px solid var(--learn); outline-offset: 2px; }
+.oc-tour-n + .oc-tour-pause { margin-left: 8px; }
+.oc-tour-h > .oc-tour-pause:nth-child(3) { margin-left: auto; }
+/* The line under his words fills while he talks, then he moves on. */
+.oc-tour-bar { display: block; height: 3px; border-radius: 3px; background: var(--o-hair); overflow: hidden; }
+.oc-tour-bar i { display: block; height: 100%; background: var(--learn); transform-origin: left; animation: oc-tour-bar linear both; }
+.oc-tour-out .oc-tour-card, .oc-tour-out .oc-tour-dim { opacity: 0; transition: opacity 300ms ease-out; }
+@keyframes oc-tour-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+/* v63: the tour's controls under his words: pause, mute, back, end. */
+.oc-tour-h .oc-coach-me { width: 40px; height: 40px; margin-top: 0; }
+.oc-tour-tools { display: flex; align-items: center; gap: 4px; margin-top: 12px; }
+.oc-tour-tools .oc-tour-got { margin-left: auto; }
+.oc-tour-back { height: 30px; margin-left: auto; padding: 0 12px; border: 0; border-radius: 999px; background: none; color: var(--o-ink); font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+.oc-tour-back:hover { background: var(--o-s2); }
+.oc-tour-back + .oc-tour-got { margin-left: 4px; }
+.oc-tour-back:focus-visible { outline: 2px solid var(--learn); outline-offset: 2px; }
+
+/* v64: his conversation. His call tile (as on the debrief), a chat of text bubbles, and his notes beside it when he
+   walks you through a step. */
+.oc-conv-ov { z-index: 95; background: rgba(15, 23, 42, 0.5); }
+.oc-conv { display: grid; grid-template-columns: 168px minmax(0, 1fr); width: min(600px, 100%); max-height: calc(100vh - 32px); overflow: hidden; border-radius: 22px; background: var(--o-surface); box-shadow: 0 28px 70px rgba(9, 20, 36, 0.42); animation: oc-prof-in 320ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.oc-conv-wide { grid-template-columns: 200px minmax(0, 1fr) minmax(0, 400px); width: min(1100px, 100%); height: min(620px, calc(100vh - 32px)); }
+.oc-conv-call { min-height: 230px; }
+/* The tile: head and shoulders filling the column, a ring while he talks, his name and the call's buttons at its foot. */
+.oc-conv-call { position: relative; margin: 10px; overflow: hidden; border-radius: 16px; background: #13294a; color: #fff; }
+.oc-conv-call img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; transform-origin: 50% 30%; transition: transform 320ms ease-out; }
+.oc-conv-call[data-talking] img { transform: scale(1.025); }
+.oc-conv-call::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 45%; background: linear-gradient(to top, rgba(6, 16, 30, 0.7), transparent); z-index: 1; }
+.oc-conv-call::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 0 #9cc3f5; transition: box-shadow 160ms ease-out; z-index: 2; pointer-events: none; }
+.oc-conv-call[data-talking]::after { box-shadow: inset 0 0 0 3px #9cc3f5; }
+.oc-conv-wave { display: inline-flex; align-items: center; gap: 2px; height: 11px; color: #9cc3f5; }
+.oc-conv-wave i { width: 2px; height: 100%; border-radius: 1px; background: currentColor; animation: oc-conv-wave 0.9s ease-in-out infinite; }
+.oc-conv-wave i:nth-child(2) { animation-delay: 0.15s; }
+.oc-conv-wave i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes oc-conv-wave { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
+/* The chat. */
+.oc-conv-chat { position: relative; display: flex; flex-direction: column; min-height: 0; }
+.oc-conv-thread { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 16px 24px 4px 14px; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--o-hair) transparent; }
+.oc-conv-thread > :first-child { margin-top: auto; }
+.oc-bubble { max-width: 86%; margin: 0; padding: 10px 14px; border-radius: 20px; font-size: 16px; line-height: 1.45; animation: oc-bubble-in 260ms cubic-bezier(0.16, 1, 0.3, 1) both; transform-origin: 0 100%; }
+.oc-bubble-prof { align-self: flex-start; border-bottom-left-radius: 6px; background: var(--o-s2); color: var(--o-ink); }
+.oc-bubble-you { align-self: flex-end; border-bottom-right-radius: 6px; background: var(--learn, #113358); color: #fff; transform-origin: 100% 100%; }
+.oc-bubble-prof + .oc-bubble-you, .oc-bubble-you + .oc-bubble-prof { margin-top: 8px; }
+@keyframes oc-bubble-in { from { opacity: 0; transform: translateY(6px) scale(0.96); } to { opacity: 1; transform: none; } }
+.oc-bubble-typing { display: inline-flex; gap: 4px; padding: 14px 16px; }
+.oc-bubble-typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--o-muted); animation: oc-typing 1s ease-in-out infinite; }
+.oc-bubble-typing i:nth-child(2) { animation-delay: 0.15s; }
+.oc-bubble-typing i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes oc-typing { 0%, 60%, 100% { opacity: 0.35; transform: none; } 30% { opacity: 1; transform: translateY(-3px); } }
+.oc-conv-foot { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 8px; min-height: 72px; padding: 10px 24px 18px 14px; } /* v71: room for the buttons (44) is kept before they appear */
+.oc-conv-reply { height: 44px; padding: 0 18px; border: 1.5px solid var(--learn, #113358); border-radius: 999px; background: var(--o-surface); color: var(--learn, #113358); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; animation: oc-bubble-in 260ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.oc-conv-reply:hover { background: var(--learn-soft, #e8eef6); }
+.oc-conv-reply-yes { background: var(--learn, #113358); color: #fff; }
+.oc-conv-reply-yes:hover { background: var(--learn, #113358); filter: brightness(1.15); }
+.oc-conv-reply:focus-visible { outline: 2px solid var(--learn); outline-offset: 2px; }
+.oc-conv-phone { display: none; }
+
+/* v71: one row beside his picture holds his name, what he's doing and the call's buttons; his lines have their places
+   from the start, so the box never grows. */
+.oc-conv-head { display: flex; align-items: center; gap: 12px; padding: 16px 16px 14px 14px; margin-right: 8px; border-bottom: 1px solid var(--o-hair); }
+.oc-conv-who { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.oc-conv-who strong { font-size: 16px; font-weight: 700; line-height: 1.2; color: var(--o-ink); }
+.oc-conv-status { display: inline-flex; align-items: center; gap: 6px; min-height: 16px; font-size: 13px; line-height: 1.2; color: var(--o-muted); }
+.oc-conv-status .oc-conv-wave { color: var(--learn, #113358); }
+.oc-conv-ctrl { display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--o-s2); }
+.oc-conv-ctrl button { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--o-ink); cursor: pointer; transition: background 140ms ease-out; }
+.oc-conv-ctrl button:hover { background: var(--o-surface); }
+.oc-conv-ctrl button[aria-pressed='false'] { color: var(--o-muted); }
+.oc-conv-ctrl button:focus-visible { outline: 2px solid var(--learn); outline-offset: 1px; }
+.oc-conv-slot { position: relative; display: flex; flex-direction: column; }
+.oc-conv-ghost { visibility: hidden; animation: none; }
+.oc-conv-dots { position: absolute; left: 0; top: 0; }
+/* His notes, beside the chat. */
+.oc-conv-notes { display: flex; flex-direction: column; min-height: 0; border-left: 1px solid var(--o-hair); background: var(--o-surface); }
+.oc-conv-notes header { display: flex; align-items: center; gap: 8px; padding: 18px 18px 6px; color: var(--o-muted); }
+.oc-conv-notes h3 { margin: 0; font-size: 15px; font-weight: 700; color: var(--o-ink); }
+.oc-conv-hide { display: grid; place-items: center; width: 32px; height: 32px; margin: -6px -6px -6px auto; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--o-muted); cursor: pointer; }
+.oc-conv-hide:hover { background: var(--o-s2); color: var(--o-ink); }
+.oc-conv-hide:focus-visible { outline: 2px solid var(--learn); outline-offset: 2px; }
+@media (max-width: 900px) {
+  .oc-conv-wide { grid-template-columns: 200px minmax(0, 1fr); }
+  .oc-conv-notes { display: none; }
+  .oc-conv-phone { display: inline-block; }
+  .oc-conv-notes.oc-conv-notes-on { display: flex; grid-column: 2; grid-row: 1; border-left: 0; }
+  .oc-conv-chat-off { display: none; }
+}
+@media (max-width: 640px) {
+  .oc-conv-ov { place-items: end stretch; padding: 0; }
+  .oc-conv, .oc-conv-wide { grid-template-columns: 1fr; grid-template-rows: 180px minmax(0, 1fr); width: 100%; border-radius: 22px 22px 0 0; }
+  .oc-conv { height: auto; max-height: 88vh; }
+  .oc-conv-call { min-height: 0; }
+  .oc-conv-call { margin: 10px 10px 0; }
+  .oc-conv-call img { object-position: 50% 12%; }
+  .oc-conv-wide { height: min(80vh, 660px); }
+  .oc-conv-chat { position: static; }
+  .oc-conv-notes.oc-conv-notes-on { grid-column: 1; grid-row: 2; }
+  .oc-conv-thread { padding: 12px 16px 8px; }
+  .oc-conv-head { margin: 0; padding: 12px 12px 10px 16px; }
+  .oc-conv-foot { min-height: calc(66px + env(safe-area-inset-bottom)); padding: 8px 16px calc(14px + env(safe-area-inset-bottom)); }
+  .oc-conv-foot .oc-conv-reply { flex: 1 1 auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .oc-conv, .oc-bubble, .oc-conv-reply, .oc-conv-wave i, .oc-bubble-typing i { animation: none; }
+}
+/* v63: Finish held until this step's part of the chart is filled. */
+.oc-gate { position: fixed; left: 12px; right: 12px; bottom: 20px; z-index: 85; width: auto; max-width: 460px; margin: 0 auto; padding: 16px; border-radius: 16px; background: var(--o-surface); box-shadow: 0 20px 48px rgba(9, 20, 36, 0.3); animation: oc-prof-in 280ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.oc-gate-h { display: flex; align-items: center; gap: 12px; }
+.oc-gate-h p { margin: 0; font-size: 16px; line-height: 1.4; color: var(--o-ink); font-weight: 600; }
+.oc-gate ul { margin: 10px 0 0 56px; padding: 0; list-style: none; font-size: 14px; color: var(--o-body); }
+.oc-gate li { padding: 2px 0; }
+.oc-gate li.oc-gate-ok { color: var(--o-muted); text-decoration: line-through; }
+.oc-gate-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+
+@media (max-width: 640px) {
+  .oc-coach:not(.oc-coach-min) { bottom: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.oc-coach, .oc-coach-say, .oc-coach-me::after, .oc-coach-wave b, .oc-tour-card, .oc-gate, .oc-prof-menu, .oc-prof-qs li, .oc-confirm, .oc-confirm-box) { animation: none; }
+  :is(.oc-prof-a-w, .oc-prof-a) { transition: none; }
+  .oc-tour-dim { transition: none; }
+  .oc-coach-dots li { transition: none; }
+}
+
+/* ---------- His notes (v54, 25 Nov): a page of notes for the step, on the right ----------
+   Before you start he talks you through them and the section he's on is lit; after that, a cheat sheet to read. */
+.oc-notes { position: fixed; z-index: 77; top: 76px; right: 12px; bottom: 12px; display: flex; flex-direction: column; width: min(420px, calc(100vw - 24px)); border: 1px solid var(--o-hair); border-radius: 16px; background: var(--o-surface); box-shadow: 0 18px 44px rgba(9, 20, 36, 0.2), 0 1px 3px rgba(9, 20, 36, 0.08); color: var(--o-body); animation: oc-notes-in 320ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+body:has(.cp-jump) .oc-notes { bottom: 60px; }
+.oc-notes-top { display: flex; align-items: center; gap: 12px; padding: 16px 14px 14px 18px; border-bottom: 1px solid var(--o-hair); }
+.oc-notes-name { flex: 1; min-width: 0; }
+.oc-notes-name p { margin: 0; font-size: 13px; line-height: 1.3; color: var(--o-muted); }
+.oc-notes-name p span { color: var(--o-muted); }
+.oc-notes-name h2 { margin: 2px 0 0; font-size: 18px; font-weight: 600; line-height: 1.25; color: var(--o-ink); }
+.oc-notes-body { flex: 1; overflow-y: auto; padding: 16px 18px 20px; overscroll-behavior: contain; }
+.oc-notes-says { margin: 0 0 14px; padding: 10px 12px; border-radius: 10px; background: var(--o-s2); font-size: 14.5px; line-height: 1.45; color: var(--o-ink); animation: oc-coach-say 320ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.oc-notes-lead { margin: 0 -10px 6px; padding: 8px 10px; border-radius: 10px; font-size: 15.5px; line-height: 1.5; color: var(--o-ink); transition: background 240ms ease-out; }
+.oc-notes-sec { margin: 0 -10px; padding: 12px 10px 10px; border-radius: 12px; transition: background 240ms ease-out; }
+.oc-notes-sec + .oc-notes-sec { margin-top: 4px; }
+.oc-notes-on { background: var(--learn-soft, #e8eef6); }
+.oc-notes-sec h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; font-size: 15px; font-weight: 600; line-height: 1.3; color: var(--o-ink); }
+.oc-notes-n { display: grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--o-s2); color: var(--o-ink); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; transition: background 240ms ease-out, color 240ms ease-out; }
+.oc-notes-on .oc-notes-n { background: var(--learn, #113358); color: #fff; }
+.oc-notes-sec ul { display: grid; gap: 6px; margin: 0; padding: 0 0 0 32px; list-style: none; }
+.oc-notes-sec li { position: relative; font-size: 14.5px; line-height: 1.5; color: var(--o-body); }
+.oc-notes-sec li:not(.oc-notes-ex)::before { content: ''; position: absolute; left: -13px; top: 0.66em; width: 4px; height: 4px; border-radius: 50%; background: var(--o-muted); }
+.oc-notes-ex { margin: -2px 0 2px; padding: 6px 10px; border-radius: 8px; background: var(--o-s2); color: var(--o-ink) !important; font-style: italic; }
+.oc-notes-on .oc-notes-ex { background: var(--o-surface); }
+.oc-notes-for { margin: 10px 0 0 32px; padding: 8px 10px; border: 1px solid var(--o-hair); border-radius: 8px; background: var(--o-surface); font-size: 14px; line-height: 1.45; color: var(--o-body); }
+.oc-notes-for strong { font-weight: 600; color: var(--o-ink); }
+.oc-notes-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 14px; border-top: 1px solid var(--o-hair); }
+.oc-notes-foot .oc-coach-again { margin-left: 0; }
+@keyframes oc-notes-in { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
+@media (max-width: 640px) {
+  .oc-notes { top: 0; right: 0; bottom: 0; width: 100vw; border: 0; border-radius: 0; }
+  body:has(.cp-jump) .oc-notes { bottom: 0; }
+  .oc-notes-name p span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .oc-notes, .oc-notes-says { animation: none; }
+  .oc-notes-sec, .oc-notes-lead, .oc-notes-n { transition: none; }
+}
+
+/* v55: while he talks, only the piece he's on (a short card, not the whole page). */
+.oc-notes-talk, body:has(.cp-jump) .oc-notes-talk { bottom: auto; max-height: calc(100vh - 150px); }
+.oc-notes-chunk { padding: 16px 18px 18px; overflow-y: auto; animation: oc-notes-chunk 300ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.oc-notes-chunk .oc-notes-sec { margin: 0; padding: 0; }
+.oc-notes-chunk .oc-notes-lead { margin: 0; padding: 0; font-size: 16.5px; }
+.oc-notes-chunk .oc-notes-says { margin: 0; padding: 0; background: none; font-size: 16.5px; }
+.oc-notes-chunk .oc-notes-sec h3 { font-size: 16.5px; margin-bottom: 10px; }
+.oc-notes-chunk .oc-notes-n { background: var(--learn, #113358); color: #fff; }
+.oc-notes-chunk .oc-notes-sec li { font-size: 15px; }
+.oc-flip { display: grid; transform: scaleX(-1); }
+.oc-notes-nav { display: flex; gap: 2px; margin-left: auto; }
+.oc-notes-nav .oc-coach-icon:disabled { opacity: 0.35; cursor: default; background: none; }
+.oc-notes-talk .oc-notes-foot .oc-coach-dots { margin: 0; }
+@keyframes oc-notes-chunk { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (max-width: 640px) {
+  .oc-notes-talk, body:has(.cp-jump) .oc-notes-talk { top: auto; bottom: 0; max-height: 80vh; border-top: 1px solid var(--o-hair); border-radius: 16px 16px 0 0; box-shadow: 0 -12px 32px rgba(9, 20, 36, 0.18); }
+}
+@media (prefers-reduced-motion: reduce) { .oc-notes-chunk { animation: none; } }
+/* v56: the notes move by their top, like his card. */
+.oc-notes-grab { cursor: grab; touch-action: none; user-select: none; }
+.oc-notes-grab:active { cursor: grabbing; }
+.oc-notes:focus-visible { outline: 2px solid var(--learn); outline-offset: 2px; }
+@media (max-width: 640px) { .oc-notes-grab { cursor: auto; touch-action: auto; } }
+/* While the chart drawer is open (under 1200px) the gate steps aside; it is back when the drawer closes. */
+body:has(.oc-drawer-open) .oc-gate { display: none; }
+/* v67: his notes on the side, alongside the page (not over it): his face and name, what he's saying now as a bubble
+   with the controls under it, then the whole page of notes with the part he's on lit. Tap a part to hear it. */
+.oc-pside { position: fixed; z-index: 77; top: 76px; right: 12px; bottom: 12px; display: flex; flex-direction: column; width: min(420px, calc(100vw - 24px)); overflow: hidden; border: 1px solid var(--o-hair); border-radius: 18px; background: var(--o-surface); box-shadow: 0 18px 44px rgba(9, 20, 36, 0.2), 0 1px 3px rgba(9, 20, 36, 0.08); color: var(--o-body); animation: oc-pside-in 340ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+body:has(.cp-jump) .oc-pside { bottom: 60px; }
+@keyframes oc-pside-in { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+.oc-pside-top { display: flex; align-items: center; gap: 12px; padding: 14px 12px 10px 16px; }
+.oc-pside-top .oc-coach-me { width: 48px; height: 48px; margin: 0; }
+.oc-pside-name { flex: 1; min-width: 0; }
+.oc-pside-name p { margin: 0; font-size: 13px; color: var(--o-muted); }
+.oc-pside-name h2 { margin: 1px 0 0; font-size: 17px; font-weight: 700; line-height: 1.25; color: var(--o-ink); }
+.oc-pside-say { padding: 0 16px 12px; border-bottom: 1px solid var(--o-hair); }
+.oc-pside-say .oc-bubble { max-width: 100%; margin-bottom: 10px; }
+.oc-pside-ctrl { display: flex; align-items: center; gap: 4px; }
+.oc-pside-ctrl .oc-coach-icon:disabled { opacity: 0.35; cursor: default; background: none; }
+.oc-pside-play { display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--learn, #113358); color: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.oc-pside-play:hover { filter: brightness(1.15); }
+.oc-pside-play:focus-visible { outline: 2px solid var(--learn); outline-offset: 2px; }
+.oc-pside-n { margin: 0 auto 0 6px; font-size: 12.5px; color: var(--o-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* The parts are buttons (tap to hear) that still read as notes. */
+.oc-pside-part { display: block; width: calc(100% + 20px); margin: 0 -10px 6px; padding: 8px 10px; border: 0; border-radius: 10px; background: none; font: inherit; font-size: 15.5px; line-height: 1.5; color: var(--o-ink); text-align: left; cursor: pointer; }
+.oc-pside-part.oc-notes-on { background: var(--learn-soft, #e8eef6); }
+h3 .oc-pside-part { display: flex; align-items: center; gap: 10px; width: auto; margin: 0; padding: 0; font-size: 15px; font-weight: 600; line-height: 1.3; }
+.oc-pside-part:hover { color: var(--learn, #113358); }
+.oc-pside-part:focus-visible { outline: 2px solid var(--learn); outline-offset: 2px; }
+@media (max-width: 640px) {
+  .oc-pside, body:has(.cp-jump) .oc-pside { top: auto; left: 0; right: 0; bottom: 0; width: 100%; height: 66vh; border-radius: 20px 20px 0 0; border-bottom: 0; animation-name: oc-pside-up; }
+  @keyframes oc-pside-up { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+}
+@media (prefers-reduced-motion: reduce) { .oc-pside { animation: none; } }
+
+/* v69: the notes fill the panel; his camera is a small tile docked at its left edge. v70: at the bottom, on the panel's bottom line, so he covers none of the chart. */
+.oc-pside-head { display: flex; align-items: center; gap: 8px; padding: 14px 10px 4px 18px; }
+.oc-pside-head h2 { flex: 1; display: flex; align-items: center; gap: 8px; margin: 0; font-size: 16px; font-weight: 700; color: var(--o-ink); }
+.oc-pside-head h2 svg { color: var(--o-muted); }
+.oc-pside-ctrl { display: flex; align-items: center; gap: 2px; padding: 6px 12px 12px 16px; border-bottom: 1px solid var(--o-hair); }
+.oc-pside-ctrl .oc-coach-icon:disabled { opacity: 0.35; cursor: default; background: none; }
+.oc-pside-play { display: inline-flex; align-items: center; gap: 7px; height: 34px; margin-right: 6px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--learn, #113358); color: #fff; font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+.oc-pside-play:hover { filter: brightness(1.15); }
+.oc-pside-play:focus-visible { outline: 2px solid var(--learn); outline-offset: 2px; }
+.oc-pside-n { margin: 0 2px; font-size: 12.5px; color: var(--o-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.oc-pside-mute { margin-left: auto; }
+@media (max-width: 640px) {
+  .oc-pside, body:has(.cp-jump) .oc-pside { height: 66vh; }
+  .oc-pside-head { padding-right: 100px; }
+}
+
+/* v72: his tile opens and closes his notes. On desktop it stays in one place, at the bottom right of the patient's video,
+   which is where the panel's left edge comes when it opens; on a phone it moves from the corner to the sheet's top edge.
+   His lines come as a bubble beside it. */
+.oc-ptile { position: fixed; z-index: 78; right: calc(12px + min(420px, 100vw - 24px) + 10px); bottom: 12px; display: flex; align-items: flex-end; gap: 10px; pointer-events: none; transition: right 420ms cubic-bezier(0.16, 1, 0.3, 1); }
+body:has(.cp-jump) .oc-ptile { bottom: 60px; }
+.oc-ptile > * { pointer-events: auto; }
+.oc-ptile-cam { position: relative; flex: none; width: 112px; height: 136px; padding: 0; overflow: hidden; border: 0; border-radius: 14px; background: #13294a; color: #fff; font: inherit; text-align: left; cursor: pointer; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 14px 32px -8px rgba(9, 20, 36, 0.5); animation: oc-pside-in 340ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.oc-ptile-cam img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 6%; transform-origin: 50% 30%; transition: transform 320ms ease-out; }
+.oc-ptile-cam:hover img, .oc-ptile-cam[data-talking] img { transform: scale(1.04); }
+.oc-ptile-cam::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 55%; background: linear-gradient(to top, rgba(6, 16, 30, 0.85), transparent); }
+.oc-ptile-cam::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 0 #9cc3f5; transition: box-shadow 160ms ease-out; }
+.oc-ptile-cam[data-talking]::after { box-shadow: inset 0 0 0 3px #9cc3f5; }
+.oc-ptile-cam:focus-visible { outline: 2px solid var(--learn, #113358); outline-offset: 3px; }
+.oc-ptile-tag { position: absolute; left: 9px; right: 9px; bottom: 8px; z-index: 1; display: flex; flex-direction: column; gap: 3px; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4); }
+.oc-ptile-tag strong { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; line-height: 1.2; }
+.oc-ptile-act { display: inline-flex; align-self: flex-start; align-items: center; gap: 4px; height: 20px; padding: 0 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.2); font-size: 11.5px; font-weight: 600; text-shadow: none; backdrop-filter: blur(6px); transition: background 140ms ease-out; }
+.oc-ptile-short { display: none; }
+.oc-ptile-cam:hover .oc-ptile-act { background: rgba(255, 255, 255, 0.32); }
+.oc-ptile-say { width: min(290px, calc(100vw - 150px)); margin-bottom: 4px; padding: 12px 14px; border: 1px solid var(--o-hair); border-radius: 16px 16px 4px 16px; background: var(--o-surface); box-shadow: 0 14px 32px -10px rgba(9, 20, 36, 0.35); color: var(--o-ink); animation: oc-bubble-in 280ms cubic-bezier(0.16, 1, 0.3, 1) both; transform-origin: 100% 100%; }
+.oc-ptile-say p { margin: 0; font-size: 14.5px; line-height: 1.45; }
+.oc-ptile-miss { border-color: #f1c98a; }
+.oc-ptile-saybtns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.oc-ptile-saybtns button { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.oc-ptile-go { border: 0; background: var(--learn, #113358); color: #fff; }
+.oc-ptile-go:hover { filter: brightness(1.15); }
+.oc-ptile-ok { border: 1px solid var(--o-hair); background: none; color: var(--o-body); }
+.oc-ptile-ok:hover { background: var(--o-s2); }
+.oc-ptile-saybtns button:focus-visible { outline: 2px solid var(--learn); outline-offset: 2px; }
+@media (max-width: 640px) {
+  /* Shut on a phone: just above the chart button (bottom 96, 46 tall), clear of the step's buttons. */
+  .oc-ptile, body:has(.cp-jump) .oc-ptile { right: 12px; bottom: 152px; }
+  /* Open on a phone: he sits on the sheet's top edge, at the right. */
+  .oc-ptile-open, body:has(.cp-jump) .oc-ptile-open { right: 14px; bottom: calc(66vh - 34px); }
+  .oc-ptile-cam { width: 72px; height: 88px; border-radius: 12px; }
+  .oc-ptile-tag strong { display: none; }
+  .oc-ptile-tag { left: 6px; right: 6px; bottom: 6px; }
+  .oc-ptile-act { padding: 0 6px; font-size: 11px; }
+  .oc-ptile-open .oc-ptile-say { display: none; }
+  .oc-ptile-long { display: none; }
+  .oc-ptile-short { display: inline; }
+}
+@media (prefers-reduced-motion: reduce) { .oc-ptile, .oc-ptile-open { transition: none; } .oc-ptile-cam, .oc-ptile-say { animation: none; } }
+
+
+/* v73: a normal-size picture. The header runs across the top; his picture is the 112 × 136 tile (the one he becomes by
+   his notes) at the bottom left, its foot on the reply buttons' line; the chat sits beside it. */
+.oc-conv:not(.oc-conv-wide) { grid-template-columns: 130px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); width: min(580px, 100%); }
+.oc-conv:not(.oc-conv-wide) > .oc-conv-head { grid-column: 1 / -1; margin: 0; padding: 16px 16px 14px 20px; }
+.oc-conv:not(.oc-conv-wide) > .oc-conv-call { grid-column: 1; grid-row: 2; align-self: end; width: 112px; height: 136px; min-height: 0; margin: 0 0 18px 18px; border-radius: 14px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 10px 24px -8px rgba(9, 20, 36, 0.45); }
+.oc-conv:not(.oc-conv-wide) > .oc-conv-call img { object-position: 50% 6%; }
+.oc-conv:not(.oc-conv-wide) > .oc-conv-chat { grid-column: 2; grid-row: 2; }
+.oc-conv-call::before { height: 55%; }
+.oc-conv-tag { position: absolute; left: 9px; bottom: 8px; z-index: 3; font-size: 12.5px; font-weight: 700; line-height: 1.2; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4); }
+/* Leaving: everything but his picture fades, then his picture glides to where he lands. */
+.oc-conv-ov { transition: background-color 240ms ease-out; }
+.oc-conv { transition: background-color 240ms ease-out, box-shadow 240ms ease-out; }
+.oc-conv-head, .oc-conv-chat { transition: opacity 180ms ease-out; }
+.oc-conv-ov.oc-conv-leaving { background-color: transparent; pointer-events: none; }
+.oc-conv-leaving .oc-conv { background-color: transparent; box-shadow: none; animation: none; }
+.oc-conv-leaving .oc-conv-head, .oc-conv-leaving .oc-conv-chat { opacity: 0; }
+.oc-ptile-fly .oc-ptile-cam { animation: none; }
+@media (max-width: 640px) {
+  .oc-conv:not(.oc-conv-wide) { grid-template-columns: 90px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .oc-conv:not(.oc-conv-wide) > .oc-conv-head { padding: 14px 12px 12px 16px; }
+  .oc-conv:not(.oc-conv-wide) > .oc-conv-call { width: 72px; height: 88px; margin: 0 0 calc(14px + env(safe-area-inset-bottom)) 14px; border-radius: 12px; }
+  .oc-conv:not(.oc-conv-wide) .oc-conv-thread { padding-left: 8px; }
+  .oc-conv:not(.oc-conv-wide) .oc-conv-foot { padding-left: 8px; }
+  .oc-conv-tag { display: none; }
+}
+
+/* v74: readable labels, and he goes back to the corner when his notes close.
+   (Samyak: "I barely can see the name Professor Bailey or the close notes button… when the notes close, there should be
+   some sort of animation, and the profile picture should move to the right side.")
+   - His name and the action sit on a solid navy bar under the picture: white on #113358 is 12.8:1, the action's
+     #d6e4f5 on #113358 is 9.9:1 (both well over 4.5:1), instead of white over a white coat.
+   - Shut, the tile sits in the bottom-right corner; open, beside the panel; it slides between them. */
+.oc-ptile { right: 12px; transition: transform 460ms cubic-bezier(0.22, 1, 0.36, 1), bottom 460ms cubic-bezier(0.22, 1, 0.36, 1); }
+/* Moved with a transform: Chrome doesn't animate `right` between 12px and the calc() beside the panel. */
+.oc-ptile-open { right: 12px; transform: translateX(calc(-1 * (min(420px, 100vw - 24px) + 10px))); }
+/* Shut in the corner on a desktop: the chart's footer keeps its button clear of him. */
+@media (min-width: 861px) { body:has(.oc-ptile:not(.oc-ptile-open)) .oc-chart-f { flex-wrap: wrap; justify-content: flex-start; row-gap: 8px; padding-right: 148px; } }
+.oc-ptile-cam { display: flex; flex-direction: column; height: auto; background: #113358; }
+.oc-ptile-cam::before { content: none; }
+.oc-ptile-pic { position: relative; display: block; height: 100px; overflow: hidden; }
+.oc-ptile-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 6%; transform-origin: 50% 30%; transition: transform 320ms ease-out; }
+.oc-ptile-cam > img { display: none; }
+.oc-ptile-cam:hover .oc-ptile-pic img, .oc-ptile-cam[data-talking] .oc-ptile-pic img { transform: scale(1.04); }
+.oc-ptile-tag { position: static; display: flex; flex-direction: column; gap: 4px; padding: 7px 9px 9px; text-shadow: none; }
+.oc-ptile-tag strong { color: #fff; font-size: 13px; }
+.oc-ptile-act { height: auto; padding: 0; border-radius: 0; background: none; color: #d6e4f5; font-size: 12px; backdrop-filter: none; }
+.oc-ptile-cam:hover .oc-ptile-act { background: none; color: #fff; text-decoration: underline; text-underline-offset: 2px; }
+.oc-ptile-cam::after { z-index: 2; pointer-events: none; }
+/* The pop-up's picture: the same tile. */
+.oc-conv:not(.oc-conv-wide) > .oc-conv-call { display: flex; flex-direction: column; height: auto; background: #113358; }
+.oc-conv-call::before { content: none; }
+.oc-conv-call .oc-ptile-pic { height: 100px; }
+.oc-conv-tag { position: static; display: block; padding: 7px 9px 9px; color: #fff; font-size: 13px; text-shadow: none; }
+@media (max-width: 640px) {
+  .oc-ptile, body:has(.cp-jump) .oc-ptile { right: 12px; }
+  .oc-ptile-open, body:has(.cp-jump) .oc-ptile-open { right: 14px; bottom: calc(66vh - 34px); transform: none; }
+  .oc-ptile-cam { height: auto; }
+  .oc-ptile-pic, .oc-conv-call .oc-ptile-pic { height: 64px; }
+  .oc-ptile-tag { padding: 5px 6px 6px; }
+  .oc-conv:not(.oc-conv-wide) > .oc-conv-call { height: auto; }
+  .oc-conv-tag { display: block; padding: 5px 6px 6px; font-size: 11.5px; }
+}
+
+/* v76: his tile in the header, the chat full width under it, and a narrower box so the bubbles fill it. */
+.oc-conv:not(.oc-conv-wide) { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); width: min(500px, 100%); }
+.oc-conv:not(.oc-conv-wide) > .oc-conv-head { grid-column: 1; grid-row: 1; align-items: center; gap: 14px; padding: 16px 16px 16px 16px; }
+.oc-conv:not(.oc-conv-wide) > .oc-conv-chat { grid-column: 1; grid-row: 2; }
+.oc-conv-head .oc-conv-call { position: relative; flex: none; display: flex; flex-direction: column; width: 84px; height: auto; min-height: 0; margin: 0; overflow: hidden; border-radius: 12px; background: #113358; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 8px 20px -8px rgba(9, 20, 36, 0.45); }
+.oc-conv-head .oc-conv-call .oc-ptile-pic { height: 76px; }
+.oc-conv-head .oc-conv-tag { display: flex; align-items: center; gap: 5px; min-height: 24px; padding: 4px 8px 5px; color: #d6e4f5; font-size: 11.5px; font-weight: 600; }
+.oc-conv-head .oc-conv-tag .oc-conv-wave { color: #9cc3f5; }
+.oc-conv-who strong { font-size: 17px; }
+.oc-conv-ctrl { align-self: center; }
+.oc-conv:not(.oc-conv-wide) .oc-conv-thread { padding: 16px 20px 4px; }
+.oc-conv:not(.oc-conv-wide) .oc-conv-foot { padding: 10px 20px 18px; }
+.oc-conv:not(.oc-conv-wide) .oc-bubble { max-width: 88%; }
+@media (max-width: 640px) {
+  .oc-conv:not(.oc-conv-wide) { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); width: 100%; }
+  .oc-conv:not(.oc-conv-wide) > .oc-conv-head { padding: 14px 14px 14px 16px; gap: 12px; }
+  .oc-conv-head .oc-conv-call { width: 72px; margin: 0; }
+  .oc-conv-head .oc-conv-call .oc-ptile-pic { height: 64px; }
+  .oc-conv-head .oc-conv-tag { display: flex; padding: 4px 6px 5px; font-size: 11px; }
+  .oc-conv:not(.oc-conv-wide) .oc-conv-thread { padding: 12px 16px 8px; }
+  .oc-conv:not(.oc-conv-wide) .oc-conv-foot { padding: 8px 16px calc(14px + env(safe-area-inset-bottom)); }
+}
+
+/* v77: his controls are a navy pill joined to the left of his tile, on its bottom line (the tile sits beside the panel). */
+.oc-remote { position: fixed; z-index: 78; bottom: 12px; right: calc(12px + min(420px, 100vw - 24px) + 10px + 112px + 8px); display: flex; align-items: center; gap: 2px; height: 44px; padding: 0 6px; border-radius: 999px; background: #113358; color: #fff; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 12px 28px -8px rgba(9, 20, 36, 0.5); animation: oc-remote-in 320ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both; }
+body:has(.cp-jump) .oc-remote { bottom: 60px; }
+@keyframes oc-remote-in { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: none; } }
+.oc-remote-btn { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: none; color: #fff; cursor: pointer; transition: background 140ms ease-out; }
+.oc-remote-btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.16); }
+.oc-remote-btn:disabled { opacity: 0.4; cursor: default; }
+.oc-remote-btn[aria-pressed='false'] { color: #d6e4f5; }
+.oc-remote-play { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-width: 34px; height: 34px; padding: 0; border: 0; border-radius: 999px; background: #fff; color: #113358; font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; transition: filter 140ms ease-out; }
+.oc-remote-label { padding: 0 14px 0 11px; }
+.oc-remote-play:hover { filter: brightness(0.93); }
+.oc-remote-n { min-width: 34px; padding: 0 4px; color: #d6e4f5; font-size: 12.5px; font-weight: 600; text-align: center; font-variant-numeric: tabular-nums; }
+.oc-remote button:focus-visible { outline: 2px solid #9cc3f5; outline-offset: 2px; }
+/* A line from him while the notes are open sits above the controls. */
+.oc-ptile-open .oc-ptile-say { margin-bottom: 56px; }
+@media (max-width: 640px) {
+  /* On a phone: beside his tile, just above the notes sheet (over the video), so it covers none of the notes. */
+  .oc-remote, body:has(.cp-jump) .oc-remote { right: calc(14px + 72px + 8px); bottom: calc(66vh + 8px); height: 40px; padding: 0 4px; }
+  .oc-remote-btn { width: 32px; height: 32px; }
+  .oc-remote-play { height: 32px; min-width: 32px; }
+  .oc-remote-label { padding: 0 12px 0 10px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { .oc-remote { animation: none; } }
+
+/* v78 (Samyak: "the professor can be a bit bigger… so that you can see him talking. Just a bit"): his tile is 136 wide
+   with a 128 px picture (was 112 / 100); 84 / 72 on a phone (was 72 / 64). His controls move over with it. */
+.oc-ptile-cam { width: 136px; }
+.oc-ptile-pic { height: 128px; }
+.oc-remote { right: calc(12px + min(420px, 100vw - 24px) + 10px + 136px + 8px); }
+@media (max-width: 640px) {
+  .oc-ptile-cam { width: 84px; }
+  .oc-ptile-pic { height: 72px; }
+  .oc-remote, body:has(.cp-jump) .oc-remote { right: calc(14px + 84px + 8px); }
+  .oc-pside-head { padding-right: 112px; }
+}
+
+/* v79: his tile is one card. Picture, his name and the part he's on, the walk-through's controls (while his notes are
+   open), then Open notes / Close notes as a real button of its own. */
+.oc-pcard { position: relative; flex: none; display: flex; flex-direction: column; width: 136px; border-radius: 14px; background: #113358; color: #fff; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 14px 32px -8px rgba(9, 20, 36, 0.5); animation: oc-pside-in 340ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.oc-pcard::after { content: ''; position: absolute; inset: 0; z-index: 2; border-radius: inherit; box-shadow: inset 0 0 0 0 #9cc3f5; pointer-events: none; transition: box-shadow 160ms ease-out; }
+.oc-pcard[data-talking]::after { box-shadow: inset 0 0 0 3px #9cc3f5; }
+.oc-pcard-pic { position: relative; display: block; height: 128px; overflow: hidden; border-radius: 14px 14px 0 0; cursor: pointer; }
+.oc-pcard-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 6%; transform-origin: 50% 30%; transition: transform 320ms ease-out; }
+.oc-pcard-pic:hover img, .oc-pcard[data-talking] .oc-pcard-pic img { transform: scale(1.04); }
+.oc-pcard-name { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 8px 10px 0; }
+.oc-pcard-name strong { display: inline-flex; align-items: center; gap: 6px; min-width: 0; font-size: 13px; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+.oc-pcard-name strong .oc-conv-wave { color: #9cc3f5; }
+.oc-pcard-name > span { color: #d6e4f5; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.oc-pcard-ctrl { display: flex; align-items: center; justify-content: space-between; padding: 6px 6px 0; }
+.oc-pcard-ctrl button { display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; background: none; color: #fff; cursor: pointer; transition: background 140ms ease-out; }
+.oc-pcard-ctrl button:hover:not(:disabled) { background: rgba(255, 255, 255, 0.16); }
+.oc-pcard-ctrl button:disabled { opacity: 0.4; cursor: default; }
+.oc-pcard-ctrl button[aria-pressed='false'] { color: #d6e4f5; }
+.oc-pcard-ctrl .oc-pcard-play, .oc-pcard-ctrl .oc-pcard-play:hover:not(:disabled) { background: #fff; color: #113358; }
+.oc-pcard-ctrl .oc-pcard-play:hover { filter: brightness(0.93); }
+/* The notes button: its own white button, set apart by a rule. */
+.oc-pcard-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 34px; margin: 10px 8px 8px; padding: 0 10px; border: 0; border-radius: 999px; background: #fff; color: #113358; font: inherit; font-size: 13px; font-weight: 700; white-space: nowrap; cursor: pointer; box-shadow: 0 -10px 0 -9px rgba(255, 255, 255, 0.0); transition: filter 140ms ease-out; }
+.oc-pcard-btn:hover { filter: brightness(0.93); }
+.oc-pcard-ctrl + .oc-pcard-btn { margin-top: 8px; }
+.oc-pcard button:focus-visible { outline: 2px solid #9cc3f5; outline-offset: 2px; }
+.oc-ptile-open .oc-ptile-say { margin-bottom: 0; }
+/* Gliding in from the pop-up: only his picture travels; the card fills in around it as he lands. */
+.oc-ptile-fly .oc-pcard { animation: none; }
+.oc-ptile-arrive .oc-pcard { animation: oc-pcard-fill 900ms ease-out both; }
+.oc-ptile-arrive .oc-pcard > :not(.oc-pcard-pic) { animation: oc-pcard-rest 360ms ease-out 480ms both; }
+@keyframes oc-pcard-fill { 0%, 50% { background-color: transparent; box-shadow: none; } 100% { background-color: #113358; } }
+@keyframes oc-pcard-rest { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 640px) {
+  .oc-pcard { width: 112px; border-radius: 12px; }
+  .oc-pcard-pic { height: 72px; border-radius: 12px 12px 0 0; }
+  .oc-pcard-name { padding: 6px 8px 0; }
+  .oc-pcard-name strong { font-size: 12px; }
+  .oc-pcard-name > span { font-size: 11.5px; }
+  .oc-pcard-ctrl { padding: 4px 3px 0; }
+  .oc-pcard-ctrl button { width: 26px; height: 26px; }
+  .oc-pcard-btn { height: 32px; margin: 8px 6px 6px; padding: 0 6px; font-size: 12px; gap: 4px; }
+  /* Open, he sits just above the notes sheet instead of on its edge. */
+  .oc-ptile-open, body:has(.cp-jump) .oc-ptile-open { right: 12px; bottom: calc(66vh + 8px); }
+  .oc-pside-head { padding-right: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .oc-pcard, .oc-ptile-arrive .oc-pcard, .oc-ptile-arrive .oc-pcard > * { animation: none; } }
+
+/* v81: moving him up and down, and keeping him and his guide clear of the Patient chart button.
+   (Samyak: "let me move the professor up and down… on the right side of the screen… on tablet and phones the patient
+   chart is hidden, and right now the professor is hiding the patient chart behind him… make sure that the professor is
+   not hiding the patient chart button in any way, and that goes for the phone as well.")
+   - He moves with the CSS translate property (his slide to the panel uses transform), by --lift, set while dragging.
+   - Below 1200 px the chart is a drawer opened by a button in the bottom-right corner (16 px up; 96 on a phone or upright
+     tablet, 46 tall). His card and his guide panel both stop 10 px above it, so the button always shows. */
+.oc-ptile { translate: 0 calc(-1 * var(--lift, 0px)); }
+.oc-ptile-drag, .oc-ptile-drag .oc-pcard-pic { cursor: grabbing; transition: none; user-select: none; }
+.oc-pcard-pic { touch-action: none; }
+.oc-pcard-grip { position: absolute; top: 6px; right: 6px; z-index: 3; display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%; background: rgba(17, 51, 88, 0.78); color: #fff; cursor: grab; touch-action: none; opacity: 0.85; transition: opacity 140ms ease-out, background 140ms ease-out; }
+.oc-pcard-grip:hover, .oc-pcard-grip:focus-visible { opacity: 1; background: #113358; }
+@media (max-width: 1199px) {
+  .oc-ptile, body:has(.cp-jump) .oc-ptile, .oc-pside, body:has(.cp-jump) .oc-pside { bottom: 72px; }
+}
+@media (max-width: 860px) {
+  .oc-ptile, body:has(.cp-jump) .oc-ptile, .oc-pside, body:has(.cp-jump) .oc-pside { bottom: 152px; }
+}
+@media (max-width: 640px) {
+  /* The guide is a card that ends above the chart button, its top where the sheet's top was. */
+  .oc-pside, body:has(.cp-jump) .oc-pside { left: 8px; right: 8px; bottom: 152px; width: auto; height: calc(66vh - 152px); border: 1px solid var(--o-hair); border-radius: 18px; }
+  .oc-ptile-open, body:has(.cp-jump) .oc-ptile-open { bottom: calc(66vh + 8px); }
+  .oc-pcard-grip { width: 24px; height: 24px; top: 4px; right: 4px; }
+}
+@media (max-width: 640px) { .oc-pcard-name > span { display: none; } }
+
+/* ---------- v82 (26 Nov): Guide and Patient chart on the patient's stage; corrections as pop-ups ----------
+   Samyak: the buttons were hidden in the layout, and they were pills where every other box is a rounded rectangle. They
+   now sit in the stage's top-right corner as solid rounded rectangles (the app's button radius), where the eye already is
+   and where both panels open from. */
+:where(.cp-grid > *):has(> .oc-sb) { position: relative; }
+.oc-sb { position: absolute; top: 12px; right: 12px; z-index: 6; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; max-width: calc(100% - 24px); pointer-events: none; }
+.oc-sb-row { display: flex; gap: 8px; pointer-events: auto; }
+.oc-sb-btn { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 14px; border: 0; border-radius: var(--r-btn, 10px); background: var(--o-surface, #fff); color: var(--o-ink); font: inherit; font-size: 15px; font-weight: 600; white-space: nowrap; cursor: pointer; box-shadow: 0 1px 2px rgba(9, 20, 36, 0.1), 0 10px 26px -8px rgba(9, 20, 36, 0.35); transition: background-color 160ms ease, box-shadow 160ms ease; }
+.oc-sb-btn:hover { background: #f4f7fa; }
+.oc-sb-btn:focus-visible { outline: 2px solid var(--learn, #113358); outline-offset: 2px; }
+.oc-sb-btn[aria-expanded="true"] { box-shadow: inset 0 0 0 2px var(--learn, #113358), 0 10px 26px -8px rgba(9, 20, 36, 0.35); }
+.oc-sb-btn svg { color: var(--o-muted); flex: none; }
+.oc-sb-guide { padding-left: 6px; }
+.oc-sb-face { position: relative; flex: none; width: 30px; height: 38px; border-radius: 7px; overflow: hidden; background: #f3f5f8; }
+.oc-sb-face img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.oc-sb-talk .oc-sb-face { box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #5b8fd6; }
+.oc-sb-guide .oc-conv-wave { color: #5b8fd6; }
+.oc-sb-n { padding: 2px 8px; border-radius: 6px; background: var(--o-ink, #1c2b3e); color: #fff; font-size: 12px; font-weight: 700; }
+/* The chart button only where the chart is a drawer (under 1200 px). It keeps the old class for the tour and the vitals. */
+.oc-sb .oc-chart-fab { display: none; position: static; min-height: 0; }
+@media (max-width: 1199px) { .oc-sb .oc-chart-fab { display: inline-flex; background: var(--o-surface, #fff); color: var(--o-ink); box-shadow: 0 1px 2px rgba(9, 20, 36, 0.1), 0 10px 26px -8px rgba(9, 20, 36, 0.35); } }
+/* His own short lines, under the buttons */
+.oc-sb-say { pointer-events: auto; width: min(320px, 100%); padding: 12px 14px; border-radius: var(--r-inner, 12px); background: var(--o-surface, #fff); color: var(--o-ink); box-shadow: 0 1px 2px rgba(9, 20, 36, 0.1), 0 14px 32px -10px rgba(9, 20, 36, 0.4); animation: oc-pside-in 260ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.oc-sb-say p { margin: 0; font-size: 14.5px; line-height: 1.45; }
+.oc-sb-say .oc-sb-say-h { margin-top: 4px; color: var(--o-body); }
+.oc-sb-saybtns { display: flex; gap: 8px; margin-top: 10px; }
+.oc-sb-saybtns button { height: 34px; padding: 0 12px; border-radius: var(--r-btn, 10px); font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+.oc-sb-go { border: 0; background: var(--learn, #113358); color: #fff; }
+.oc-sb-ok { border: 1px solid var(--o-hair, #dde5ee); background: var(--o-surface, #fff); color: var(--o-ink); }
+@media (max-width: 640px) {
+  .oc-sb { top: 8px; right: 8px; }
+  .oc-sb-btn { height: 42px; font-size: 14px; gap: 8px; padding: 0 11px; }
+  .oc-sb-guide { padding-left: 5px; }
+  .oc-sb-face { width: 26px; height: 33px; }
+}
+
+/* The guide panel's head: his whole portrait, the title, one Pause / Listen button */
+.oc-gd-head { display: flex; align-items: flex-start; gap: 14px; padding: 16px 10px 14px 16px; border-bottom: 1px solid var(--o-hair); }
+.oc-gd-face { position: relative; flex: none; width: 56px; aspect-ratio: 4 / 5; border-radius: 10px; overflow: hidden; background: #f3f5f8; box-shadow: 0 0 0 1px var(--o-hair); }
+.oc-gd-face img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.oc-gd-talk { box-shadow: 0 0 0 2px #5b8fd6; }
+.oc-gd-t { flex: 1; min-width: 0; }
+.oc-gd-t h2 { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.25; color: var(--o-ink); text-wrap: balance; }
+.oc-gd-t > p { margin: 2px 0 0; font-size: 13px; color: var(--o-muted); }
+.oc-gd-ctrl { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.oc-gd-ctrl span { font-size: 12.5px; color: var(--o-muted); font-variant-numeric: tabular-nums; }
+.oc-gd-play { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border: 1px solid var(--o-hair, #c9d3df); border-radius: var(--r-btn, 10px); background: var(--o-surface, #fff); color: var(--o-ink); font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+.oc-gd-play:hover { background: #f4f7fa; }
+.oc-gd-play:focus-visible { outline: 2px solid var(--learn); outline-offset: 2px; }
+
+/* The pop-up: his face beside what he says, the tries as dots, one full-width button */
+.oc-pop-wrap { position: fixed; inset: 0; z-index: 95; display: grid; place-items: center; padding: 16px; }
+.oc-pop-scrim { position: absolute; inset: 0; background: rgba(28, 43, 62, 0.38); animation: oc-pop-fade 200ms ease both; }
+.oc-pop { position: relative; width: min(400px, 100%); display: flex; flex-direction: column; gap: 20px; padding: 20px; border-radius: 20px; background: var(--o-surface, #fff); box-shadow: 0 24px 60px -12px rgba(9, 20, 36, 0.45); animation: oc-pop-in 280ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes oc-pop-fade { from { opacity: 0; } }
+@keyframes oc-pop-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
+.oc-pop-top { display: flex; align-items: center; gap: 16px; }
+.oc-pop-face { position: relative; flex: none; width: 76px; aspect-ratio: 4 / 5; border-radius: 12px; overflow: hidden; background: #f3f5f8; box-shadow: 0 0 0 1px var(--o-hair); }
+.oc-pop-face img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.oc-pop-say { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.oc-pop-say h2 { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; color: var(--o-ink); text-wrap: balance; }
+.oc-pop-say > p { margin: 0; font-size: 15px; line-height: 1.45; color: var(--o-body); text-wrap: pretty; }
+.oc-pop-say .oc-pop-tries { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 13px; font-weight: 600; color: #7a3b00; }
+.oc-pop-pips { display: inline-flex; gap: 4px; }
+.oc-pop-pips i { width: 8px; height: 8px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #b45309; }
+.oc-pop-pips i.used { background: #b45309; }
+.oc-pop-go { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; border: 0; border-radius: var(--r-btn, 10px); background: var(--learn, #113358); color: #fff; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+.oc-pop-go:hover { filter: brightness(1.15); }
+.oc-pop-go:focus-visible { outline: 2px solid var(--learn); outline-offset: 3px; }
+@media (max-width: 420px) { .oc-pop { gap: 18px; } .oc-pop-face { width: 68px; } }
+@media (prefers-reduced-motion: reduce) { .oc-pop, .oc-pop-scrim, .oc-sb-say { animation: none; } }
+
+
+/* v86 (Samyak, 26 Nov: "the professor should be the main focus… the controls need to be a bit more condensed, and the
+   professor needs to be a bit bigger"). Shown only at 1200 px and wider now (v84), so no small-screen sizes needed.
+   A taller portrait; his name and part sit on the foot of the picture; one tight row of controls; a smaller Close guide
+   with the app's button radius. */
+.oc-pcard { width: 156px; }
+.oc-pcard-pic { height: 200px; }
+.oc-pcard-pic::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 64px; background: linear-gradient(to top, rgba(10, 30, 54, 0.9), transparent); pointer-events: none; }
+.oc-pcard-name { position: absolute; z-index: 1; top: 172px; left: 0; right: 0; padding: 0 10px; pointer-events: none; }
+.oc-pcard-name strong { font-size: 13.5px; }
+.oc-pcard-ctrl { padding: 6px 6px 0; }
+.oc-pcard-ctrl button { width: 28px; height: 28px; }
+.oc-pcard-btn, .oc-pcard-ctrl + .oc-pcard-btn { height: 30px; margin: 6px 8px 8px; border-radius: 8px; font-size: 12.5px; }
+
+/* ---------- v88 (Samyak, 26 Nov): History taking on a phone fits one screen ----------
+   "the whole thing is done on one page without needing to scroll the page." The page is locked to the screen's height:
+   Daniel on top at a fixed share, the conversation below takes the rest, and only the conversation (and the guide)
+   scroll inside themselves. */
+@media (max-width: 640px) {
+  [data-look='oncall'].cp-app:has(.oc-ai), [data-look='oncall'] .cp-app:has(.oc-ai), .cp-app:has(.oc-ai) { height: 100dvh; min-height: 0; overflow: hidden; }
+  .cp-app:has(.oc-ai) .oc-body { min-height: 0; overflow: hidden; }
+  .cp-app:has(.oc-ai) .cp-case, [data-look='oncall'] .cp-app:has(.oc-ai) .cp-case { flex: 1; min-height: 0; display: flex; flex-direction: column; padding-bottom: 12px; overflow: hidden; }
+  .cp-app:has(.oc-ai) .oc-head { flex: none; margin-bottom: 10px; }
+  .cp-app:has(.oc-ai) .cp-grid, [data-look='oncall'] .cp-app:has(.oc-ai) .cp-grid { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
+  .cp-app:has(.oc-ai) .cp-grid > .cp-scene { order: -1; flex: none; height: clamp(150px, 30dvh, 300px); min-height: 0; }
+  .cp-app:has(.oc-ai) .cp-grid > .oc-ai { flex: 1; min-height: 0; height: auto; }
+  .cp-app:has(.oc-ai) .oc-ai-log { flex: 1; min-height: 0; }
+}
+
+/* The guide on a tablet or phone: attached to the bottom of the screen like a sheet (the Patient chart button now
+   sits on the stage, so nothing needs room under it). On a phone it rises from the bottom over a light scrim. */
+@media (max-width: 1199px) {
+  .oc-pside, body:has(.cp-jump) .oc-pside { bottom: 0; }
+}
+@media (max-width: 640px) {
+  .oc-pside, body:has(.cp-jump) .oc-pside { top: auto; left: 0; right: 0; bottom: 0; width: 100%; height: min(72dvh, 620px); border-radius: 20px 20px 0 0; border-bottom: 0; box-shadow: 0 -18px 48px -12px rgba(9, 20, 36, 0.4); }
+  .oc-pside-scrim { position: fixed; inset: 0; z-index: 76; background: rgba(9, 20, 36, 0.32); animation: oc-pop-fade 200ms ease-out both; }
+}
+@media (min-width: 641px) { .oc-pside-scrim { display: none; } }
+
+/* Guide and Patient chart on a phone's stage: both always fit. Guide keeps its name (open shows as the ring), his
+   talking shows on his picture, and the chart says only "Chart" and the count. */
+@media (max-width: 640px) {
+  .oc-sb { left: 8px; align-items: flex-end; }
+  .oc-sb-row { max-width: 100%; }
+  .oc-sb-guide .oc-conv-wave { display: none; }
+  .oc-sb-chart .oc-sb-lab { display: none; }
+  .oc-sb-chart .oc-sb-lab-s { display: inline; }
+}
+.oc-sb-lab-s { display: none; }
+
+/* v89: muted, his lines ripple in word by word, quicker than talking. */
+.oc-word { display: inline-block; white-space: pre; animation: oc-word-in 360ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes oc-word-in { from { opacity: 0; transform: translateY(5px); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
+@media (prefers-reduced-motion: reduce) { .oc-word { animation: none; } }
+
+/* 26 Nov: the phone tour is a small bubble with a pointer, above or below what it explains (professor.tsx ProfTour). */
+.oc-tour-tip { position: absolute; width: 14px; height: 14px; margin-left: -7px; background: var(--o-surface); transform: rotate(45deg); border-radius: 2px; }
+.oc-tour-tip-down { bottom: -6px; }
+.oc-tour-tip-up { top: -6px; }
+@media (max-width: 640px) {
+  .oc-tour-card { padding: 10px 12px 10px; border-radius: 14px; box-shadow: 0 10px 28px rgba(9, 20, 36, 0.3); }
+  .oc-tour-h { gap: 8px; }
+  .oc-tour-h .oc-coach-me, .oc-tour-h img { width: 24px; height: 24px; }
+  .oc-tour-h .oc-coach-wave { display: none; }
+  .oc-tour-h strong { font-size: 13px; }
+  .oc-tour-n { font-size: 12px; }
+  .oc-tour-card > p { margin: 6px 0 8px; font-size: 15px; line-height: 1.4; }
+  .oc-tour-tools { margin-top: 6px; }
+  .oc-tour-tools > .oc-coach-icon:first-child { display: none; }
+  .oc-tour-tools button { height: 28px; }
+}
+
+/* 26 Nov (Samyak): Physical exam on a phone. The picture is a square and is never laid over the controls; the page
+   fits one screen, the picture on top and the tools below, and only the tools list scrolls. */
+@media (max-width: 640px) {
+  .cp-app:has(.cp-grid[data-kind='exam']) { height: 100dvh; min-height: 0; overflow: hidden; }
+  .cp-app:has(.cp-grid[data-kind='exam']) .oc-body { min-height: 0; overflow: hidden; }
+  .cp-app:has(.cp-grid[data-kind='exam']) .cp-case { flex: 1; min-height: 0; display: flex; flex-direction: column; padding-bottom: 12px; overflow: hidden; }
+  .cp-app:has(.cp-grid[data-kind='exam']) .oc-head { flex: none; margin-bottom: 10px; }
+  .cp-grid[data-kind='exam'] { flex: 1; min-height: 0; display: flex !important; flex-direction: column; gap: 10px; }
+  .cp-grid[data-kind='exam'] > .cp-scene { order: -1; flex: none; position: relative !important; top: auto !important; align-self: center;
+    width: min(100%, 40dvh) !important; height: auto !important; min-height: 0 !important; aspect-ratio: 1 !important; }
+  .cp-grid[data-kind='exam'] > .cp-panel:first-child { flex: 1; min-height: 0; height: auto; display: flex; flex-direction: column; }
+  .cp-grid[data-kind='exam'] > .cp-panel:first-child > .cp-panel-b { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+}
+@media (max-width: 640px) {
+  /* Tighter header so more tools show without scrolling. */
+  .cp-grid[data-kind='exam'] > .cp-panel:first-child > .cp-panel-h { padding: 12px 16px 10px; }
+  .cp-grid[data-kind='exam'] > .cp-panel:first-child > .cp-panel-b { padding: 10px 6px 0; }
+  .cp-grid[data-kind='exam'] .cp-help { padding-inline: 8px; }
+  .cp-grid[data-kind='exam'] .cp-help { margin: 0; font-size: 14px; line-height: 1.4; }
+  .cp-grid[data-kind='exam'] .cp-help + .cp-exam-wrap { margin-top: 8px; }
+  .cp-grid[data-kind='exam'] .cp-exam { overflow: visible; }
+  /* Column labels fit their 60px columns ("Tools for examination" was cut off). */
+  .cp-grid[data-kind='exam'] .cp-exam-col > h3 { font-size: 10.5px; line-height: 1.25; }
+  .cp-grid[data-kind='exam'] .cp-exam-wrap { padding-inline: 8px; }
+  .cp-grid[data-kind='exam'] .cp-exam-col:is(:first-child, :last-child) > h3 { margin-inline: -8px; }
+  .cp-grid[data-kind='exam'] > .cp-panel:first-child > .cp-panel-f { padding-top: 10px; padding-bottom: 12px; }
+}
+
+/* 26 Nov: a settled question (right, or out of tries) is locked while you finish the chart. */
+.oc-locked :is(.cp-radio, .cp-check) { cursor: default; opacity: 0.55; }
+.oc-locked :is(.cp-radio, .cp-check):has(input:checked) { opacity: 1; }
+.oc-locked :is(.cp-radio, .cp-check):hover { background: none; }
+.oc-tries-lock { color: var(--o-muted); }
+/* 26 Nov: orders and consultations lock the same way once settled. */
+.oc-locked :is(.cp-row, .cp-repeat button, .cp-combo, .cp-chip button) { pointer-events: none; }
+.oc-locked :is(.cp-combo, .cp-chip button) { opacity: 0.55; }

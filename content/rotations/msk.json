@@ -1,0 +1,310 @@
+{
+  "format": "oncall-rotation",
+  "version": 1,
+  "about": "Everything about the Musculoskeletal rotation in OnCall. Upload it on Admin → Rotations; it becomes a draft change for Review and Publish. \"readOnly\" is ignored on upload. Format: docs/current/09_Content_Model_and_Authoring.md §2a.",
+  "rotation": {
+    "id": "msk",
+    "name": "Musculoskeletal",
+    "blurb": "Joint, back and limb pain, from sprains to bone infection.",
+    "objectives": [
+      "Take a musculoskeletal history: mechanism of injury, inflammatory vs mechanical pain, and systemic red flags.",
+      "Examine joints using look, feel, move and special tests, including a neurovascular assessment.",
+      "Apply decision rules (Ottawa ankle rules) and choose imaging appropriately.",
+      "Recognise red flags in back pain (cauda equina) and in the hot swollen joint.",
+      "Manage a suddenly painful joint, a joint that has come out of place and long-standing joint pain, including analgesia and referral.",
+      "Plan rehabilitation, physiotherapy and return to activity."
+    ],
+    "live": true,
+    "target": 80
+  },
+  "look": {
+    "image": "rotations/msk.png",
+    "accent": "#4fae30",
+    "learn": "#3c8424",
+    "ink": "#326e1e",
+    "soft": "#edf7ea"
+  },
+  "certificateTitle": "",
+  "reading": [
+    {
+      "kind": "Guide",
+      "title": "Taking a joint history",
+      "note": "What to ask, in order.",
+      "skills": [
+        "History taking"
+      ]
+    },
+    {
+      "kind": "Reading",
+      "title": "Common musculoskeletal presentations",
+      "note": "Painful ankle after a twist, Low back pain, Hot, painful joint.",
+      "skills": [
+        "Decision making"
+      ]
+    },
+    {
+      "kind": "Video",
+      "title": "Examining the knee, shoulder and back",
+      "note": "Inspect, palpate, percuss, listen.",
+      "skills": [
+        "Physical examination"
+      ]
+    },
+    {
+      "kind": "Grading",
+      "title": "How this rotation is graded",
+      "note": "The seven skills and the 80% target."
+    }
+  ],
+  "patients": [
+    {
+      "id": "badru-najat",
+      "name": "Badru Najat",
+      "age": 19,
+      "sex": "Male",
+      "presentation": "Painful ankle after a twist",
+      "complaint": "I hurt my left ankle and it is really sore.",
+      "setting": "Emergency, Minors 5",
+      "inpatient": false,
+      "portrait": "patients/badru-najat.png",
+      "caseId": "65f1d29a387f2fe51272c7bf",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Guided 1",
+        "diagnosis": "Ankle Sprain",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "alex-patterson",
+      "name": "Alex Patterson",
+      "age": 50,
+      "sex": "Male",
+      "presentation": "Low back pain",
+      "complaint": "I have pain in my back.",
+      "setting": "Clinic room 5",
+      "inpatient": false,
+      "portrait": "patients/alex-patterson.png",
+      "caseId": "65bade4a0ee11689d9d0a042",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Guided 2",
+        "diagnosis": "Lumbar Disc Herniation",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "harry-king",
+      "name": "Harry King",
+      "age": 42,
+      "sex": "Male",
+      "presentation": "Hot, painful joint",
+      "complaint": "Since this morning, I've been experiencing pain in my right big toe.",
+      "setting": "Emergency, Minors 6",
+      "inpatient": false,
+      "portrait": "patients/harry-king.png",
+      "caseId": "65f32b83df0b337cc34e6c5d",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Supervised 1",
+        "diagnosis": "Acute Gout",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "cindy-dervis",
+      "name": "Cindy Dervis",
+      "age": 65,
+      "sex": "Female",
+      "presentation": "Knee pain",
+      "complaint": "I don't know what I did, but my left knee is hurting so much.",
+      "setting": "Ward 2B, Bed 11",
+      "inpatient": true,
+      "portrait": "patients/cindy-dervis.png",
+      "caseId": "65a6cd3d0ef155c1c3b4e844",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Supervised 2",
+        "diagnosis": "Osteoarthritis of Knee",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "arthur-kelly",
+      "name": "Arthur Kelly",
+      "age": 22,
+      "sex": "Male",
+      "presentation": "Shoulder injury",
+      "complaint": "My right shoulder is killing. I'm in a lot of pain right now.",
+      "setting": "Emergency, Bay 7",
+      "inpatient": true,
+      "portrait": "patients/arthur-kelly.png",
+      "caseId": "65fb52a52e4a66c49edcd4e9",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Independent 1",
+        "diagnosis": "Anterior shoulder dislocation",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "adam-peterson",
+      "name": "Adam Peterson",
+      "age": 19,
+      "sex": "Male",
+      "presentation": "Knee pain",
+      "complaint": "My right knee really hurts.",
+      "setting": "Ward 2B, Bed 19",
+      "inpatient": true,
+      "portrait": "patients/adam-peterson.png",
+      "caseId": "65fb47552e4a66c49edca1f0",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Independent 2",
+        "diagnosis": "Osteomyelitis",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    }
+  ],
+  "pool": [
+    {
+      "id": "alex-sanders",
+      "name": "Alex Sanders",
+      "age": 24,
+      "sex": "Male",
+      "presentation": null,
+      "complaint": "I fell on my left arm and my left elbow is very painful!",
+      "setting": "Emergency, Bay 12",
+      "inpatient": true,
+      "portrait": "patients/alex-sanders.png",
+      "caseId": "65fb48492e4a66c49edca6ef",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Left Elbow Dislocation",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "bill-clark",
+      "name": "Bill Clark",
+      "age": 61,
+      "sex": "Male",
+      "presentation": null,
+      "complaint": "I have had back pain for a long time.",
+      "setting": "Clinic room 6",
+      "inpatient": false,
+      "portrait": "patients/bill-clark.png",
+      "caseId": "65f32104df0b337cc34e671f",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Spinal Canal Stenosis",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "joe-fernandes",
+      "name": "Joe Fernandes",
+      "age": 41,
+      "sex": "Male",
+      "presentation": null,
+      "complaint": "I have pain in my back.",
+      "setting": "Clinic room 7",
+      "inpatient": false,
+      "portrait": "patients/joe-fernandes.png",
+      "caseId": "65f335f4df0b337cc34e8a96",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Lumbar Disc Herniation",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "kristen-meyer",
+      "name": "Kristen Meyer",
+      "age": 43,
+      "sex": "Female",
+      "presentation": null,
+      "complaint": "I have pain in my whole body and I can't sleep well at night.",
+      "setting": "Clinic room 8",
+      "inpatient": false,
+      "portrait": "patients/kristen-meyer.png",
+      "caseId": "65f33bcedf0b337cc34e9894",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Fibromyalgia",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "lillian-green",
+      "name": "Lillian Green",
+      "age": 50,
+      "sex": "Female",
+      "presentation": null,
+      "complaint": "My right shoulder hurts.",
+      "setting": "Clinic room 1",
+      "inpatient": false,
+      "portrait": "patients/lillian-green.png",
+      "caseId": "65f34149df0b337cc34ea3e5",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Frozen shoulder (Adhesive Capsulitis)",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "roseann-lever",
+      "name": "Roseann Lever",
+      "age": 52,
+      "sex": "Female",
+      "presentation": null,
+      "complaint": "My right wrist is so painful and I am experiencing numbness in my fingers.",
+      "setting": "Clinic room 2",
+      "inpatient": false,
+      "portrait": "patients/roseann-lever.png",
+      "caseId": "65f347a8df0b337cc34ea826",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Carpal Tunnel Syndrome",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "angel-dickinson",
+      "name": "Angel Dickinson",
+      "age": 80,
+      "sex": "Female",
+      "presentation": null,
+      "complaint": "I have pain in both shoulders and I cannot get out of bed easily in the morning.",
+      "setting": "Clinic room 7",
+      "inpatient": false,
+      "portrait": "patients/angel-dickinson.png",
+      "caseId": "65c100be0ee11689d9d385e1",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Polymyalgia Rheumatica",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    }
+  ]
+}

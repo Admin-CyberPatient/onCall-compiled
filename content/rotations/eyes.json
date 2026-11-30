@@ -1,0 +1,329 @@
+{
+  "format": "oncall-rotation",
+  "version": 1,
+  "about": "Everything about the Ophthalmology rotation in OnCall. Upload it on Admin → Rotations; it becomes a draft change for Review and Publish. \"readOnly\" is ignored on upload. Format: docs/current/09_Content_Model_and_Authoring.md §2a.",
+  "rotation": {
+    "id": "eyes",
+    "name": "Ophthalmology",
+    "blurb": "The red eye and the eye that suddenly can't see.",
+    "objectives": [
+      "Take an eye history: visual change, pain, redness, discharge, photophobia, trauma and contact lens use.",
+      "Measure visual acuity and examine pupils, visual fields, eye movements and the fundus.",
+      "Distinguish benign from sight-threatening red eye.",
+      "Recognise sudden painless and painful visual loss and refer urgently.",
+      "Manage common eye injuries and infections, including fluorescein staining.",
+      "Plan follow-up and screening for chronic eye disease."
+    ],
+    "live": true,
+    "target": 80
+  },
+  "look": {
+    "image": "rotations/eyes.png",
+    "accent": "#a3122f",
+    "learn": "#a3122f",
+    "ink": "#a3122f",
+    "soft": "#f6e7ea"
+  },
+  "certificateTitle": "",
+  "reading": [
+    {
+      "kind": "Guide",
+      "title": "Taking an eye history",
+      "note": "What to ask, in order.",
+      "skills": [
+        "History taking"
+      ]
+    },
+    {
+      "kind": "Reading",
+      "title": "Common ophthalmology presentations",
+      "note": "Red, watery eye, Something in the eye, Slowly blurring vision.",
+      "skills": [
+        "Decision making"
+      ]
+    },
+    {
+      "kind": "Video",
+      "title": "Visual acuity and fundoscopy",
+      "note": "Inspect, palpate, percuss, listen.",
+      "skills": [
+        "Physical examination"
+      ]
+    },
+    {
+      "kind": "Grading",
+      "title": "How this rotation is graded",
+      "note": "The seven skills and the 80% target."
+    }
+  ],
+  "patients": [
+    {
+      "id": "nathan-morgan",
+      "name": "Nathan Morgan",
+      "age": 24,
+      "sex": "Male",
+      "presentation": "Red, watery eye",
+      "complaint": "My eyes are red and itchy, and I’ve had some watery discharge for a few days.",
+      "setting": "Clinic, Side room 1",
+      "inpatient": false,
+      "portrait": "patients/nathan-morgan.png",
+      "caseId": "684b69c1d3430f59f419c88c",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Guided 1",
+        "diagnosis": "Viral Conjunctivitis",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "diego-carrillo",
+      "name": "Diego Carrillo",
+      "age": 29,
+      "sex": "Male",
+      "presentation": "Something in the eye",
+      "complaint": "It feels like something is stuck in my left eye since this morning.",
+      "setting": "Emergency, Minors 2",
+      "inpatient": false,
+      "portrait": "patients/diego-carrillo.png",
+      "caseId": "687807ec0485375660921182",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Guided 2",
+        "diagnosis": "Left Eye Corneal Foreign Body with Superficial Abrasion",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "helen-marlowe",
+      "name": "Helen Marlowe",
+      "age": 75,
+      "sex": "Female",
+      "presentation": "Slowly blurring vision",
+      "complaint": "My vision has gotten blurry, and everything seems dim.",
+      "setting": "Clinic room 1",
+      "inpatient": false,
+      "portrait": "patients/helen-marlowe.png",
+      "caseId": "68659f79bbea7b59c38a7e3b",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Supervised 1",
+        "diagnosis": "Cataract",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "maria-santiago",
+      "name": "Maria Santiago",
+      "age": 60,
+      "sex": "Female",
+      "presentation": "Diabetes eye check",
+      "complaint": "I’ve had type 2 diabetes for a long time, and I want to make sure my eyes are okay.",
+      "setting": "Clinic room 2",
+      "inpatient": false,
+      "portrait": "patients/maria-santiago.png",
+      "caseId": "686632b3bbea7b59c38a88d3",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Supervised 2",
+        "diagnosis": "Diabetic Retinopathy",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "samuel-lawrence",
+      "name": "Samuel Lawrence",
+      "age": 63,
+      "sex": "Male",
+      "presentation": "Painful red eye and headache",
+      "complaint": "My right eye is killing me, and I feel nauseous.",
+      "setting": "Emergency, Bay 6",
+      "inpatient": false,
+      "portrait": "patients/samuel-lawrence.png",
+      "caseId": "6855987c446267509d7f4057",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Independent 1",
+        "diagnosis": "Acute Angle-Closure Glaucoma",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "george-baxter",
+      "name": "George Baxter",
+      "age": 66,
+      "sex": "Male",
+      "presentation": "Sudden blurred vision",
+      "complaint": "I woke up this morning with blurry vision in my left eye.",
+      "setting": "Emergency, Minors 3",
+      "inpatient": false,
+      "portrait": "patients/george-baxter.png",
+      "caseId": "687006d8048537566091b1bf",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Independent 2",
+        "diagnosis": "Central Retinal Artery Occlusion",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    }
+  ],
+  "pool": [
+    {
+      "id": "amy-novak",
+      "name": "Amy Novak",
+      "age": 32,
+      "sex": "Male",
+      "presentation": null,
+      "complaint": "My right eye has been blurry and painful to move.",
+      "setting": "Clinic room 5",
+      "inpatient": false,
+      "portrait": "patients/amy-novak.png",
+      "caseId": "68663571bbea7b59c38a88e4",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Optic Neuritis",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "bernard-langley",
+      "name": "Bernard Langley",
+      "age": 70,
+      "sex": "Male",
+      "presentation": null,
+      "complaint": "My vision got blurry all of a sudden in my left eye.",
+      "setting": "Emergency, Minors 5",
+      "inpatient": false,
+      "portrait": "patients/bernard-langley.png",
+      "caseId": "68700d28048537566091b415",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Central Retinal Vein Occlusion",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "brianna-winslow",
+      "name": "Brianna Winslow",
+      "age": 29,
+      "sex": "Female",
+      "presentation": null,
+      "complaint": "I feel like there’s something in my eye, and it really hurts.",
+      "setting": "Emergency, Minors 1",
+      "inpatient": false,
+      "portrait": "patients/brianna-winslow.png",
+      "caseId": "68505d66d3430f59f419d5b6",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Corneal Abrasion",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "daniel-robinson",
+      "name": "Daniel Robinson",
+      "age": 65,
+      "sex": "Male",
+      "presentation": null,
+      "complaint": "I’ve had high blood pressure for years, and I think it might be affecting my eyes.",
+      "setting": "Clinic room 6",
+      "inpatient": false,
+      "portrait": "patients/daniel-robinson.png",
+      "caseId": "686633b1bbea7b59c38a88d8",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Hypertensive Retinopathy",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "hameed-ahmad",
+      "name": "Hameed Ahmad",
+      "age": 34,
+      "sex": "Male",
+      "presentation": null,
+      "complaint": "My left eye burns and is red after I accidentally splashed cleaning solution into it.",
+      "setting": "Emergency, Minors 6",
+      "inpatient": false,
+      "portrait": "patients/hameed-ahmad.png",
+      "caseId": "687823c20485375660921fca",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Mild Chemical Injury",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "harold-jenson",
+      "name": "Harold Jenson",
+      "age": 78,
+      "sex": "Male",
+      "presentation": null,
+      "complaint": "I can’t see clearly in the center of my vision, everything looks blurry.",
+      "setting": "Clinic room 7",
+      "inpatient": false,
+      "portrait": "patients/harold-jenson.png",
+      "caseId": "6866304ebbea7b59c38a88ce",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Age-Related Macular Degeneration",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "marcus-dunston",
+      "name": "Marcus Dunston",
+      "age": 22,
+      "sex": "Male",
+      "presentation": null,
+      "complaint": "I was punched in the left eye during boxing practice about an hour ago.",
+      "setting": "Emergency, Minors 4",
+      "inpatient": false,
+      "portrait": "patients/marcus-dunston.png",
+      "caseId": "68785ff404853756609233bc",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Blunt Ocular Trauma",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "fiona-darwish",
+      "name": "Fiona Darwish",
+      "age": 52,
+      "sex": "Female",
+      "presentation": null,
+      "complaint": "I suddenly saw flashes and floaters—and now I’ve lost part of my vision.",
+      "setting": "Emergency, Minors 4",
+      "inpatient": false,
+      "portrait": "patients/fiona-darwish.png",
+      "caseId": "686634d5bbea7b59c38a88df",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "Retinal Detachment",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    }
+  ]
+}

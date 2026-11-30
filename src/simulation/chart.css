@@ -1,0 +1,134 @@
+/* Patient chart in the OnCall look (24 Nov): a document of sections, not a form. ChartOC.tsx. */
+/* .cp-panel (sim.css) sizes the column: height 0, min-height 100% of the grid row. Keep that. */
+.oc-chart { display: flex; flex-direction: column; overflow: hidden; }
+.oc-chart-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 18px 20px 14px; border-bottom: 1px solid var(--o-hair); flex: none; }
+.oc-chart-top h2 { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.3; color: var(--o-ink); }
+.oc-chart-top p { margin: 2px 0 0; font-size: 13px; color: var(--o-muted); }
+.oc-saved { display: inline-flex; align-items: center; gap: 4px; flex: none; margin-top: 2px; padding: 3px 10px; border-radius: var(--r-chip); background: var(--ok-soft); color: var(--ok); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.oc-saving { background: var(--o-s2); color: var(--o-muted); }
+.oc-chart-b { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 8px 12px 16px; }
+
+.oc-sec-b { display: flex; flex-direction: column; gap: 14px; padding: 4px 8px 14px; }
+
+/* Notes: white on the open section's grey, no box until focus; textareas grow with the text. */
+.oc-note { display: flex; flex-direction: column; gap: 6px; }
+.oc-note-l, .oc-hyp legend { font-size: 13px; font-weight: 600; color: var(--o-body); }
+.oc-note input, .oc-note textarea, .oc-hyp input {
+  width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--o-hair); border-radius: var(--r-btn); background: var(--o-surface);
+  font: inherit; font-size: 15px; line-height: 1.45; color: var(--o-ink); resize: none; field-sizing: content; transition: border-color var(--t-fast), box-shadow var(--t-fast);
+}
+.oc-note textarea { min-height: 72px; max-height: 260px; }
+.oc-note :is(input, textarea)::placeholder, .oc-hyp input::placeholder { color: #6b7686; }
+.oc-note :is(input, textarea):hover, .oc-hyp input:hover { border-color: #b7c3d2; }
+.oc-note :is(input, textarea):focus, .oc-hyp input:focus { outline: none; border-color: var(--learn); box-shadow: 0 0 0 3px var(--learn-soft); }
+/* S · O · A · P: a letter badge beside the label. */
+.oc-note-b { display: grid; grid-template-columns: 26px minmax(0, 1fr); column-gap: 10px; row-gap: 6px; align-items: center; }
+.oc-note-b > :is(input, textarea, .oc-auto) { grid-column: 1 / -1; }
+.oc-note-badge { width: 26px; height: 26px; border-radius: 7px; display: grid; place-items: center; background: var(--o-surface); border: 1px solid var(--o-hair); font-size: 13px; font-weight: 700; color: var(--learn-ink); }
+.oc-hyp { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.oc-hyp legend { padding: 0; margin-bottom: 6px; }
+.oc-hyp label { display: flex; align-items: center; gap: 10px; }
+.oc-hyp label > span:first-child { width: 26px; height: 26px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--o-surface); border: 1px solid var(--o-hair); font-size: 13px; font-weight: 700; color: var(--o-body); }
+
+/* What you submitted, shown as content. */
+.oc-rec { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: var(--r-btn); background: var(--o-surface); border: 1px solid var(--o-hair); }
+.oc-rec-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0; font-size: 13px; font-weight: 600; color: var(--o-body); }
+.oc-rec-h small { min-width: 22px; padding: 1px 7px; border-radius: var(--r-chip); background: var(--o-s2); font-size: 12px; text-align: center; color: var(--o-ink); }
+.oc-rec-l { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 1.4; color: var(--o-ink); }
+.oc-rec-l li { position: relative; padding-left: 16px; }
+.oc-rec-l li::before { content: ''; position: absolute; left: 2px; top: 0.55em; width: 6px; height: 6px; border-radius: 50%; background: var(--learn); }
+.oc-rec-n { counter-reset: dx; }
+.oc-rec-n li { padding-left: 30px; counter-increment: dx; }
+.oc-rec-n li::before { content: counter(dx); top: 0; left: 0; width: 22px; height: 22px; display: grid; place-items: center; background: var(--learn-soft); color: var(--learn-ink); font-size: 12px; font-weight: 700; }
+.oc-rec-none { margin: 0; font-size: 14px; line-height: 1.45; color: var(--o-muted); }
+.oc-dx { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.35; color: var(--o-ink); }
+.oc-find { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.oc-find > div { display: grid; gap: 1px; }
+.oc-find dt { font-size: 13px; color: var(--o-muted); }
+.oc-find dd { margin: 0; font-size: 15px; line-height: 1.4; color: var(--o-ink); }
+.oc-link { align-self: flex-start; padding: 0; min-height: 28px; font-size: 14px; font-weight: 600; color: var(--learn-ink); text-decoration: underline; text-underline-offset: 3px; text-align: left; }
+.oc-link:hover { text-decoration-thickness: 2px; }
+
+/* Lab tests: the test, then Supports / Rejects. */
+.oc-labs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.oc-labs li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; padding: 8px 0; }
+.oc-labs li + li { border-top: 1px solid var(--o-hair); }
+.oc-sup { display: inline-flex; gap: 4px; }
+.oc-sup button { min-height: 32px; padding: 0 10px; border-radius: var(--r-chip); border: 1px solid var(--o-hair); font-size: 13px; color: var(--o-body); background: var(--o-surface); }
+.oc-sup button:hover { border-color: #b7c3d2; }
+.oc-sup button[aria-pressed='true'] { background: var(--o-ink); border-color: var(--o-ink); color: #fff; font-weight: 600; }
+@media (pointer: coarse) { .oc-sup button { min-height: 40px; } }
+
+/* Day 1 / Day 2 */
+.oc-seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: var(--r-chip); background: var(--o-surface); border: 1px solid var(--o-hair); }
+.oc-seg-full { display: flex; }
+.oc-seg button { flex: 1; min-height: 36px; padding: 0 14px; border-radius: var(--r-chip); font-size: 14px; font-weight: 600; color: var(--o-muted); }
+.oc-seg button[aria-pressed='true'] { background: var(--o-ink); color: #fff; }
+
+/* Discharge summary: a document with a quiet toolbar. */
+.oc-doc { border: 1px solid var(--o-hair); border-radius: var(--r-btn); background: var(--o-surface); overflow: hidden; }
+.oc-doc:focus-within { border-color: var(--learn); box-shadow: 0 0 0 3px var(--learn-soft); }
+.oc-doc-bar { display: flex; align-items: center; gap: 2px; padding: 6px 8px; border-bottom: 1px solid var(--o-hair); color: var(--o-muted); font-size: 14px; }
+.oc-doc-bar > * { width: 30px; height: 28px; display: grid; place-items: center; border-radius: 6px; }
+.oc-doc-sep { width: 1px !important; height: 18px !important; margin: 0 4px; background: var(--o-hair); }
+.oc-doc textarea { display: block; width: 100%; min-height: 260px; padding: 12px 14px; border: 0; outline: 0; resize: vertical; font: inherit; font-size: 15px; line-height: 1.55; color: var(--o-ink); }
+.oc-doc textarea::placeholder { color: #6b7686; }
+
+/* A. Tabs, as in CyberPatient's chart: only the sections reached; the selected one follows the step. */
+.oc-ctabs { display: flex; align-items: center; gap: 4px; padding: 10px 12px; border-bottom: 1px solid var(--o-hair); flex: none; }
+.oc-ctabs > button { width: 32px; height: 32px; flex: none; display: grid; place-items: center; border-radius: 50%; color: var(--o-body); }
+.oc-ctabs > button:hover:not(:disabled) { background: var(--o-s2); }
+.oc-ctabs > button:disabled { opacity: 0.35; cursor: default; }
+.oc-ctabs-strip { position: relative; flex: 1; min-width: 0; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; scroll-behavior: smooth; padding: 2px; }
+.oc-ctabs-strip::-webkit-scrollbar { display: none; }
+.oc-ctabs-strip button { position: relative; flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: var(--r-chip); border: 1px solid var(--o-hair); background: var(--o-surface); font-size: 14px; font-weight: 600; color: var(--o-muted); white-space: nowrap; }
+.oc-ctabs-strip button:hover { border-color: #b7c3d2; color: var(--o-ink); }
+.oc-ctabs-strip button[aria-selected='true'] { background: var(--learn-soft); border-color: var(--learn); color: var(--learn-ink); }
+/* The section of the step you're on: a dot before its name. */
+.oc-ctabs-strip .oc-tab-now::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--learn); }
+.oc-tab-n { min-width: 20px; height: 20px; padding: 0 6px; border-radius: var(--r-chip); background: var(--warn-soft); color: var(--warn); font-size: 12px; font-weight: 700; display: inline-grid; place-items: center; font-variant-numeric: tabular-nums; }
+.oc-tab-ok { width: 18px; height: 18px; border-radius: 50%; background: var(--ok-soft); color: var(--ok); display: inline-grid; place-items: center; }
+
+/* B. What's left in this section, and the way to the next blank. */
+.oc-fill { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 8px 20px; border-bottom: 1px solid var(--o-hair); font-size: 13px; color: var(--o-muted); flex: none; }
+.oc-fill strong { color: var(--o-ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+.oc-fill-done { display: inline-flex; align-items: center; gap: 4px; color: var(--ok); font-weight: 600; }
+.oc-fill .oc-link { min-height: 28px; font-size: 13px; }
+.oc-empty { display: inline-block; margin-left: 8px; padding: 0 7px; border-radius: var(--r-chip); background: var(--warn-soft); color: var(--warn); font-size: 11px; font-weight: 600; line-height: 18px; vertical-align: 1px; }
+.oc-sup .oc-empty { margin: 0 4px 0 0; align-self: center; }
+.oc-copy { align-self: flex-start; }
+@keyframes oc-flash { 0% { box-shadow: 0 0 0 0 var(--learn-soft); } 30% { box-shadow: 0 0 0 6px var(--learn-soft); } 100% { box-shadow: 0 0 0 3px var(--learn-soft); } }
+.oc-flash { animation: oc-flash 700ms var(--ease-io); }
+@media (prefers-reduced-motion: reduce) { .oc-flash { animation: none; } }
+
+/* C. Zoomed in or narrow (under 1200px): the chart is a drawer from the right. */
+.oc-chart-fab, .oc-chart-x, .oc-chart-scrim { display: none; }
+@media (min-width: 901px) and (max-width: 1199px) {
+  [data-look='oncall'] .cp-grid { grid-template-columns: minmax(0, 522fr) minmax(0, 700fr); }
+}
+@media (max-width: 1199px) {
+  [data-look='oncall'] .oc-chart:not(.oc-chart-ro) {
+    position: fixed; top: 0; right: 0; bottom: 0; z-index: 80; width: min(480px, 100vw); height: auto; min-height: 0;
+    border-radius: var(--r-card) 0 0 var(--r-card); box-shadow: var(--o-shadow-modal);
+    transform: translateX(105%); visibility: hidden; transition: transform var(--t-med) var(--ease-io), visibility 0s linear var(--t-med);
+    animation: none;
+  }
+  [data-look='oncall'] .oc-chart.oc-drawer-open { transform: none; visibility: visible; transition: transform var(--t-med) var(--ease-io); }
+  .oc-chart-x { display: grid; place-items: center; width: 36px; height: 36px; flex: none; margin: -4px -6px 0 0; border-radius: 50%; color: var(--o-body); }
+  .oc-chart-x:hover { background: var(--o-s2); }
+  .oc-chart-top .oc-saved { margin-left: auto; }
+  .oc-chart-scrim { display: block; position: fixed; inset: 0; z-index: 79; background: rgba(28, 43, 62, 0.32); }
+  .oc-chart-fab {
+    display: inline-flex; align-items: center; gap: 8px; position: fixed; right: 16px; bottom: 16px; z-index: 75; min-height: 46px; padding: 0 16px;
+    border-radius: var(--r-chip); background: var(--o-ink); color: #fff; font-size: 15px; font-weight: 600; box-shadow: var(--o-shadow-pop);
+  }
+  .oc-fab-n { padding: 1px 8px; border-radius: var(--r-chip); background: #fff; color: var(--o-ink); font-size: 12px; font-weight: 700; }
+}
+@media (max-width: 860px) { .oc-chart-fab { bottom: 96px; } [data-look='oncall'] .oc-chart:not(.oc-chart-ro) { border-radius: 0; } }
+
+/* D. Before the visit ends: the empty fields, by section. */
+.oc-check-l { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border: var(--o-border); border-radius: var(--r-inner); }
+.oc-check-l li { display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; }
+.oc-check-l li + li { border-top: 1px solid var(--o-hair); }
+.oc-check-l strong { font-size: 15px; font-weight: 600; color: var(--o-ink); }
+.oc-check-l span { font-size: 14px; line-height: 1.45; color: var(--o-muted); }

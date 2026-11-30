@@ -1,0 +1,196 @@
+{
+  "format": "oncall-rotation",
+  "version": 1,
+  "about": "Everything about the OB-GYN rotation in OnCall. Upload it on Admin → Rotations; it becomes a draft change for Review and Publish. \"readOnly\" is ignored on upload. Format: docs/current/09_Content_Model_and_Authoring.md §2a.",
+  "rotation": {
+    "id": "obgyn",
+    "name": "OB-GYN",
+    "blurb": "Menstrual problems, pelvic pain and early pregnancy.",
+    "objectives": [
+      "Take a gynaecological and obstetric history: menstrual, sexual, contraceptive, cervical screening and pregnancy history.",
+      "Perform (or know when to perform) a pelvic examination and a speculum examination.",
+      "Always consider pregnancy: interpret urine and serum beta-hCG and pelvic ultrasound.",
+      "Recognise pain or bleeding in early and late pregnancy as emergencies.",
+      "Manage pelvic pain, irregular periods and painful periods, including when to investigate.",
+      "Counsel sensitively and plan follow-up."
+    ],
+    "live": true,
+    "target": 80
+  },
+  "look": {
+    "image": "rotations/obgyn.png",
+    "accent": "#8fa4ee",
+    "learn": "#4a6ce4",
+    "ink": "#2e55df",
+    "soft": "#f4f6fd"
+  },
+  "certificateTitle": "",
+  "reading": [
+    {
+      "kind": "Guide",
+      "title": "Taking a gynecological and obstetric history",
+      "note": "What to ask, in order.",
+      "skills": [
+        "History taking"
+      ]
+    },
+    {
+      "kind": "Reading",
+      "title": "Common OB-GYN presentations",
+      "note": "Period pain and irritability, Irregular periods, Chronic pelvic pain.",
+      "skills": [
+        "Decision making"
+      ]
+    },
+    {
+      "kind": "Video",
+      "title": "Abdominal examination in pregnancy",
+      "note": "Inspect, palpate, percuss, listen.",
+      "skills": [
+        "Physical examination"
+      ]
+    },
+    {
+      "kind": "Grading",
+      "title": "How this rotation is graded",
+      "note": "The seven skills and the 80% target."
+    }
+  ],
+  "patients": [
+    {
+      "id": "anya-simmons",
+      "name": "Anya Simmons",
+      "age": 35,
+      "sex": "Female",
+      "presentation": "Period pain and irritability",
+      "complaint": "I have intense period pain and unexplained irritability every month, and I'm tired of it—it doesn’t feel normal.",
+      "setting": "Clinic room 1",
+      "inpatient": false,
+      "portrait": "patients/anya-simmons.png",
+      "caseId": "65f35ab3df0b337cc34edc4a",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Guided 1",
+        "diagnosis": "Premenstrual syndrome (PMS)",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "akiyama-kyoumi",
+      "name": "Akiyama Kyoumi",
+      "age": 28,
+      "sex": "Female",
+      "presentation": "Irregular periods",
+      "complaint": "My periods have been very irregular, and I've also noticed increased hair growth recently which might be related!",
+      "setting": "Clinic room 2",
+      "inpatient": false,
+      "portrait": "patients/akiyama-kyoumi.png",
+      "caseId": "65f3558cdf0b337cc34ec90a",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Guided 2",
+        "diagnosis": "Polycystic Ovarian Syndrome (PCOS)",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "melisent-mccraw",
+      "name": "Melisent McCraw",
+      "age": 28,
+      "sex": "Female",
+      "presentation": "Chronic pelvic pain",
+      "complaint": "I am so tired of this chronic pain I feel constantly in my pelvic area, lower belly and sometimes my back.",
+      "setting": "Clinic room 3",
+      "inpatient": false,
+      "portrait": "patients/melisent-mccraw.png",
+      "caseId": "65c53e97efe0e2faff0c3bcf",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Supervised 1",
+        "diagnosis": "Endometriosis",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "emalia-dahill",
+      "name": "Emalia Dahill",
+      "age": 32,
+      "sex": "Female",
+      "presentation": "Lower abdominal pain",
+      "complaint": "I have pain in my lower belly, mostly around my pelvis.",
+      "setting": "Clinic room 4",
+      "inpatient": false,
+      "portrait": "patients/emalia-dahill.png",
+      "caseId": "65babb4967103bc7cd43b558",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Supervised 2",
+        "diagnosis": "Pelvic Inflammatory Disease (PID)",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "eva-hollander",
+      "name": "Eva Hollander",
+      "age": 28,
+      "sex": "Female",
+      "presentation": "Severe abdominal pain",
+      "complaint": "I am experiencing severe stomach pain.",
+      "setting": "Emergency, Bay 4",
+      "inpatient": false,
+      "portrait": "patients/eva-hollander.png",
+      "caseId": "65bad0600ee11689d9d06c94",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Independent 1",
+        "diagnosis": "Ectopic Pregnancy",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "daniela-alcon",
+      "name": "Daniela Alcon",
+      "age": 39,
+      "sex": "Male",
+      "presentation": "Bleeding at 32 weeks",
+      "complaint": "I am 32 weeks pregnant and experiencing vaginal bleeding which I am worried about.",
+      "setting": "Ward 5A, Bed 2",
+      "inpatient": true,
+      "portrait": "patients/daniela-alcon.png",
+      "caseId": "65f360c3df0b337cc34ee0f6",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Independent 2",
+        "diagnosis": "Placenta Previa",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    }
+  ],
+  "pool": [
+    {
+      "id": "lesia-oldberry",
+      "name": "Lesia Oldberry",
+      "age": 38,
+      "sex": "Female",
+      "presentation": null,
+      "complaint": "I'm 10 weeks pregnant, and I was bleeding heavily this morning.",
+      "setting": "Emergency, Bay 8",
+      "inpatient": true,
+      "portrait": "patients/lesia-oldberry.png",
+      "caseId": "65c56dab0126afc6f3376fb2",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": "1st Trimester Abortion",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    }
+  ]
+}
