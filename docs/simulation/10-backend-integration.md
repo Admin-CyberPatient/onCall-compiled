@@ -28,6 +28,9 @@ ChartField       visitId, key (07), text, updatedAt            (history of edits
 ProgressNote     visitId, day, section (s | o | a | p), system: lines[], learner: text
 HistoryTurn      visitId, stepId, n, question, matchedQuestionIds[], answer, understood: bool, at
 ExamAction       visitId, stepId, tool, place, view, at
+BriefingRecord   learnerId, section (1–8), basicsSeenAt                         (any rotation: later rotations open on their own part)
+BriefingInRot    learnerId, section, rotationId, autoOpenedAt, startedAt, finishedAt, mode (full | rot), slide, sentence
+                 (12-briefings §4 and §7; the walk answer is Visit.professor.walkThrough)
 Report           id, learnerId, visitId, caseId, stepId, assetId, kind, reason, details[], medical, note,
                  screenshotUrl, context, auto: bool, createdAt
 ```
@@ -61,6 +64,7 @@ decision: `docs/DEVELOPER_DECISIONS.md`. The mapping is in `docs/SIMULATION_IN_O
 | Feature | Now (prototype) | Should be | Suggested |
 |---|---|---|---|
 | **Saving the visit** | `sessionStorage` (`sim-answers`, `sim-chart`), lost when the tab closes; tries and the professor's state not kept | Server saves every answer, field and try as it happens; resume on any device | Autosave per field to the visit record |
+| **Briefings** | `localStorage` `oc-briefings` (`lectureStore.ts`): basics seen, opened-by-itself per section and rotation, saved place; content in `foundations.json` built from docs 32 and 33 | On the learner's record, so the first-rotation vs later-rotation rule and the saved place follow them across devices; basics and rotation parts served from authoring with a doctor's or professor's sign-off and a version | `BriefingRecord` + `BriefingInRot` above; all rules in [12-briefings.md](12-briefings.md) |
 | **Answer keys and scoring** | Keys in the bundle; `score()` = share of key lines found | Server-side keys and the platform's real scoring | Submit endpoint returns only right/wrong and tries |
 | **Tries rule** | In the browser (`useTries`), phase from the prototype bar | Phase and first-attempt flag from the learner's rotation; every try stored | Log each try with step id and the kind of mistake |
 | **Phase** | `sim-phase` in localStorage | Which of the rotation's six patients this is (Guided 1–2, Supervised 1–2, Independent 1–2) and replay or not | On the visit record |

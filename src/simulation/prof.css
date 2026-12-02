@@ -329,6 +329,7 @@ body:has(.cp-jump) .oc-notes { bottom: 60px; }
 .oc-notes-on .oc-notes-ex { background: var(--o-surface); }
 .oc-notes-for { margin: 10px 0 0 32px; padding: 8px 10px; border: 1px solid var(--o-hair); border-radius: 8px; background: var(--o-surface); font-size: 14px; line-height: 1.45; color: var(--o-body); }
 .oc-notes-for strong { font-weight: 600; color: var(--o-ink); }
+/* 1 Dec: the briefing card at the top of his guide, on every step */
 .oc-notes-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 14px; border-top: 1px solid var(--o-hair); }
 .oc-notes-foot .oc-coach-again { margin-left: 0; }
 @keyframes oc-notes-in { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
@@ -365,7 +366,7 @@ body:has(.cp-jump) .oc-notes { bottom: 60px; }
 .oc-notes-grab:active { cursor: grabbing; }
 .oc-notes:focus-visible { outline: 2px solid var(--learn); outline-offset: 2px; }
 @media (max-width: 640px) { .oc-notes-grab { cursor: auto; touch-action: auto; } }
-/* While the chart drawer is open (under 1200px) the gate steps aside; it is back when the drawer closes. */
+/* While the chart drawer is open (under 1440px) the gate steps aside; it is back when the drawer closes. */
 body:has(.oc-drawer-open) .oc-gate { display: none; }
 /* v67: his notes on the side, alongside the page (not over it): his face and name, what he's saying now as a bubble
    with the controls under it, then the whole page of notes with the part he's on lit. Tap a part to hear it. */
@@ -637,7 +638,7 @@ body:has(.cp-jump) .oc-remote { bottom: 60px; }
 .oc-pcard-pic { touch-action: none; }
 .oc-pcard-grip { position: absolute; top: 6px; right: 6px; z-index: 3; display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%; background: rgba(17, 51, 88, 0.78); color: #fff; cursor: grab; touch-action: none; opacity: 0.85; transition: opacity 140ms ease-out, background 140ms ease-out; }
 .oc-pcard-grip:hover, .oc-pcard-grip:focus-visible { opacity: 1; background: #113358; }
-@media (max-width: 1199px) {
+@media (max-width: 1439px) {
   .oc-ptile, body:has(.cp-jump) .oc-ptile, .oc-pside, body:has(.cp-jump) .oc-pside { bottom: 72px; }
 }
 @media (max-width: 860px) {
@@ -669,9 +670,9 @@ body:has(.cp-jump) .oc-remote { bottom: 60px; }
 .oc-sb-talk .oc-sb-face { box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #5b8fd6; }
 .oc-sb-guide .oc-conv-wave { color: #5b8fd6; }
 .oc-sb-n { padding: 2px 8px; border-radius: 6px; background: var(--o-ink, #1c2b3e); color: #fff; font-size: 12px; font-weight: 700; }
-/* The chart button only where the chart is a drawer (under 1200 px). It keeps the old class for the tour and the vitals. */
+/* The chart button only where the chart is a drawer (under 1440 px). It keeps the old class for the tour and the vitals. */
 .oc-sb .oc-chart-fab { display: none; position: static; min-height: 0; }
-@media (max-width: 1199px) { .oc-sb .oc-chart-fab { display: inline-flex; background: var(--o-surface, #fff); color: var(--o-ink); box-shadow: 0 1px 2px rgba(9, 20, 36, 0.1), 0 10px 26px -8px rgba(9, 20, 36, 0.35); } }
+@media (max-width: 1439px) { .oc-sb .oc-chart-fab { display: inline-flex; background: var(--o-surface, #fff); color: var(--o-ink); box-shadow: 0 1px 2px rgba(9, 20, 36, 0.1), 0 10px 26px -8px rgba(9, 20, 36, 0.35); } }
 /* His own short lines, under the buttons */
 .oc-sb-say { pointer-events: auto; width: min(320px, 100%); padding: 12px 14px; border-radius: var(--r-inner, 12px); background: var(--o-surface, #fff); color: var(--o-ink); box-shadow: 0 1px 2px rgba(9, 20, 36, 0.1), 0 14px 32px -10px rgba(9, 20, 36, 0.4); animation: oc-pside-in 260ms cubic-bezier(0.16, 1, 0.3, 1) both; }
 .oc-sb-say p { margin: 0; font-size: 14.5px; line-height: 1.45; }
@@ -693,7 +694,7 @@ body:has(.cp-jump) .oc-remote { bottom: 60px; }
 .oc-gd-face img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .oc-gd-talk { box-shadow: 0 0 0 2px #5b8fd6; }
 .oc-gd-t { flex: 1; min-width: 0; }
-.oc-gd-t h2 { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.25; color: var(--o-ink); text-wrap: balance; }
+.oc-gd-t h2 { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.25; color: var(--o-ink); }
 .oc-gd-t > p { margin: 2px 0 0; font-size: 13px; color: var(--o-muted); }
 .oc-gd-ctrl { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
 .oc-gd-ctrl span { font-size: 12.5px; color: var(--o-muted); font-variant-numeric: tabular-nums; }
@@ -711,8 +712,8 @@ body:has(.cp-jump) .oc-remote { bottom: 60px; }
 .oc-pop-face { position: relative; flex: none; width: 76px; aspect-ratio: 4 / 5; border-radius: 12px; overflow: hidden; background: #f3f5f8; box-shadow: 0 0 0 1px var(--o-hair); }
 .oc-pop-face img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .oc-pop-say { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-.oc-pop-say h2 { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; color: var(--o-ink); text-wrap: balance; }
-.oc-pop-say > p { margin: 0; font-size: 15px; line-height: 1.45; color: var(--o-body); text-wrap: pretty; }
+.oc-pop-say h2 { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; color: var(--o-ink); }
+.oc-pop-say > p { margin: 0; font-size: 15px; line-height: 1.45; color: var(--o-body); }
 .oc-pop-say .oc-pop-tries { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 13px; font-weight: 600; color: #7a3b00; }
 .oc-pop-pips { display: inline-flex; gap: 4px; }
 .oc-pop-pips i { width: 8px; height: 8px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #b45309; }
@@ -754,7 +755,7 @@ body:has(.cp-jump) .oc-remote { bottom: 60px; }
 
 /* The guide on a tablet or phone: attached to the bottom of the screen like a sheet (the Patient chart button now
    sits on the stage, so nothing needs room under it). On a phone it rises from the bottom over a light scrim. */
-@media (max-width: 1199px) {
+@media (max-width: 1439px) {
   .oc-pside, body:has(.cp-jump) .oc-pside { bottom: 0; }
 }
 @media (max-width: 640px) {
@@ -832,3 +833,403 @@ body:has(.cp-jump) .oc-remote { bottom: 60px; }
 /* 26 Nov: orders and consultations lock the same way once settled. */
 .oc-locked :is(.cp-row, .cp-repeat button, .cp-combo, .cp-chip button) { pointer-events: none; }
 .oc-locked :is(.cp-combo, .cp-chip button) { opacity: 0.55; }
+
+/* ---------- 30 Nov: Foundations in his guide (foundationsView.tsx) ----------
+   A long, doctor-written section to read in a 420 px panel or a phone sheet: one reading column, headings to scan by,
+   tables that scroll sideways rather than squash, and three kinds of box (Example, Avoid, Remember) told apart by their
+   label and edge, not by colour alone. */
+.oc-fd { display: grid; gap: 10px; padding-bottom: 8px; color: var(--o-body); }
+.oc-fd-eyebrow { margin: 0; font-size: 12.5px; font-weight: 600; letter-spacing: 0.02em; color: var(--o-muted); }
+.oc-fd-core.oc-pside-part { margin-bottom: 4px; font-size: 16px; font-weight: 500; line-height: 1.5; background: var(--o-s2); }
+.oc-fd-core.oc-pside-part.oc-notes-on { background: var(--learn-soft, #e8eef6); }
+.oc-fd-h { margin: 14px 0 0; font-size: 15.5px; font-weight: 700; line-height: 1.3; color: var(--o-ink); }
+.oc-fd-p { margin: 0; font-size: 14.5px; line-height: 1.55; }
+.oc-fd strong { font-weight: 600; color: var(--o-ink); }
+.oc-fd-ul, .oc-fd-ol { display: grid; gap: 5px; margin: 0; padding-left: 22px; font-size: 14.5px; line-height: 1.5; }
+.oc-fd-ul { list-style: disc; }
+.oc-fd-ol { list-style: decimal; }
+.oc-fd-ul li, .oc-fd-ol li { display: list-item; }
+.oc-fd-ul li::marker { color: var(--o-muted); }
+.oc-fd-ol li::marker { color: var(--o-muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+.oc-fd-table { overflow-x: auto; border: 1px solid var(--o-hair); border-radius: 10px; overscroll-behavior-x: contain; }
+.oc-fd-table:focus-visible { outline: 2px solid var(--o-ink); outline-offset: 2px; }
+.oc-fd-table table { width: 100%; min-width: 320px; border-collapse: collapse; font-size: 13.5px; line-height: 1.4; }
+.oc-fd-table th, .oc-fd-table td { padding: 7px 10px; text-align: left; vertical-align: top; border-top: 1px solid var(--o-hair); }
+.oc-fd-table thead th { border-top: 0; background: var(--o-s2); font-size: 12.5px; font-weight: 600; color: var(--o-muted); }
+.oc-fd-table tbody th { font-weight: 600; color: var(--o-ink); }
+.oc-fd-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.oc-fd-flow li { padding: 4px 10px; border: 1px solid var(--o-hair); border-radius: 8px; background: var(--o-surface); font-size: 13.5px; font-weight: 500; color: var(--o-ink); }
+.oc-fd-flow li + li::before { content: '→'; margin: 0 8px 0 -2px; color: var(--o-muted); font-weight: 400; }
+.oc-fd-flow li + li { display: inline-flex; }
+.oc-fd-formula { margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--o-s2); font-size: 14.5px; font-weight: 600; text-align: center; color: var(--o-ink); }
+.oc-fd-quote { margin: 4px 0 0; padding: 2px 0 2px 12px; border-left: 3px solid var(--learn, #113358); font-size: 14.5px; line-height: 1.55; font-weight: 500; color: var(--o-ink); }
+.oc-fd-img { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 12px; border: 1px dashed var(--o-hair); border-radius: 10px; background: var(--o-s2); font-size: 12.5px; color: var(--o-muted); }
+.oc-fd-box { display: grid; gap: 8px; margin-top: 6px; padding: 12px 14px; border: 1px solid var(--o-hair); border-radius: 12px; }
+.oc-fd-box h4 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin: 0; font-size: 14.5px; font-weight: 700; line-height: 1.3; color: var(--o-ink); }
+.oc-fd-example { background: var(--o-surface); }
+.oc-fd-example h4 span { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--o-muted); }
+.oc-fd-avoid { background: var(--o-s2); border-color: transparent; }
+.oc-fd-remember { border-color: transparent; background: var(--learn-soft, #e8eef6); }
+.oc-fd-remember .oc-fd-img { background: var(--o-surface); }
+/* Guide on a page with no stage: the wide panel's top-right corner. */
+.cp-wide:has(> .oc-sb) { position: relative; }
+
+/* ---------- 30 Nov: his Foundations lectures (lecture.tsx), v2 ----------
+   A screen share. The whole window is a deep stage in the app colour (the rotation's inside a rotation): his slide on
+   the left, white, and on the right his camera as a full vertical portrait with what he's saying in a bubble under
+   it. The point he's talking about turns into a solid chip and the rest of the slide steps back. Under it all, a
+   progress bar with one segment per slide (it fills as he talks) and the transport. Notes is a light reading page with
+   its own contents. Minimised, a small player waits bottom left. It sits under his pop-ups (95). */
+.oc-lec-ov { position: fixed; inset: 0; z-index: 88; display: grid; place-items: center; padding: 24px; background: rgba(5, 12, 24, 0.5); backdrop-filter: blur(3px); animation: oc-fade 220ms ease-out both; }
+/* 1 Dec: the basics are always the app navy (--lec-c); the rotation's part is the rotation's colour (--learn), which
+   fades in over it (::before) when a rotation slide is on. */
+.oc-lec {
+  --lec-c: #113358;
+  --rot-c: var(--learn); --rot-ink: var(--learn-ink, var(--learn));
+  --stage: color-mix(in srgb, var(--lec-c) 76%, #030b17);
+  --stage-hi: color-mix(in srgb, var(--lec-c) 88%, #ffffff);
+  --on-stage: rgba(255, 255, 255, 0.78);
+  position: relative; isolation: isolate;
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto; width: min(1180px, 100%); height: min(800px, 100%); overflow: hidden;
+  border-radius: 22px; background: radial-gradient(70% 60% at 100% 0%, var(--stage-hi), transparent 70%), radial-gradient(60% 50% at 0% 100%, color-mix(in srgb, var(--lec-c) 60%, #000) 0%, transparent 70%), var(--stage);
+  box-shadow: 0 40px 90px -20px rgba(3, 10, 22, 0.6); color: #fff; outline: none; animation: oc-lec-in 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.oc-lec ::selection { background: var(--learn); color: #fff; }
+/* The professor's reference links (doc 33, Cardiology): plain underlined text in the slide's own colour. */
+.oc-lec a, .oc-fd-p a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.oc-lec a:hover, .oc-fd-p a:hover { text-decoration-thickness: 2px; }
+.oc-lec a:focus-visible, .oc-fd-p a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 2px; }
+.oc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.oc-lec::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 700ms ease;
+  background: radial-gradient(70% 60% at 100% 0%, color-mix(in srgb, var(--rot-c) 88%, #ffffff), transparent 70%), radial-gradient(60% 50% at 0% 100%, color-mix(in srgb, var(--rot-c) 60%, #000) 0%, transparent 70%), color-mix(in srgb, var(--rot-c) 76%, #030b17);
+}
+.oc-lec[data-part='rot']::before { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .oc-lec::before { transition: none; } }
+/* Which part a slide is in: The basics, or the rotation's name in its colour. */
+.oc-lec-part { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 13px; font-weight: 650; letter-spacing: 0.02em; color: #5b6b80; }
+.oc-lec-part::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #113358; }
+.oc-lec-part[data-rot] { color: var(--rot-ink); }
+.oc-lec-part[data-rot]::before { background: var(--rot-c); }
+/* 2 Dec: told apart by shape as well as colour (Endocrinology has no colour yet): the basics an outlined tag, the
+   rotation's part a filled one. */
+.oc-lec-part { padding: 4px 12px 4px 10px; border: 1.5px solid #c9d3df; border-radius: 999px; }
+.oc-lec-part[data-rot] { border-color: var(--rot-c); background: var(--rot-c); color: #fff; }
+.oc-lec-part[data-rot]::before { background: #fff; }
+
+/* A part's title slide (2 Dec): which part, what it covers, and the two parts with this one lit. */
+.oc-lec-cover { justify-content: center; gap: 0; }
+.oc-lec-cover[data-rot] { background: color-mix(in srgb, var(--rot-c) 7%, #fff); }
+.oc-lec-cover-k { margin: 0 0 14px; font-size: 15px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #5b6b80; }
+.oc-lec-cover[data-rot] .oc-lec-cover-k { color: var(--rot-ink); }
+.oc-lec-slide .oc-lec-cover h3 { margin: 0 0 10px; font-size: 56px; line-height: 1.04; letter-spacing: -0.03em; color: #113358; }
+.oc-lec-slide .oc-lec-cover[data-rot] h3 { color: var(--rot-ink); }
+.oc-lec-cover-sub { margin: 0 0 40px; font-size: 21px; line-height: 1.35; color: var(--o-body); }
+.oc-lec-cover-map { display: flex; align-items: center; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.oc-lec-cover-map li { display: inline-flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 650; color: #8796a8; }
+.oc-lec-cover-map li + li::before { content: ""; width: 40px; height: 2px; margin-right: 4px; border-radius: 2px; background: #d5dde7; }
+.oc-lec-cover-map span { display: grid; place-items: center; width: 30px; height: 30px; border: 2px solid #c9d3df; border-radius: 50%; font-size: 14px; font-variant-numeric: tabular-nums; }
+.oc-lec-cover-map li[aria-current] { color: var(--o-ink); }
+.oc-lec-cover-map li[aria-current] span { border-color: #113358; background: #113358; color: #fff; }
+.oc-lec-cover-map li[data-rot][aria-current] span { border-color: var(--rot-c); background: var(--rot-c); }
+/* Prototype only: Look = "briefings in a sample colour" (Endocrinology has none yet): Cardiology's, on the player only. */
+.oc-lec[data-sample] { --rot-c: #c8405e; --rot-ink: #ab314c; }
+@keyframes oc-lec-in { from { opacity: 0; transform: translateY(18px) scale(0.98); filter: blur(4px); } }
+.oc-lec-notes { grid-template-rows: auto minmax(0, 1fr); }
+
+/* Header: the lecture's name, the two tabs, put away */
+.oc-lec-head { display: flex; align-items: center; gap: 20px; padding: 16px 16px 14px 28px; }
+.oc-lec-head h2 { flex: 1; min-width: 0; margin: 0; font-size: 20px; font-weight: 650; line-height: 1.25; letter-spacing: -0.01em; color: #fff; }
+.oc-lec-tabs { display: flex; gap: 2px; padding: 4px; border-radius: 12px; background: rgba(255, 255, 255, 0.1); }
+.oc-lec-tabs button { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 0 16px; border: 0; border-radius: 9px; background: none; font: inherit; font-size: 14px; font-weight: 600; color: var(--on-stage); cursor: pointer; transition: background 200ms, color 200ms; }
+.oc-lec-tabs button:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+.oc-lec-tabs button[aria-selected='true'] { background: #fff; color: var(--learn-ink, #113358); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18); }
+/* 2 Dec: the two parts of a briefing, which one is playing, and a tap to the other (back to where you were in it). */
+.oc-lec-chap { display: flex; gap: 2px; padding: 4px; border-radius: 12px; background: rgba(255, 255, 255, 0.1); }
+.oc-lec-chap button { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px; border: 0; border-radius: 9px; background: none; font: inherit; font-size: 14px; font-weight: 600; color: var(--on-stage); cursor: pointer; white-space: nowrap; transition: background 200ms, color 200ms; }
+.oc-lec-chap button:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+.oc-lec-chap i { width: 9px; height: 9px; border: 1.5px solid currentColor; border-radius: 50%; }
+.oc-lec-chap button[aria-current] { background: #fff; color: #113358; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18); }
+.oc-lec-chap button[aria-current] i { border-color: #113358; background: #113358; }
+.oc-lec-chap button[data-rot][aria-current] { color: var(--rot-ink); }
+.oc-lec-chap button[data-rot][aria-current] i { border-color: var(--rot-c); background: var(--rot-c); }
+/* 30 Nov: a rotation-only briefing (the basics were in an earlier rotation): the basics, a button away (unused since 2 Dec) */
+.oc-lec-basics { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 0 14px; border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 10px; background: none; font: inherit; font-size: 14px; font-weight: 600; color: var(--on-stage); cursor: pointer; white-space: nowrap; transition: background 200ms, color 200ms; }
+.oc-lec-basics-short { display: none; }
+.oc-lec-basics:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+.oc-lec-basics:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.oc-lec-win { display: flex; gap: 2px; }
+.oc-lec-win button, .oc-lec-opts button { display: grid; place-items: center; width: 42px; height: 42px; border: 0; border-radius: 12px; background: none; color: var(--on-stage); cursor: pointer; transition: background 160ms, color 160ms, opacity 160ms; }
+.oc-lec-win button:hover, .oc-lec-opts button:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+.oc-lec-opts button[aria-pressed='false'] { opacity: 0.5; }
+.oc-lec button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* The stage: his slide and him */
+.oc-lec-stage { display: grid; grid-template-columns: minmax(0, 1fr) 272px; gap: 22px; min-height: 0; padding: 4px 28px 0; }
+.oc-lec-slide { position: relative; min-height: 0; overflow-x: hidden; overflow-y: auto; border-radius: 20px; background: #fff; color: var(--o-ink); box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.55); scrollbar-width: thin; scrollbar-color: var(--o-hair) transparent; }
+.oc-lec-slide-in { display: flex; flex-direction: column; justify-content: center; min-height: 100%; padding: 40px 48px 44px; animation: oc-lec-slide 520ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.oc-lec-slide-in[data-dir='-1'] { animation-name: oc-lec-slide-back; }
+@keyframes oc-lec-slide { from { opacity: 0; transform: translateX(28px); filter: blur(6px); } }
+@keyframes oc-lec-slide-back { from { opacity: 0; transform: translateX(-28px); filter: blur(6px); } }
+.oc-lec-slide h3 { margin: 0 0 26px; font-size: 31px; font-weight: 700; line-height: 1.14; letter-spacing: -0.02em; color: var(--o-ink); }
+
+/* Points. Each lights as he talks about it: a solid chip sweeps in behind it, the others step back. */
+.oc-lec-points { display: grid; gap: 18px; }
+.oc-lp { position: relative; isolation: isolate; transition: opacity 360ms ease, color 240ms ease; animation: oc-lp-in 480ms cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(120ms + var(--i, 0) * 45ms); }
+@keyframes oc-lp-in { from { opacity: 0; transform: translateY(8px); } }
+.oc-lp::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: 12px; background: var(--learn); clip-path: inset(0 100% 0 0 round 12px); transition: clip-path 420ms cubic-bezier(0.16, 1, 0.3, 1); }
+.oc-lp-on { color: #fff; }
+.oc-lp-on::before { clip-path: inset(0 0 0 0 round 12px); }
+.oc-lec-pointing .oc-lp:not(.oc-lp-on) { opacity: 0.5; }
+.oc-lp-on strong, .oc-lp-on em { color: inherit; }
+
+.oc-lec-ul, .oc-lec-ol { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; counter-reset: pt; }
+.oc-lec-ul > li, .oc-lec-ol > li { display: block; padding: 9px 14px 9px 44px; font-size: 18.5px; line-height: 1.42; }
+.oc-lec-ul > li::after { content: ""; position: absolute; left: 18px; top: 1.08em; width: 8px; height: 8px; border-radius: 50%; background: var(--learn); transition: background 240ms; }
+.oc-lec-ol > li { counter-increment: pt; }
+.oc-lec-ol > li::after { content: counter(pt); position: absolute; left: 10px; top: 9px; display: grid; place-items: center; width: 24px; height: 24px; border: 1.5px solid var(--learn); border-radius: 50%; font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; color: var(--learn); transition: background 240ms, color 240ms, border-color 240ms; }
+.oc-lec-ul > li.oc-lp-on::after { background: #fff; }
+.oc-lec-ol > li.oc-lp-on::after { border-color: #fff; background: #fff; color: var(--learn); }
+
+.oc-lec-flow { position: relative; display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.oc-lec-flow::before { content: ""; position: absolute; left: 21px; top: 22px; bottom: 22px; width: 2px; border-radius: 2px; background: color-mix(in srgb, var(--learn) 30%, #fff); }
+.oc-lec-flow > li { padding: 9px 14px 9px 48px; font-size: 18px; font-weight: 600; line-height: 1.35; color: var(--o-ink); }
+.oc-lec-flow > li::after { content: ""; position: absolute; left: 15px; top: calc(50% - 7px); width: 10px; height: 10px; border: 2px solid var(--learn); border-radius: 50%; background: #fff; transition: background 240ms, border-color 240ms; }
+.oc-lec-flow > li:last-child::after { background: var(--learn); }
+.oc-lec-flow > li.oc-lp-on { color: #fff; }
+.oc-lec-flow > li.oc-lp-on::after { border-color: #fff; background: #fff; }
+.oc-lec-points > .oc-lec-flow + .oc-lec-flow { margin-top: 6px; padding-top: 18px; border-top: 1px dashed var(--o-hair); }
+.oc-lec-points > .oc-lec-flow + .oc-lec-flow::before { top: 40px; }
+.oc-lec-table { overflow: hidden; border: 1px solid var(--o-hair); border-radius: 14px; }
+.oc-lec-table table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.4; }
+.oc-lec-table th, .oc-lec-table td { overflow-wrap: break-word; hyphens: auto; padding: 10px 14px; text-align: left; vertical-align: top; border-top: 1px solid var(--o-hair); }
+.oc-lec-table thead th { border-top: 0; font-size: 13px; font-weight: 600; color: var(--o-muted); }
+.oc-lec-table tbody th { font-weight: 650; }
+.oc-lec-table tr.oc-lp::before { display: none; }
+.oc-lec-table tr.oc-lp { transition: opacity 360ms ease, background 240ms ease, color 240ms ease; }
+.oc-lec-table tr.oc-lp-on { background: var(--learn); }
+.oc-lec-table tr.oc-lp-on th, .oc-lec-table tr.oc-lp-on td { color: #fff; border-color: var(--learn); }
+
+.oc-lec-p { padding: 6px 12px; margin: 0 0 0 -12px; font-size: 19px; line-height: 1.5; } /* only out to the left: a chip past the right edge counts as sideways overflow */
+.oc-lec-quote { margin: 6px 0 0; padding: 18px 22px 18px 64px; border-radius: 16px; background: var(--o-s2); font-size: 21px; font-weight: 650; line-height: 1.35; letter-spacing: -0.01em; }
+.oc-lec-quote > span::before { content: "\201C"; position: absolute; left: -46px; top: -14px; font-size: 64px; font-weight: 700; line-height: 1; color: var(--learn); transition: color 240ms; }
+.oc-lec-quote.oc-lp-on > span::before { color: #fff; }
+.oc-lec-quote > span { position: relative; display: block; }
+.oc-lec-formula { justify-self: start; padding: 14px 22px; border: 1.5px solid var(--learn); border-radius: 14px; font-size: 20px; font-weight: 650; }
+
+/* Him: a vertical portrait, his state, and what he's saying */
+.oc-lec-prof { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+.oc-lec-cam { position: relative; flex: none; margin: 0; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 20px; background: #f2f2f0; box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.6); transition: box-shadow 400ms ease; }
+.oc-lec-cam img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; transition: filter 500ms ease, transform 900ms cubic-bezier(0.16, 1, 0.3, 1); }
+.oc-lec-cam[data-state='Paused'] img { filter: saturate(0.55) brightness(0.94); }
+.oc-lec-cam[data-talking] img { transform: scale(1.025); }
+.oc-lec-cam[data-talking] { animation: oc-cam-talk 1.8s ease-out infinite; }
+@keyframes oc-cam-talk { 0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.55), 0 24px 48px -20px rgba(0, 0, 0, 0.6); } 100% { box-shadow: 0 0 0 12px rgba(255, 255, 255, 0), 0 24px 48px -20px rgba(0, 0, 0, 0.6); } }
+.oc-lec-cam figcaption { position: absolute; left: 10px; right: 10px; bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; border-radius: 12px; background: rgba(5, 14, 28, 0.72); backdrop-filter: blur(8px); color: #fff; }
+.oc-lec-cam figcaption strong { font-size: 14px; font-weight: 650; }
+.oc-lec-cam figcaption > span { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: rgba(255, 255, 255, 0.82); }
+.oc-lec-wave { display: inline-flex; align-items: center; gap: 2px; height: 12px; }
+.oc-lec-wave i { width: 2.5px; height: 100%; border-radius: 2px; background: #fff; animation: oc-wave 900ms ease-in-out infinite; transform-origin: center; }
+.oc-lec-wave i:nth-child(2) { animation-delay: -300ms; }
+.oc-lec-wave i:nth-child(3) { animation-delay: -600ms; }
+.oc-lec-wave i:nth-child(4) { animation-delay: -150ms; }
+@keyframes oc-wave { 0%, 100% { transform: scaleY(0.3); } 50% { transform: scaleY(1); } }
+.oc-lec-say { position: relative; margin: 0; padding: 14px 16px; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 6px 18px 18px 18px; background: rgba(255, 255, 255, 0.1); font-size: 16px; line-height: 1.5; color: #fff; animation: oc-say-in 360ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes oc-say-in { from { opacity: 0; transform: translateY(6px); filter: blur(3px); } }
+.oc-lec-tip { margin: auto 0 0; padding: 0 4px 2px; font-size: 13px; line-height: 1.45; color: var(--on-stage); }
+
+/* The bar: one segment per slide, then the transport */
+.oc-lec-bar { padding: 18px 28px 18px; }
+.oc-lec-progs { display: flex; gap: 18px; margin: 0 0 10px; }
+.oc-lec-pgroup { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+/* The part you're not in, folded to one short bar (2 Dec: "it seems like a lot to watch"). */
+.oc-lec-pfold { flex: 0 0 auto; }
+.oc-lec-pchip { position: relative; display: block; width: 100%; min-width: 96px; height: 20px; padding: 0; border: 0; background: none; cursor: pointer; }
+.oc-lec-pchip::before, .oc-lec-pchip i { content: ""; position: absolute; left: 0; top: 8px; height: 4px; border-radius: 4px; }
+.oc-lec-pchip::before { right: 0; background: rgba(255, 255, 255, 0.22); }
+.oc-lec-pchip i { background: rgba(255, 255, 255, 0.7); }
+.oc-lec-pchip:hover::before { background: rgba(255, 255, 255, 0.34); }
+.oc-lec-plabel { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 650; letter-spacing: 0.02em; color: var(--on-stage); opacity: 0.55; transition: opacity 300ms; }
+.oc-lec-plabel::before { content: ""; width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid currentColor; }
+.oc-lec-pgroup[data-on] .oc-lec-plabel { opacity: 1; color: #fff; }
+.oc-lec-pgroup[data-on] .oc-lec-plabel::before { background: currentColor; }
+.oc-lec-prog { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.oc-lec-prog li { flex: 1; min-width: 0; }
+.oc-lec-prog button { position: relative; display: block; width: 100%; height: 20px; padding: 0; border: 0; background: none; cursor: pointer; }
+.oc-lec-prog button::before, .oc-lec-prog i { content: ""; position: absolute; left: 0; top: 8px; height: 4px; border-radius: 4px; transition: height 160ms, top 160ms; }
+.oc-lec-prog button::before { right: 0; background: rgba(255, 255, 255, 0.22); }
+.oc-lec-prog i { background: #fff; transition: width 600ms cubic-bezier(0.16, 1, 0.3, 1), height 160ms, top 160ms; }
+.oc-lec-prog button:hover::before, .oc-lec-prog button:hover i, .oc-lec-prog button[aria-current]::before, .oc-lec-prog button[aria-current] i { top: 7px; height: 6px; }
+.oc-lec-prog button[aria-current]::before { background: rgba(255, 255, 255, 0.34); }
+.oc-lec-ctrl { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+.oc-lec-count { font-size: 13.5px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--on-stage); }
+.oc-lec-transport { display: flex; align-items: center; gap: 10px; }
+.oc-lec-transport > button { display: grid; place-items: center; width: 46px; height: 46px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.1); color: #fff; cursor: pointer; transition: background 160ms, transform 160ms, opacity 160ms; }
+.oc-lec-transport > button:hover:not(:disabled) { background: rgba(255, 255, 255, 0.2); }
+.oc-lec-transport > button:disabled { opacity: 0.3; cursor: default; }
+.oc-lec-transport > .oc-lec-play { width: 60px; height: 60px; background: #fff; color: var(--learn); box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.5); }
+.oc-lec-transport > .oc-lec-play:hover { background: #fff; transform: scale(1.06); }
+.oc-lec-transport > button:active:not(:disabled) { transform: scale(0.94); }
+.oc-lec-opts { display: flex; justify-content: flex-end; gap: 2px; }
+
+/* Finished */
+.oc-lec-end { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 18px; padding: 32px; background: rgba(255, 255, 255, 0.96); text-align: center; animation: oc-fade 260ms ease-out both; }
+.oc-lec-end-tick { width: 56px; height: 56px; fill: none; stroke: var(--learn); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.oc-lec-end-tick circle { stroke-dasharray: 151; stroke-dashoffset: 151; animation: oc-draw 700ms cubic-bezier(0.65, 0, 0.35, 1) 100ms forwards; }
+.oc-lec-end-tick path { stroke-dasharray: 40; stroke-dashoffset: 40; animation: oc-draw 420ms cubic-bezier(0.65, 0, 0.35, 1) 650ms forwards; }
+@keyframes oc-draw { to { stroke-dashoffset: 0; } }
+.oc-lec-end p { display: grid; gap: 6px; margin: 0; font-size: 16px; line-height: 1.5; color: var(--o-body); }
+.oc-lec-end p strong { font-size: 22px; line-height: 1.25; color: var(--o-ink); }
+.oc-lec-end div { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.oc-lec-end button { display: inline-flex; align-items: center; gap: 7px; min-height: 46px; padding: 0 18px; border: var(--o-btn2-border); border-radius: 10px; background: #fff; font: inherit; font-size: 15px; font-weight: 600; color: var(--o-ink); cursor: pointer; }
+.oc-lec-end .oc-lec-end-go { border-color: var(--learn); background: var(--learn); color: #fff; }
+.oc-lec-end button:focus-visible { outline: 2px solid var(--learn); }
+
+/* Notes: the full text to read, with its contents beside it */
+.oc-notes2 { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 0; margin: 4px 28px 28px; overflow: hidden; border-radius: 20px; background: #fff; color: var(--o-body); box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.55); animation: oc-fade 260ms ease-out both; }
+.oc-notes2-toc { display: flex; flex-direction: column; gap: 10px; min-height: 0; overflow-y: auto; padding: 28px 14px 18px 22px; border-right: 1px solid var(--o-hair); }
+.oc-notes2-toc > p { margin: 0 0 0 10px; font-size: 13px; font-weight: 600; color: var(--o-muted); }
+.oc-notes2-toc ol { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.oc-notes2-toc ol button { width: 100%; padding: 8px 10px; border: 0; border-radius: 9px; background: none; font: inherit; font-size: 14px; line-height: 1.35; text-align: left; color: var(--o-body); cursor: pointer; transition: background 160ms, color 160ms; }
+.oc-notes2-toc ol button:hover { background: var(--o-s2); }
+.oc-notes2-toc ol button[aria-current] { background: var(--learn); color: #fff; font-weight: 600; }
+.oc-notes2-back { display: inline-flex; align-items: center; gap: 7px; margin-top: auto; min-height: 42px; padding: 0 14px; border: var(--o-btn2-border); border-radius: 10px; background: #fff; font: inherit; font-size: 14px; font-weight: 600; color: var(--o-ink); cursor: pointer; }
+.oc-notes2 button:focus-visible, .oc-notes2-body:focus-visible { outline: 2px solid var(--learn); outline-offset: -2px; }
+.oc-notes2-body { min-height: 0; overflow-y: auto; padding: 40px 56px 72px; scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: var(--o-hair) transparent; }
+.oc-notes2-body article { display: grid; gap: 14px; }
+.oc-notes2-body ::selection { background: var(--learn); color: #fff; }
+.oc-notes2-lead { margin: 0 0 10px; padding-bottom: 24px; border-bottom: 1px solid var(--o-hair); font-size: 21px; font-weight: 550; line-height: 1.45; letter-spacing: -0.01em; color: var(--o-ink); }
+.oc-notes2-h { margin: 22px 0 0; scroll-margin-top: 20px; font-size: 22px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; color: var(--o-ink); }
+.oc-notes2 [data-i] { scroll-margin-top: 20px; }
+.oc-notes2 .oc-fd-p, .oc-notes2 .oc-fd-ul, .oc-notes2 .oc-fd-ol { font-size: 16.5px; line-height: 1.6; }
+.oc-notes2 .oc-fd-ul li::marker { color: var(--learn); }
+.oc-notes2 .oc-fd-ol li::marker { color: var(--learn); }
+.oc-notes2 .oc-fd-h { margin-top: 10px; font-size: 17px; }
+.oc-notes2 .oc-fd-table table { font-size: 14.5px; }
+.oc-notes2 .oc-fd-box { gap: 10px; margin-top: 8px; padding: 20px 22px; border: 1px solid var(--o-hair); border-radius: 16px; }
+.oc-notes2 .oc-fd-box h4 { font-size: 16px; }
+.oc-notes2 .oc-fd-example h4 span { padding: 3px 8px; border-radius: 6px; background: var(--learn); font-size: 11.5px; letter-spacing: 0.06em; color: #fff; }
+.oc-notes2 .oc-fd-avoid { background: #f3f3f3; border-color: transparent; }
+.oc-notes2 .oc-fd-avoid h4::before { content: ""; width: 18px; height: 18px; border-radius: 50%; background: var(--o-ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M8 8l8 8M16 8l-8 8'/%3E%3C/svg%3E") center / 12px no-repeat; }
+.oc-notes2 .oc-fd-avoid h4 { align-items: center; }
+.oc-notes2 .oc-fd-remember { border-color: transparent; background: var(--learn); color: #fff; }
+.oc-notes2 .oc-fd-remember h4, .oc-notes2 .oc-fd-remember .oc-fd-p, .oc-notes2 .oc-fd-remember li, .oc-notes2 .oc-fd-remember .oc-fd-quote { color: #fff; }
+.oc-notes2 .oc-fd-remember li::marker { color: rgba(255, 255, 255, 0.7); }
+.oc-notes2 .oc-fd-remember .oc-fd-quote { border-left: 0; padding-left: 0; font-size: 17px; }
+.oc-notes2 .oc-fd-quote { border-left: 0; padding: 0; font-size: 17px; font-weight: 600; }
+
+/* Minimised: his face, the lecture and slide, play, open, close, and how far along */
+.oc-lec-mini { --stage: color-mix(in srgb, var(--learn) 80%, #030b17); position: fixed; z-index: 78; left: 16px; bottom: 16px; display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; align-items: center; gap: 2px; width: min(380px, calc(100vw - 32px)); padding: 8px 8px 12px 8px; overflow: hidden; border-radius: 18px; background: var(--stage); color: #fff; box-shadow: 0 18px 40px -10px rgba(3, 10, 22, 0.55); animation: oc-lec-in 320ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+body:has(.cp-jump) .oc-lec-mini { bottom: calc(var(--oc-jump-h, 44px) + 16px); }
+.oc-lec-mini-open { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 4px 6px 4px 4px; border: 0; border-radius: 12px; background: none; font: inherit; text-align: left; color: #fff; cursor: pointer; }
+.oc-lec-mini-open:hover { background: rgba(255, 255, 255, 0.08); }
+.oc-lec-mini-face { flex: none; width: 44px; height: 54px; overflow: hidden; border-radius: 10px; background: #f2f2f0; }
+.oc-lec-mini-face img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; }
+.oc-lec-mini[data-talking] .oc-lec-mini-face { box-shadow: 0 0 0 2px #fff; }
+.oc-lec-mini-txt { display: grid; gap: 2px; min-width: 0; }
+.oc-lec-mini-txt strong { overflow: hidden; font-size: 14px; font-weight: 650; white-space: nowrap; text-overflow: ellipsis; }
+.oc-lec-mini-txt span { font-size: 12.5px; color: rgba(255, 255, 255, 0.75); }
+.oc-lec-mini > button:not(.oc-lec-mini-open) { display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; background: none; color: rgba(255, 255, 255, 0.85); cursor: pointer; }
+.oc-lec-mini > button:not(.oc-lec-mini-open):hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+.oc-lec-mini > button.oc-lec-mini-play { background: #fff; color: var(--learn); }
+.oc-lec-mini > button.oc-lec-mini-play:hover { background: #fff; color: var(--learn); }
+.oc-lec-mini button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.oc-lec-mini-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255, 255, 255, 0.18); }
+.oc-lec-mini-bar i { display: block; height: 100%; background: #fff; transition: width 600ms cubic-bezier(0.16, 1, 0.3, 1); }
+
+@media (max-width: 1000px) {
+  .oc-lec-stage { grid-template-columns: minmax(0, 1fr) 200px; }
+  .oc-lec-slide-in { padding: 32px 32px 36px; }
+  .oc-lec-slide h3 { font-size: 27px; }
+}
+@media (max-width: 760px) {
+  .oc-lec-ov { padding: 0; }
+  .oc-lec { width: 100%; height: 100%; border-radius: 0; }
+  .oc-lec-head { flex-wrap: wrap; gap: 10px; padding: 12px 8px 10px 18px; }
+  .oc-lec-head h2 { font-size: 18px; }
+  .oc-lec-tabs { order: 3; width: 100%; }
+  .oc-lec-tabs button { flex: 1; justify-content: center; }
+  .oc-lec-head:has(.oc-lec-basics) h2 { flex-basis: calc(100% - 110px); } /* the title and window buttons fill the first row */
+  .oc-lec-head:has(.oc-lec-basics) .oc-lec-tabs { width: auto; flex: 1; }
+  .oc-lec-chap { order: 4; width: 100%; }
+  .oc-lec-chap button { flex: 1; justify-content: center; min-height: 40px; min-width: 0; }
+  .oc-lec-slide .oc-lec-cover h3 { font-size: 38px; }
+  .oc-lec-cover-sub { font-size: 17px; margin-bottom: 28px; }
+  .oc-lec-cover-map li { font-size: 15px; }
+  .oc-lec-cover-map li + li::before { width: 18px; }
+  .oc-lec-progs { gap: 10px; }
+  .oc-lec-basics { order: 4; min-height: 44px; padding: 0 12px; }
+  .oc-lec-basics-long { display: none; }
+  .oc-lec-basics-short { display: inline; }
+  .oc-lec-stage { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; gap: 12px; padding: 2px 12px 0; }
+  .oc-lec-slide-in { padding: 24px 20px 28px; }
+  .oc-lec-slide h3 { font-size: 23px; margin-bottom: 18px; }
+  .oc-lec-points { gap: 12px; }
+  .oc-lec-table table { font-size: 14.5px; }
+  .oc-lec-table th, .oc-lec-table td { padding: 8px 10px; }
+  .oc-lec-ul > li, .oc-lec-ol > li { font-size: 16.5px; padding: 7px 10px 7px 40px; }
+  .oc-lec-p { font-size: 17px; }
+  .oc-lec-quote { font-size: 18px; padding: 14px 16px 14px 52px; }
+  .oc-lec-quote > span::before { left: -40px; font-size: 52px; }
+  .oc-lec-flow > li { font-size: 16px; padding: 7px 10px 7px 44px; }
+  .oc-lec-prof { display: grid; grid-template-columns: 76px minmax(0, 1fr); align-items: start; gap: 12px; }
+  .oc-lec-cam { border-radius: 14px; }
+  .oc-lec-cam figcaption { left: 4px; right: 4px; bottom: 4px; padding: 3px 5px; justify-content: center; }
+  .oc-lec-cam figcaption strong { display: none; }
+  .oc-lec-cam figcaption > span { font-size: 0; gap: 0; }
+  .oc-lec-cam figcaption > span .icon, .oc-lec-cam figcaption > span svg { width: 10px; height: 10px; }
+  .oc-lec-say { font-size: 15px; padding: 10px 12px; min-height: 76px; }
+  .oc-lec-tip { display: none; }
+  .oc-lec-bar { padding: 12px 12px 14px; }
+  .oc-lec-count { display: none; }
+  .oc-lec-ctrl { grid-template-columns: auto 1fr; }
+  .oc-lec-transport { justify-self: start; }
+  .oc-notes2 { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); margin: 2px 0 0; border-radius: 20px 20px 0 0; }
+  .oc-notes2-toc { flex-direction: row; padding: 10px 12px; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--o-hair); }
+  .oc-notes2-toc > p, .oc-notes2-back { display: none; }
+  .oc-notes2-toc ol { display: flex; gap: 6px; }
+  .oc-notes2-toc ol button { white-space: nowrap; border: 1px solid var(--o-hair); }
+  .oc-notes2-body { padding: 24px 20px 48px; }
+  .oc-notes2-lead { font-size: 18px; }
+  .oc-lec-mini, body:has(.cp-jump) .oc-lec-mini { left: 8px; right: 8px; width: auto; }
+  body:has(.cp-jump) .oc-lec-mini { bottom: calc(var(--oc-jump-h, 44px) + 12px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .oc-lec, .oc-lec-ov, .oc-lec-slide-in, .oc-lp, .oc-lec-say, .oc-lec-mini, .oc-lec-end, .oc-notes2 { animation: none; }
+  .oc-lec-cam[data-talking] { animation: none; box-shadow: 0 0 0 3px #fff; }
+  .oc-lec-wave i { animation: none; transform: scaleY(0.7); }
+  .oc-lp::before { transition: none; }
+  .oc-lec-end-tick circle, .oc-lec-end-tick path { animation: none; stroke-dashoffset: 0; }
+}
+
+/* v4, the build (lecture.tsx). Every point is fully visible from the start (Samyak, 30 Nov: "the low opacity thing should
+   only be there when you're highlighting something"); the only dimming is the rest of the slide while he points at
+   something (.oc-lec-pointing above). What still follows him: a sequence's rail and nodes, and a figure's underline. */
+/* A sequence: the rail fills down to the last step he has reached, and reached steps fill their node */
+.oc-lec-flow::after { content: ""; position: absolute; left: 21px; top: 22px; width: 2px; height: calc((100% - 44px) * var(--fill, 0)); border-radius: 2px; background: var(--learn); transition: height 640ms cubic-bezier(0.45, 0, 0.1, 1); }
+.oc-lec-points > .oc-lec-flow + .oc-lec-flow::after { top: 40px; height: calc((100% - 62px) * var(--fill, 0)); }
+.oc-lec-flow > li:not(.oc-lp-wait)::after { background: var(--learn); }
+.oc-lec-flow > li.oc-lp-on::after { background: #fff; }
+/* A figure he says gets a drawn underline */
+.oc-lec-fig { position: relative; display: inline-block; font-weight: 700; color: var(--learn); white-space: nowrap; }
+.oc-lec-fig svg { position: absolute; left: -2px; right: -2px; bottom: -5px; width: calc(100% + 4px); height: 8px; overflow: visible; }
+.oc-lec-fig path { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 700ms cubic-bezier(0.45, 0, 0.1, 1) 220ms; vector-effect: non-scaling-stroke; }
+.oc-lp:not(.oc-lp-wait) .oc-lec-fig path { stroke-dashoffset: 0; }
+.oc-lp-on .oc-lec-fig { color: inherit; }
+@media (prefers-reduced-motion: reduce) {
+  .oc-lec-flow::after, .oc-lec-fig path { transition: none; }
+}
+/* The rail runs behind the step dots and the lit chip, never across them (Samyak, 30 Nov) */
+.oc-lec-flow::before, .oc-lec-flow::after { z-index: 0; }
+.oc-lec-flow > li { z-index: 1; }
+
+/* Fill the slide: lecture.tsx sets --fit (1 to 1.5) so the title and points use the room a short slide leaves. */
+.oc-lec-fit { zoom: var(--fit, 1); }
+
+/* Never scroll (lecture.tsx): a slide too long for its card splits into parts; the points on the other parts are hidden,
+   and these numbers switch parts (the part with the point he's on comes up by itself). */
+.oc-lec-fit [data-off] { display: none !important; }
+.oc-lec-parts { position: absolute; right: 14px; bottom: 12px; display: flex; gap: 4px; }
+.oc-lec-parts button { min-width: 28px; height: 28px; padding: 0 8px; border: 1px solid var(--o-hair); border-radius: 999px; background: #fff; color: var(--o-muted); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.oc-lec-parts button[aria-current] { border-color: var(--learn); background: var(--learn); color: #fff; }
+.oc-lec-parts button:focus-visible { outline: 2px solid var(--learn); outline-offset: 2px; }

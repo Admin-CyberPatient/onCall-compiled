@@ -1,5 +1,7 @@
 /* The pages before an account (11 Nov): one centred column, the same on every page of the flow. */
 .page { width: min(720px, 100%); margin: 0 auto; padding: clamp(24px, 5vh, 48px) 24px 48px; display: flex; flex-direction: column; gap: clamp(24px, 4.5vh, 40px); }
+/* The onboarding intro sits in the middle of the page, a little above true centre. */
+.pageCenter { flex: 1; justify-content: center; padding-bottom: clamp(48px, 12vh, 120px); }
 .body { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
 
 /* Steps: five labelled bars. Done labels go back to that step. */
@@ -15,6 +17,14 @@
 /* The nurse speaks: her face beside the heading. */
 .says { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: start; }
 .face { border-radius: 50%; object-fit: cover; background: var(--nurse-bg); display: block; }
+/* Her talking portrait, small (1 Dec): the intro's tile in miniature. */
+.faceTile { position: relative; display: block; overflow: hidden; container-type: size; border-radius: 14px; background: var(--nurse-bg, var(--s2));
+  box-shadow: 0 1px 2px rgba(17, 51, 88, 0.08), 0 8px 18px -10px rgba(17, 51, 88, 0.35); }
+.faceSound { position: absolute; right: -6px; bottom: -6px; width: 24px; height: 24px; border: 0; border-radius: 50%; display: grid; place-items: center; padding: 0;
+  background: var(--surface); color: var(--muted); box-shadow: 0 0 0 1px var(--hair), 0 2px 6px -2px rgba(17, 51, 88, 0.3); cursor: pointer; }
+.faceSound:hover { color: var(--ink); }
+.faceSound:focus-visible { outline: 2px solid var(--focus, var(--learn)); outline-offset: 1px; }
+.faceSoundOn { color: var(--learn-ink); }
 .words { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding-top: 2px; }
 .title { margin: 0; font-family: var(--head); font-weight: var(--fw-head); letter-spacing: var(--ls-head); font-size: clamp(24px, 2.6vw, 30px); line-height: 1.2; color: var(--ink); }
 .title:focus { outline: none; }
@@ -43,21 +53,39 @@
 .howName::before { content: counter(how); display: inline-block; min-width: 18px; color: var(--learn-ink); font-variant-numeric: tabular-nums; }
 .howName { margin: 0; font-size: var(--fs-body, 16px); font-weight: var(--fw-strong); color: var(--ink); }
 .howText { margin: 0; font-size: var(--fs-sm); line-height: 1.5; color: var(--body); }
-.path { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: 2fr 2fr 2fr 1fr; gap: 4px; }
-.path li { display: flex; flex-direction: column; gap: 2px; font-size: var(--fs-cap, 13px); line-height: 1.3; color: var(--muted); min-width: 0; }
-.path li::before { margin-bottom: 6px; }
-.path strong { font-size: var(--fs-sm); font-weight: var(--fw-strong); color: var(--ink); }
-.path li::before { content: ''; display: block; height: 6px; border-radius: 3px; background: var(--learn-soft); }
-.path li:nth-child(2)::before { background: color-mix(in srgb, var(--learn) 45%, var(--learn-soft)); }
-.path li:nth-child(3)::before { background: var(--learn); }
-.path li:last-child::before { background: var(--ink); }
+/* The intro (1 Dec, cut down and centred the same day): her talking portrait over a hello, one line and Let's start. */
+.meet { display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
+.graceTile { position: relative; margin: 0; width: 184px; height: 220px; border-radius: 20px; overflow: hidden; container-type: size; background: var(--nurse-bg, var(--s2));
+  box-shadow: 0 1px 2px rgba(17, 51, 88, 0.08), 0 12px 28px -14px rgba(17, 51, 88, 0.35); }
+.graceCap { position: absolute; left: 8px; right: 8px; bottom: 8px; display: flex; align-items: center; gap: 6px; padding: 4px 4px 4px 10px; border-radius: 9999px;
+  background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(6px); font-size: 12px; font-weight: var(--fw-strong); color: var(--ink); }
+.graceCap > span:not(.graceWave) { flex: 1; min-width: 0; }
+.graceWave { display: inline-flex; align-items: center; gap: 2px; height: 12px; }
+.graceWave i { width: 2px; height: 100%; border-radius: 2px; background: var(--learn); animation: wave 900ms ease-in-out infinite; }
+.graceWave i:nth-child(2) { animation-delay: 150ms; }
+.graceWave i:nth-child(3) { animation-delay: 300ms; }
+@keyframes wave { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
+.graceSound { flex: none; width: 26px; height: 26px; border: 0; border-radius: 50%; display: grid; place-items: center; background: transparent; color: var(--muted); cursor: pointer; }
+.graceSound:hover { background: var(--s2); color: var(--ink); }
+.graceSound:focus-visible { outline: 2px solid var(--focus, var(--learn)); outline-offset: 1px; }
+.graceSoundOn { color: var(--learn-ink); }
+.meetWords { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.meetWords { align-items: center; }
+.meetWords .go { margin-top: 16px; justify-content: center; }
+
+@media (max-width: 560px) {
+  .meet { gap: 20px; }
+  .graceTile { width: 148px; height: 176px; border-radius: 18px; }
+  .graceCap { left: 5px; right: 5px; bottom: 5px; padding-left: 8px; font-size: 11px; }
+  .graceSound { width: 22px; height: 22px; }
+}
 .go { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 .goNote { font-size: var(--fs-sm); color: var(--muted); }
 
 /* Motion (11 Nov, Samyak: "more delight… do not go crazy"). One authored moment, the charge nurse arriving on the
    intro, and quiet replies after it. Everything is visible by default and only animates in; reduced motion and the
    demo bar's Motion: None turn it off. Enter and Let's start work from the first frame. */
-.faceWrap { position: relative; display: block; border-radius: 50%; }
+.faceWrap { position: relative; display: block; border-radius: 14px; }
 .bar { position: relative; overflow: hidden; }
 .bar::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--ink); transform: scaleX(0); transform-origin: left; }
 .stepFilled .bar { background: var(--hair); }
@@ -66,8 +94,8 @@
 @media (prefers-reduced-motion: no-preference) {
   /* The intro, once: her face settles with one soft pulse, she types for a moment, then speaks; how OnCall works
      comes in step by step; the rotation's path fills from Guided to the certificate, the help fading as it goes. */
-  .arrive .face { animation: faceIn 560ms cubic-bezier(0.16, 1, 0.3, 1) both; }
-  .arrive .faceWrap::after { content: ''; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 0 color-mix(in srgb, var(--learn) 35%, transparent); animation: pulse 1100ms 260ms ease-out both; pointer-events: none; }
+  .arrive .face, .arrive .faceTile { animation: faceIn 560ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .arrive .faceWrap::after { content: ''; position: absolute; inset: 0; border-radius: 14px; box-shadow: 0 0 0 0 color-mix(in srgb, var(--learn) 35%, transparent); animation: pulse 1100ms 260ms ease-out both; pointer-events: none; }
   .arrive .words { position: relative; }
   .arrive .typing { position: absolute; top: 12px; left: 0; display: inline-flex; gap: 5px; padding: 9px 12px; border-radius: 14px 14px 14px 4px; background: var(--s2); animation: typingLife 760ms 140ms both; }
   .typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); animation: dot 600ms ease-in-out infinite alternate; }
@@ -75,17 +103,10 @@
   .typing i:nth-child(3) { animation-delay: 300ms; }
   .arrive .title { animation: rise 460ms 820ms cubic-bezier(0.16, 1, 0.3, 1) both; }
   .arrive .line { animation: rise 460ms 960ms cubic-bezier(0.16, 1, 0.3, 1) both; }
-  .introPlay .howItem { animation: rise 460ms cubic-bezier(0.16, 1, 0.3, 1) both; }
-  .introPlay .howItem:nth-child(1) { animation-delay: 1120ms; }
-  .introPlay .howItem:nth-child(2) { animation-delay: 1240ms; }
-  .introPlay .howItem:nth-child(3) { animation-delay: 1360ms; }
-  .introPlay .path li { animation: fade 400ms 1480ms both; }
-  .introPlay .path li::before { transform-origin: left; animation: grow 420ms cubic-bezier(0.16, 1, 0.3, 1) both; }
-  .introPlay .path li:nth-child(1)::before { animation-delay: 1500ms; }
-  .introPlay .path li:nth-child(2)::before { animation-delay: 1620ms; }
-  .introPlay .path li:nth-child(3)::before { animation-delay: 1740ms; }
-  .introPlay .path li:nth-child(4)::before { animation-delay: 1860ms; }
-  .introPlay .go { animation: rise 460ms 1500ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .introPlay .graceTile { animation: tileIn 620ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .introPlay .meetWords .title { animation: rise 460ms 360ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .introPlay .meetWords .line { animation: rise 460ms 480ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .introPlay .go { animation: rise 460ms 640ms cubic-bezier(0.16, 1, 0.3, 1) both; }
   .go button svg { transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1); }
   .go button:hover svg { transform: translateX(3px); }
 
@@ -151,10 +172,10 @@
 .planWeeks { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: var(--r-chip, 999px); background: var(--learn-soft); color: var(--learn-ink); font-size: var(--fs-sm); font-weight: var(--fw-strong); }
 
 /* Your plan, while she works it out: her face in a turning ring, three bars, the plan in outline. */
-.thinkFace { position: relative; width: 48px; height: 48px; flex: none; }
-.thinkFace img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: var(--nurse-bg); display: block; }
-.thinkFace::before, .thinkFace::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid var(--hair); }
-.thinkFace::after { border-color: transparent; border-top-color: var(--theme-learn); border-right-color: var(--theme-learn); animation: spin 1.1s linear infinite; }
+.thinkFace { position: relative; display: block; flex: none; border-radius: 14px; }
+/* While she thinks: a soft ring breathing round her tile. */
+.thinkFace::after { content: ''; position: absolute; inset: -5px; border-radius: 18px; border: 2px solid var(--theme-learn); opacity: 0.25; animation: thinkPulse 1.4s ease-in-out infinite; pointer-events: none; }
+@keyframes thinkPulse { 0%, 100% { opacity: 0.15; transform: scale(0.98); } 50% { opacity: 0.6; transform: none; } }
 @keyframes spin { to { transform: rotate(360deg); } }
 .thinkBars { list-style: none; margin: 6px 0 0; padding: 0; display: flex; gap: 6px; }
 .thinkBars li { width: 28px; height: 4px; border-radius: 2px; background: var(--hair); transition: background 300ms ease; }
@@ -173,7 +194,6 @@
   .planRot { font-size: 20px; }
   .plan article { grid-template-columns: 96px minmax(0, 1fr); }
   .plan article > div { padding: 12px 14px; }
-  .thinkFace { width: 40px; height: 40px; }
 }
 /* Your plan on phones (12 Nov, Samyak: "the patient card takes the circular image of the patient instead of the full
    image, and… the image is much smaller than the whole card"). The first patient is the hero of the plan, so on a
@@ -244,3 +264,5 @@
   .howDatesRail .howName { font-size: 15px; }
 }
 @media (max-width: 760px) { .startOpt { padding: 16px; } .startOpt[aria-checked='true'] { padding: 15px; } }
+@keyframes tileIn { from { opacity: 0; transform: translateY(10px) scale(0.96); clip-path: inset(30% 0 0 0 round 20px); } to { opacity: 1; transform: none; clip-path: inset(0 0 0 0 round 20px); } }
+@media (prefers-reduced-motion: reduce) { .graceWave i { animation: none; } }

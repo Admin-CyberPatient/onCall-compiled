@@ -60,7 +60,7 @@ export function Rotations() {
             <div className={rt.path}><PhasePath arrive summary={`${done} of 6 patients done`} steps={phases.map((p, i) => ({ label: p.done === 2 ? `${p.phase} · done` : i === nowIdx ? `${p.phase} · now · ${p.done} of 2` : `${p.phase} · ${p.done} of 2`, state: p.done === 2 ? 'done' : i === nowIdx ? 'now' : 'next', filled: p.done, locked: l.plan === 'free' && i > 0 }))} /></div>
             <div className={sc.phaseRow} data-tour="patients">
               {phases.map((ph, pi) => (
-                <div key={ph.phase} className={u.stackSm}>
+                <div key={ph.phase} className={u.stackSm} data-tour-group={`phase-${pi}`}>
                   <h3 className={rt.phaseHead}>{ph.phase} · {ph.done === 2 ? 'done' : `${ph.done} of 2`}</h3>
                   <ul className={sc.pair}>
                     {ph.ids.map((id, j) => {

@@ -45,3 +45,16 @@ Samyak's four (score History, score Documentation, write the feedback, write the
 
 ## Sources
 `docs/current/01_Current_Rules.md`, `19_Documentation_and_Learning_Habits_Plan.md` §2–3, `21_EPA_Feedback_and_AI_Scoring_Criteria.md` §3–7, and the prototype's `src/data/` (historyReview.ts, documentation.ts, professor.ts, focusVoice.ts, profSpoken.ts). If a skill disagrees with `docs/current/`, the docs win; fix the skill.
+
+## Other skills (added 2 Dec 2026)
+Three more skills sit beside the five. They were used by the design team, not wired into the pipeline above, and are here so nothing lives only on one machine:
+
+| Skill | What it does | Relation to the five |
+|---|---|---|
+| `oncall-coach` | Scores an attempt and writes the professor's **Coached** debrief: hints that name the exact missed questions, exams and medicines but never hand over the reasoning answers (learners copied the full key into their next attempt) | Builds on `oncall-professor-feedback` and wins over it for the Coached debrief; its rules should be folded into `oncall-debrief-feedback` + `oncall-shared/voice.md` before production |
+| `oncall-professor-feedback` | The original professor feedback skill: the EPA standard, his voice, how to choose and order points | Superseded by `oncall-debrief-feedback` and `oncall-coach`; kept for its EPA crosswalk |
+| `oncall-documentation-gold-standard` | Drafts the Documentation gold standard (model chart + key elements) for a case and prepares it for a doctor's approval | The Documentation part of `oncall-case-pack`, as a standalone authoring step |
+
+Separately, `codex-skills/oncall-ui/` is the UI skill for porting screens with Codex (see `DEVELOPERS.md`).
+
+The professor's **briefings** in the visit are not AI-generated: they are fixed, approved content (`docs/simulation/12-briefings.md`).

@@ -153,5 +153,5 @@
 }
 
 /* One line under a page title (20 Nov: Home's ward line). Body size in the muted ink, close under the title. */
-.sub { margin-top: 4px; font-size: var(--fs-body); line-height: 1.45; color: var(--muted); text-wrap: pretty; max-width: 60ch; }
+.sub { margin-top: 4px; font-size: var(--fs-body); line-height: 1.45; color: var(--muted); }
 @media (max-width: 860px) { .sub { font-size: var(--fs-sm); } }

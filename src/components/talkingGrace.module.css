@@ -1,0 +1,11 @@
+/* Grace's talking sprite. The face is her square 700 × 700 frame, covering whatever holds it (that box needs
+   container-type: size) from the top; the mouth and blink patches sit at their places in that 700 space. */
+/* --grace-zoom and --grace-top let a small tile frame her closer (the tour card). */
+.face { position: absolute; top: var(--grace-top, 0); left: 50%; width: calc(max(100cqw, 100cqh) * var(--grace-zoom, 1)); aspect-ratio: 1; transform: translateX(-50%); }
+.base { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* Mouth strip: 12 patches of 193 × 132, from (264, 282). */
+.mouth { position: absolute; left: calc(264 / 700 * 100%); top: calc(282 / 700 * 100%); width: calc(193 / 700 * 100%); height: calc(132 / 700 * 100%);
+  background-position: 0 0; background-size: 1200% 100%; background-repeat: no-repeat; }
+/* Closed eyes, 247 × 93 from (238, 183): always on top. */
+.blink { position: absolute; left: calc(238 / 700 * 100%); top: calc(183 / 700 * 100%); width: calc(247 / 700 * 100%); height: auto; opacity: 0; }
+.blink[data-on] { opacity: 1; }

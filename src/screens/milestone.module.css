@@ -1,5 +1,5 @@
 /* Milestone overlays. Distilled 11 Nov: badge, headline, one line, buttons stacked full width. Centred, no boxes inside. */
-.body { display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: 380px; margin: 0 auto; padding: 8px 0 0; text-align: center; }
+.body { display: flex; flex-direction: column; align-items: center; gap: 14px; margin: 0 auto; padding: 8px 0 0; text-align: center; }
 .h { font-family: var(--head); font-weight: var(--fw-head); letter-spacing: var(--ls-head); font-size: 24px; line-height: 1.25; color: var(--ink); }
 .hBig { font-family: var(--head); font-weight: var(--fw-head); letter-spacing: var(--ls-head); font-size: clamp(26px, 3vw, 32px); line-height: 1.2; color: var(--ink); }
 .line { font-size: var(--fs-sm); line-height: 1.55; color: var(--body); }
@@ -33,7 +33,7 @@
 .num { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
 
 /* Certificate, full screen. */
-.certName { display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: 420px; margin: 0 auto; padding-top: 24px; text-align: center; width: 100%; }
+.certName { display: flex; flex-direction: column; align-items: center; gap: 14px; margin: 0 auto; padding-top: 24px; text-align: center; width: 100%; }
 .field { display: flex; flex-direction: column; gap: 6px; width: 100%; text-align: left; font-size: var(--fs-sm); font-weight: var(--fw-strong); color: var(--ink); margin-top: 6px; }
 .input { min-height: 48px; padding: 0 14px; border-radius: var(--r-btn); border: 1px solid var(--btn2-border, var(--hair)); background: var(--surface); font: inherit; font-weight: 400; font-size: var(--fs-body); color: var(--ink); }
 .input:focus-visible { outline: 2px solid var(--learn); outline-offset: 1px; }

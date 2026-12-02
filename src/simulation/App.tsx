@@ -15,7 +15,10 @@ import { CHART_NAME, GOTO_EMPTY, emptyFields, type Field } from './ChartOC'
 import { SimCtx, modeFor, expected, isRight, sentence, type Answers, type HistoryMode, type Look, type Sim } from './state'
 import { OnCallFrame, SECTION_LABEL, Stepper } from './OnCallFrame'
 import { ReportHost, SentReports, reportPage } from './report'
-import { ProfCoach, ProfDock, ProfGate, ProfOops, ProfSide, ProfStage, ProfTalk, ProfTour, prof, useProf, withYou } from './professor'
+import { ProfCoach, ProfDock, ProfGate, ProfOops, ProfStage, ProfTalk, ProfTour, prof, useProf, withYou } from './professor'
+import { foundationsOn } from './foundations'
+import { Lecture } from './lecture'
+import { ROTATION, lecture } from './lectureStore'
 import { PHASES, type Phase } from './profHelp'
 import { ScreenSwitch, inDeviceFrame } from './device'
 
@@ -224,6 +227,15 @@ export function App({ base, onStop, onExit, onFinish }: Props) {
   }
   const [check, setCheck] = useState<Field[] | null>(null)
   const [sent, setSent] = useState(false)
+  /* 2 Dec (Samyak: "even if I click on reset, there is no feedback… it still shows me the rotation specific guide only"):
+     both briefing buttons now say what they did, forget his help-or-confident answer, and reopen the page's briefing. */
+  const [barNote, setBarNote] = useState('')
+  useEffect(() => { if (!barNote) return; const t = setTimeout(() => setBarNote(''), 6000); return () => clearTimeout(t) }, [barNote])
+  const briefingsAs = (later: boolean) => {
+    if (later) lecture.laterRotation(); else lecture.reset()
+    prof.briefingsReset()
+    setBarNote(later ? `Done: as a later rotation. Each briefing plays only ${ROTATION}’s part, where it has one.` : `Done: as a new learner. Each briefing plays the basics first, then ${ROTATION}’s part.`)
+  }
 
   const restart = () => { setAnswers({}); setChartState({}); setVisited([]); times.current = {}; prof.reset(); try { sessionStorage.removeItem(LAST) } catch { /* private window */ } go('start') }
   // The end of the visit: the score from this visit's answers goes to OnCall, which opens the debrief.
@@ -272,9 +284,10 @@ export function App({ base, onStop, onExit, onFinish }: Props) {
           {/* v82: Guide and Patient chart on the patient's stage (his floating card, ProfCoach, is no longer shown). */}
           {step && look === 'oncall' && <ProfStage step={step} />}
           {/* v84: 1200 px and wider (chart on screen), his card beside his guide, as in v81. */}
-          {step && look === 'oncall' && withYou(phase) && <ProfCoach step={step} />}
+          {step && look === 'oncall' && foundationsOn(phase) && <ProfCoach step={step} />}
           {step && look === 'oncall' && <ProfOops />}
-          {step && look === 'oncall' && withYou(phase) && <ProfSide step={step} />}
+          {/* 30 Nov: his Foundations lectures (lecture.tsx): open by themselves the first time, then from Guide. */}
+          {step && look === 'oncall' && foundationsOn(phase) && <Lecture step={step} />}
           {screen === 'feedback' && <Feedback times={times.current} visited={visited} onBack={restart} />}
           {caseView}
         </OnCallFrame>
@@ -355,13 +368,18 @@ export function App({ base, onStop, onExit, onFinish }: Props) {
         <span>Look</span>
         <select value={lookChoice} onChange={(e) => setLookChoice(e.target.value as LookChoice)} aria-label="Design">
           <option value="oncall">OnCall · navy</option>
-          {CASE.rotation.key && <option value="oncall-cardio">OnCall · {CASE.rotation.name} colour</option>}
+          <option value="oncall-cardio">{CASE.rotation.key ? `OnCall · ${CASE.rotation.name} colour` : 'OnCall · briefings in a sample colour'}</option>
           <option value="cp">CyberPatient today</option>
         </select>
         <ScreenSwitch />
         <button type="button" className="cp-jump-rep" onClick={() => setSent(true)}>Reports sent</button>
+        <button type="button" className="cp-jump-rep" onClick={() => briefingsAs(false)} title="Forget which briefings this learner has seen, as for a new learner">Reset briefings</button>
+        <button type="button" className="cp-jump-rep" onClick={() => briefingsAs(true)} title="As a learner in a later rotation: the basics were seen in an earlier one, so each briefing is this rotation's part">As a later rotation</button>
         <button type="button" className="cp-jump-x" onClick={() => setBar(false)} aria-label="Hide prototype controls" title="Hide prototype controls"><Icon name="x" size={14} /></button>
       </div>}
+      {/* Above the briefing it reopens, so the confirmation is never hidden behind it. */}
+      {barNote && <p className="cp-jump-note" role="status"><Icon name="check" size={14} stroke={2.4} />{barNote}</p>}
     </SimCtx.Provider>
   )
 }
+

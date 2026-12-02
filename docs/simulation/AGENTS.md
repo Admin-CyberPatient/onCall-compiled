@@ -49,6 +49,8 @@ CSS files. Port the result as one look (what you see with Look = "OnCall · navy
   can stop and come back on any device.
 - **AI.** The AI patient, the history question classifier and any professor AI run server-side.
 - **Reports.** Report a problem posts to the server, which routes to Slack.
+- **Briefings.** What the learner has been shown and where they stopped (`oc-briefings`) moves to their record; the
+  rules that decide which briefing opens, and in which order, are in [12-briefings.md](12-briefings.md). Keep them exactly.
 
 ## Conventions in this code
 

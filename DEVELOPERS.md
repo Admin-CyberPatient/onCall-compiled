@@ -40,7 +40,9 @@ skills folder). It carries:
 With it, Codex builds screens that match the prototype.
 
 **Generating debrief feedback with AI:** the five skills in `skills/` (start at `skills/README.md`) score a visit. They
-write the professor's feedback and what he says on the call, for any of the 159 patients.
+write the professor's feedback and what he says on the call, for any of the 159 patients. Three more skills there
+(`oncall-coach`, `oncall-professor-feedback`, `oncall-documentation-gold-standard`) are the authoring-side skills the
+design team used to write the Coached feedback and the Documentation gold standards; see `skills/README.md`, "Other skills".
 - They include the wording rules that keep the feedback from reading as generated (`skills/oncall-shared/voice.md`,
   "Sounding like a person").
 - A checker enforces those rules: `validateDebrief()` and `validateScript()` in `skills/oncall-shared/scoring.mjs`.
@@ -131,7 +133,7 @@ in the top-right corner. From there you can:
   `docs/screen-map.html`.
 - **Screen: Desktop, Tablet or Phone.** Tablet (768 wide) and Phone (390 wide) show the app in a device frame, so the
   real tablet and phone layouts apply. The choice is remembered in your browser.
-- **Debrief version, Admin, Go to fix, Copy page**, and under **More**: plan (Free, Trial, Premium, Institution),
+- **Admin, Go to fix, Copy page** (the debrief version switch was removed 1 Dec: Focused is the only debrief), and under **More**: plan (Free, Trial, Premium, Institution),
   brand colour and Light, Dark or System mode.
 
 **Inside a simulation visit**, the top bar steps aside and the simulation's own bar takes over, at the **bottom
@@ -227,7 +229,7 @@ Routes are hash-based: `#page` or `#page-id`. They're listed in `src/main.tsx`.
 | `#oncall` | OnCall shifts (after the first certificate): shift board, pool | `screens/OnCall.tsx`, `OnCallBoard.tsx` |
 | `#patient-<id>` | Patient page (before the visit), with the voice overlay | `screens/PatientPage.tsx` |
 | `#visit-<id>` | The visit: **the simulation**, at `#visit-<id>/<page>` (§4a), for every patient, always playing Daniel Carter's case. (`Visit.tsx` still holds the older "How did it go?" stand-in, now unused.) | `screens/Visit.tsx` → `simulation/Simulation.tsx` |
-| `#debrief-<id>` | Debrief after a visit: summary, Breakdown, how to score higher | `screens/Debrief.tsx`, `DebriefNext.tsx`, `Milestone.tsx` |
+| `#debrief-<id>` | Debrief after a visit, the **Focused** version only (1 Dec): summary, Breakdown, the professor's notes on what to change | `screens/Debrief.tsx`, `DebriefNext.tsx`, `Milestone.tsx` |
 | `#progress` | Competency radar, clinical habits, visits | `screens/Progress.tsx` |
 | `#library`, `#library-c.<collection>`, `#library-a.<article>` | Library: home, collection, article | `screens/Library.tsx` (parts in `components/LibraryParts.tsx`, content in `data/library.ts`) |
 | `#account` | Settings (profile, practice, nurse, sharing, plan) | `screens/Account.tsx` |
@@ -339,7 +341,10 @@ It is forward only: there's no going back, and the stepper never shows what's ah
   - Supervised and Independent: none
 - **Tries per question:** Guided 3, Supervised 2, Independent 1.
 - **Chart gates:** in Guided, he holds the visit until that part of the chart is filled.
-- **His guide** for each page.
+- **His briefings:** eight short slide briefings (the doctor's basics plus a part for the learner's rotation from the
+  professor). Which one plays where and when, the first rotation vs a later one, the help-or-confident question, and
+  the pointer lines are all in **[`docs/simulation/12-briefings.md`](docs/simulation/12-briefings.md)**. Read it before
+  porting; most of these rules aren't visible from the screen.
 - **Pause visit, finish later** is in his menu.
 
 **Report a problem** is on every page, and on each thing that can be wrong.
@@ -352,6 +357,7 @@ It is forward only: there's no going back, and the stepper never shows what's ah
 | `steps.tsx` | One component per page kind |
 | `ChartOC.tsx` | The chart |
 | `professor.tsx`, `profHelp.ts`, `profBrief.ts`, `profClips.ts` | The professor |
+| `foundations.ts`, `foundations.json`, `foundationsView.tsx`, `lecture.tsx`, `lectureStore.ts`, `lectureClips.ts` | His briefings (`docs/simulation/12-briefings.md`); the JSON is built from docs 32 and 33 by `npm run foundations:build` |
 | `daniel.ts`, `data.ts`, `orders.ts` | Content |
 | `report.tsx` | Report a problem |
 
@@ -433,7 +439,7 @@ In short:
 | Breakdown | Real answer key for a few patients only | Answer key from the case service for every patient |
 | Plans and payments | Plan switch in the demo bar, Stripe-style checkout drawn | Stripe Checkout + Customer Portal, plan read from the server |
 | Charge nurse | Rule-based replies | AI chat limited to platform help and routing, never clinical advice |
-| Professor | On the debrief: template answers, browser speech. In the visit: fixed notes per page and 130 recorded lines (Daniel only) | Notes and voice per case from authoring; the debrief's feedback generated with `skills/` |
+| Professor | On the debrief: template answers, browser speech. In the visit: eight briefings (the basics recorded, rotation parts in the browser voice), saved in this browser, and 130 recorded lines (Daniel only) | Briefings and rotation parts from authoring, the learner's briefing record on the server (12-briefings §7); voice per case; the debrief's feedback generated with `skills/` |
 | Report a problem | Kept in this browser, listed in the simulation's bar | Posted to the server, which stores the screenshot and posts to Slack |
 | Certificates | Illustrative IDs, buttons do nothing | Issued on completion, verification page, PDF, LinkedIn link |
 | Admin | Browser storage, demo roles | Content API with sign-in, real roles, server-side checks, versions |

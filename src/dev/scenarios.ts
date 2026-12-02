@@ -112,6 +112,10 @@ const fresh = (l: Learner): Learner => ({ ...l, week: 1, attempts: {}, paused: n
 export interface Scenario { id: string; label: string; build: () => Learner }
 export const SCENARIOS: Scenario[] = [
   { id: 'new', label: 'New learner, first visit', build: () => ({ ...fresh(baseLearner()), firstVisit: true }) },
+  // 1 Dec (Samyak: "see what it would look like if somebody who has a long name makes an account with us"): the welcome
+  // badge shows the full name, so two new learners with long ones.
+  { id: 'new-long', label: 'New learner, long name (Oluwaseun Adebayo-Okonkwo)', build: () => ({ ...fresh(baseLearner()), firstVisit: true, name: 'Oluwaseun', fullName: 'Oluwaseun Adebayo-Okonkwo', initial: 'O' }) },
+  { id: 'new-longer', label: 'New learner, long surname (María Fernanda González de la Cruz)', build: () => ({ ...fresh(baseLearner()), firstVisit: true, name: 'María', fullName: 'María Fernanda González de la Cruz', initial: 'M' }) },
   { id: 'week1', label: 'Week 1, first patient seen', build: () => ({ ...fresh(baseLearner()), attempts: { [gIds[0]]: [G.shadi[0]] }, weekVisits: 1, days: ['', '', '', '', '', 'today-visit', ''] }) },
   { id: 'locked', label: 'Week 3, shifts locked', build: () => ({ ...fresh(baseLearner()), week: 3, checklistDismissed: true, attempts: gastroUpTo(2), weekVisits: 1, days: ['', 'visit', '', '', '', 'today', ''] }) },
   { id: 'paused', label: 'Week 6, patient paused (default)', build: () => baseLearner() },

@@ -259,7 +259,7 @@
 .barH { display: inline-flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 600; line-height: 1.3; color: #fff; }
 /* 19 Nov (Samyak: "why is it in the second line in the first place?… There is more space on the right side"): no width
    cap (was 72ch), so it runs the full bar and wraps only when the bar runs out; then never one word alone. */
-.barSub { font-size: var(--fs-sm); line-height: 1.5; color: rgba(255, 255, 255, 0.76); text-wrap: pretty; }
+.barSub { font-size: var(--fs-sm); line-height: 1.5; color: rgba(255, 255, 255, 0.76); }
 .barGo { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px 0 18px; border: 0; border-radius: 999px; background: #fff; color: #13294a; font: inherit; font-size: 15px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: transform var(--t-fast, 120ms) var(--ease), background var(--t-fast, 120ms) var(--ease); }
 .barGo svg { margin-left: 0; }
 .barGo:hover { background: #e9f0fa; transform: translateY(-1px); }

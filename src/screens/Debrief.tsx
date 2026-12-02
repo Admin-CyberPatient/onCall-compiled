@@ -2,9 +2,8 @@
 // Milestone overlays (phase stamp, certificate, below target) appear over it.
 import { useApp, useView } from '../state/app'
 import { Button, Modal, Portrait, Tag } from '../components/basics'
-import { DebriefC, DebriefD, DebriefF, type DebriefSel } from '../components/DebriefD'
+import { DebriefF, type DebriefSel } from '../components/DebriefD'
 import { focusHistory, focusProfessor } from '../data/focusVoice'
-import { useDebriefVersion } from '../state/prototypeFlags'
 import { breakdownFor } from '../data/breakdowns'
 import { historyReviewFor, scoreHistory } from '../data/historyReview'
 import { documentationFor, scoreDocumentation } from '../data/documentation'
@@ -49,10 +48,10 @@ export function Debrief({ id }: { id: string }) {
   const [chartOpen, setChartOpen] = useView<boolean>('dbChart', false)
   // 16 Nov: Current (D) is the default; the demo bar's switch shows Simple (E) to compare.
   // 17 Nov: Coached replaces Simple on the switch (no answer key; the professor's hints beside each part).
-  const version = useDebriefVersion()
   // 18 Nov: Focused builds on Coached (the same hint-mode points, in a warmer voice, about what to change).
-  const focus = version === 'focus'
-  const DebriefView = focus ? DebriefF : version === 'coached' ? DebriefC : DebriefD
+  // 1 Dec (Samyak: "the debrief current and debrief coached do not matter at all… we're 100% focused"): Focused is the
+  // only debrief. The switch is gone; DebriefD and DebriefC stay in components/DebriefD.tsx only as Focused's base.
+  const DebriefView = DebriefF
   const p = PATIENTS[id]
   if (!p) return null
   const r = rotation(p.rotation)
@@ -61,8 +60,8 @@ export function Debrief({ id }: { id: string }) {
   // 17 Nov: a real student attempt (data/studentAttempts.ts) is this patient's one visit, in place of the stand-in.
   const sa = studentAttemptFor(id)
   // Coached: a student attempt with hint-mode feedback uses it (other patients keep their stand-in words for now).
-  const co0 = version === 'coached' || focus ? sa?.coached ?? null : null
-  const co = co0 && focus ? { ...co0, professor: focusProfessor(id, co0.professor), hxCoach: focusHistory(id, co0.hxCoach) } : co0
+  const co0 = sa?.coached ?? null
+  const co = co0 ? { ...co0, professor: focusProfessor(id, co0.professor), hxCoach: focusHistory(id, co0.hxCoach) } : co0
   const real = l.attempts[id] ?? []
   const sampleVisit = real.length === 0
   const attempts: Attempt[] = sa ? [{ date: sa.date, scores: [] }]

@@ -14,11 +14,15 @@ The learner talks or types to the patient, who answers like a person. It reads a
   points away. The box only says how it works, never what to ask.
 - **Up to 30 questions** ("You can ask up to 30 questions"). A question the patient didn't understand ("Sorry, I
   didn't catch that…") doesn't count.
-- **Talk | Type**, one switch. Always opens on Talk with the mic off.
-  - **Talk:** "Talk to Daniel" opens the mic for the whole history, like a call (one status line, the draft, Mute and
-    End; never a button per turn). What you say fills an editable draft; you press **Ask** (or Enter). Nothing is
-    sent on silence unless **Ask when I pause** is on (off by default, remembered in `sim-ai-auto`).
-  - **Ask when I pause:** the turn ends after a pause whose length depends on the words (`turnWait`): a finished
+- **One ask box** (1 Dec; was a Talk | Type switch plus a call panel that took half the panel). Idle it's one row:
+  **Talk to Daniel** (the main, filled button; talking comes first) and a keyboard square, **Type instead**, that
+  swaps in a text box (with a mic square to go back). The mic is off until you press Talk.
+  - **On a call** the same box holds your words on top (bars show the mic level; an × clears them so you can say it
+    again), and **Ask** on the same line, and one row under them: **Auto-send** and **Mute** together on the left, **End** on
+    the right. Never a button per turn. What you
+    say fills an editable draft; you press **Ask** (or Enter). Nothing is sent on silence unless **Auto-send** is on
+    (off by default, remembered in `sim-ai-auto`; it was called "Ask when I pause").
+  - **Auto-send:** the turn ends after a pause whose length depends on the words (`turnWait`): a finished
     question (starts with what / when / how / do / is / can… or ends in "?") goes after 1–2 s; a sentence ending on
     a dangling word waits 4 s; anything else 1.8–3.5 s, learned from the speaker. After it ends there's a 900 ms grace
     (`GRACE_MS`) with the patient's typing dots; if you keep talking, the send is cancelled and your words join the
@@ -26,7 +30,7 @@ The learner talks or types to the patient, who answers like a person. It reads a
   - While the patient answers, the mic stops listening (so it doesn't hear him) and reopens by itself.
   - **Your English** (Canada, India, Nigeria…, or Automatic from the browser's languages) sets the recognition
     locale; chosen once on the overlay, never asked on this screen.
-  - **Type:** a plain box; Enter asks. No review step.
+  - **Typing:** the same box; Enter asks. No review step.
 - **The patient answers** in a chat bubble and, on the stage, with his talking frames (below). His voice: the
   browser's speech synthesis in the prototype.
 - **Finish patient history** at the foot of the panel ends the page (asks to confirm).

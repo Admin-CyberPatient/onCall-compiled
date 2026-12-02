@@ -3,6 +3,7 @@
 // Changed 9 Nov 2026 (team showcase): she no longer sits in the bottom-right corner, where learners read her as a
 // chatbot to ignore. She leads with the next step and talks in full sentences; text always, voice if the learner wants it.
 // Platform help, the learner's plan and patient routing only. Never diagnoses. Calm, brief, no exclamation marks.
+import { TalkingGrace, type Lip } from '../components/TalkingGrace'
 import { NURSE } from '../data/nurseLook'
 import { exitMs } from '../components/motion'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
@@ -11,7 +12,7 @@ import { useApp, useView } from '../state/app'
 import { Icon, Portrait } from '../components/basics'
 import { COMPETENCIES, PATIENTS, honorific, nextPatient, pronoun, phaseState, rotation, rotationScores, targetFor, whoToSeeAgain, ROTATIONS } from '../data/catalog'
 import { DEFAULT_TOUR, OUT_OF_SCOPE, tourFor } from '../data/content'
-import { canSpeak, speak, stopSpeaking } from '../components/speech'
+import { canSpeak, pauseSpeaking, readGraceVoice, resumeSpeaking, saveGraceVoice, speak, stopSpeaking } from '../components/speech'
 import type { Learner, Patient } from '../types'
 import n from './nurse.module.css'
 
@@ -72,7 +73,23 @@ export function nurseLine(page: string, l: Learner, oncallMode: boolean, id?: st
 /** The place's element that is showing. A place can be in the page twice (a menu item is in the side menu and in the
  *  phone's bar), so it's the first one with a box. */
 const tourEl = (target: string) => [...document.querySelectorAll<HTMLElement>(`[data-tour="${target}"]`)].find((el) => el.getClientRects().length) ?? null
-const onScreen = (target: string) => !!tourEl(target)
+/** 1 Dec (Samyak: "when you're talking about guided, highlight the guided pips as well as the patients"): a place can
+ *  also be a group of pieces (`data-tour-group`), lit as one box round them all: a phase's pips and its two patients.
+ *  A piece much narrower than the widest is left out, so on a phone (pips in one row, phases stacked) the box doesn't
+ *  stretch over the phases in between. */
+const tourEls = (target: string): HTMLElement[] => {
+  const one = tourEl(target)
+  if (one) return [one]
+  const all = [...document.querySelectorAll<HTMLElement>(`[data-tour-group="${target}"]`)].filter((el) => el.getClientRects().length)
+  const wide = Math.max(0, ...all.map((el) => el.offsetWidth))
+  return all.filter((el) => el.offsetWidth >= wide * 0.6)
+}
+const unionRect = (els: HTMLElement[]) => {
+  const rs = els.map((el) => el.getBoundingClientRect())
+  const l = Math.min(...rs.map((r) => r.left)), t = Math.min(...rs.map((r) => r.top))
+  return new DOMRect(l, t, Math.max(...rs.map((r) => r.right)) - l, Math.max(...rs.map((r) => r.bottom)) - t)
+}
+const onScreen = (target: string) => tourEls(target).length > 0
 /** The page's stops that are on screen. Never empty (12 Nov, Samyak: "every single page needs it"): a page or tab whose
  *  stops are all off screen still gets one stop, at the nurse, so Show me around always does something. */
 const visibleStops = (page: string) => {
@@ -236,6 +253,34 @@ export function NurseBar({ page, oncallMode = false }: { page: string; oncallMod
   // Phones (20 Nov): her place is the middle of the bottom bar (Shell's data-nurse-tab), drawn as a tab.
   const [slot, setSlot] = useState<HTMLElement | null>(null)
   const tab = phone && !!slot
+  // 1 Dec (Samyak: "on phone, the size of the nurse changes every time… I would like that to remain consistent"): when
+  // the welcome closes on a phone, she glides from her tile there into her place in the bottom bar, so you see where
+  // she lives. The welcome sends where her tile was ('grace-handoff'); a copy of her face flies from there to her face
+  // here, which shows again when it lands. Reduced motion: no flight.
+  useEffect(() => {
+    if (!tab) return
+    const fly = (e: Event) => {
+      const from = (e as CustomEvent<DOMRect>).detail
+      const face = dockRef.current?.querySelector<HTMLElement>('.' + n.face)
+      if (!from || !face || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+      requestAnimationFrame(() => {
+        const to = face.getBoundingClientRect()
+        const ghost = document.createElement('img')
+        ghost.src = 'nurse-cut.png'
+        ghost.alt = ''
+        Object.assign(ghost.style, { position: 'fixed', zIndex: '9999', left: '0', top: '0', objectFit: 'cover', objectPosition: 'center 12%', pointerEvents: 'none', background: 'var(--nurse-bg, #e8ecf1)', boxShadow: '0 10px 30px rgba(10, 20, 35, 0.25)' })
+        document.body.appendChild(ghost)
+        face.style.visibility = 'hidden'
+        const box = (r: DOMRect, radius: string) => ({ transform: `translate(${r.left}px, ${r.top}px)`, width: `${r.width}px`, height: `${r.height}px`, borderRadius: radius })
+        const a = ghost.animate([box(from, '14px'), box(to, getComputedStyle(face).borderRadius || '50%')], { duration: 720, easing: 'cubic-bezier(0.5, 0, 0.2, 1)', fill: 'forwards' })
+        const done = () => { ghost.remove(); face.style.visibility = ''; face.animate([{ transform: 'scale(1.18)' }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(0.3, 1.4, 0.5, 1)' }) }
+        a.onfinish = done
+        a.oncancel = done
+      })
+    }
+    window.addEventListener('grace-handoff', fly)
+    return () => window.removeEventListener('grace-handoff', fly)
+  }, [tab])
   useLayoutEffect(() => {
     const el = document.querySelector<HTMLElement>(phone ? '[data-nurse-tab]' : '[data-nurse-slot]')
     if (el !== slot) setSlot(el)
@@ -639,7 +684,9 @@ export function NurseLayer({ page, oncallMode = false }: { page: string; oncallM
 
 /** A tour stop. `cta` (20 Nov, the welcome guide): the stop's control does something, like opening the first patient.
  *  `click` (24 Nov): she asks the learner to click the highlighted control, and the tour waits there until they do. */
-export type TourStop = { target: string; text: string; click?: boolean; cta?: { label: string; run: () => void } }
+/** `say` (1 Dec): what she says aloud when it differs from what's shown, so a line that names the patient on screen
+ *  can still be one recorded clip (her recordings never name anyone). */
+export type TourStop = { target: string; text: string; say?: string; click?: boolean; cta?: { label: string; run: () => void } }
 
 /** How long a stop holds with her voice off: time to read it, never less than 3.4s. */
 const readMs = (text: string) => Math.max(3400, text.trim().split(/\s+/).length * 380 + 1400)
@@ -659,13 +706,15 @@ function Tour({ stops, index, onIndex, onStop }: { stops: TourStop[]; index: num
   const [radius, setRadius] = useState(12)
   const [playing, setPlaying] = useState(true)
   const [talking, setTalking] = useState(false)
+  const lip = useRef<Lip>({ text: '', at: 0, t0: 0 })
   const [said, setSaid] = useState(false)
   const [cardH, setCardH] = useState(160)
   const cardRef = useRef<HTMLElement>(null)
   const elRef = useRef<HTMLElement | null>(null)
   const stop = stops[index]
-  const { learner, setLearner } = useApp()
-  const voiceOn = !!learner.nurseVoice && canSpeak()
+  // 1 Dec, later (Samyak: "here as well, the nurse can talk… with her mouth… as well as the audio"): she talks on the
+  // tour by default, like the welcome, and shares its sound setting (not the chat's Read messages aloud).
+  const [voiceOn, setVoiceOn] = useState(() => canSpeak() && readGraceVoice())
   const last = index === stops.length - 1
   const yours = !!(stop.click || stop.cta)
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -676,13 +725,17 @@ function Tour({ stops, index, onIndex, onStop }: { stops: TourStop[]; index: num
     setSaid(false)
     if (!voiceOn) { setTalking(false); return }
     let live = true
-    setTalking(true)
-    const t = setTimeout(() => speak(stop.text, 'Female', () => { if (live) { setTalking(false); setSaid(true) } }), 160)
+    const said = stop.say ?? stop.text
+    lip.current = { text: said, at: 0, t0: performance.now() }
+    const t = setTimeout(() => speak(said, 'Female', () => { if (live) { setTalking(false); setSaid(true) } }, 0.98, {
+      start: () => { if (!live) return; lip.current = { text: said, at: 0, t0: performance.now() }; setTalking(true) },
+      word: (at) => { lip.current = { text: said, at, t0: performance.now() } },
+    }), 160)
     return () => { live = false; clearTimeout(t); stopSpeaking() }
   }, [voiceOn, index]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!voiceOn) return
-    if (playing) window.speechSynthesis.resume(); else window.speechSynthesis.pause()
+    if (playing) resumeSpeaking(); else pauseSpeaking()
     setTalking(playing && !said)
   }, [playing]) // eslint-disable-line react-hooks/exhaustive-deps
   // With her voice on, the stop ends when she has finished saying it.
@@ -693,12 +746,13 @@ function Tour({ stops, index, onIndex, onStop }: { stops: TourStop[]; index: num
   }, [voiceOn, said, playing, yours, calm, next])
 
   useLayoutEffect(() => {
-    const el = tourEl(stop.target)
+    const els = tourEls(stop.target)
+    const el = els[0] ?? null
     elRef.current = el
     if (!el) return
-    el.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' })
+    els[els.length - 1].scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' })
     setRadius(Math.min(28, Math.max(10, (parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0) + 6)))
-    const upd = () => setRect(el.getBoundingClientRect())
+    const upd = () => setRect(els.length > 1 ? unionRect(els) : el.getBoundingClientRect())
     upd()
     const t = setTimeout(upd, 350)
     window.addEventListener('resize', upd); window.addEventListener('scroll', upd, true)
@@ -727,7 +781,10 @@ function Tour({ stops, index, onIndex, onStop }: { stops: TourStop[]; index: num
   const pad = 10, gap = 14 // 10 px of room, as in the debrief's walkthrough
   const vw = window.innerWidth, vh = window.innerHeight
   const phone = vw <= 560
-  const W = Math.min(440, vw - 24)
+  // 1 Dec (Samyak: "make sure that the nurse's frame size does not change when the amount of text increases… the text
+  // increases horizontally instead of vertically"): a longer line widens the card (440 up to 680), and her frame is a
+  // fixed size whatever the text does.
+  const W = Math.min(stop.text.length > 110 ? Math.min(680, 440 + (stop.text.length - 110) * 2) : 440, vw - 24)
   const hole = { top: rect.top - pad, left: rect.left - pad, width: rect.width + pad * 2, height: rect.height + pad * 2, borderRadius: radius }
   const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(v, Math.max(lo, hi)))
   let place: CSSProperties
@@ -751,10 +808,9 @@ function Tour({ stops, index, onIndex, onStop }: { stops: TourStop[]; index: num
       <section ref={cardRef} className={[n.tourCard, phone ? n.tourDock : ''].join(' ')} style={place} data-paused={!playing || undefined}>
         {/* 24 Nov (Samyak: "she should have more of a bigger emphasis on her face, because ideally we will make her talk
             using sprite animations… more than just a profile picture"): her own tile, the height of the card, the way
-            the professor has his. The still is a stand-in: production swaps in her talking sprite here, driven by
-            data-talking (11_Backend_Handoff). */}
+            the professor has his. 1 Dec (Samyak: "use it everywhere"): her talking sprite, mouth following her voice. */}
         <div className={n.tourNurse} data-talking={talking || undefined}>
-          <img src="nurse.png" alt="" />
+          <TalkingGrace talking={talking} lip={lip} />
           <span className={n.tourName}>
             {talking && <span className={n.tourWave} aria-hidden="true"><i /><i /><i /></span>}
             {!playing && !yours && <Icon name="pause" size={12} />}
@@ -790,7 +846,7 @@ function Tour({ stops, index, onIndex, onStop }: { stops: TourStop[]; index: num
             )}
             {canSpeak() && (
               <button type="button" className={[n.tourBtn, n.tourListen, voiceOn ? n.tourListenOn : ''].join(' ')} aria-pressed={voiceOn} aria-label={voiceOn ? 'Stop reading aloud' : `Hear ${NURSE.name} read this`} title={voiceOn ? 'Reading aloud' : 'Listen'}
-                onClick={() => setLearner((l) => ({ ...l, nurseVoice: !voiceOn }))}>
+                onClick={() => { const on = !voiceOn; setVoiceOn(on); saveGraceVoice(on) }}>
                 <Icon name="speaker" size={16} />
               </button>
             )}

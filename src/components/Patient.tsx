@@ -75,7 +75,7 @@ export function PhasePath({ steps, summary, arrive, slim }: { steps: PhaseStep[]
   return (
     <ol className={[p.path, arrive ? p.pathArrive : '', slim ? p.pathSlim : ''].join(' ')} aria-label={summary} data-tour="path">
       {steps.map((st, si) => (
-        <li key={st.label} aria-current={st.state === 'now' ? 'step' : undefined} className={[p.step, st.state === 'now' ? p.stepNow : st.state === 'next' ? p.stepNext : p.stepDone].join(' ')}>
+        <li key={st.label} data-tour-group={`phase-${si}`} aria-current={st.state === 'now' ? 'step' : undefined} className={[p.step, st.state === 'now' ? p.stepNow : st.state === 'next' ? p.stepNext : p.stepDone].join(' ')}>
           <span className={p.segs} aria-hidden="true">
             {[0, 1].map((i) => <span key={i} className={[p.seg, i < st.filled ? p.segOn : st.state === 'now' ? p.segNow : ''].join(' ')} style={arrive ? { ['--i' as string]: si * 2 + i } : undefined} />)}
           </span>

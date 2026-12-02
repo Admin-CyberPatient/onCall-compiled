@@ -280,8 +280,74 @@ const BY_KIND: Partial<Record<Step['kind'], Notes>> = {
   history: BY_ID.history,
 }
 
+/* 1 Dec (Samyak: every page gets the same guide): notes for the steps that only had a generic line, and the hospital
+   days, which are a different job from the first visit (a ward round, not a new history). Placeholder wording, to show
+   the experience; for the doctor to review with the briefings. */
+const MORE: Record<string, Notes> = {
+  emergent: {
+    title: 'Is it urgent?',
+    lead: `Before anything else, decide whether ${P} needs something done right now.`,
+    sections: [{ title: 'Check in order', say: `Go through ${P}’s airway, breathing, circulation, consciousness and anything else on show, in that order.`, points: ['Airway, breathing, circulation, disability, exposure.', 'Use the vital signs you already have.'] },
+      { title: 'Then decide', say: 'If nothing needs doing now, say so, and carry on with the full assessment.', points: ['Act now, or carry on: both are decisions.'] }],
+  },
+  plan: {
+    title: `A plan for ${P}`,
+    lead: `Choose what fits ${P}, not the disease in general.`,
+    sections: [{ title: 'What matters most', say: 'Start with the most important problem, then think about what this patient can actually do.', points: ['The biggest problem first.', 'A plan the patient can follow.'] }],
+  },
+  orders: {
+    title: 'Before you order',
+    lead: `Order what ${P} needs, and nothing more.`,
+    sections: [{ title: 'Each order has a reason', say: `For each order, ask what you found in ${P} that calls for it.`, points: ['Activity, diet, monitoring: one reason each.', 'Too much counts against you, just like too little.'] }],
+  },
+  inputs: {
+    title: 'Before you give fluids',
+    lead: `Decide whether ${P} needs fluids at all.`,
+    sections: [{ title: 'A reason, an amount, a check', say: 'If you give a fluid, know why, how much and how fast, and how you’ll check it’s enough.', points: ['Why this fluid?', 'How much, and how fast?', 'How will you know it’s enough?'] }],
+  },
+  meds: {
+    title: 'Before you prescribe',
+    lead: `Treat what ${P} needs now.`,
+    sections: [{ title: 'Five checks', say: 'Check the medicine, the dose, how often, the route, and any allergies.', points: ['Right medicine, dose, how often and route.', 'Allergies and other medicines checked.', 'Each medicine has a reason you could say out loud.'] }],
+  },
+  'home-consults': {
+    title: 'Who else should see them?',
+    lead: `Decide whether ${P} needs another team after going home.`,
+    sections: [{ title: 'A clear question', say: 'Only refer with a question you want answered.', points: ['What do you want them to answer?', 'Is it needed now, or can the family doctor decide?'] }],
+  },
+  'home-meds': {
+    title: 'Medicines for home',
+    lead: `Make sure ${P} goes home with the right list.`,
+    sections: [{ title: 'Reconcile', say: 'Compare what they came in on with what they leave on, and say why anything changed.', points: ['What was stopped, started or changed, and why.', 'How long to take each one.'] }],
+  },
+}
+/** A hospital day (POD1, POD2): the ward round. */
+const DAY: Partial<Record<Step['kind'], Notes>> = {
+  history: {
+    title: `How is ${P} today?`,
+    lead: `This isn’t a new history. Find out what’s changed since yesterday.`,
+    sections: [{ title: 'Ask about today', say: `Ask ${P} how they feel and how they slept, then about the problem that brought them in.`, points: ['How they feel, and how they slept.', 'Better, the same or worse?'] },
+      { title: 'Anything new', say: 'Ask about new symptoms, side effects, and what worries them.', points: ['New symptoms or side effects.', 'What worries them.'] }],
+  },
+  exam: {
+    title: 'Examine for change',
+    lead: 'A focused exam: look for what’s different from yesterday.',
+    sections: [{ title: 'Compare', say: 'Check the vital signs against the days before, then examine the system that matters.', points: ['The vital signs, and their trend.', 'The system that brought them in.', 'Fluid balance, lines and wounds.'] }],
+  },
+  labs: {
+    title: 'Today’s tests',
+    lead: 'Repeat a test only if the answer could change today’s plan.',
+    sections: [{ title: 'Ask why', say: 'For each test, ask what you’d do differently with the result.', points: ['What will the result change?', 'Is it too soon to repeat?'] }],
+  },
+  orders: one('Today’s orders', 'Keep, change or stop each order.', 'Go through yesterday’s orders: keep what’s working, change what isn’t, stop what’s no longer needed.', ['Keep, change or stop.', 'Stop what’s no longer needed.']),
+  inputs: one('Today’s fluids', 'Does the patient still need them?', 'Look at what went in and what came out before you change anything.', ['In and out since yesterday.', 'Still needed?']),
+  meds: one('Today’s medicines', 'Review every medicine, every day.', 'Is each one still needed, at the right dose, with no side effects?', ['Still needed?', 'Right dose?', 'Any side effects?']),
+  tags: one('Asking for help', 'Ask another team a clear question.', 'Only consult with a question you want answered, and say how soon.', ['What’s the question?', 'How soon?']),
+  radio: one('Where should they be?', 'Decide where the patient is best cared for today.', 'Think about how they are today, not how they were on admission.', ['How are they today?', 'What do they still need from hospital?']),
+}
 /** His notes for this step, or null when the step has none. */
-export const notesFor = (step: Step): Notes | null => BY_ID[step.id] ?? BY_KIND[step.kind] ?? null
+export const notesFor = (step: Step): Notes | null =>
+  BY_ID[step.id] ?? MORE[step.id] ?? (/^POD/.test(step.section) ? DAY[step.kind] : undefined) ?? BY_KIND[step.kind] ?? null
 /** What he says before you start: the lead, then one line per section. */
 export const briefFor = (step: Step): { text: string; sec: number }[] => {
   const n = notesFor(step)

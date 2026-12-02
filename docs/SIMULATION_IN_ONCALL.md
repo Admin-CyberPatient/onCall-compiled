@@ -104,7 +104,7 @@ Modules or keep it global behind a scope is your call (`DEVELOPER_DECISIONS.md`,
 
 | Where you are | Controls | Code |
 |---|---|---|
-| Any OnCall page | The bar at the **top**: screen size, learner, jump to any of ~150 states, debrief version, Admin, Go to fix, Copy page, More (plan, brand colour, mode) | `src/dev/DemoBar.tsx` |
+| Any OnCall page | The bar at the **top**: screen size, learner, jump to any of ~150 states, Admin, Go to fix, Copy page, More (plan, brand colour, mode) | `src/dev/DemoBar.tsx` |
 | Inside a simulation visit | The top bar steps aside; the simulation's bar at the **bottom left**: jump to any page, patient (Daniel / Eric), history mode, phase, look, screen size, Reports sent, hide (gear brings it back) | `.cp-jump` in `src/simulation/App.tsx` |
 | Inside a visit on Tablet or Phone | The visit runs in OnCall's device frame; its bar starts folded to the gear inside the frame. The outer page keeps only a Desktop · Tablet · Phone switch, bottom left | `src/dev/DeviceFrame.tsx`, `.simScreen` in `src/dev/demo.module.css` |
 

@@ -1,7 +1,7 @@
 .page { max-width: 1200px; margin: 0 auto; padding: 40px clamp(16px, 4vw, 48px) 80px; display: flex; flex-direction: column; gap: 40px; font-family: var(--font); color: var(--body); background: var(--canvas); }
-.head { display: flex; flex-direction: column; gap: 8px; max-width: 65ch; }
+.head { display: flex; flex-direction: column; gap: 8px; }
 .eyebrow { font-size: var(--fs-cap); font-weight: var(--fw-strong); color: var(--muted); }
-.h1 { font-family: var(--head); font-weight: var(--fw-head); font-size: var(--fs-h1, 32px); color: var(--ink); text-wrap: balance; }
+.h1 { font-family: var(--head); font-weight: var(--fw-head); font-size: var(--fs-h1, 32px); color: var(--ink); }
 .lede { color: var(--body); }
 .section { display: flex; flex-direction: column; gap: 14px; }
 .h2 { font-family: var(--head); font-weight: var(--fw-head); font-size: var(--fs-h3); color: var(--ink); }

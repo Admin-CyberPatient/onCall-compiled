@@ -53,7 +53,6 @@ export const PROF_CLIPS: Record<string, string> = {
   "Would that help, or do you feel confident on your own?": "g2-04",
   "Okay. I’ll open my guide on the side and talk you through it while you work.": "g2-05",
   "Sounds good. I’ll be here if you get stuck.": "g2-06",
-  "Stuck? My guide for this step might help.": "stuck-01",
   "First, find out what brought Daniel in. Let Daniel tell it in their own words, then fill in the gaps.": "open-01",
   "New day. Find out how Daniel has been since yesterday.": "open-02",
   "Now examine Daniel. Take the vital signs, then examine what the story points to. Write what you find in the chart.": "open-03",

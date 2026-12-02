@@ -14,7 +14,7 @@
 .oc-ai-start { margin: auto 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 8px 0; }
 .oc-ai-start img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: center 18%; background: var(--o-s2); margin-bottom: 6px; }
 .oc-ai-start-h { margin: 0; font-size: 17px; font-weight: 600; color: var(--o-ink); }
-.oc-ai-start-s { margin: 0 0 8px; max-width: 30ch; font-size: 14px; line-height: 1.45; color: var(--o-muted); }
+.oc-ai-start-s { margin: 0 0 8px; font-size: 14px; line-height: 1.45; color: var(--o-muted); }
 
 /* Messages: his on the left beside his face, yours on the right in the tint. */
 .oc-msg { display: flex; align-items: flex-end; gap: 8px; max-width: 88%; }
@@ -152,3 +152,79 @@
 [data-look='oncall'] .oc-composer textarea:focus-visible, [data-look='oncall'] .oc-draft textarea:focus-visible { outline: none; }
 .oc-draft { transition: box-shadow var(--t-fast); }
 .oc-draft:focus-within { box-shadow: inset 0 0 0 1.5px var(--learn), 0 0 0 3px var(--learn-soft); }
+
+/* ---------- One ask box (1 Dec) ----------
+   Samyak: the Talk | Type switch plus the call panel took half the left panel. Now one box, like a chat composer
+   (Mobbin: Plane and Base44 record inside the input; Voicenotes keeps the mic in the box). Idle: Talk to Daniel is the
+   main button and a keyboard square beside it opens the box for typing (talking comes first). On a call: your words on top, then Auto-send, Mute, End and Ask in one row. */
+.oc-ai-foot { gap: 10px; padding: 12px 16px 16px; }
+.oc-ask { display: flex; align-items: flex-end; gap: 6px; padding: 6px 6px 6px 14px; border: 1px solid #b7c3d2; border-radius: var(--r-inner); background: var(--o-surface); transition: border-color var(--t-fast), box-shadow var(--t-fast); }
+.oc-ask:focus-within { border-color: var(--learn); box-shadow: 0 0 0 3px var(--learn-soft); }
+.oc-ask-text { flex: 1; width: 100%; min-width: 0; min-height: 24px; max-height: 120px; border: 0; outline: 0; padding: 7px 0; resize: none; field-sizing: content; font: inherit; font-size: 15px; line-height: 1.45; color: var(--o-ink); background: transparent; }
+.oc-ask-text::placeholder { color: #6b7686; }
+[data-look='oncall'] .oc-ask-text:focus-visible { outline: none; }
+.oc-ask-idle { display: flex; align-items: flex-end; gap: 8px; }
+.oc-ask-idle > .oc-ask { flex: 1; min-width: 0; }
+/* Talk is the main way to ask (Samyak, 1 Dec: practise speaking, intonation, fewer ums): a filled rounded rectangle. */
+.oc-ask-talk { flex: 1; min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 16px; border-radius: var(--r-btn, 10px); background: var(--learn); color: #fff; font-size: 16px; font-weight: 600; transition: background var(--t-fast), transform var(--t-fast) var(--ease); }
+.oc-ask-talk:hover:not(:disabled) { background: var(--learn-ink); }
+.oc-ask-talk:active:not(:disabled) { transform: scale(0.98); }
+.oc-ask-talk:disabled { background: var(--o-s2); color: var(--o-muted); cursor: not-allowed; }
+.oc-ask-talk:focus-visible, .oc-ask-swap:focus-visible, .oc-ask-mute:focus-visible { outline: 2px solid var(--learn); outline-offset: 2px; }
+/* The other way in, as a square beside it: the keyboard while you'd talk, the mic while you type. */
+.oc-ask-swap { flex: none; width: 48px; height: 48px; display: grid; place-items: center; border: 1px solid #b7c3d2; border-radius: var(--r-btn, 10px); background: var(--o-surface); color: var(--o-body); transition: border-color var(--t-fast), color var(--t-fast); }
+.oc-ask-swap:hover:not(:disabled) { border-color: var(--learn); color: var(--learn-ink); }
+.oc-ask-swap:disabled { color: var(--o-muted); opacity: 0.6; cursor: not-allowed; }
+.oc-ask-swap-mic { border-color: var(--learn); background: var(--learn); color: #fff; }
+.oc-ask-swap-mic:hover:not(:disabled) { background: var(--learn-ink); color: #fff; }
+.oc-ask-idle .oc-ask { min-height: 48px; padding: 5px 5px 5px 14px; border-radius: var(--r-btn, 10px); }
+.oc-ask-send { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: var(--learn); color: #fff; transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), background 160ms ease-out; }
+.oc-ask-send:disabled { background: var(--o-s2); color: var(--o-muted); cursor: not-allowed; }
+.oc-ask-send:not(:disabled):hover { background: var(--learn-ink); }
+.oc-ask-send:not(:disabled):active { transform: scale(0.92); }
+.oc-ask-icon { flex: none; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; color: var(--o-body); }
+.oc-ask-icon:hover { background: var(--o-s2); }
+.oc-ask-icon[aria-pressed='true'] { background: var(--o-ink); color: #fff; }
+/* On a call: the box is outlined in the app colour, and grows a second row. */
+.oc-ask-call { flex-direction: column; align-items: stretch; gap: 2px; padding: 6px 6px 6px 12px; border-color: var(--learn); box-shadow: 0 0 0 3px var(--learn-soft); animation: oc-ask-in 260ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes oc-ask-in { from { opacity: 0.4; transform: translateY(4px); } }
+.oc-ask-row { display: flex; align-items: flex-start; gap: 10px; min-height: 38px; }
+.oc-ask-row .oc-bars { flex: none; height: 38px; color: var(--learn); }
+.oc-call-muted .oc-ask-row .oc-bars { color: var(--o-muted); }
+.oc-ask-status { flex: 1; min-width: 0; margin: 0; padding: 9px 0; font-size: 14px; font-weight: 600; line-height: 1.45; color: var(--learn-ink); }
+.oc-ask-row .oc-ask-icon { margin-top: 3px; }
+.oc-ask-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+/* The switch's own class (.oc-toggle); .oc-auto is the chart's filled-in lines, which this used to pick up by mistake. */
+.oc-ask-auto { font-size: 13px; font-weight: 600; color: var(--o-body); }
+.oc-ask-auto > span { width: 30px; height: 18px; }
+.oc-ask-auto > span::after { top: 2px; left: 2px; width: 14px; height: 14px; }
+.oc-ask-auto input:checked + span::after { transform: translateX(12px); }
+.oc-ask-acts { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+.oc-ask-end { min-height: 32px; padding: 0 12px; border-radius: 999px; background: #b42318; color: #fff; font-size: 13px; font-weight: 600; }
+.oc-ask-end:hover { background: #912018; }
+.oc-ask-mute { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; padding: 0 11px 0 9px; border: 1px solid #b7c3d2; border-radius: 999px; background: var(--o-surface); color: var(--o-ink); font-size: 13px; font-weight: 600; }
+.oc-ask-mute:hover { border-color: var(--o-ink); }
+.oc-ask-mute[aria-pressed='true'] { border-color: var(--o-ink); background: var(--o-ink); color: #fff; }
+/* Finishing is the quiet action here; Talk is the filled one. */
+[data-look='oncall'] .oc-ai-foot .cp-big, [data-look='oncall'] .oc-ai-foot .cp-big:hover:not(:disabled), [data-look='oncall'] .oc-ai-foot .cp-big:disabled { background: var(--o-surface); color: var(--learn-ink); box-shadow: inset 0 0 0 1.5px var(--learn); filter: none; }
+[data-look='oncall'] .oc-ai-foot .cp-big:hover:not(:disabled) { background: var(--learn-soft); }
+[data-look='oncall'] .oc-ai-foot .cp-big:disabled { opacity: 0.5; }
+@media (pointer: coarse) { .oc-ask-send, .oc-ask-icon { width: 44px; height: 44px; } .oc-ask-end, .oc-ask-mute { min-height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .oc-ask-call { animation: none; } .oc-ask-send, .oc-ask-talk { transition: none; } }
+/* One shape (Samyak, 1 Dec: rounded rectangles, not pills or circles). */
+.oc-ask-send, .oc-ask-mute, .oc-ask-end { border-radius: 8px; }
+/* Call controls (1 Dec, Samyak's layout): Ask on the line it sends; under it, the talking settings (auto-send, Mute)
+   together on the left and End alone on the right. */
+.oc-ask-row { align-items: flex-end; }
+.oc-ask-row .oc-bars { align-self: flex-start; }
+.oc-ask-row .oc-ask-icon { align-self: flex-start; }
+.oc-ask-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: nowrap; padding-top: 8px; margin-top: 6px; border-top: 1px solid var(--o-hair); }
+.oc-ask-acts { display: flex; align-items: center; gap: 14px; margin-left: 0; }
+.oc-ask-bar > .oc-ask-end { margin-left: auto; }
+.oc-ask-end, .oc-ask-mute { min-height: 38px; padding: 0 14px; }
+.oc-ask-mute { padding-left: 11px; }
+.oc-ask-ask { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 12px 0 14px; border-radius: 8px; background: var(--learn); color: #fff; font-size: 14px; font-weight: 600; }
+.oc-ask-ask:hover:not(:disabled) { background: var(--learn-ink); }
+.oc-ask-ask:disabled { background: var(--o-s2); color: var(--o-muted); cursor: not-allowed; }
+.oc-ask-ask:focus-visible, .oc-ask-end:focus-visible { outline: 2px solid var(--learn); outline-offset: 2px; }
+@media (pointer: coarse) { .oc-ask-ask { min-height: 44px; } }

@@ -516,3 +516,20 @@ OnCall look only; Eric (the live copy) keeps the old pages. `simulation/src/step
 **Samyak** asked how to take friction out of reporting ("writing is such could be cumbersome"), then: "build 1, 2, 3 and 5 with speech to text", and checked that speech to text sends only words, never the recording. **What we did:** (1) **Missing files report themselves.** A picture, sound or video that fails to load (a professor clip included) is sent once as "A picture/sound didn't load" with its file path, marked "found automatically"; the learner does nothing. (2) **"Which one?"** The sheet lists the last few things the learner did (exam tool and place, question asked, test opened) as chips, the newest picked on the exam flag, plus "Something else on the page"; a sound tool (auscultation, percussion) shows a sound icon and puts the sound reasons first. (3) **"More exactly"**: after a reason, a few chips that finish the sentence (for "The sound is wrong": Too quiet, Crackles or static, Wrong sound for this place…; medical reasons: Wrong value, Wrong normal range, Out of date guidance…), so most reports need no typing. (5) **Mark it, tell us later**: one tap keeps the screenshot, page and last action and lets the visit go on; the debrief opens with "You marked one thing during the visit", each with Tell us or Let it go. **Speech to text:** a Speak button in the note uses the artifact's dictation (or the browser's own); the note says "Only the words are sent, never the recording." It hides where speech to text isn't offered. **Why:** each step a learner skips is a report we'd otherwise lose. **Not done:** a +1 on reports someone already sent, and telling learners when a report is fixed; the prototype has no exam sounds yet, so the sound chips follow the tool, not a real file.
 
 **Later the same day (v127), Samyak:** "Market seems like just an extra step that they might forget or they might even not remember what they found before… remove mark it." Mark it, tell us later and the debrief's list of marks are gone (kept here as dropped work): a report is sent on the spot or not at all. He also said the Speak button "doesn't fit the layout": it sat inside the text box over the resize corner. The note is now one box with the text on top and a bar under it, the Speak button on the right and, while listening, "Only the words are sent, never the recording." on the left; the box no longer resizes.
+
+## 1 Dec · History taking: one ask box
+Samyak: the Talk | Type switch and the call panel were "way too big" (half the left panel when talking). Now one
+composer row (Talk turns into Send when you type); on a call the same box holds the draft, with Auto-send, Mute, End and
+Ask in one row under it. Same behaviour as before: draft first, Auto-send off by default. Mobbin: Plane and Base44
+record inside the input. Also fixed: the switch used the class `.oc-auto`, which the chart's filled-in lines also use,
+so it picked up a grey padded box. Code: `steps.tsx` (`AiHistoryStep`), `aihistory.css` ("One ask box").
+
+## 1 Dec · History taking: talking first
+Samyak wants learners to practise speaking (intonation, fewer ums), so Talk to Daniel is the filled main button and typing sits behind a keyboard square beside it (a mic square goes back). Mute is labelled. Finish patient history is outlined on this page. Rounded rectangles throughout.
+
+## 1 Dec · Call controls spaced apart
+Too easy to misclick. End left, Mute centred, Ask right (labelled), 40px+ each; the auto-send switch moved under the box ("Send each question when I pause"). Mobbin: Slack, Discord, Once.
+
+## 1 Dec · Call box: Samyak's layout
+Ask on the line with your words; End bottom-left; Auto-send and Mute together bottom-right. Replaces the End | Mute | Ask row from earlier the same day.
+Flipped the same day: Auto-send and Mute on the left, End on the right.

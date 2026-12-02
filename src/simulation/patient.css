@@ -31,7 +31,7 @@
 .oc-pp-ri { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--learn-soft); color: var(--learn-ink); }
 .oc-pp-rules .oc-off .oc-pp-ri { background: var(--o-s2); color: var(--o-muted); }
 .oc-pp-rt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.oc-pp-rt strong { font-size: 15px; font-weight: 600; line-height: 1.35; color: var(--o-ink); text-wrap: balance; }
+.oc-pp-rt strong { font-size: 15px; font-weight: 600; line-height: 1.35; color: var(--o-ink); }
 .oc-pp-rt span { font-size: 13px; line-height: 1.45; color: var(--o-body); }
 .oc-pp-read { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 12px 14px; border: 1px solid var(--o-hair); border-radius: var(--r-btn); background: var(--o-surface); color: var(--o-ink); text-align: left; }
 .oc-pp-read:hover { border-color: var(--o-muted); }

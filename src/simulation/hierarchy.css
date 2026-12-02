@@ -11,14 +11,14 @@
 /* ---------- 2. The task: the one card that leads ---------- */
 [data-look='oncall'] .cp-grid > .cp-panel:first-child { border-color: #d3dde8; box-shadow: 0 1px 2px rgba(17, 51, 88, 0.05), 0 10px 30px rgba(17, 51, 88, 0.08); }
 [data-look='oncall'] .cp-grid > .cp-panel:first-child > .cp-panel-h {
-  padding: 24px 22px 8px; font-size: 24px; font-weight: 700; line-height: 1.2; letter-spacing: -0.015em; color: var(--o-ink); text-wrap: balance;
+  padding: 24px 22px 8px; font-size: 24px; font-weight: 700; line-height: 1.2; letter-spacing: -0.015em; color: var(--o-ink);
 }
 [data-look='oncall'] .cp-grid > .cp-panel:first-child > .cp-panel-b { padding: 0 22px; }
 [data-look='oncall'] .cp-grid > .cp-panel:first-child > .cp-panel-f { padding: 16px 22px 22px; }
 /* The instruction under the title: one quiet line, not a second heading. */
-[data-look='oncall'] .cp-help { font-size: 15px; line-height: 1.5; color: var(--o-muted); padding: 0 0 16px; max-width: 46ch; }
+[data-look='oncall'] .cp-help { font-size: 15px; line-height: 1.5; color: var(--o-muted); padding: 0 0 16px; }
 /* A question (diagnosis, plan, orders): body size, ink, medium weight. The title already leads. */
-[data-look='oncall'] .cp-grid > .cp-panel:first-child .cp-q { font-size: 17px; font-weight: 500; line-height: 1.45; color: var(--o-body); padding-bottom: 14px; text-wrap: pretty; }
+[data-look='oncall'] .cp-grid > .cp-panel:first-child .cp-q { font-size: 17px; font-weight: 500; line-height: 1.45; color: var(--o-body); padding-bottom: 14px; }
 
 /* Other panels in the middle (lab results, order details) keep a working-size title. */
 [data-look='oncall'] .cp-grid > .cp-panel:not(:first-child):not(.oc-chart) > .cp-panel-h { font-size: 17px; font-weight: 600; color: var(--o-ink); }
@@ -59,7 +59,7 @@
 }
 
 /* ---------- Narrower screens ---------- */
-@media (max-width: 1199px) {
+@media (max-width: 1439px) {
   /* The chart is a drawer here; two columns: task and patient. */
   [data-look='oncall'] .cp-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
 }

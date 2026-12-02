@@ -21,6 +21,8 @@ import st from './settings.module.css'
 import { FlowPage, FlowSteps, NurseSays } from './Flow'
 import { resetNurseSpot } from './Nurse'
 import { AuthSplit } from './Auth'
+import { TalkingGrace, type Lip } from '../components/TalkingGrace'
+import { canSpeak, readGraceVoice, saveGraceVoice, speak, stopSpeaking } from '../components/speech'
 
 export function Landing() {
   const { go } = useApp()
@@ -29,7 +31,7 @@ export function Landing() {
       <div className={sc.centerCol} style={{ textAlign: 'center', alignItems: 'center', paddingTop: 96 }}>
         <Tag tone="neutral">Landing page: later</Tag>
         <h1 className={u.h1}>Get better with every patient.</h1>
-        <p className={u.small} style={{ maxWidth: 480 }}>Practise on real patients in a virtual hospital, guided step by step.</p>
+        <p className={u.small}>Practise on real patients in a virtual hospital, guided step by step.</p>
         <Button variant="learn" onClick={() => go('onboarding')}>Get started</Button>
       </div>
     </Bare>
@@ -40,6 +42,8 @@ export function Landing() {
 // Psychiatry, Emergency medicine).
 const NOT_OFFERED = ['endo', 'derm']
 const PLACEMENTS = OPEN_ROTATIONS.filter((r) => !NOT_OFFERED.includes(r.id)).map((r) => r.name).sort((a, b) => a.localeCompare(b))
+/** The last answer to What do you want to practise first?: she picks (Cardiology, the general start). */
+const NOT_SURE = 'Not sure yet'
 
 export function Onboarding() {
   const { go, view, setView } = useApp()
@@ -64,8 +68,10 @@ export function Onboarding() {
   const q = step === 0
     ? { ask: 'What best describes you?', whyLine: 'So I can pick patients at the right level.', opts: CAREERS, val: career, set: (v: string) => setView({ obCareer: v }) }
     : step === 1 ? { ask: 'What brings you to OnCall?', whyLine: 'So your first rotation fits.', opts: WHYS, val: why, set: (v: string) => setView({ obWhy: v }) }
-      // 11 Nov, Samyak: "What's your placement in?" asked instead as what they want to practise.
-      : step === 2 ? { ask: 'What do you want to practise first?', whyLine: 'Your placement, or whatever you’d like to learn. I’ll start you there.', opts: PLACEMENTS, val: placement, set: (v: string) => setView({ obPlacement: v }) }
+      // 11 Nov, Samyak: "What's your placement in?" asked instead as what they want to practise. 1 Dec (Samyak: "we forgot
+      // to add… asking them what kind of rotation they want… add a question about that before you select the plan"):
+      // asked of everyone now, not only after "Upcoming placement", with Not sure yet for those with no preference.
+      : step === 2 ? { ask: 'What do you want to practise first?', whyLine: why === PLACEMENT_WHY ? 'Your placement, or whatever you’d like to learn. I’ll start you there.' : 'Pick the rotation you’re most interested in. I’ll start you there.', opts: [...PLACEMENTS, NOT_SURE], val: placement, set: (v: string) => setView({ obPlacement: v }) }
         : step === 4 ? { ask: 'How did you find us?', whyLine: 'Last one. It helps us know where people hear about OnCall.', opts: SOURCES, val: source, set: (v: string) => setView({ obSource: v }) }
         : { ask: 'How much time can you give each week?', whyLine: 'I’ll turn it into a weekly goal. Patients are never timed.', opts: TIMES.map((t) => t.label), val: time != null ? TIMES[time].label : undefined, set: (v: string) => setView({ obTime: TIMES.findIndex((t) => t.label === v) }) }
   const progressIdx = step === 0 ? 0 : step <= 2 ? 1 : step === 3 ? 2 : 3
@@ -79,12 +85,12 @@ export function Onboarding() {
   }
   const next = () => {
     if (step === 0) setStep(1)
-    else if (step === 1) setStep(why === PLACEMENT_WHY ? 2 : 3)
+    else if (step === 1) setStep(2)
     else if (step === 2) setStep(3)
     else if (step === 3) setStep(4)
     else { setView({ ypReady: false }); go('plan') }
   }
-  const back = () => setStep(step === 3 ? (why === PLACEMENT_WHY ? 2 : 1) : step === 4 ? 3 : Math.max(-1, step - 1))
+  const back = () => setStep(Math.max(-1, step - 1))
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
       if (step < 0) return
@@ -123,7 +129,7 @@ export function Onboarding() {
       >
         {/* Separate keys (11 Nov): the same key on both made React keep the old question on screen. */}
         <section aria-label="The charge nurse asks" key={`ask-${step}`}>
-          <NurseSays title={q.ask} line={reply ?? q.whyLine} headingRef={qRef} transition={step === 0} live nod={q.val} />
+          <NurseSays title={q.ask} line={reply ?? q.whyLine} headingRef={qRef} transition={step === 0} live nod={q.val} talk={q.ask} />
         </section>
         <div key={`answers-${step}`} role="radiogroup" aria-label={q.ask} className={[fl.opts, step === 2 ? fl.opts3 : ''].join(' ')}>
           {q.opts.map((o, i) => {
@@ -144,7 +150,7 @@ export function Onboarding() {
             const sub = t ? (t.visits === 1 ? 'About 1 visit a week' : `About ${t.visits} visits a week`) : null
             return (
               <button key={o} type="button" role="radio" aria-checked={on} tabIndex={tab} className={[u.choice, fl.opt].join(' ')} style={{ '--i': Math.min(i, 8) } as React.CSSProperties} onClick={() => q.set(o)} onKeyDown={arrow}>
-                {step === 2 && <RotationIcon src={rot ? lookOf(rot.id).image : null} name={o} size={28} />}
+                {step === 2 && o !== NOT_SURE && <RotationIcon src={rot ? lookOf(rot.id).image : null} name={o} size={28} />}
                 <span className={fl.optText}>{o}{sub && <span className={fl.optSub}>{sub}</span>}</span>
                 {on && <span className={fl.tick} aria-hidden="true"><Icon name="check" size={14} stroke={2.5} /></span>}
               </button>
@@ -158,47 +164,62 @@ export function Onboarding() {
   )
 }
 
-/** The charge nurse introduces herself, and what OnCall is, before the first question (10 Nov, redone 11 Nov: Samyak,
- *  "it feels confusing as to what they are getting into"). Who she is in two lines; how OnCall works in three steps
- *  (see a patient, get your debrief, work through a rotation, with the rotation's phases drawn); then the questions,
- *  with how long they take. Everything arrives once, face first; the button works at once; Enter starts too. */
+/** The charge nurse introduces herself before the first question (10 Nov, redone 11 Nov and 1 Dec). Cut down later on
+ *  1 Dec (Samyak, after a look at how Duolingo, Brilliant and others open: "Do we need to overload them with information
+ *  right away?"): her talking portrait, one hello and one line, Let's start. How OnCall works (patients, debrief,
+ *  certificate, shifts) is the welcome's job, after the plan, so this page only says who she is and what comes next.
+ *  Then (Samyak: "shouldn't this be in the center instead of the top, and then you transition into the first page of
+ *  the onboarding smoothly from there?"): one stack in the middle of the page, and on Let's start her portrait flies
+ *  up into the small face beside the first question while her words move into its heading (View Transitions).
+ *  What she says names no one, so one recorded clip fits everyone. The button works at once; Enter starts too. */
 let introPlayed = false
+const INTRO_TALK = 'Hi, I’m Grace, the charge nurse. I run the ward. A few quick questions first, then I’ll set up your plan.'
 function NurseIntro({ onStart }: { onStart: () => void }) {
   // The entrance plays the first time only; coming Back to the intro shows it at rest (11 Nov).
   const [play] = useState(() => !introPlayed)
+  const [voice, setVoice] = useState(() => play && canSpeak() && readGraceVoice())
+  const [talking, setTalking] = useState(false)
+  const lip = useRef<Lip>({ text: '', at: 0, t0: 0 })
   useEffect(() => { introPlayed = true }, [])
   useEffect(() => {
     const k = (e: KeyboardEvent) => { if (e.key === 'Enter') onStart() }
     window.addEventListener('keydown', k)
     return () => window.removeEventListener('keydown', k)
   }, [onStart])
+  useEffect(() => {
+    if (!play || !voice) return
+    let live = true
+    lip.current = { text: INTRO_TALK, at: 0, t0: performance.now() }
+    const t = window.setTimeout(() => live && speak(INTRO_TALK, 'Female', () => { if (live) setTalking(false) }, 0.98, {
+      start: () => { if (!live) return; lip.current = { text: INTRO_TALK, at: 0, t0: performance.now() }; setTalking(true) },
+      word: (at) => { lip.current = { text: INTRO_TALK, at, t0: performance.now() } },
+    }), 500)
+    return () => { live = false; clearTimeout(t); stopSpeaking(); setTalking(false) }
+  }, [voice]) // eslint-disable-line react-hooks/exhaustive-deps
+  const sound = () => { const on = !voice; saveGraceVoice(on); if (!on) { stopSpeaking(); setTalking(false) } setVoice(on) }
   return (
-    <FlowPage>
+    <FlowPage center>
       <div className={[fl.intro, play ? fl.introPlay : ''].join(' ')}>
-        <NurseSays face={64} transition arrive={play} title={`Hi, I’m ${NURSE.name}, your charge nurse.`} line="I run the ward. I’ll find you the right patients, tell you what to do next, and help when you’re stuck." />
-        <section aria-labelledby="ob-how">
-          <h2 id="ob-how" className="sr-only">How OnCall works</h2>
-          <ol className={fl.how}>
-            <li className={fl.howItem}>
-              <p className={fl.howName}>See a patient</p>
-              <p className={fl.howText}>Talk to them, examine them, order tests and treat, as you would on the ward. About an hour, and you can stop any time.</p>
-            </li>
-            <li className={fl.howItem}>
-              <p className={fl.howName}>Get your debrief</p>
-              <p className={fl.howText}>Your six clinical skills scored, what went well, and what to try with your next patient.</p>
-            </li>
-            <li className={fl.howItem}>
-              <p className={fl.howName}>Finish a rotation</p>
-              <p className={fl.howText}>Six patients, with less help every two. Every skill at the target earns your certificate, and puts you on call.</p>
-            </li>
-          </ol>
-          <ol className={fl.path} aria-label="A rotation">
-            <li><strong>Guided</strong>2 patients</li><li><strong>Supervised</strong>2 patients</li><li><strong>Independent</strong>2 patients</li><li><strong>Certificate</strong>On call</li>
-          </ol>
-        </section>
-        <div className={fl.go}>
-          <Button variant="learn" onClick={onStart}>Let’s start<Icon name="arrow" size={16} /></Button>
-          <span className={fl.goNote}>A few quick questions. Then I’ll suggest where to start.</span>
+        <div className={fl.meet}>
+          <figure className={[fl.graceTile, fl.vtFace].join(' ')} data-talking={talking || undefined}>
+            <TalkingGrace talking={talking} lip={lip} />
+            <figcaption className={fl.graceCap}>
+              {talking && <span className={fl.graceWave} aria-hidden="true"><i /><i /><i /></span>}
+              <span>{NURSE.name}</span>
+              {canSpeak() && (
+                <button type="button" className={[fl.graceSound, voice ? fl.graceSoundOn : ''].join(' ')} onClick={sound} aria-pressed={voice} aria-label={voice ? `Mute ${NURSE.name}` : `Hear ${NURSE.name}`} title={voice ? 'Mute' : 'Listen'}>
+                  <Icon name="speaker" size={14} />
+                </button>
+              )}
+            </figcaption>
+          </figure>
+          <div className={[fl.meetWords, fl.vtWords].join(' ')}>
+            <h1 tabIndex={-1} className={fl.title}>Hi, I’m {NURSE.name}, your charge nurse.</h1>
+            <p className={fl.line}>A few quick questions, then I’ll set up your plan.</p>
+            <div className={fl.go}>
+              <Button variant="learn" onClick={() => { stopSpeaking(); onStart() }}>Let’s start<Icon name="arrow" size={16} /></Button>
+            </div>
+          </div>
         </div>
       </div>
     </FlowPage>
@@ -218,9 +239,12 @@ function PlanThinking({ lines, onDone }: { lines: string[]; onDone: () => void }
     const t = setTimeout(() => (i < lines.length - 1 ? setI(i + 1) : done.current()), reduce ? 700 : 1100)
     return () => clearTimeout(t)
   }, [i, lines.length, reduce])
+  // 1 Dec (Samyak: "all the onboarding should look like this now"): her talking portrait as on the questions, quiet
+  // while she thinks (she blinks), with a soft pulse round the tile in place of the turning ring.
+  const lip = useRef<Lip>({ text: '', at: 0, t0: 0 })
   return (
     <div className={fl.says}>
-      <span className={fl.thinkFace}><img src="nurse-avatar.png" alt={`${NURSE.name}, charge nurse`} className={fl.vtFace} /></span>
+      <span className={fl.thinkFace}><span role="img" aria-label={`${NURSE.name}, charge nurse`} className={[fl.faceTile, fl.vtFace].join(' ')} style={{ width: 60, height: 72 }}><TalkingGrace talking={false} lip={lip} /></span></span>
       <div className={[fl.words, fl.vtWords].join(' ')}>
         <h1 className={fl.title} role="status" aria-live="polite" key={i}>{lines[i]}<span className={sc.thinkDots} aria-hidden="true"><i /><i /><i /></span></h1>
         <ol className={fl.thinkBars} aria-hidden="true">{lines.map((l, k) => <li key={l} className={k <= i ? fl.thinkBarOn : ''} />)}</ol>
@@ -243,7 +267,7 @@ const PHASE_STEPS = [
 function planRotation(view: Record<string, unknown>) {
   if (view.planRotation) return { r: rotation(view.planRotation as string), reason: 'Your choice.', fallback: false }
   const pl = view.obPlacement as string | undefined
-  if (view.obWhy === PLACEMENT_WHY && pl) {
+  if (pl && pl !== NOT_SURE) {
     const r = ROTATIONS.find((x) => x.name === pl)
     if (r) return { r, reason: `You want to practise ${r.name} first, so you’ll start there.`, fallback: false }
     return { r: rotation('cardio'), reason: `${pl} isn’t open yet. Cardiology is a good place to start, with common patients and the basics of everything else.`, fallback: true }
@@ -285,7 +309,7 @@ export function YourPlan() {
   }
   const top = <Button variant="link" onClick={() => go('signin')}>Sign in</Button>
   if (!ready) {
-    const pl = view.obWhy === PLACEMENT_WHY ? (view.obPlacement as string | undefined) : undefined
+    const pl = view.obPlacement && view.obPlacement !== NOT_SURE ? (view.obPlacement as string) : undefined
     const lines = [
       'Reading your answers',
       pl ? `Finding your ${pl} patients` : 'Finding patients at your level',
@@ -331,8 +355,10 @@ export function YourPlan() {
           </>}
       >
         {pick
-          ? <NurseSays transition title="Choose your first rotation." line="Your first patient and your path change with it." />
-          : <NurseSays transition title="Here’s your plan." line={`${reason} You can change any of it later.`} />}
+          ? <NurseSays transition title="Choose your first rotation." line="Your first patient and your path change with it." talk="Choose your first rotation." />
+          // 1 Dec (Samyak: "the nurse can talk a bit more… something more that is generalized to any sort of plan"): what
+          // every plan holds, naming no rotation or patient, so one recording fits all.
+          : <NurseSays transition title="Here’s your plan." line={`${reason} You can change any of it later.`} talk="Here’s your plan: your first rotation, your first patient, and your path to shifts. You can change any of it later." />}
         {/* 10 Nov, Samyak's comment: the plan card shows the rotation's icon and takes its colour, as everywhere else. */}
         <section className={fl.plan} aria-label="Your first rotation" style={rotationVars(r.id)}>
           <div className={fl.planHead}>
@@ -450,11 +476,13 @@ export function SignUp({ mode }: { mode: 'signup' | 'signin' }) {
   const [pw, setPw] = useState('')
   const [show, setShow] = useState(false)
   const [keep, setKeep] = useState(true)
-  const [country, setCountry] = useState(guessCountry)
-  const [school, setSchool] = useState('')
-  // Sign up, second step: About you (10 Nov, Samyak: country and university). Shown after Create account or
-  // Google/Apple, so every new account answers it. Occupation dropped (Samyak's comment): "What best describes you?" asks it.
-  const details = mode === 'signup' && view.suDetails === true
+  const [country, setCountry] = useState(() => (view.suCountry as string | undefined) ?? guessCountry())
+  const [school, setSchool] = useState(() => (view.suSchool as string | undefined) ?? '')
+  // About you (10 Nov, Samyak: country and university). Occupation dropped (Samyak's comment): "What best describes you?"
+  // asks it. 1 Dec (Samyak: "this should go before you make the account… after you make an account, it'll directly take
+  // you to the dashboard"): it's the first half of the Account step now, before Create account or Google/Apple, and
+  // making the account goes straight to Home. The answers wait in the view until the account exists.
+  const details = mode === 'signup' && view.suAboutDone !== true
   const err = view.suError as string | undefined
   const forgot = view.suForgot as boolean | 'sent' | undefined
   const { r } = planRotation(view)
@@ -465,15 +493,15 @@ export function SignUp({ mode }: { mode: 'signup' | 'signin' }) {
   const finishSignup = () => {
     setLearner((x) => ({ ...x, attempts: {}, paused: null, certificates: [], shift: { patients: [], extra: 0 }, pastShifts: [], current: r.id, goal, weekVisits: 0, days: ['', '', '', '', '', 'today', ''], week: 1, plan: 'free', trialEnds: undefined, firstVisit: true, checklistDismissed: false, career: (view.obCareer as string) ?? x.career }))
     // 20 Nov: a new account sees every page's first-visit offer from Grace (the welcome runs on the first Home).
-    setView({ modal: null, suError: undefined, suDetails: true, tipsSeen: {} })
+    setLearner((x) => ({ ...x, country: (view.suCountry as string | undefined) ?? country, institution: ((view.suSchool as string | undefined) ?? school).trim() || undefined }))
+    // 11 Nov (Samyak: "when in the process do we ask them … the most frictionless place"): sign up goes straight to
+    // Home. The free-or-trial question moved there, as a one-time offer after the account exists (Brilliant, Codecademy).
+    setView({ modal: null, suError: undefined, suAboutDone: undefined, tipsSeen: {} })
+    go('home')
   }
   const saveDetails = () => {
     if (!country) { setView({ suError: 'details' }); return }
-    setLearner((x) => ({ ...x, country, institution: school.trim() || undefined }))
-    // 11 Nov (Samyak: "when in the process do we ask them … the most frictionless place"): sign up goes straight to
-    // Home. The free-or-trial question moved there, as a one-time offer after the account exists (Brilliant, Codecademy).
-    setView({ suError: undefined, suDetails: undefined })
-    go('home')
+    setView({ suError: undefined, suCountry: country, suSchool: school, suAboutDone: true })
   }
   const submit = () => {
     if (!signup) { if (pw === 'wrong' || !pw) { setView({ suError: 'password' }); return } setView({ suError: undefined }); go('home'); return }
@@ -490,8 +518,12 @@ export function SignUp({ mode }: { mode: 'signup' | 'signin' }) {
   // institution uses CyberPatient sign in here too (Samyak, 10 Nov), so it's a plain heading in the same type.
   const pickStep = (i: number) => { if (i === 4) go('plan'); else { setView({ obStep: [0, 1, 3, 4][i] ?? 0 }); go('onboarding') } }
   const steps = signup ? <FlowSteps at={5} filled={5} onPick={pickStep} /> : null
-  const heading = (title: string, line: ReactNode) => signup
-    ? <NurseSays title={<span id="su-h">{title}</span>} line={line} />
+  // 1 Dec (Samyak: "there is no audio for the question about which country… and also there should be audio about
+  // saving your plan and making an account"): she says `talk` on About you and Save your plan, naming no one. About
+  // you, later (Samyak: "This wording is a bit creepy… she doesn't have to say the heading every time… more human"):
+  // she asks the two questions plainly instead of reading the heading.
+  const heading = (title: string, line: ReactNode, talk?: string) => signup
+    ? <NurseSays title={<span id="su-h">{title}</span>} line={line} talk={talk} />
     : <div className={fl.words}><h1 id="su-h" className={fl.title}>{title}</h1><p className={fl.line}>{line}</p></div>
 
   // Sign in: forgot password, in place of the form.
@@ -518,7 +550,7 @@ export function SignUp({ mode }: { mode: 'signup' | 'signin' }) {
     </div>
   ) : details ? (
     <div className={sc.suForm}>
-      {heading('Nearly there.', 'Two quick questions to finish your account. You can change them any time in Settings.')}
+      {heading('Nearly there.', 'Two quick questions, then you make your account. You can change them any time in Settings.', 'Just two more questions. Which country are you in, and where do you study?')}
       <form className={sc.suFields} onSubmit={(e) => { e.preventDefault(); saveDetails() }} noValidate>
         <label className={u.field}>Country
           <select className={u.select} value={country} onChange={(e) => setCountry(e.target.value)} autoComplete="country-name" aria-invalid={err === 'details' && !country}>
@@ -539,7 +571,7 @@ export function SignUp({ mode }: { mode: 'signup' | 'signin' }) {
   const body = reset ?? (
             <div className={sc.suForm}>
               {signup
-                ? heading('Save your plan.', <>Make an account and {first.name.split(' ')[0]} is ready for you in {r.name}. Free to start, no card needed.</>)
+                ? heading('Save your plan.', <>Make an account and {first.name.split(' ')[0]} is ready for you in {r.name}. Free to start, no card needed.</>, 'Save your plan. Make an account and your first patient is ready for you. It’s free to start.')
                 : heading('Welcome back', 'Sign in to pick up where you left off.')}
               {err === 'google' && <p className={u.error} role="alert"><Icon name="info" size={16} />Google sign-in didn’t finish. Try again, or use your email.</p>}
               <div className={sc.suSocial}>

@@ -89,7 +89,7 @@
 .modal > * { flex-shrink: 0; }
 .modalWide { width: min(760px, 100%); }
 /* 20 Nov (Samyak: "the overlay can be a bit wider"): Grace's welcome, a feature list beside a live preview. */
-.modalXWide { width: min(940px, 100%); }
+.modalXWide { width: min(1120px, 100%); }
 /* Phones (12 Nov, Samyak: "two scroll bars… make this better for mobile"): a modal is a sheet from the bottom edge,
    full width, the only thing that scrolls (the page behind is locked in Modal). Full-size modals keep their own layout. */
 @media (max-width: 560px) {

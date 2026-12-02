@@ -17,6 +17,13 @@
 .play:focus-visible { outline: 2px solid var(--learn); outline-offset: 2px; }
 .note { margin: 0; font-size: var(--fs-cap, 12px); color: var(--muted); }
 @media (max-width: 380px) { .cards { grid-template-columns: minmax(0, 1fr); } }
+/* The question the samples read, as the doctor's bubble (1 Dec). It lights while a sample plays. */
+.line { margin: 0 0 4px; display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border: 1px solid var(--hair); border-radius: var(--r-inner, 12px) var(--r-inner, 12px) var(--r-inner, 12px) 4px; background: var(--s2); transition: border-color var(--t-fast) var(--ease), background var(--t-fast) var(--ease); }
+.lineOn { border-color: var(--learn); background: var(--learn-soft); }
+.lineWho { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-cap, 12px); font-weight: var(--fw-strong); color: var(--body); }
+.lineWho svg { color: var(--muted); }
+.lineOn .lineWho svg { color: var(--learn-ink); }
+.lineText { margin: 0; font-size: var(--fs-body, 16px); color: var(--ink); }
 /* Overlay copy and footer. */
 .intro { display: flex; flex-direction: column; gap: 6px; padding-right: 32px; }
 .foot { display: flex; align-items: center; justify-content: space-between; gap: 12px 16px; flex-wrap: wrap; padding-top: 4px; }

@@ -82,6 +82,8 @@ img { display: block; max-width: 100%; }
 
 /* Onboarding intro -> first question (10 Nov): her face and words glide into place. */
 ::view-transition-group(nurse-face), ::view-transition-group(nurse-words) { animation-duration: 620ms; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+/* Her portrait (a tall tile) shrinks into a round face: crop, don't squash. */
+::view-transition-old(nurse-face), ::view-transition-new(nurse-face) { height: 100%; object-fit: cover; object-position: center 20%; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 360ms; }
 
 

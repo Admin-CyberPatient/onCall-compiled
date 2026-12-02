@@ -1,0 +1,562 @@
+[
+  {
+    "id": "intro-01",
+    "text": "Hi, I’m Grace, the charge nurse. I run the ward. A few quick questions first, then I’ll set up your plan.",
+    "where": "Onboarding intro (OB0)",
+    "batch": 1,
+    "n": 1
+  },
+  {
+    "id": "ob-01",
+    "text": "What best describes you?",
+    "where": "Onboarding question",
+    "batch": 1,
+    "n": 2
+  },
+  {
+    "id": "ob-02",
+    "text": "What brings you to OnCall?",
+    "where": "Onboarding question",
+    "batch": 1,
+    "n": 3
+  },
+  {
+    "id": "ob-03",
+    "text": "What do you want to practise first?",
+    "where": "Onboarding question",
+    "batch": 1,
+    "n": 4
+  },
+  {
+    "id": "ob-04",
+    "text": "How did you find us?",
+    "where": "Onboarding question",
+    "batch": 1,
+    "n": 5
+  },
+  {
+    "id": "ob-05",
+    "text": "How much time can you give each week?",
+    "where": "Onboarding question",
+    "batch": 1,
+    "n": 6
+  },
+  {
+    "id": "plan-01",
+    "text": "Choose your first rotation.",
+    "where": "Your plan",
+    "batch": 1,
+    "n": 7
+  },
+  {
+    "id": "plan-02",
+    "text": "Here’s your plan.",
+    "where": "Your plan",
+    "batch": 1,
+    "n": 8
+  },
+  {
+    "id": "welcome-hello",
+    "text": "Welcome to the ward. You’re our new doctor, so I’ll book your patients and tell you who to see. Before your first one, a quick tour.",
+    "where": "Welcome",
+    "batch": 1,
+    "n": 9
+  },
+  {
+    "id": "welcome-path",
+    "text": "Rotations are where you learn, and shifts are where you perform. You start on one rotation and see its patients one at a time. Score well across them and you get that rotation’s certificate. Once you have it, I’ll start putting you on shifts, and you move on to the next rotation.",
+    "where": "Welcome",
+    "batch": 1,
+    "n": 10
+  },
+  {
+    "id": "welcome-patients",
+    "text": "I’ll book your patients in. With each one, you take a history, examine them, order the tests you need, treat them, and write up a note.",
+    "where": "Welcome",
+    "batch": 1,
+    "n": 11
+  },
+  {
+    "id": "welcome-debrief",
+    "text": "After each patient, one of our professors goes over the visit with you. They score your six skills and tell you what to work on.",
+    "where": "Welcome",
+    "batch": 1,
+    "n": 12
+  },
+  {
+    "id": "welcome-rotation",
+    "text": "I’ve put you on the rotation you see here, from your sign-up answers. It has six patients. You get a lot of help with the first two, less with the next two, and the last two you do on your own.",
+    "where": "Welcome",
+    "batch": 1,
+    "n": 13
+  },
+  {
+    "id": "welcome-certificate",
+    "text": "To earn the certificate, get 80 percent in all six skills. Only your best try with each patient counts, so seeing someone again can’t lower your score. The certificate goes on your portfolio, and it opens shifts.",
+    "where": "Welcome",
+    "batch": 1,
+    "n": 14
+  },
+  {
+    "id": "welcome-shifts",
+    "text": "Shifts are where you perform. Once you have the certificate, I’ll start putting you on shifts. On a shift I send you a few patients at once, and each rotation you finish adds more.",
+    "where": "Welcome",
+    "batch": 1,
+    "n": 15
+  },
+  {
+    "id": "welcome-progress",
+    "text": "Your scores go on your Progress page, with your certificates beside them. You can share your certificates with anyone.",
+    "where": "Welcome",
+    "batch": 1,
+    "n": 16
+  },
+  {
+    "id": "welcome-library",
+    "text": "If a debrief sends you off to read up on something, the Library has articles and videos on it.",
+    "where": "Welcome",
+    "batch": 1,
+    "n": 17
+  },
+  {
+    "id": "welcome-grace",
+    "text": "If you get stuck, or aren’t sure who to see next, ask me. I’m on every page. That’s the tour. Click Show me where to start and I’ll take you to your first patient.",
+    "where": "Welcome",
+    "batch": 1,
+    "n": 18
+  },
+  {
+    "id": "start-01",
+    "text": "This is where you’ll see your current patient. Here’s the first one on your list today.",
+    "where": "Show me where to start",
+    "batch": 1,
+    "n": 19
+  },
+  {
+    "id": "start-02",
+    "text": "Click this button to meet them.",
+    "where": "Show me where to start",
+    "batch": 1,
+    "n": 20
+  },
+  {
+    "id": "start-03",
+    "text": "I spoke to your patient when they came in, and this is what they told me. You can talk to them to find out what’s going on.",
+    "where": "Show me where to start",
+    "batch": 1,
+    "n": 21
+  },
+  {
+    "id": "start-04",
+    "text": "Your professor will guide you through every visit. This first one is your baseline, so you’ll be shown where to go next, but you won’t get any hints.",
+    "where": "Show me where to start",
+    "batch": 1,
+    "n": 22
+  },
+  {
+    "id": "start-05",
+    "text": "Click this button to start whenever you’re ready. You can take a break during the visit and come back to it later.",
+    "where": "Show me where to start",
+    "batch": 1,
+    "n": 23
+  },
+  {
+    "id": "tour-home-01",
+    "text": "This is who’s next. I always put your next patient at the top.",
+    "where": "Show me around: home",
+    "batch": 1,
+    "n": 24
+  },
+  {
+    "id": "tour-home-02",
+    "text": "Six patients a rotation, two at a time. Guided first, then Supervised, then Independent, and your professor steps back a bit each time.",
+    "where": "Show me around: home",
+    "batch": 1,
+    "n": 25
+  },
+  {
+    "id": "tour-home-03",
+    "text": "I keep an eye on your skills here. See the grey ring? That’s 80%, and that’s what you’re aiming for.",
+    "where": "Show me around: home",
+    "batch": 1,
+    "n": 26
+  },
+  {
+    "id": "tour-home-04",
+    "text": "Your weekly goal, set from the time you gave me. Each patient you finish fills in that day. Shift patients count too.",
+    "where": "Show me around: home",
+    "batch": 1,
+    "n": 27
+  },
+  {
+    "id": "tour-home-05",
+    "text": "And this is me. If you’re not sure who to see or where something is, just ask.",
+    "where": "Show me around: home",
+    "batch": 1,
+    "n": 28
+  },
+  {
+    "id": "tour-home-06",
+    "text": "Have a look at Rotations when you’re done here. I’ll show you who I’ve lined up.",
+    "where": "Show me around: home",
+    "batch": 1,
+    "n": 29
+  },
+  {
+    "id": "tour-rotations-01",
+    "text": "Two Guided patients first. Your professor shows you around on the first, then talks you through the second, with hints. Three tries at each answer.",
+    "where": "Show me around: rotations",
+    "batch": 1,
+    "n": 30
+  },
+  {
+    "id": "tour-rotations-02",
+    "text": "Then two Supervised. Your professor still shows you where to go next, but the hints stop, and you’re down to two tries.",
+    "where": "Show me around: rotations",
+    "batch": 1,
+    "n": 31
+  },
+  {
+    "id": "tour-rotations-03",
+    "text": "The last two are Independent. No help and one try at each answer, the same as a real shift. I’ll open each phase once you’ve finished the one before.",
+    "where": "Show me around: rotations",
+    "batch": 1,
+    "n": 32
+  },
+  {
+    "id": "tour-rotations-04",
+    "text": "These are your six patients. Click one to open their page.",
+    "where": "Show me around: rotations",
+    "batch": 1,
+    "n": 33
+  },
+  {
+    "id": "tour-rotations-05",
+    "text": "Your scores for the rotation. Click a skill and I’ll tell you who’s worth seeing again.",
+    "where": "Show me around: rotations",
+    "batch": 1,
+    "n": 34
+  },
+  {
+    "id": "tour-rotations-06",
+    "text": "I’ve left some reading here for this rotation, if you want it.",
+    "where": "Show me around: rotations",
+    "batch": 1,
+    "n": 35
+  },
+  {
+    "id": "tour-rotations-07",
+    "text": "Go and look at Shifts next. That’s where I put you on call.",
+    "where": "Show me around: rotations",
+    "batch": 1,
+    "n": 36
+  },
+  {
+    "id": "tour-oncall-01",
+    "text": "These are the rotations I’ve got you on call for.",
+    "where": "Show me around: oncall",
+    "batch": 1,
+    "n": 37
+  },
+  {
+    "id": "tour-oncall-02",
+    "text": "This is your shift. They’re listed as they came in, but who you see first is up to you.",
+    "where": "Show me around: oncall",
+    "batch": 1,
+    "n": 38
+  },
+  {
+    "id": "tour-oncall-03",
+    "text": "Everyone you’ve seen on a shift is here, along with their debrief.",
+    "where": "Show me around: oncall",
+    "batch": 1,
+    "n": 39
+  },
+  {
+    "id": "tour-oncall-04",
+    "text": "I can’t put you on a shift yet. Finish your rotation and get the certificate first.",
+    "where": "Show me around: oncall",
+    "batch": 1,
+    "n": 40
+  },
+  {
+    "id": "tour-oncall-05",
+    "text": "If you’ve got questions before then, ask me.",
+    "where": "Show me around: oncall",
+    "batch": 2,
+    "n": 1
+  },
+  {
+    "id": "tour-oncall-06",
+    "text": "Progress is worth a look next. You’ll see how your scores are moving.",
+    "where": "Show me around: oncall",
+    "batch": 2,
+    "n": 2
+  },
+  {
+    "id": "tour-progress-01",
+    "text": "These change what the map shows, or let you compare.",
+    "where": "Show me around: progress",
+    "batch": 2,
+    "n": 3
+  },
+  {
+    "id": "tour-progress-02",
+    "text": "This is everything, all your rotations together. Click a skill for the detail.",
+    "where": "Show me around: progress",
+    "batch": 2,
+    "n": 4
+  },
+  {
+    "id": "tour-progress-03",
+    "text": "Seeing a patient a second time usually lifts your score. This shows you by how much.",
+    "where": "Show me around: progress",
+    "batch": 2,
+    "n": 5
+  },
+  {
+    "id": "tour-progress-04",
+    "text": "And this is everyone I’ve sent you so far.",
+    "where": "Show me around: progress",
+    "batch": 2,
+    "n": 6
+  },
+  {
+    "id": "tour-progress-05",
+    "text": "Portfolio’s next. That’s where your certificates go.",
+    "where": "Show me around: progress",
+    "batch": 2,
+    "n": 7
+  },
+  {
+    "id": "tour-portfolio-01",
+    "text": "You decide if your e-portfolio is public or private. Change it here.",
+    "where": "Show me around: portfolio",
+    "batch": 2,
+    "n": 8
+  },
+  {
+    "id": "tour-portfolio-02",
+    "text": "Your certificates, and the ones you’re still working on.",
+    "where": "Show me around: portfolio",
+    "batch": 2,
+    "n": 9
+  },
+  {
+    "id": "tour-portfolio-03",
+    "text": "Every dot is a visit. The line shows which way your scores are going.",
+    "where": "Show me around: portfolio",
+    "batch": 2,
+    "n": 10
+  },
+  {
+    "id": "tour-portfolio-04",
+    "text": "The Library’s the last one, if you feel like reading.",
+    "where": "Show me around: portfolio",
+    "batch": 2,
+    "n": 11
+  },
+  {
+    "id": "tour-library-01",
+    "text": "Looking for something? Search for it here.",
+    "where": "Show me around: library",
+    "batch": 2,
+    "n": 12
+  },
+  {
+    "id": "tour-library-02",
+    "text": "I’ve sorted the reading for your rotation by skill.",
+    "where": "Show me around: library",
+    "batch": 2,
+    "n": 13
+  },
+  {
+    "id": "tour-library-03",
+    "text": "Or just browse.",
+    "where": "Show me around: library",
+    "batch": 2,
+    "n": 14
+  },
+  {
+    "id": "tour-library-04",
+    "text": "Not sure where to start? Ask me.",
+    "where": "Show me around: library",
+    "batch": 2,
+    "n": 15
+  },
+  {
+    "id": "tour-library-05",
+    "text": "That’s every page. Head back to Home when you’re ready and I’ll have your next patient waiting.",
+    "where": "Show me around: library",
+    "batch": 2,
+    "n": 16
+  },
+  {
+    "id": "tour-patient-01",
+    "text": "I spoke to the patient when they came in, and this is what they told me. You’ll get the rest when you talk to them.",
+    "where": "Show me around: patient",
+    "batch": 2,
+    "n": 17
+  },
+  {
+    "id": "tour-patient-02",
+    "text": "Each time you see this patient, I file the visit and its debrief here.",
+    "where": "Show me around: patient",
+    "batch": 2,
+    "n": 18
+  },
+  {
+    "id": "tour-patient-03",
+    "text": "Start the visit here when you’re ready, or pick up where you stopped. Your professor will debrief you after.",
+    "where": "Show me around: patient",
+    "batch": 2,
+    "n": 19
+  },
+  {
+    "id": "tour-debrief-01",
+    "text": "Your score, the date, and how long you were with the patient.",
+    "where": "Show me around: debrief",
+    "batch": 2,
+    "n": 20
+  },
+  {
+    "id": "tour-debrief-02",
+    "text": "I’d start here. It’s the one change that would have helped most.",
+    "where": "Show me around: debrief",
+    "batch": 2,
+    "n": 21
+  },
+  {
+    "id": "tour-debrief-03",
+    "text": "This visit on your map. The grey ring is the 80% target.",
+    "where": "Show me around: debrief",
+    "batch": 2,
+    "n": 22
+  },
+  {
+    "id": "tour-debrief-04",
+    "text": "Your professor’s plan for the skills that came in under target.",
+    "where": "Show me around: debrief",
+    "batch": 2,
+    "n": 23
+  },
+  {
+    "id": "tour-debrief-05",
+    "text": "When you’ve read it, your next patient is right here.",
+    "where": "Show me around: debrief",
+    "batch": 2,
+    "n": 24
+  },
+  {
+    "id": "tour-account-01",
+    "text": "Jump to any section from this list.",
+    "where": "Show me around: account",
+    "batch": 2,
+    "n": 25
+  },
+  {
+    "id": "tour-account-02",
+    "text": "This is the name I print on your certificates.",
+    "where": "Show me around: account",
+    "batch": 2,
+    "n": 26
+  },
+  {
+    "id": "tour-account-03",
+    "text": "Tell me how many visits a week you want, and pick your voice as the doctor.",
+    "where": "Show me around: account",
+    "batch": 2,
+    "n": 27
+  },
+  {
+    "id": "tour-account-04",
+    "text": "If my tips get in the way, turn them off here. I won’t mind.",
+    "where": "Show me around: account",
+    "batch": 2,
+    "n": 28
+  },
+  {
+    "id": "tour-account-05",
+    "text": "Your plan and billing.",
+    "where": "Show me around: account",
+    "batch": 2,
+    "n": 29
+  },
+  {
+    "id": "tour-account-06",
+    "text": "Done here? Your next patient’s on Home.",
+    "where": "Show me around: account",
+    "batch": 2,
+    "n": 30
+  },
+  {
+    "id": "tour-plans-01",
+    "text": "This is the plan you’re on, next to the other one.",
+    "where": "Show me around: plans",
+    "batch": 2,
+    "n": 31
+  },
+  {
+    "id": "tour-plans-02",
+    "text": "And this is what you get with each.",
+    "where": "Show me around: plans",
+    "batch": 2,
+    "n": 32
+  },
+  {
+    "id": "tour-plans-03",
+    "text": "Any questions about plans, ask me.",
+    "where": "Show me around: plans",
+    "batch": 2,
+    "n": 33
+  },
+  {
+    "id": "tour-plans-04",
+    "text": "Once you’ve decided, head back to Home. Your patient’s waiting.",
+    "where": "Show me around: plans",
+    "batch": 2,
+    "n": 34
+  },
+  {
+    "id": "tour-fallback",
+    "text": "This is me. Not sure who to see or where something is? Just ask.",
+    "where": "Show me around: any page",
+    "batch": 2,
+    "n": 35
+  },
+  {
+    "id": "plan-02-2",
+    "text": "Here’s your plan: your first rotation, your first patient, and your path to shifts. You can change any of it later.",
+    "where": "Your plan",
+    "batch": 3,
+    "n": 1
+  },
+  {
+    "id": "account-01",
+    "text": "Nearly there. Where are you, and where do you study? Then you make your account.",
+    "where": "Account",
+    "batch": 3,
+    "n": 2
+  },
+  {
+    "id": "account-02",
+    "text": "Save your plan. Make an account and your first patient is ready for you. It’s free to start.",
+    "where": "Account",
+    "batch": 3,
+    "n": 3
+  },
+  {
+    "id": "welcome-hello-2",
+    "text": "Hi, I’m Grace, the charge nurse. Welcome to the ward. You’re our new doctor, so I’ll book your patients and tell you who to see. Before your first one, a quick tour.",
+    "where": "Welcome",
+    "batch": 3,
+    "n": 4
+  },
+  {
+    "id": "account-01-2",
+    "text": "Just two more questions. Which country are you in, and where do you study?",
+    "where": "Account",
+    "batch": 4,
+    "n": 1
+  }
+]

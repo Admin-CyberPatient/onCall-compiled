@@ -93,9 +93,11 @@ export function Shell({ active, onNav, week, me, note, eyebrow, eyebrowTone = 'm
             (phone pass, 12 Nov) so the charge nurse's face, which sits top middle, stays in this bar instead of over the page. */}
         <div className={s.mTop} data-mtop>
           <a href="#home" className={s.mBrand} aria-label="OnCall, home" onClick={(e) => { e.preventDefault(); onNav('home') }}><Logo variant="wordmark" width={96} label="" animate={draw} /></a>
-          {/* Phone (20 Nov, Samyak: "replace the user profile with the nurse"): the charge nurse sits at the right of this bar
-              (screens/Nurse.tsx SPOT_PHONE); your initial and its menu are gone. Settings opens from Portfolio's header and
-              Sign out is in Settings. Dropped: the initial's menu (9–10 Nov). */}
+          {/* Phone (20 Nov, Samyak: "replace the user profile with the nurse"): the nurse moved to the bottom bar's middle.
+              1 Dec (Samyak: "who should the user profile go on top… how do they sign out if they want to sign out right
+              now?"): your initial is back at the right of this bar, opening Settings and Sign out (it was Portfolio, then
+              Settings, then Sign out). Grace stays in the bottom bar. */}
+          <MeMenu id="me-top" place="down" phone active={active} onNav={onNav} onSignOut={onSignOut} label={`${me.name}, account menu`}>{me.initial}</MeMenu>
         </div>
         <header className={s.band}>
           {/* The charge nurse floats over every page; she renders into the body and sits on an edge of the content area (10 Nov, Samyak). */}

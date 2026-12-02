@@ -460,7 +460,7 @@ a.refTitle { text-decoration: underline; text-underline-offset: 3px; }
 @keyframes obFaceIn { from { opacity: 0; transform: scale(0.82) translateY(8px); } to { opacity: 1; transform: none; } }
 @keyframes obRing { 0% { opacity: 0.45; transform: scale(1); } 100% { opacity: 0; transform: scale(1.35); } }
 .obIntroWho { font-size: var(--fs-cap); font-weight: var(--fw-strong); color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; animation: enter var(--t-med) var(--ease) 300ms both; }
-.obIntroWords { display: flex; flex-direction: column; gap: 10px; min-height: 9.5em; max-width: 480px; }
+.obIntroWords { display: flex; flex-direction: column; gap: 10px; min-height: 9.5em; }
 .obIntroHi { font-family: var(--head); font-weight: var(--fw-head); letter-spacing: var(--ls-head); font-size: var(--fs-page); line-height: 1.2; color: var(--ink); animation: enter 520ms var(--ease) both; }
 .obIntroLine { font-size: var(--fs-body); color: var(--body); line-height: 1.55; animation: enter 520ms var(--ease) both; }
 .obIntroGo { display: flex; justify-content: center; margin-top: 8px; animation: enter 520ms var(--ease) 900ms both; }
@@ -970,17 +970,27 @@ a.refTitle { text-decoration: underline; text-underline-offset: 3px; }
 }
 
 /* Grace's welcome (20 Nov): replaces the trial offer on a new account's first Home. */
-.welcomeHead { display: flex; align-items: center; gap: 16px; padding-right: 220px; }
+.welcomeHead { display: flex; align-items: center; gap: 16px; padding-right: 44px; }
 .welcomeFace { flex: none; width: 64px; height: 64px; border-radius: var(--r-btn); overflow: hidden; background: color-mix(in srgb, var(--ink) 8%, var(--surface)); display: grid; align-items: end; }
 .welcomeFace img { width: 100%; display: block; margin-bottom: -4px; }
 .welcomeTitle { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .welcomeTitle [data-autofocus]:focus { outline: none; }
-.welcomeTitle h2 { text-wrap: balance; }
+.welcomeTitle h2 { }
 .welcomeFree { margin-right: auto; min-width: 0; color: var(--muted); }
 .welcomeFoot { justify-content: flex-end; align-items: center; flex-wrap: nowrap; }
 .welcomeFoot > button { flex: none; }
+/* 1 Dec (Samyak: "now that you've seen this, I can take you to your first patient… click on Show me where to start"):
+   once Grace's welcome has played to the end, the button she names gets a soft ring that breathes, so the eye lands on it. */
+.welcomeFoot[data-ended] > button:last-child { animation: welcomeNudge 1.8s ease-in-out infinite; }
+@keyframes welcomeNudge {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--learn, #113358) 0%, transparent); }
+  50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--learn, #113358) 22%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .welcomeFoot[data-ended] > button:last-child { animation: none; box-shadow: 0 0 0 4px color-mix(in srgb, var(--learn, #113358) 22%, transparent); }
+}
 @media (max-width: 560px) {
-  .welcomeHead { align-items: flex-start; gap: 12px; padding-right: 84px; }
+  .welcomeHead { align-items: flex-start; gap: 12px; padding-right: 36px; }
   .welcomeFace { width: 52px; height: 52px; }
   .welcomeFoot { flex-direction: column-reverse; align-items: stretch; }
   .welcomeFree { margin-right: 0; text-align: center; }

@@ -7,7 +7,10 @@
 // 25 Nov (Samyak: the grey chart was hard to read; invite students to fill it): a white page of notes. You write on
 //    lines (3:1 edges, WCAG 1.4.11), what you submitted shows in grey blocks, the count sits in the header, and
 //    Saved + Next empty field sit in a footer. A blank section opens with one line of invitation.
-// C. Zoomed in (under 1200px wide), the chart is a drawer from the right, opened from a "Patient chart" button.
+// C. Narrow (900px and under), the chart is a drawer from the right, opened from a "Patient chart" button.
+// E. Zoomed in (901 to 1439px wide; 150% zoom on a 1920 screen is 1280px), Samyak 1 Dec: the task and the patient at
+//    40:60 with the patient square, and the chart's sections as tabs down the right edge. A tab opens the chart on that
+//    section, over the patient; the same tab, the x or Esc closes it (Mobbin: Canva's and Givingli's edge rails).
 // D. Before the visit ends, a check lists the empty fields (App.tsx), with "Go to the chart" or "Finish anyway".
 // Only the sections reached so far show, so the tabs never hint at what's ahead (01: the simulation never shows what's ahead).
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
@@ -301,7 +304,12 @@ export function ChartOC({ tab, onTab, now, section, readOnly, stepId }: { tab: C
   // C. The drawer (under 1200px wide). Closed by default; Esc, the × or the backdrop close it.
   const [drawer, setDrawer] = useState(false)
   const panel = useRef<HTMLElement>(null)
-  const close = useCallback(() => { setDrawer(false); document.querySelector<HTMLElement>('.oc-sb-chart')?.focus() }, [])
+  const close = useCallback(() => {
+    setDrawer(false)
+    // Back to what opened it: the rail's tab when the rail shows (E), else the stage's Patient chart button.
+    const rail = document.querySelector<HTMLElement>('.oc-crail [aria-expanded="true"]')
+    ;(rail && rail.offsetParent ? rail : document.querySelector<HTMLElement>('.oc-sb-chart'))?.focus()
+  }, [])
   useEffect(() => {
     if (!drawer) return
     panel.current?.querySelector<HTMLElement>('#oc-chart-h')?.focus()
@@ -322,6 +330,9 @@ export function ChartOC({ tab, onTab, now, section, readOnly, stepId }: { tab: C
   }, [tab, reached.length, drawer])
   const body = useRef<HTMLDivElement>(null)
   useEffect(() => { body.current?.scrollTo({ top: 0 }) }, [tab])
+  // E. The rail keeps the current page's section in view when it has more tabs than room.
+  const rail = useRef<HTMLElement>(null)
+  useEffect(() => { rail.current?.querySelector<HTMLElement>('.oc-crail-now')?.scrollIntoView({ block: 'nearest' }) }, [now, reached.length])
   // 26 Nov (Samyak): "whatever section you are on the left side… scroll down to that section… if I selected lab tests,
   // it should go down to plan." On a hospital day the progress note follows the page: Inquiry → S, Physical exam → O,
   // every order (room, tests, general orders, fluids, medicines, consultations) → P. It scrolls there when the page
@@ -400,6 +411,24 @@ export function ChartOC({ tab, onTab, now, section, readOnly, stepId }: { tab: C
   return (
     <>
       {drawer && <div className="oc-chart-scrim" aria-hidden="true" onClick={close} />}
+      {/* E. The chart's sections down the right edge (shown only from 901 to 1439px, chart.css). */}
+      {!readOnly && (
+        <nav className="oc-crail" aria-label="Patient chart" ref={rail}>
+          <p className="oc-crail-h"><Icon name="file" size={15} />Chart</p>
+          {reached.map((t) => {
+            const n = emptyIn(t)
+            const on = drawer && t === tab
+            return (
+              <button key={t} type="button" className={`oc-crail-t ${t === now ? 'oc-crail-now' : ''}`} aria-expanded={on} aria-controls="oc-chart"
+                onClick={() => { if (on) close(); else { onTab(t); setDrawer(true) } }}>
+                <span className="oc-crail-l">{CHART_NAME[t]}</span>
+                {n > 0 ? <span className="oc-crail-n" aria-label={`${n} empty`}>{n}</span>
+                  : <span className="oc-crail-ok" aria-label="all filled in"><Icon name="check" size={12} stroke={3} /></span>}
+              </button>
+            )
+          })}
+        </nav>
+      )}
       <section id="oc-chart" ref={panel} className={`cp-panel cp-chart oc-chart ${drawer ? 'oc-drawer-open' : ''} ${readOnly ? 'oc-chart-ro' : ''}`} aria-labelledby="oc-chart-h">
         <header className="oc-chart-top">
           <h2 id="oc-chart-h" tabIndex={-1}><Icon name="file" size={18} />Patient chart</h2>

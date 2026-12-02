@@ -10,17 +10,21 @@
 // itself (each feature's bar fills over 6s; when it ends, the next starts) and any feature can be clicked. Hover or focus
 // pauses it. Reduced motion: no autoplay, each scene shows its finished frame. Phones: the list becomes six bars over the
 // playing feature's title and line.
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
+// 1 Dec: laid out like the professor's briefing, in light: the scene, Grace's portrait and words, the path along the bottom.
+import { Fragment, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { still } from './motion'
-import { canSpeak, speak, stopSpeaking } from './speech'
+import { canSpeak, readGraceVoice, saveGraceVoice, speak, stopSpeaking } from './speech'
+import { TalkingGrace, type Lip } from './TalkingGrace'
 import { Icon, Portrait } from './basics'
 import { RotationIcon } from './RotationIcon'
+import { Certificate, certDate, certId } from './Certificate'
+import { Logo } from './Logo'
 import { Radar } from './Radar'
 import { TARGET } from '../data/catalog'
-import { PROFESSOR, PROFESSOR_PORTRAIT } from '../data/professorLook'
+import { PROFESSOR_PORTRAIT } from '../data/professorLook'
 import { rotationVars } from '../data/rotationLook'
 import { NURSE } from '../data/nurseLook'
-import type { Patient, RotationId } from '../types'
+import type { CertificateWording, Patient, RotationId } from '../types'
 import w from './welcomeStage.module.css'
 
 /** Illustrative scores: where a first visit starts and where the debriefs take them (all past the target). */
@@ -36,136 +40,222 @@ const FLAG = 'M5 21V4M5 4h12l-2.5 4 2.5 4H5'
  *  next rotation), drawn as a trail with a stop each and a flag at the certificate; the rest are always there, so
  *  they sit under the trail as three tiles. Scenes in IN_ROTATION take the rotation's colour; the others are navy.
  *  `{rotation}` in a line is the learner's own rotation. */
+/** 1 Dec (Samyak: "she's just reading what she's saying… when you say your rotation as a heading and then you start
+ *  talking about rotations, that's not human like"): what's on screen (title + line) and what she says (`talk`) are
+ *  now two things. `talk` is written to be heard: she never reads the heading, the stops run on from one another, and
+ *  it's phrased the way a charge nurse would say it to a new doctor. `{rotation}` and `{target}` fill in. */
 export const FEATURES = [
-  { id: 'path', icon: 'Rotations', title: 'Your rotation', short: '', line: 'You’re on {rotation}. See its six patients, earn the certificate, and I’ll put you on shifts.' },
-  { id: 'patients', icon: 'chat', title: 'Real patients', short: '', line: 'I book them in. You talk to them, examine them, order tests, treat them and write it up.' },
-  { id: 'debrief', icon: 'doc', title: 'Your professor’s debrief', short: '', line: 'After every patient, your professor scores your six EPAs and tells you what to change.' },
-  { id: 'rotations', icon: FLAG, title: 'The certificate', short: '', line: `Six patients, with less help each time. Get ${TARGET}% in every skill and the certificate is yours.` },
-  { id: 'shifts', icon: 'OnCall', title: 'Shifts', short: '', line: 'Earn the certificate and I’ll start putting you on shifts. A few patients turn up at once, and every rotation you finish adds more.' },
-  { id: 'progress', icon: 'Progress', title: 'Progress and portfolio', short: 'Progress', line: 'Your scores over time, and a page of your certificates you can share.' },
-  { id: 'library', icon: 'Library', title: 'Library', short: 'Library', line: 'Articles and videos to read up on anything from a debrief.' },
-  { id: 'grace', icon: 'compass', title: 'Ask Grace', short: 'Ask Grace', line: 'I’m on every page. If you don’t know who to see or where something is, ask me.' },
+  // 1 Dec (Samyak: "before we start talking about rotations… we might need introduction from the nurse… you're coming in as
+  // a new doctor… introduce herself, introduce the hospital… more human"): she says hello first. Her own words, not a tour
+  // guide's: who she is, what she does for you, and that she'll show you how it works.
+  // 1 Dec, later (Samyak: "Yes, trim it"): she already said who she is on the onboarding intro, so here she welcomed you
+  // to the ward without a second hello. Then (Samyak: "What happened to the nurse introducing herself… Yes, add it
+  // back"): she introduces herself again. The hello is the first stretch of her onboarding recording (speech.ts).
+  { id: 'hello', icon: 'compass', title: 'Hi, I’m Grace, your charge nurse', short: 'Welcome', line: 'You’re our new doctor, so I’ll book your patients and tell you who to see. Quick tour first.' , talk: 'Hi, I’m Grace, the charge nurse. Welcome to the ward. You’re our new doctor, so I’ll book your patients and tell you who to see. Before your first one, a quick tour.' },
+  // 1 Dec (Samyak: "what we show inside certificates makes more sense for the rotation, and what you show inside
+  // rotation is more of a general progression system… the nurse introduces herself, we talk about what the overall
+  // progression system is, what do you do on this platform, then… how the patients work, how the debrief works, how
+  // rotations work, how certificates work, how shifts work, and then other stuff"): the loop map is the overview now,
+  // second; the rotation's phases and the certificate each get a stop of their own after the debrief.
+  { id: 'path', icon: 'Rotations', title: 'How OnCall works', short: 'How it works', line: 'Rotations are where you learn and shifts are where you perform. Earn a rotation’s certificate and I’ll start putting you on shifts.' , talk: 'Rotations are where you learn, and shifts are where you perform. You start on one rotation and see its patients one at a time. Score well across them and you get that rotation’s certificate. Once you have it, I’ll start putting you on shifts, and you move on to the next rotation.' },
+  { id: 'patients', icon: 'chat', title: 'Real patients', short: 'Patients', line: 'I book them in. You talk to them, examine them, order tests, treat them and write it up.' , talk: 'I’ll book your patients in. With each one, you take a history, examine them, order the tests you need, treat them, and write up a note.' },
+  // 1 Dec (Samyak: "is anybody going to be confused… do I get an actual human who's going to help me?… the professor
+  // changes every time… a better way to talk about the professor so that people don't get unnecessarily nervous"):
+  // "one of our professors": not "your" (a person assigned to you) and, later the same day (Samyak: "virtual makes him
+  // feel fake… assigned professor makes him feel too real… not be taken out of the immersion"), not "virtual" either.
+  // "One of our" covers a different professor each time. The debrief's own note says how the feedback is made.
+  // "Six skills", never EPAs, in learner copy (01).
+  { id: 'debrief', icon: 'doc', title: 'Your debrief', short: 'Debrief', line: 'After every patient, one of our professors scores your six skills and tells you what to change.' , talk: 'After each patient, one of our professors goes over the visit with you. They score your six skills and tell you what to work on.' },
+  // 1 Dec (Samyak: "the student can start with any system… we want this to be pre-recorded and not use ElevenLabs on the
+  // spot… remind them that this rotation was set because they selected this in the onboarding"): what she says never
+  // names the rotation, so one recorded clip fits every learner and every rotation added later. The name is on screen
+  // (her words, the badge, the scene); she points at it and says where it came from: their sign-up answers.
+  { id: 'rotation', icon: 'Rotations', title: 'Your rotation', short: 'Rotations', line: 'You’re on {rotation}, from what you told me when you signed up. Six patients, with less help each time.' , talk: 'I’ve put you on the rotation you see here, from your sign-up answers. It has six patients. You get a lot of help with the first two, less with the next two, and the last two you do on your own.' },
+  { id: 'certificate', icon: FLAG, title: 'The certificate', short: 'Certificate', line: `Get ${TARGET}% in every skill to earn the certificate. Only your best try with each patient counts. The certificate opens shifts.` , talk: 'To earn the certificate, get {target} percent in all six skills. Only your best try with each patient counts, so seeing someone again can’t lower your score. The certificate goes on your portfolio, and it opens shifts.' },
+  { id: 'shifts', icon: 'OnCall', title: 'Shifts', short: 'Shifts', line: 'Shifts are where you perform. Once you have the certificate, I send you a few patients at once, and each rotation you finish adds more.' , talk: 'Shifts are where you perform. Once you have the certificate, I’ll start putting you on shifts. On a shift I send you a few patients at once, and each rotation you finish adds more.' },
+  { id: 'progress', icon: 'Progress', title: 'Progress and portfolio', short: 'Progress', line: 'Your scores over time, and a page of your certificates you can share.' , talk: 'Your scores go on your Progress page, with your certificates beside them. You can share your certificates with anyone.' },
+  { id: 'library', icon: 'Library', title: 'Library', short: 'Library', line: 'Articles and videos to read up on anything from a debrief.' , talk: 'If a debrief sends you off to read up on something, the Library has articles and videos on it.' },
+  { id: 'grace', icon: 'compass', title: 'Ask Grace', short: 'Ask Grace', line: 'I’m on every page if you need me. Click Show me where to start and I’ll take you to your first patient.' , talk: 'If you get stuck, or aren’t sure who to see next, ask me. I’m on every page. That’s the tour. Click Show me where to start and I’ll take you to your first patient.' },
 ] as const
-/** How many of FEATURES are stops on the path. */
-const STEPS = 5
+/** How many of FEATURES get a stop of their own on the bar: her hello, how it works, then the six parts of it. */
+const STEPS = 7
+/** The bar under the scene: one per stop, then one for everything after them. */
+const STOPS = [...FEATURES.slice(0, STEPS).map((x) => x.short), 'And more']
+const stopOf = (k: number) => Math.min(k, STEPS)
 
-/** How the phases differ (01: tries per step Guided 3 · Supervised 2 · Independent 1; Grace's hints in Guided only;
- *  Start over in Guided and Supervised only). */
-const PHASES = [{ name: 'Guided', tries: 3 }, { name: 'Supervised', tries: 2 }, { name: 'Independent', tries: 1 }]
-const HELP = [
-  { key: 'tries', icon: '', label: '', on: () => true },
-  { key: 'hints', icon: 'info', label: 'Hints', on: (g: number) => g === 0 },
-  { key: 'over', icon: 'restart', label: 'Start over', on: (g: number) => g < 2 },
+/** How the phases differ, as 01 has it now: tries per step (Guided 3 · Supervised 2 · Independent 1) and how much the
+ *  professor helps (Guided: he shows you round, then guides you through the visit; after that, help with how the
+ *  controls work only, which every phase has). 1 Dec (Samyak: "what do you mean start over is crossed out… instead of
+ *  hints… we changed how medical guidance works… I think you're allowed to retry the same case as many times as you
+ *  want"): the Hints and Start over rows went. Start over only meant restarting a paused visit; any rotation patient
+ *  can be seen again any time, in every phase, so it isn't a difference between phases. `help` 2 · 1 · 0 is how much. */
+// 1 Dec, later (Samyak: "watches… just sounds creepy… remove the face and just say professor guides you, professor
+// observes… the face itself is too small"): words only, no face.
+const PHASES = [
+  { name: 'Guided', tries: 3, help: 2, helpText: 'Professor guides you' },
+  { name: 'Supervised', tries: 2, help: 1, helpText: 'Professor observes' },
+  { name: 'Independent', tries: 1, help: 0, helpText: 'On your own' },
 ]
+const triesText = (n: number) => `${n} ${n === 1 ? 'try' : 'tries'}`
 
 /** The visit, start to finish, named as the six skills the debrief scores. */
 const VISIT = ['History taking', 'Physical exam', 'Decision making', 'Management', 'Treatment', 'Documentation']
 // When each step of the visit starts (s). 20 Nov (Samyak: "history taking goes on way too quickly, users dont have any
 // time to read it"): History holds 5s for its three chat lines, every other step 2.6s; each panel leaves 0.25s before the next.
-const AT = [0, 5, 7.6, 10.2, 12.8, 15.4]
+// 1 Dec (Samyak: "there is still this dull moment before you move on"): the next stop now starts as soon as Grace
+// finishes, so the visit is fitted to her line (about 14s): History still holds its 4.4s, every other step 2s.
+const AT = [0, 4.4, 6.4, 8.4, 10.4, 12.4]
 const panelAt = (k: number) => ({ '--t': `${AT[k]}s`, '--out': `${(AT[k + 1] ?? AT[k] + 3) - AT[k] - 0.25}s` }) as CSSProperties
 
 /** 20 Nov (Samyak: "add the current date in there to make it look more real"): the Monday of this week, e.g. "Week of 16 Nov". */
 const weekOf = () => { const d = new Date(); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return `Week of ${d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}` }
 
-const IN_ROTATION: string[] = ['path', 'patients', 'debrief', 'rotations']
+const IN_ROTATION: string[] = ['path', 'patients', 'debrief', 'rotation', 'certificate']
 
 const at = (t: number) => ({ '--t': `${t}s` } as CSSProperties)
 /** A place on the path's 480 × 300 map. */
 const pos = (x: number, y: number): CSSProperties => ({ left: `${(x / 480) * 100}%`, top: `${(y / 300) * 100}%` })
 
-type Props = { rotationId: RotationId; patient: Patient; rotationName: string; rotationIcon: string | null; rotationPatients: Patient[]; shiftPatients: Patient[] }
+type Props = { onEnd?: (ended: boolean) => void; learnerName: string; learnerFullName: string; rotationId: RotationId; patient: Patient; rotationName: string; rotationIcon: string | null; rotationPatients: Patient[]; shiftPatients: Patient[]
+  /** The rotation's library shelf, shown (not spoken) on the Rotations stop: kind, title and the kind's icon path. */
+  rotationLibrary?: { kind: string; title: string; icon: string }[]
+  /** The rotation's certificate wording (data/content.ts → certificateFor), for the Certificate stop. */
+  certificate?: CertificateWording }
 
-/** Listen to Grace (20 Nov, Samyak: "what do you think about the nurse having a text to speech talking about all of
- *  these the first time?", then "sure add it… the listen to grace"). Off until pressed (no autoplay: learners open this in
- *  libraries and on wards), remembered in this browser. When on, she reads each feature's title and line and the next
- *  feature starts when she finishes, so the voice sets the pace; the bar runs for about as long as she talks. Clicking a
- *  feature jumps her there; closing the welcome stops her. Prototype: the browser's voice. Production: recorded clips
- *  (11_Backend_Handoff). */
-const VOICE_KEY = 'oncall-grace-voice'
-const readVoice = () => { try { return localStorage.getItem(VOICE_KEY) === 'on' } catch { return false } }
-const saveVoice = (on: boolean) => { try { localStorage.setItem(VOICE_KEY, on ? 'on' : 'off') } catch { /* private window */ } }
+/** Grace's voice. 20 Nov: "Listen to Grace", off until pressed. 1 Dec (Samyak: "she does talk by herself"): on from the
+ *  start, like the professor in his briefings; the sound button turns her off, and that choice is remembered in this
+ *  browser. She reads each stop's title and line and the next stop starts when she finishes, so her voice sets the
+ *  pace. A browser that won't speak before the first click (most of them) keeps the pace by the clock and she starts
+ *  at the first click. Prototype: the browser's voice. Production: recorded clips (11_Backend_Handoff). */
+const readVoice = readGraceVoice
+const saveVoice = saveGraceVoice
 const lineOf = (k: number, rotation: string) => FEATURES[k].line.replace('{rotation}', rotation)
-const spoken = (k: number, rotation: string) => `${FEATURES[k].title}. ${lineOf(k, rotation)}`
+const spoken = (k: number, rotation: string) => FEATURES[k].talk.replace('{rotation}', rotation).replace('{target}', String(TARGET))
 const talkSecs = (text: string) => Math.max(5, text.split(/\s+/).length / 2.5 + 1)
-const LENGTH: Record<string, number> = { path: 9, patients: 19, debrief: 10 }
+/** How long a stop lasts when she isn't speaking (sound off, or a browser that won't speak yet). */
+const LENGTH: Record<string, number> = { hello: 7, path: 9, patients: 15, debrief: 10 }
 
+/** 1 Dec (Samyak: "the nurse doesn't have as big an impact as we would want… the way we did it inside the lecture
+ *  page", then "move the path to the bottom, make it light mode, and she does talk by herself"): the welcome is laid
+ *  out like the professor's briefing (simulation/lecture.tsx), in light. The scene is the slide, on the left. Grace is
+ *  on the right as a full portrait with what she's saying under her. The path runs along the bottom as the progress:
+ *  the five stops joined by a line that fills, the way back, then the three things that are always there; beside it,
+ *  back, pause, next and sound. Tablet: her column narrows. Phone: the scene on top, Grace as a small tile beside her
+ *  words, the path as markers without names. */
 export function WelcomeStage(props: Props) {
   const [i, setI] = useState(0)
   const [voice, setVoice] = useState(() => canSpeak() && readVoice())
-  const intro = useRef(true)
+  const [paused, setPaused] = useState(false)
+  const [talking, setTalking] = useState(false)
+  // The browser refused to speak before a click: she starts at the first one.
+  const [retry, setRetry] = useState(0)
+  // 1 Dec (Samyak: "once she's done talking, you go back and loop, which is not what we want. Unless the student decides
+  // to reset this by themselves, we won't loop"): after her last line it stops there, on Show me where to start.
+  const [ended, setEnded] = useState(false)
+  const { onEnd } = props
+  useEffect(() => { onEnd?.(ended) }, [ended, onEnd])
+  const blocked = useRef(false)
+  const lip = useRef<Lip>({ text: '', at: 0, t0: 0 })
   const f = FEATURES[i]
-  useEffect(() => {
-    if (!voice) { stopSpeaking(); return }
-    const text = (intro.current ? `Hi, I’m ${NURSE.name}, the charge nurse. I run the ward, so I’m the one who decides who you see. ` : '') + spoken(i, props.rotationName)
-    intro.current = false
-    let live = true
-    // Next feature when she's finished and the scene has played out, whichever is later.
-    const t0 = Date.now()
-    const scene = (LENGTH[FEATURES[i].id] ?? 0) * 1000
-    const t = setTimeout(() => speak(text, 'Female', () => { if (live) setTimeout(() => live && setI((n) => (n + 1) % FEATURES.length), Math.max(500, scene - (Date.now() - t0))) }), 120)
-    return () => { live = false; clearTimeout(t) }
-  }, [voice, i])
-  useEffect(() => () => stopSpeaking(), [])
-  const toggle = () => { const on = !voice; setVoice(on); saveVoice(on); if (on) intro.current = true }
   const line = lineOf(i, props.rotationName)
-  const secs = voice ? Math.max(talkSecs(spoken(i, props.rotationName)) + (i === 0 ? 3 : 0), LENGTH[f.id] ?? 0) : LENGTH[f.id] ?? 6
-  const bar = (k: number) => (
-    <span className={w.bar} aria-hidden="true">{k === i && <i key={`${i}-${voice}`} style={{ animationDuration: `${secs}s` }} onAnimationEnd={() => { if (!voice) setI((n) => (n + 1) % FEATURES.length) }} />}</span>
+  const say = spoken(i, props.rotationName)
+  // With her voice, a stop lasts as long as her line (Samyak, 1 Dec: "the section goes on for longer even if the nurse
+  // has stopped talking"); the bar is an estimate and the real end of her line is what moves it on.
+  const secs = voice ? talkSecs(say) : LENGTH[f.id] ?? 6
+  const next = () => { if (i >= FEATURES.length - 1) setEnded(true); else setI(i + 1) }
+  const goTo = (k: number) => { setEnded(false); setPaused(false); setI(k) }
+  useEffect(() => {
+    if (!voice || paused || ended) { stopSpeaking(); setTalking(false); return }
+    let live = true
+    const t0 = Date.now()
+    const t = setTimeout(() => {
+      const text = say
+      lip.current = { text, at: 0, t0: performance.now() }
+      speak(text, 'Female', () => {
+        if (!live) return
+        setTalking(false)
+        const took = Date.now() - t0
+        // Over at once: the browser didn't speak. Keep the clock's pace, and try again at the first click.
+        const silent = took < 1200
+        blocked.current = silent
+        // Next stop as soon as she's finished (a short breath), or on the clock if the browser didn't speak.
+        setTimeout(() => live && next(), silent ? Math.max(500, secs * 1000 - took) : 450)
+      }, 0.98, {
+        start: () => { if (live) { lip.current = { text, at: 0, t0: performance.now() }; setTalking(true) } },
+        word: (at) => { lip.current = { text, at, t0: performance.now() } },
+      })
+    }, 120)
+    return () => { live = false; clearTimeout(t) }
+  }, [voice, i, paused, retry, ended]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    const go = () => { if (blocked.current) { blocked.current = false; setRetry((n) => n + 1) } }
+    window.addEventListener('pointerdown', go)
+    return () => { window.removeEventListener('pointerdown', go); stopSpeaking() }
+  }, [])
+  const sound = () => { const on = !voice; setVoice(on); saveVoice(on) }
+  const seg = (k: number, cls = '') => (
+    <span className={[w.seg, cls, k < i || (ended && k === i) ? w.segDone : ''].join(' ')} aria-hidden="true">
+      {k === i && !ended && <i key={`${i}-${voice}-${retry}`} style={{ animationDuration: `${secs}s` }} onAnimationEnd={() => { if (!voice) next() }} />}
+    </span>
   )
+  const state = talking ? 'Speaking' : paused && !ended ? 'Paused' : 'Charge nurse'
   return (
-    <figure className={w.stage}>
-      {/* 20 Nov (Samyak: "listen to grace button can be on the top right, we dont need to increase the height of the
-          overlay"): beside the close button, over the welcome's head. */}
-      {canSpeak() && (
-        <button type="button" className={[w.voiceBtn, voice ? w.voiceOn : ''].join(' ')} aria-pressed={voice} aria-label={voice ? `Stop ${NURSE.name}` : `Listen to ${NURSE.name}`} onClick={toggle}>
-          <Icon name={voice ? 'stop' : 'speaker'} size={16} />
-          <span className={w.voiceText}>{voice ? `${NURSE.name} is talking` : `Listen to ${NURSE.name}`}</span>
-        </button>
-      )}
-      <ol className={w.list} aria-label="How OnCall works">
-        {FEATURES.slice(0, STEPS).map((x, k) => (
-          <li key={x.id} className={[w.stop, k < i ? w.passed : '', k === STEPS - 1 ? w.lastStop : ''].join(' ')}>
-            <button type="button" className={w.item} aria-current={k === i ? 'true' : undefined} onClick={() => setI(k)}>
-              <span className={w.node}><Icon name={x.icon} size={15} stroke={2} /></span>
-              <span className={w.itemBody}>
-                <span className={w.itemTitle}>{x.title}</span>
-                {k === i && <span className={w.itemLine}>{line}</span>}
-                {bar(k)}
-              </span>
-            </button>
-          </li>
-        ))}
-        {/* The loop: after shifts, another rotation. Pressing it takes the list back to the start. */}
-        <li className={w.loopRow}>
-          <button type="button" className={w.loop} onClick={() => setI(0)}>
-            <span className={w.loopNode}><Icon name="restart" size={14} stroke={2} /></span>Then your next rotation
-          </button>
-        </li>
-        <li className={w.extras}>
-          {FEATURES.slice(STEPS).map((x, n) => {
-            const k = STEPS + n
-            return (
-              <button key={x.id} type="button" className={w.extra} aria-current={k === i ? 'true' : undefined} aria-label={x.title} onClick={() => setI(k)}>
-                <Icon name={x.icon} size={18} /><span className={w.extraName}>{x.short}</span>
-                <span className={w.phoneBar}>{bar(k)}</span>
-              </button>
-            )
-          })}
-          {i >= STEPS && <span key={i} className={w.extraLine}>{line}{bar(i)}</span>}
-        </li>
-      </ol>
-
+    <div className={[w.stage, paused ? w.paused : ''].join(' ')}>
       <div className={w.field} aria-hidden="true" style={rotationVars(IN_ROTATION.includes(f.id) ? props.rotationId : null)}>
         <div key={f.id} className={w.scene}><Scene id={f.id} {...props} /></div>
       </div>
 
-      <p className={w.caption} aria-live="polite"><strong>{f.title}</strong>{line}</p>
-    </figure>
+      {/* 1 Dec, later (Samyak: "this bottom section is way too crowded and too confusing"): the path is one plain row of
+          six stops under the scene, like a video's progress. The five stops of the loop, then "And more" for Progress,
+          Library and Ask Grace. The way back to Next rotation is the first scene's job, not the bar's. Back and next
+          are gone (the stops do that); pause and sound sit on Grace's name plate, since they're about her. */}
+      <ol className={w.path} aria-label="How OnCall works">
+        {STOPS.map((s, k) => {
+          const on = stopOf(i) === k
+          return (
+            <li key={s} className={[w.stop, stopOf(i) > k ? w.passed : ''].join(' ')}>
+              <button type="button" className={w.item} aria-current={on ? 'step' : undefined} aria-label={k < STEPS ? (k === 0 ? `Meet ${NURSE.name}` : FEATURES[k].title) : 'And more: Progress, Library and Ask Grace'} onClick={() => goTo(k)}>
+                <span className={w.node} />
+                <span className={w.name}>{s}</span>
+              </button>
+              {k < STEPS ? seg(k) : i >= STEPS && seg(i, w.segHidden)}
+            </li>
+          )
+        })}
+      </ol>
+
+      <aside className={w.grace} aria-label={`${NURSE.name}, the charge nurse`}>
+        <figure className={w.cam} data-talking={talking || undefined} data-grace-cam>
+          <TalkingGrace talking={talking} lip={lip} />
+          <figcaption>
+            <span className={w.who}>
+              <strong>{NURSE.name}</strong>
+              <span>{talking && <span className={w.wave} aria-hidden="true"><i /><i /><i /><i /></span>}{state}</span>
+            </span>
+            <span className={w.ctls} role="group" aria-label={`${NURSE.name}’s welcome`}>
+              {ended
+                ? <button type="button" className={w.ctl} aria-label="Play the welcome again" title="Play again" onClick={() => goTo(0)}><Icon name="restart" size={15} /></button>
+                : <button type="button" className={w.ctl} aria-label={paused ? 'Play' : 'Pause'} title={paused ? 'Play' : 'Pause'} onClick={() => setPaused((x) => !x)}><Icon name={paused ? 'play' : 'pause'} size={15} /></button>}
+              {canSpeak() && <button type="button" className={[w.ctl, voice ? '' : w.ctlOff].join(' ')} aria-pressed={voice} aria-label={voice ? `Turn ${NURSE.name}’s voice off` : `Turn ${NURSE.name}’s voice on`} title={voice ? 'Sound on' : 'Sound off'} onClick={sound}><Icon name="speaker" size={15} /></button>}
+            </span>
+          </figcaption>
+        </figure>
+        <p key={i} className={w.say} aria-live="polite"><strong>{f.title}</strong>{line}</p>
+      </aside>
+    </div>
   )
 }
 
-function Scene({ id, patient: p, rotationName, rotationIcon, rotationPatients, shiftPatients }: Props & { id: string }) {
+/** The badge's two lines: the first name the learner goes by, and the rest of their full name under it. */
+const nameParts = (first: string, full: string) => {
+  const f = full.trim()
+  if (f.toLowerCase().startsWith(first.toLowerCase() + ' ')) return { first, last: f.slice(first.length).trim() }
+  const [a, ...rest] = f.split(/\s+/)
+  return { first: a || first, last: rest.join(' ') }
+}
+
+function Scene({ id, patient: p, learnerName, learnerFullName, rotationId, rotationName, rotationIcon, rotationPatients, shiftPatients, rotationLibrary = [], certificate }: Props & { id: string }) {
+  const badge = nameParts(learnerName, learnerFullName)
   // 20 Nov (Samyak: "the real patients shows only history taking… talk about the full continuum of care"): the whole
   // visit, one step every 1.5s, named as the six skills you're scored on. Only the talking has real words; the rest is
   // what you do there (examine, order, plan, prescribe, write), with filler where the content would be.
@@ -174,14 +264,48 @@ function Scene({ id, patient: p, rotationName, rotationIcon, rotationPatients, s
   // flag, the certificate. Back along the foot: shifts, which open there. Then the dotted way home to the start, your
   // next rotation. The line runs the circuit once; each patient comes into colour as it reaches them, the flag is
   // planted, shifts unlock, and the way back lights up. No scores and no ticks: on a first visit nothing here is done yet.
+  // 1 Dec: her hello. Your hospital badge comes down on its lanyard: you, new doctor, on your first rotation, with her
+  // as your charge nurse. Only the learner's own name and rotation. Later (Samyak: "we never ask people to upload their
+  // profile pictures… not needed at all"): no photo or initials; the name is the badge, set large, with an access strip
+  // along its foot like a hospital key card.
+  if (id === 'hello') return (
+    // 1 Dec, later (Samyak: "the top part needs a lot of work. It should have the OnCall logo… the name… something that
+    // makes it look interesting"): a navy head with the real OnCall logo and the slot punched through it, the logo's C
+    // and heartbeat drawn large and faint across its corner as the accent; the name, large, on white; the rotation and
+    // charge nurse; the role band at the foot. The stray heartbeat line and the small icon went.
+    <div className={w.hang}>
+      <span className={w.strap} />
+      <div className={w.badge}>
+        <span className={w.badgeHead}>
+          <span className={w.badgeSlot} />
+          <span className={w.badgeMark} aria-hidden="true"><Logo variant="mark" width={190} tone="white" label="" /></span>
+          <Logo variant="stacked" width={118} tone="white" label="OnCall by CyberPatient" />
+        </span>
+        <span className={w.badgeWho}>
+          {/* 1 Dec (Samyak: "do we need to show the full name of the student or just their first name… see what it would
+              look like if somebody who has a long name makes an account"): a staff ID carries the full name, so the badge
+              does; the heading and Grace keep the first name. The first name is set large on its own line (a step smaller
+              when it's long), the surname under it, wrapping only between words or after a hyphen, so no name ever
+              breaks mid-word. */}
+          <strong className={[w.badgeName, badge.first.length > 9 ? w.badgeNameLong : ''].join(' ')}>{badge.first}</strong>
+          {badge.last && <span className={w.badgeLast}>{badge.last}</span>}
+          <span className={w.badgeSub}>Virtual hospital</span>
+        </span>
+        <span className={w.badgeRows}>
+          <span><em>Rotation</em><b><RotationIcon src={rotationIcon} name={rotationName} size={18} />{rotationName}</b></span>
+          <span><em>Charge nurse</em><b>{NURSE.name}</b></span>
+        </span>
+        <span className={w.badgeBand}>New doctor</span>
+      </div>
+    </div>
+  )
   if (id === 'path') {
     const LEN = 280 + Math.PI * 85 + 140
     const when = (d: number) => 0.5 + 3.2 * (d / LEN)
-    const FACES = [152, 190, 234, 272, 316, 354]
     return (
       <div className={[w.card, w.mapCard].join(' ')}>
         <div className={w.head}><RotationIcon src={rotationIcon} name={rotationName} size={34} /><strong>{rotationName}</strong><span className={w.weekChip}>Your first rotation</span></div>
-        <div className={w.map}>
+        <div className={w.mapFit}><div className={w.map}>
           <svg viewBox="0 0 480 300" className={w.mapSvg}>
             <path d="M100 58H380A85 85 0 0 1 380 228H240" className={w.mapBed} />
             <path d="M240 228H100A85 85 0 0 1 100 58" className={w.mapBack} />
@@ -190,16 +314,33 @@ function Scene({ id, patient: p, rotationName, rotationIcon, rotationPatients, s
           </svg>
           <span className={[w.mapAt, w.mapTag].join(' ')} style={pos(100, 21)}>You start here</span>
           <span className={[w.mapAt, w.mapStart].join(' ')} style={pos(100, 58)}><RotationIcon src={rotationIcon} name={rotationName} size={40} /></span>
-          {rotationPatients.slice(0, 6).map((x, k) => (
-            <span key={x.id} className={[w.mapAt, w.mapFace].join(' ')} style={{ ...pos(FACES[k], 58), ...at(when(FACES[k] - 100)) }}><Portrait src={x.portrait} name={x.name} /></span>
-          ))}
-          {PHASES.map((ph, g) => <span key={ph.name} className={[w.mapAt, w.mapPhase].join(' ')} style={pos(171 + g * 82, 92)}>{ph.name}</span>)}
+          {/* 1 Dec (Samyak: "the profile pictures need some sort of definition… everything looks very floaty… not enough
+              proper spacing… they blend in too much with the background… doesn't look like they're part of
+              gastroenterology"): the six patients sit in three stations on the line, one per phase, two faces each, ringed
+              in the rotation's colour. Each station pops up as the line reaches it and its two patients drop in; once the
+              line is done, your first patient's ring pulses twice: that's who you see first. */}
+          {/* A narrow map (phone) has no room for three names under three stations: one line names them in order. */}
+          <span className={[w.mapAt, w.mapPhases].join(' ')} style={{ ...pos(255, 96), ...at(when(150)) }}>{PHASES.map((ph) => ph.name).join(' · ')}</span>
+          {PHASES.map((ph, g) => {
+            const cx = 173 + g * 83
+            const t = when(cx - 35 - 100)
+            return (
+              <Fragment key={ph.name}>
+                <span className={[w.mapAt, w.mapPod].join(' ')} style={{ ...pos(cx, 58), ...at(t) }}>
+                  {rotationPatients.slice(g * 2, g * 2 + 2).map((x, k) => (
+                    <span key={x.id} className={[w.mapFace, g === 0 && k === 0 ? w.mapFirst : ''].join(' ')} style={at(t + 0.15 + k * 0.16)}><Portrait src={x.portrait} name={x.name} /></span>
+                  ))}
+                </span>
+                <span className={[w.mapAt, w.mapPhase].join(' ')} style={{ ...pos(cx, 94), ...at(t + 0.3) }}>{ph.name}</span>
+              </Fragment>
+            )
+          })}
           <span className={[w.mapAt, w.mapLabel, w.mapRight].join(' ')} style={pos(430, 143)}>Certificate<em>Every skill {TARGET}%</em></span>
           <span className={[w.mapAt, w.mapGoal].join(' ')} style={{ ...pos(465, 143), ...at(when(280 + Math.PI * 42.5)) }}><Icon name={FLAG} size={20} stroke={2} /></span>
           <span className={[w.mapAt, w.mapGoal, w.mapShift].join(' ')} style={{ ...pos(240, 228), ...at(when(LEN)) }}><Icon name="lock" size={18} stroke={2} /><Icon name="OnCall" size={19} stroke={2} /></span>
           <span className={[w.mapAt, w.mapLabel, w.mapUnder].join(' ')} style={pos(240, 274)}>Shifts<em>Open with your first certificate</em></span>
           <span className={[w.mapAt, w.mapLabel, w.mapLeft].join(' ')} style={pos(44, 147)}>Next rotation<em>More rotations, more shifts</em></span>
-        </div>
+        </div></div>
       </div>
     )
   }
@@ -243,6 +384,9 @@ function Scene({ id, patient: p, rotationName, rotationIcon, rotationPatients, s
               {[
                 ['S', `${p.age}-year-old ${p.sex === 'Female' ? 'woman' : p.sex === 'Male' ? 'man' : 'patient'}: “${p.complaint}” More tired than usual.`],
                 ['O', 'Abdomen examined, findings noted.'],
+                // 1 Dec (Samyak: "you only have SOP. Shouldn't it be SOAP?"): the assessment, written without naming a
+                // diagnosis (never outside the debrief, 01), so it fits whichever patient comes first.
+                ['A', 'Differential narrowed by the history and exam. Tests to confirm.'],
                 ['P', 'Blood work and imaging ordered. Medication started, referral made, follow-up booked.'],
               ].map(([k, t], n) => <span key={k} className={[w.noteLine, w.in].join(' ')} style={at(AT[5] + 0.2 + n * 0.35)}><b>{k}</b>{t}</span>)}
             </span>
@@ -257,12 +401,11 @@ function Scene({ id, patient: p, rotationName, rotationIcon, rotationPatients, s
   // in three phases, a line filling through them to the certificate, then Shifts. Under each phase, the same three kinds
   // of help, each one switching off as you go (tries per step 3 · 2 · 1, hints, start over), so the help stepping back
   // is something you see, not read. The certificate column says what it takes and what it opens.
-  if (id === 'rotations') return (
+  if (id === 'rotation') return (
     <div className={[w.card, w.rotCard].join(' ')}>
       <div className={w.head}><RotationIcon src={rotationIcon} name={rotationName} size={34} /><strong>{rotationName}</strong></div>
       <div className={w.ladder}>
         {PHASES.map((ph, g) => <span key={ph.name} className={w.phaseName}>{ph.name}<em>Patients {g * 2 + 1}–{g * 2 + 2}</em></span>)}
-        <span className={w.phaseName}>Certificate<em>Every skill {TARGET}%</em></span>
 
         <div className={w.track}>
           <span className={w.trackLine}><i /></span>
@@ -276,24 +419,79 @@ function Scene({ id, patient: p, rotationName, rotationIcon, rotationPatients, s
               ))}
             </span>
           ))}
-          <span className={w.certNode} style={at(3.3)}><Icon name="star" size={18} /></span>
         </div>
 
-        {HELP.map((h) => PHASES.map((ph, g) => {
-          const on = h.on(g)
-          return (
-            <span key={h.key + g} className={[w.help, on ? '' : w.helpOff, w.in].join(' ')} style={at(0.5 + g * 0.9)}>
-              {h.key === 'tries'
-                ? <span className={w.pips}>{[0, 1, 2].map((n) => <i key={n} className={n < ph.tries ? w.pipOn : undefined} />)}</span>
-                : <Icon name={h.icon} size={14} />}
-              <span>{h.key === 'tries' ? <>{ph.tries} {ph.tries === 1 ? 'try' : 'tries'}<span className={w.aStep}> a step</span></> : h.label}</span>
-            </span>
-          )
-        }))}
-        <span className={[w.opens, w.in].join(' ')} style={at(3.7)}><Icon name="OnCall" size={18} />Opens shifts</span>
+        {/* Two rows under the phases, both getting less each time: how much the professor helps (the tint fades with
+            it), and tries per step (the dots). Nothing is struck out: every row says what you do get. */}
+        {PHASES.map((ph, g) => (
+          <span key={'help' + g} className={[w.help, w['help' + ph.help], w.in].join(' ')} style={at(0.5 + g * 0.9)}>
+            <span>{ph.helpText}</span>
+          </span>
+        ))}
+        {PHASES.map((ph, g) => (
+          <span key={'tries' + g} className={[w.help, w.helpTries, w.in].join(' ')} style={at(0.7 + g * 0.9)}>
+            <span className={w.pips}>{[0, 1, 2].map((n) => <i key={n} className={n < ph.tries ? w.pipOn : undefined} />)}</span>
+            <span>{triesText(ph.tries)}<span className={w.aStep}> a step</span></span>
+          </span>
+        ))}
       </div>
+      {/* Phone (1 Dec, Samyak: "the design needs a bit of a change for the phone"): four columns don't fit, so the phases
+          stack as rows, each with its two patients, the professor's help and the tries, then the certificate. */}
+      <ol className={w.phaseList}>
+        {PHASES.map((ph, g) => (
+          <li key={ph.name} className={[w.phaseRow, w['help' + ph.help], w.in].join(' ')} style={at(0.4 + g * 0.6)}>
+            <span className={w.rowFaces}>{rotationPatients.slice(g * 2, g * 2 + 2).map((x) => <span key={x.id} className={w.stepFace}><Portrait src={x.portrait} name={x.name} /></span>)}</span>
+            <span className={w.rowText}><strong>{ph.name}</strong><span>{ph.helpText}</span></span>
+            <span className={w.rowTries}><span className={w.pips}>{[0, 1, 2].map((n) => <i key={n} className={n < ph.tries ? w.pipOn : undefined} />)}</span>{triesText(ph.tries)}</span>
+          </li>
+        ))}
+      </ol>
+      {/* 1 Dec, later (Samyak: "so much empty space at the bottom… show there visually that rotations also have like
+          library or educational material… you don't have to talk about it"): the rotation's own shelf, shown only. */}
+      {rotationLibrary.length > 0 && (
+        <div className={[w.rotLib, w.in].join(' ')} style={at(3.2)}>
+          <span className={w.rotLibHead}><Icon name="Library" size={16} />In this rotation’s library</span>
+          <ul className={w.rotLibList}>
+            {rotationLibrary.slice(0, 3).map((m, k) => (
+              <li key={m.title} className={[w.rotLibItem, w.in].join(' ')} style={at(3.4 + k * 0.2)}>
+                <span className={w.rotLibKind}>
+                  <span className={w.rotLibIcon} aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d={m.icon} /></svg></span>
+                  {m.kind}
+                </span>
+                <strong className={w.rotLibTitle}>{m.title}</strong>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
   )
+  // 1 Dec, later (Samyak: "instead of the bar graph… show the competency map, a radar… show the radar increasing from
+  // nothing to the 80% mark, and also show the certificate, and then also say that the shifts are opening"): the skill
+  // map climbs from the centre past the target ring; then the real certificate (the Portfolio one, with your name)
+  // lands beside it, and Shifts open under it.
+  if (id === 'certificate') {
+    const SCORES = [86, 82, 90, 81, 88, 84]
+    return (
+      <div className={[w.card, w.certCard].join(' ')}>
+        <div className={w.head}><RotationIcon src={rotationIcon} name={rotationName} size={34} /><strong>{rotationName}</strong><span className={w.weekChip}>Best try with each patient</span></div>
+        <div className={w.certGrid}>
+          <div className={w.certRadar}>
+            <Radar scores={SCORES.map((v) => ({ score: v, n: 1 }))} noLegend target={TARGET} animKey="welcome-cert"
+              caption={`Your six skills, each past the ${TARGET}% target ring.`} />
+          </div>
+          <div className={w.certSide}>
+            {certificate && (
+              <div className={[w.certDoc, w.in].join(' ')} style={at(1.3)}>
+                <Certificate preview rotationName={rotationName} wording={certificate} icon={rotationIcon} name={learnerFullName} date={certDate(0)} verifyId={certId(rotationId)} target={TARGET} onCall />
+              </div>
+            )}
+            <span className={[w.certOpens, w.in].join(' ')} style={at(2)}><Icon name="OnCall" size={18} />Shifts open</span>
+          </div>
+        </div>
+      </div>
+    )
+  }
   if (id === 'shifts') return (
     <div className={w.card}>
       <div className={w.head}><span className={w.headIcon}><Icon name="OnCall" size={18} /></span><strong>This week’s shift</strong><span className={w.weekChip}><Icon name="calendar" size={14} />{weekOf()}</span></div>
@@ -348,6 +546,13 @@ function Scene({ id, patient: p, rotationName, rotationIcon, rotationPatients, s
   // with Grace's button at the top right, as on every page; it's pressed, and her panel opens with Show me around first.
   if (id === 'grace') return (
     <div className={[w.card, w.pageCard].join(' ')}>
+      {/* 1 Dec (Samyak: "on phone, the nurse is more in the center of the page… I would like that to remain consistent"):
+          on a phone this scene shows where she really is there: the middle of the bottom bar, as the same face and name. */}
+      <span className={w.phoneBar} aria-hidden="true">
+        {['Home', 'Rotations', 'OnCall'].map((x) => <Icon key={x} name={x} size={16} />)}
+        <span className={w.phoneGrace}><span className={w.phoneFace}><img src="nurse-cut.png" alt="" /></span>{NURSE.name}</span>
+        {['Progress', 'Portfolio', 'Library'].map((x) => <Icon key={x} name={x} size={16} />)}
+      </span>
       <div className={w.pageTop}>
         <span className={w.pageTitle}><strong>Progress</strong><span className={w.filler}><i style={{ width: '70%' }} /></span></span>
         <span className={w.graceBtn}>
@@ -455,7 +660,7 @@ function DebriefScene({ patient }: { patient: Patient }) {
         {cur && (
           <span className={w.pointer} style={{ transform: `translate(${cur.x}px, ${cur.y}px)` }}>
             <svg viewBox="0 0 20 24" width="18" height="22"><path d="M2 1.5V19l4.6-4.2 3 6.8 3-1.3-2.9-6.7H16Z" /></svg>
-            <em>{PROFESSOR.name}</em>
+            <em>Your professor</em>
           </span>
         )}
       </div>

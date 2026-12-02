@@ -14,7 +14,7 @@ import { DEVICES, frameApi, frameAppearance, readDevice, setFrameInitial, writeD
 import { matchScenario, matchState } from './whereAmI'
 import { FIXES, fixPlace, presetPlace, savePlace } from './justFixed'
 import d from './demo.module.css'
-import { setDebriefVersion, useDebriefVersion, useRadarStyle, setRadarStyle } from '../state/prototypeFlags'
+import { useRadarStyle, setRadarStyle } from '../state/prototypeFlags'
 import { resetHint } from '../state/hoverHint'
 import { hasSimulation } from '../simulation'
 import { SET_DEVICE } from '../simulation/device'
@@ -83,7 +83,6 @@ export function DemoBar({ palette, setPalette, mode, setMode, device, setDevice,
   // BEFORE THE NEXT PUSH: back to hidden on every load (useState(false), no storage); see 14_Plan_13_Nov.md.
   const [open, setOpenState] = useState(() => { try { return localStorage.getItem('oncall-demo-open') !== '0' } catch { return true } })
   const setOpen = (v: boolean) => { setOpenState(v); try { localStorage.setItem('oncall-demo-open', v ? '1' : '0') } catch { /* private mode */ } }
-  const debriefV = useDebriefVersion()
   // The map's Line / Wedges switch left the bar (18 Nov); anyone left on Wedges goes back to the line.
   const radarS = useRadarStyle()
   useEffect(() => { if (radarS !== 'shape') setRadarStyle('shape') }, [radarS])
@@ -109,7 +108,7 @@ export function DemoBar({ palette, setPalette, mode, setMode, device, setDevice,
   const match = now ? matchState(now.route, now.view ?? {}, shownScenario, stateId) : null
   const matched = match ? ALL_PRESETS.find((p) => p.id === match.id) : undefined
   const preset = match?.exact ? matched : undefined
-  const lastScenario = SCENARIOS.find((s) => s.id === scenario) ?? SCENARIOS[3]
+  const lastScenario = SCENARIOS.find((s) => s.id === scenario) ?? SCENARIOS.find((s) => s.id === 'paused')!
   const scenarioText = shownScenario ? SCENARIOS.find((s) => s.id === shownScenario)!.label : `${lastScenario.label} (changed)`
   const planText = PLANS.find((p) => p.id === shownPlan)?.label ?? ''
   const stateText = !matched ? 'No state for this screen' : `${match!.exact ? '' : '≈ '}${matched.id} · ${matched.label}`
@@ -216,7 +215,7 @@ export function DemoBar({ palette, setPalette, mode, setMode, device, setDevice,
     }
     const p = ALL_PRESETS.find((x) => x.id === v)
     if (!p) return
-    setScenario((SCENARIOS.find((s) => s.id === p.s) ?? SCENARIOS[3]).id)
+    setScenario((SCENARIOS.find((s) => s.id === p.s) ?? SCENARIOS.find((s) => s.id === 'paused')!).id)
     setStateId(p.id)
     if (p.plan) setFramePlan(p.plan)
     run((a) => a.preset(p.id))
@@ -242,13 +241,7 @@ export function DemoBar({ palette, setPalette, mode, setMode, device, setDevice,
         {GROUPS.map((g) => <optgroup key={g.id} label={`${g.id} · ${g.name}`}>{g.items.map((p) => <option key={p.id} value={p.id}>{p.id} · {p.label}</option>)}</optgroup>)}
       </select>
       {preset?.note && <span className={d.note}>{preset.note}</span>}
-      {/* 17 Nov: Current (D) or Coached (no answer key; the professor's hints beside each part). */}
-      <div className={d.seg} role="group" aria-label="Debrief version">
-        <button type="button" aria-pressed={debriefV === 'current'} onClick={() => setDebriefVersion('current')}>Debrief: Current</button>
-        <button type="button" aria-pressed={debriefV === 'coached'} onClick={() => setDebriefVersion('coached')}>Coached</button>
-        {/* 18 Nov: Focused (what to change, in a warmer, first-person voice). */}
-        <button type="button" aria-pressed={debriefV === 'focus'} onClick={() => setDebriefVersion('focus')}>Focused</button>
-      </div>
+      {/* 1 Dec: the debrief version switch is gone; Focused is the only debrief (screens/Debrief.tsx). */}
       <div className={d.end}>
         <button type="button" className={d.admin} aria-pressed={inAdmin} onClick={() => {
           if (!inAdmin) { run((a) => a.admin()); return }

@@ -43,7 +43,7 @@ export function howTos(step: Step, mode: HistoryMode, phase: Phase): HowTo[] {
   switch (step.kind) {
     case 'history':
       return mode === 'ai'
-        ? [{ q: `How do I talk to ${P}?`, a: `Choose Talk or Type, then ask. ${P} answers like a person would.`, show: ['.oc-mode, .oc-mode-body', '.oc-composer', '.oc-talk'] },
+        ? [{ q: `How do I talk to ${P}?`, a: `Choose Talk or Type, then ask. ${P} answers like a person would.`, show: ['.oc-ask'] },
           { q: 'How do I finish?', a: 'When you’ve asked enough, use Finish patient history at the bottom of the panel.', show: ['.oc-ai-foot .cp-big', '.cp-panel-f'] }, CHART, BACK]
         : [{ q: 'How do I ask a question?', a: `Pick a topic, then a question. ${P}’s answer shows on the picture.`, show: ['.cp-cats', '.cp-tabs2', '.cp-panel-b'] },
           { q: 'How do I finish?', a: 'When you’ve asked enough, use the button at the bottom of the panel.', show: ['.cp-panel-f'] }, CHART, BACK]

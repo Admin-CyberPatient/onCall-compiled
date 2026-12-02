@@ -1,13 +1,13 @@
 // Overlays shared by many pages, driven by view.modal and view.panel.
+import { useState } from 'react'
 import { RotationOverview } from './Covers'
 import { useApp } from '../state/app'
 import { Button, Icon, Modal, Portrait, ScoreBar, SidePanel, Tag } from '../components/basics'
 import { usePrice } from '../data/pricing'
-import { NURSE } from '../data/nurseLook'
 import { WelcomeStage } from '../components/WelcomeStage'
 import { PhasePath } from '../components/Patient'
 import { COMPETENCIES, FIRST_SHIFT, lastVisitIn, PATIENTS, ROTATIONS, TARGET, combinedScores, honorific, pronoun, nextPatient, phaseState, rotation, rotationScores, targetFor, whoToSeeAgain } from '../data/catalog'
-import { materialsFor, certificateFor } from '../data/content'
+import { materialsFor, certificateFor, MATERIAL_ICONS } from '../data/content'
 import { lookOf, rotationVars } from '../data/rotationLook'
 import { Certificate, certDate, certId } from '../components/Certificate'
 import { WithInfo } from '../components/InfoTip'
@@ -64,6 +64,8 @@ const UPGRADE: Record<string, { title: string; head?: string; body: string; poin
 export function Overlays() {
   const { learner: l, view, setView, setLearner, go, start } = useApp()
   const PRICE = usePrice()
+  // The welcome has played to its end: Show me where to start gets a gentle ring (Samyak, 1 Dec).
+  const [welcomeEnded, setWelcomeEnded] = useState(false)
   const modal = (view.modal as string | null) ?? null
   const close = () => setView({ modal: null })
   const panel = view.panel as number | null | undefined
@@ -80,6 +82,9 @@ export function Overlays() {
     const p = PATIENTS[id]
     const seen = (view.tipsSeen as Record<string, boolean>) ?? {}
     const done = (guide: boolean) => {
+      // 1 Dec: on a phone, Grace glides from her welcome tile into her place in the bottom bar (screens/Nurse.tsx).
+      const cam = document.querySelector('[data-grace-cam]')?.getBoundingClientRect()
+      if (cam) setTimeout(() => window.dispatchEvent(new CustomEvent('grace-handoff', { detail: cam })), 60)
       setLearner((x) => ({ ...x, firstVisit: false }))
       if (!guide) { setView({ modal: null, tipsSeen: { ...seen, home: true } }); return }
       // 24 Nov, Samyak's own wording for the welcome's five lines ("let's work on the wording together"). The nurse
@@ -87,30 +92,31 @@ export function Overlays() {
       // baseline ("the nurse isn't the one checking them, right? She's just assigning them patients").
       const he = p.sex === 'Male' ? 'he' : p.sex === 'Female' ? 'she' : 'they'
       const patientStops = [
-        { target: 'ppheader', text: `I spoke to ${p.name} when ${he} came in, and this is what ${he} told me. You can talk to ${pronoun(p)} to find out what’s going on.` },
+        { target: 'ppheader', text: `I spoke to ${p.name} when ${he} came in, and this is what ${he} told me. You can talk to ${pronoun(p)} to find out what’s going on.`, say: 'I spoke to your patient when they came in, and this is what they told me. You can talk to them to find out what’s going on.' },
         { target: 'ppstart', text: 'Your professor will guide you through every visit. This first one is your baseline, so you’ll be shown where to go next, but you won’t get any hints.' },
         { target: 'ppgo', text: 'Click this button to start whenever you’re ready. You can take a break during the visit and come back to it later.' },
       ]
       setView({ modal: null, tipsSeen: { ...seen, home: true, patient: true }, tour: 0, tourStops: [
-        { target: 'patient', text: `This is where you’ll see your current patient. The first one on your list today is ${p.name}.` },
-        { target: 'meet', text: `Click this button to meet ${pronoun(p)}.`, cta: { label: `Meet ${p.name}`, run: () => { go('patient', id); setTimeout(() => setView({ tour: 0, tourStops: patientStops }), 80) } } },
+        // 1 Dec: `say` is the same line without the name, so each is one recorded clip.
+        { target: 'patient', text: `This is where you’ll see your current patient. The first one on your list today is ${p.name}.`, say: 'This is where you’ll see your current patient. Here’s the first one on your list today.' },
+        { target: 'meet', text: `Click this button to meet ${pronoun(p)}.`, say: 'Click this button to meet them.', cta: { label: `Meet ${p.name}`, run: () => { go('patient', id); setTimeout(() => setView({ tour: 0, tourStops: patientStops }), 80) } } },
       ] })
     }
     content = (
       <Modal title="Welcome to OnCall" size="xwide" onClose={() => done(false)}>
         <div className={sc.welcomeHead}>
-          <span className={sc.welcomeFace} aria-hidden="true"><img src="nurse-cut.png" alt="" /></span>
           <div className={sc.welcomeTitle}>
             <h2 className={u.h2Big} tabIndex={-1} data-autofocus>Welcome to your virtual hospital, {l.name}.</h2>
-            <p className={u.small}>I’m {NURSE.name}, the charge nurse. I run the ward, so I’m the one who decides who you see.</p>
           </div>
         </div>
         {/* 20 Nov (Samyak: "use stageshow to make it animated and not at all text heavy"): the three paragraphs became one
             animated visit. Then (Samyak: "the intro should be more holistic and not just about the simulation"): what's in
             OnCall as a list, with a live preview of each feature. */}
-        <WelcomeStage rotationId={rotation(l.current).id} patient={p} rotationName={rotation(l.current).name} rotationIcon={lookOf(rotation(l.current).id).image}
-            rotationPatients={rotation(l.current).patients.map((x) => PATIENTS[x]).filter(Boolean)} shiftPatients={FIRST_SHIFT.map((x) => PATIENTS[x]).filter(Boolean)} />
-        <div className={[u.actions, sc.welcomeFoot].join(' ')}>
+        <WelcomeStage onEnd={setWelcomeEnded} learnerName={l.name} learnerFullName={l.fullName} rotationId={rotation(l.current).id} patient={p} rotationName={rotation(l.current).name} rotationIcon={lookOf(rotation(l.current).id).image}
+            rotationPatients={rotation(l.current).patients.map((x) => PATIENTS[x]).filter(Boolean)} shiftPatients={FIRST_SHIFT.map((x) => PATIENTS[x]).filter(Boolean)}
+            rotationLibrary={materialsFor(rotation(l.current)).filter((m) => m.kind !== 'Grading').map((m) => ({ kind: m.kind, title: m.title, icon: MATERIAL_ICONS[m.kind] }))}
+            certificate={certificateFor(rotation(l.current))} />
+        <div className={[u.actions, sc.welcomeFoot].join(' ')} data-ended={welcomeEnded || undefined}>
           {l.plan === 'free' && <p className={[u.cap, sc.welcomeFree].join(' ')}>You’re on the free plan. You can upgrade later.</p>}
           <Button variant="secondary" onClick={() => done(false)}>I’ll look around myself</Button>
           <Button variant="learn" onClick={() => done(true)}>Show me where to start<Icon name="arrow" size={18} /></Button>
@@ -171,12 +177,13 @@ export function Overlays() {
     const id = modal.split(':')[1]
     const p = PATIENTS[id]
     content = (
-      <Modal title="Your voice as the doctor" onClose={close}>
+      // 1 Dec: retitled after the team couldn't tell whose voice this was (01 §Doctor's voice, 06).
+      <Modal title="How your questions will sound" onClose={close}>
         <div className={vc.intro}>
-          <h2 className={u.h2}>Choose your voice as the doctor</h2>
-          <p className={u.small}>In the visit you’re the doctor. {p.name} hears your questions in this voice.</p>
+          <h2 className={u.h2}>How your questions will sound</h2>
+          <p className={u.small}>You’re the doctor. Your questions to {p.name} are read out loud in this voice. Patients and the professor have their own.</p>
         </div>
-        <VoiceCards value={l.voice} onChange={(v) => setLearner((x) => ({ ...x, voice: v }))} />
+        <VoiceCards showLine value={l.voice} onChange={(v) => setLearner((x) => ({ ...x, voice: v }))} />
         <div className={vc.foot}>
           <p className={vc.later}><Icon name="Settings" size={16} />You can change it any time in Settings.</p>
           <Button variant={p.role === 'pool' ? 'perform' : 'learn'} onClick={() => start(id)}><Icon name="play" size={16} />Meet {honorific(p)}</Button>

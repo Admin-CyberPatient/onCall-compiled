@@ -16,7 +16,7 @@
 .icon { width: 8cqi; height: 8cqi; margin-bottom: 0.8cqi; line-height: 0; }
 .icon > * { width: 100% !important; height: 100% !important; font-size: 2.8cqi !important; }
 .kind { font-size: 1.9cqi; font-weight: var(--fw-strong); letter-spacing: 0.14em; text-transform: uppercase; color: var(--learn-ink); }
-.rot { font-family: var(--head); font-weight: var(--fw-head); font-size: 5.6cqi; line-height: 1.1; letter-spacing: var(--ls-head); text-wrap: balance; }
+.rot { font-family: var(--head); font-weight: var(--fw-head); font-size: 5.6cqi; line-height: 1.1; letter-spacing: var(--ls-head); text-wrap: balance; /* width-ok: certificate title, 17 Nov */ }
 .small { font-size: 2cqi; color: var(--muted); max-width: 60cqi; line-height: 1.4; }
 .name { font-family: var(--head); font-weight: var(--fw-head); font-size: 4.2cqi; line-height: 1.15; padding-bottom: 0.6cqi; border-bottom: 1px solid var(--hair); min-width: 40cqi; }
 .foot { width: 100%; display: flex; justify-content: space-between; align-items: flex-end; gap: 2cqi; font-size: 1.8cqi; color: var(--body); text-align: left; }

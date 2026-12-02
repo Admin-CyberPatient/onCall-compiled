@@ -5,14 +5,16 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "node scripts/check-widths.mjs && tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "build:single": "tsc -b && vite build --mode single",
-    "build:debrief": "tsc -b && vite build --mode debrief",
+    "build:single": "node scripts/check-widths.mjs && tsc -b && vite build --mode single",
+    "build:debrief": "node scripts/check-widths.mjs && tsc -b && vite build --mode debrief",
     "rotations:export": "node scripts/export-rotations.mjs",
     "gold:check": "node scripts/gold-standard-check.mjs",
-    "tokens:export": "node scripts/export-tokens.mjs"
+    "tokens:export": "node scripts/export-tokens.mjs",
+    "check:widths": "node scripts/check-widths.mjs",
+    "foundations:build": "node scripts/build-foundations.mjs"
   },
   "dependencies": {
     "html-to-image": "^1.11.13",

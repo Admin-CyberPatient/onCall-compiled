@@ -667,7 +667,7 @@
 .cgThem { display: flex; justify-content: flex-start; padding-right: 12%; }
 .cgMeta { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
 .cgMeta .refs { margin: 0; padding: 0; }
-.cgBub { margin: 0; max-width: 60ch; padding: 10px 14px; border-radius: 16px; font-size: 15px; line-height: 1.55; color: var(--ink); overflow-wrap: anywhere; transition: box-shadow var(--t-fast) var(--ease); }
+.cgBub { margin: 0; max-width: 60ch; /* width-ok: chat bubble, Samyak 17 Nov */ padding: 10px 14px; border-radius: 16px; font-size: 15px; line-height: 1.55; color: var(--ink); overflow-wrap: anywhere; transition: box-shadow var(--t-fast) var(--ease); }
 .cgBubMe { background: var(--learn-soft); border-bottom-right-radius: 4px; }
 .cgBubThem { background: var(--s2); border-bottom-left-radius: 4px; }
 .cgMsgOn .cgBub { box-shadow: 0 0 0 2px var(--learn); }
@@ -882,7 +882,7 @@
 
 /* 19 Nov (Samyak: "distill, clarify, refine, polish, layout"): the Focused Whole visit lead, unboxed. His read is the
    page's lead; his recommendation is set under it after a hairline. */
-.fcLead { margin: 0; font-family: var(--head); font-size: 23px; font-weight: 500; line-height: 1.45; letter-spacing: -0.01em; color: var(--ink); text-wrap: pretty; }
+.fcLead { margin: 0; font-family: var(--head); font-size: 23px; font-weight: 500; line-height: 1.45; letter-spacing: -0.01em; color: var(--ink); }
 .fcReco { margin: 12px 0 0; padding-top: 14px; border-top: 1px solid var(--hair); }
 .fcReco dt { margin: 0 0 4px; font-size: var(--fs-sm); font-weight: 600; color: var(--learn); }
 .fcReco dd { margin: 0; font-size: 17px; font-weight: 500; line-height: 1.5; color: var(--ink); }
@@ -897,7 +897,7 @@
    the competency map beside the six-skill list under one heading. Nothing floats in a corner. */
 .fcPair { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 0 40px; align-items: start; }
 .fcPair .fcReco { margin: 0; padding: 2px 0 2px 32px; border-top: 0; border-left: 1px solid var(--hair); }
-.fcPair .fcReco dd { font-size: 18px; line-height: 1.5; text-wrap: pretty; }
+.fcPair .fcReco dd { font-size: 18px; line-height: 1.5; }
 .wvHead { padding-bottom: 32px; margin-bottom: 40px; }
 /* 19 Nov, second pass (Samyak: "the radar looks much smaller… the bars look that massive… still a lot of wall of text"):
    the radar is the score here, so it's bigger and centred on the list, and the rows drop their bars: each row is the

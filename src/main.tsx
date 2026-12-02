@@ -1,5 +1,7 @@
 // Must stay first: brings the Admin's latest saves into this address before the catalog reads them (dev only).
 import './dev/adminSync'
+// Dev server only: no sound (see the file).
+import './dev/devMute'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './styles/global.css'
@@ -60,7 +62,7 @@ function Router() {
 // Prototype only: a plan the Admin set for the demo learner (Admin → Learners) applies on load.
 const fromAdmin = demoLearnerFromAdmin()
 const startLearner = () => {
-  const l = SCENARIOS[3].build()
+  const l = SCENARIOS.find((s) => s.id === 'paused')!.build()
   return fromAdmin ? { ...l, plan: fromAdmin.plan, trialEnds: fromAdmin.plan === 'trial' ? '15 Nov' : l.trialEnds } : l
 }
 
@@ -73,7 +75,7 @@ const quietTips = { tipsSeen: Object.fromEntries(['home', 'rotations', 'oncall',
 const debriefStart = () => {
   const m = location.hash.match(/^#debrief-(.+)$/)
   const id = m && DEBRIEF_PATIENTS.includes(m[1]) ? m[1] : DEBRIEF_PATIENTS[0]
-  return { learner: { ...SCENARIOS[3].build(), plan: 'premium' as const }, route: { page: 'debrief', id }, view: quietTips }
+  return { learner: { ...SCENARIOS.find((s) => s.id === 'paused')!.build(), plan: 'premium' as const }, route: { page: 'debrief', id }, view: quietTips }
 }
 const start = DEBRIEF_ONLY ? debriefStart() : inDeviceFrame || location.hash.startsWith('#admin') ? null : startPlace()
 // A simulation visit keeps its page in the address (#visit-daniel-carter/history), so a reload lands on the same page.

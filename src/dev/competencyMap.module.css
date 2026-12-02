@@ -9,8 +9,8 @@
 
 .head { display: flex; flex-direction: column; gap: 8px; }
 .eyebrow { margin: 0; font-size: var(--fs-cap); font-weight: var(--fw-strong); color: var(--muted); }
-.h1 { margin: 0; font-family: var(--head); font-weight: var(--fw-head); font-size: var(--fs-h1, 30px); color: var(--ink); text-wrap: balance; }
-.lede { margin: 0; max-width: 75ch; }
+.h1 { margin: 0; font-family: var(--head); font-weight: var(--fw-head); font-size: var(--fs-h1, 30px); color: var(--ink); }
+.lede { margin: 0; }
 .tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
 .note { font-size: var(--fs-sm); color: var(--muted); margin-right: auto; }
 .seg { display: inline-flex; padding: 3px; border-radius: 10px; background: var(--s2); }

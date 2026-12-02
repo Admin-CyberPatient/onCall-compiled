@@ -250,12 +250,14 @@ export function AiHistoryStep({ step, done }: { step: Kind<'history'>; done: Don
   const oc = useSim().look === 'oncall'
   const box = useRef<HTMLTextAreaElement>(null)
   const first = PATIENT.name.split(' ')[0]
+  // Typing is the second way in (1 Dec): off until the keyboard button.
+  const [keys, setKeys] = useState(false)
 
   // OnCall look. 24 Nov: a conversation, not a form. 25 Nov (Samyak): no starter questions (the introduction and the
   // open start are scored, so the old openers gave the points away; only how the box works is said, never what to
   // ask), and you can talk to him hands-free, like a call (voiceTalk.ts).
-  // Always starts in Talk with the mic off; it opens only when you press Talk to {first} (25 Nov, Samyak).
-  const [mode, setMode] = useState<'talk' | 'type'>('talk')
+  // 1 Dec (Samyak: "way too big"): no Talk | Type switch any more. Talk to {first} first, a keyboard square to type (the mic stays
+  // off until you do). On a call the same box holds your words, with Auto-send, Mute, End and Ask under them.
   // Your English is chosen once, on the setup screen (Automatic by default), and never asked on this screen (25 Nov:
   // "didn't catch that" also means no answer for that question, so a nudge here misfired). Ask when I pause is off by
   // default: a spoken question is a draft until you press Ask.
@@ -301,14 +303,6 @@ export function AiHistoryStep({ step, done }: { step: Kind<'history'>; done: Don
     const d = draftRef.current
     if (d && document.activeElement !== d) d.scrollTop = d.scrollHeight
   }, [talk.live, autoAsk])
-  // Talk | Type (25 Nov): one switch. It never opens the mic: picking Talk shows Talk to {first}, and only that
-  // button starts listening. Picking Type ends any call and puts the caret in the box.
-  const pickMode = (m: 'talk' | 'type') => {
-    if (m === mode) return
-    hush(); talk.end() // no Skip button (25 Nov): ending the call or switching mode is what stops his voice
-    setMode(m)
-    if (m === 'type') window.setTimeout(() => box.current?.focus(), 0)
-  }
   // Typed questions go straight to him: the box is already editable, so there's no review step (25 Nov, Samyak).
   const ask = (e: React.FormEvent) => { e.preventDefault(); const q = text.trim(); if (q && !typing && left > 0) send(q) }
   const talkWord: Record<string, string> = {
@@ -370,66 +364,60 @@ export function AiHistoryStep({ step, done }: { step: Kind<'history'>; done: Don
           <div ref={end} />
         </div>
         <div className="oc-ai-foot">
-          {talk.state !== 'unsupported' && (
-            // Talk | Type: the thumb slides to the mode, and what's below slides in from the same side.
-            <div className="oc-mode" role="group" aria-label="How you ask" data-mode={mode}>
-              <span className="oc-mode-thumb" aria-hidden="true" />
-              <button type="button" aria-pressed={mode === 'talk'} onClick={() => pickMode('talk')}><Icon name="mic" size={16} />Talk</button>
-              <button type="button" aria-pressed={mode === 'type'} onClick={() => pickMode('type')}><Icon name="keyboard" size={16} />Type</button>
-            </div>
-          )}
-          <div className={`oc-mode-body oc-mode-in-${mode}`} key={mode}>
-          {mode === 'talk' && talk.state !== 'unsupported' ? (
-            talk.on ? (
-              // On a call: one status line, the draft, then Mute and End. Never a button per turn.
-              <div className={`oc-call oc-call-${talk.state}`}>
-                <div className="oc-call-status" role="status">
-                  <span className="oc-bars" aria-hidden="true" style={{ '--lv': talk.state === 'muted' || talk.state === 'answering' ? 0 : talk.level } as React.CSSProperties}><i /><i /><i /><i /><i /></span>
-                  <span>{talkWord[talk.state]}</span>
-                </div>
-                {!autoAsk && talk.state !== 'answering' && (
-                  // Your question, as a draft you own: speak, pause as long as you like, fix any word by typing, then
-                  // Ask. Say it again clears it. Nothing reaches Daniel (or uses a question) until you press Ask.
-                  <div className="oc-draft">
-                    <textarea ref={draftRef} value={talk.live} rows={2} aria-label={`Your question to ${first}. Speak, or type to change it.`}
-                      placeholder="Your words show up here as you speak."
+          {talk.state === 'blocked' && <p className="oc-ai-note" role="status">{talkWord.blocked}</p>}
+          {talk.state === 'unsupported' && <p className="oc-ai-note" role="status">Talking only works in Chrome and Edge. You can type here instead.</p>}
+          {left <= 0 && <p className="oc-ai-note" role="status">That was your last question. Finish the history when you’re ready.</p>}
+          {talk.on ? (
+            // On a call (1 Dec): the same box, your words on top (a draft you can fix by typing; nothing reaches Daniel
+            // until Ask, unless Auto-send is on), and one row under them. Never a button per turn.
+            <div className={`oc-ask oc-ask-call oc-call-${talk.state}`}>
+              <div className="oc-ask-row">
+                <span className="oc-bars" aria-hidden="true" style={{ '--lv': talk.state === 'muted' || talk.state === 'answering' ? 0 : talk.level } as React.CSSProperties}><i /><i /><i /><i /><i /></span>
+                {!autoAsk && talk.state !== 'answering' ? (
+                  <>
+                    <textarea ref={draftRef} className="oc-ask-text" value={talk.live} rows={1} aria-label={`Your question to ${first}. Speak, or type to change it.`}
+                      placeholder={talk.state === 'muted' ? 'Muted' : 'Listening…'}
                       onChange={(e) => talk.edit(e.target.value)} onBlur={talk.unfreeze}
                       onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); talk.ask() } }} />
-                    <div className="oc-draft-acts">
-                      <button type="button" className="oc-draft-again" disabled={!talk.live} onClick={talk.discard}><Icon name="restart" size={16} />Say it again</button>
-                      <button type="button" className="oc-send oc-draft-ask" disabled={!talk.live.trim() || left <= 0} onClick={talk.ask}><Icon name="send" size={16} />Ask</button>
-                    </div>
-                  </div>
+                    {talk.live && <button type="button" className="oc-ask-icon" aria-label="Clear it and say it again" title="Say it again" onClick={talk.discard}><Icon name="x" size={16} /></button>}
+                    {/* Ask sits on the line it sends (Samyak, 1 Dec). */}
+                    <button type="button" className="oc-ask-ask" disabled={!talk.live.trim() || left <= 0} onClick={talk.ask}>Ask<Icon name="send" size={16} /></button>
+                  </>
+                ) : (
+                  <p className="oc-ask-status" role="status">{talkWord[talk.state]}</p>
                 )}
-                <div className="oc-call-foot">
-                  <label className="oc-toggle oc-auto">
+              </div>
+              {/* 1 Dec (Samyak): the talking settings (auto-send, Mute) together on the left; End on its own at the right. */}
+              <div className="oc-ask-bar">
+                <span className="oc-ask-acts">
+                  <label className="oc-toggle oc-ask-auto" title="Send each question when I pause">
                     <input type="checkbox" role="switch" checked={autoAsk} onChange={(e) => { setAutoAsk(e.target.checked); localStorage.setItem('sim-ai-auto', e.target.checked ? '1' : '0') }} />
-                    <span aria-hidden="true" />Ask when I pause
+                    <span aria-hidden="true" />Auto-send
                   </label>
-                  <span className="oc-call-acts">
-                    <button type="button" className="oc-call-btn" aria-pressed={talk.state === 'muted'} aria-label={talk.state === 'muted' ? 'Unmute' : 'Mute'} title={talk.state === 'muted' ? 'Unmute' : 'Mute'} onClick={talk.mute}><Icon name={talk.state === 'muted' ? 'micOff' : 'mic'} size={18} /></button>
-                    <button type="button" className="oc-call-btn oc-call-end" onClick={() => { hush(); talk.end() }}>End</button>
-                  </span>
-                </div>
+                  <button type="button" className="oc-ask-mute" aria-pressed={talk.state === 'muted'} onClick={talk.mute}><Icon name={talk.state === 'muted' ? 'micOff' : 'mic'} size={16} />{talk.state === 'muted' ? 'Unmute' : 'Mute'}</button>
+                </span>
+                <button type="button" className="oc-ask-end" onClick={() => { hush(); talk.end() }}>End</button>
               </div>
-            ) : (
-              <div className="oc-talk">
-                {talk.state === 'blocked' && <p className="oc-ai-note" role="status">{talkWord.blocked}</p>}
-                {left <= 0 && <p className="oc-ai-note" role="status">That was your last question. Finish the history when you’re ready.</p>}
-                <button type="button" className="oc-talk-go" disabled={left <= 0} onClick={talk.start}><span className="oc-talk-mic"><Icon name="mic" size={20} /></span>Talk to {first}</button>
-                {/* No line under the button (Samyak, 25 Nov: "remove this wording… We don't need it"). */}
-              </div>
-            )
+            </div>
           ) : (
-            <form className="oc-composer" onSubmit={ask}>
-              <textarea ref={box} rows={1} value={text} onChange={(e) => setText(e.target.value)} aria-label={`Your question to ${first}`} disabled={left <= 0}
-                placeholder={left > 0 ? 'Type your question…' : 'No questions left'}
-                onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ask(e) } }} />
-              <button type="submit" className="oc-composer-send" aria-label={`Ask ${first}`} title="Ask" disabled={!text.trim() || typing || left <= 0}><Icon name="send" size={18} /></button>
-            </form>
+            // Idle (1 Dec, Samyak: "talking is a bigger part of this than writing"): Talk to {first} is the main button;
+            // the keyboard beside it is the way to type. Typing shows the box, with the mic beside it to go back.
+            <div className="oc-ask-idle">
+              {keys || talk.state === 'unsupported' ? (
+                <form className="oc-ask" onSubmit={ask}>
+                  <textarea ref={box} className="oc-ask-text" rows={1} value={text} onChange={(e) => setText(e.target.value)} aria-label={`Your question to ${first}`} disabled={left <= 0}
+                    placeholder={left > 0 ? 'Type your question…' : 'No questions left'}
+                    onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ask(e) } }} />
+                  <button type="submit" className="oc-ask-send" aria-label={`Ask ${first}`} title="Ask" disabled={!text.trim() || typing || left <= 0}><Icon name="send" size={17} /></button>
+                </form>
+              ) : (
+                <button type="button" className="oc-ask-talk" disabled={left <= 0} onClick={() => { hush(); talk.start() }}><Icon name="mic" size={18} />Talk to {first}</button>
+              )}
+              {talk.state !== 'unsupported' && (keys
+                ? <button type="button" className="oc-ask-swap oc-ask-swap-mic" aria-label={`Talk to ${first} instead`} title="Talk instead" onClick={() => setKeys(false)}><Icon name="mic" size={18} /></button>
+                : <button type="button" className="oc-ask-swap" aria-label="Type instead" title="Type instead" disabled={left <= 0} onClick={() => { setKeys(true); window.setTimeout(() => box.current?.focus(), 0) }}><Icon name="keyboard" size={18} /></button>)}
+            </div>
           )}
-          </div>
-          {mode === 'talk' && talk.state === 'unsupported' && <p className="oc-ai-note" role="status">Talking only works in Chrome and Edge. You can type here instead.</p>}
           {confirm && <Confirm what="Patient History" onBack={() => setConfirm(false)} onSubmit={() => { talk.end(); done(asked) }} />}
           <Big disabled={!asked.length && !chat.length} onClick={() => setConfirm(true)}>Finish patient history</Big>
         </div>

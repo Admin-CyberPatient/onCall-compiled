@@ -14,20 +14,23 @@
 // The line between the two kinds of help (Samyak: "the line is very blurry"): medical help is only ever in the strip;
 // technical help is only ever under his name in the top bar, headed How OnCall works.
 // Faces: one tentative portrait (the debrief's, app-v2); the five state images come later (01 §2).
-import { useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { createPortal } from 'react-dom'
 import { Icon } from './icons'
 import avatar from './assets/professor-avatar.webp'
 import deskPhoto from './assets/professor-desk.webp'
+import { ROTATION, lecture, useLecture } from './lectureStore'
 import { PATIENT, podOf, type Section, type Step } from './data'
 import { openChart, useChartBtn } from './chartBtn'
 import { expected, isRight, modeFor, useSim, type HistoryMode } from './state'
 import { PROF_CLIPS } from './profClips'
+import { LECTURE_CLIPS } from './lectureClips'
 import { ReportFlag, reportMissing } from './report'
 import { PHASES, TRIES, deeperLine, howTos, introLine, missHint, thinkLine, type HowTo, type Phase } from './profHelp'
 import { coachTurn, freshHist, type Turn } from './histCoach'
 const LIVE_TIPS = false // v87: the history-taking nudges are off (see historyTurn)
-import { briefFor, notesFor } from './profBrief'
+import { briefFor, notesFor, type Notes } from './profBrief'
+import { foundationFor, foundationsOn, playsHere, type Foundation } from './foundations'
 
 export const PROF_NAME = 'Professor Bailey'
 const FIRST = PATIENT.name.split(' ')[0]
@@ -37,7 +40,9 @@ const FIRST = PATIENT.name.split(' ')[0]
  *  carry: said as a step ends, so it's still there when the next step opens. */
 export type Line = { n: number; text: string; pre?: string; hint?: string; kind: 'own' | 'rule' | 'tip'; step?: string; carry?: boolean; show?: string[]; think?: boolean
   /** A short nudge after a slip (histCoach.ts): it goes back to his resting line after a while. */
-  nudge?: boolean }
+  nudge?: boolean
+  /** 1 Dec: the briefing this page is covered in, with its button (pointerLine). */
+  brief?: { n: number; go: string } }
 
 const savedPhase = (): Phase => { try { const v = localStorage.getItem('sim-phase') as Phase; return PHASES.some((p) => p.id === v) ? v : 'g2' } catch { return 'g2' } }
 const st = {
@@ -53,7 +58,6 @@ const st = {
   tourN: 0,
   /** The tour is a Show me: one stop, closed with Got it or a click anywhere. */
   tourShow: false,
-  stuck: new Set<string>(),
   missed: new Set<Section>(),
   scored: new Set<Section>(),
   /** AI history taking, Guided patient 2: what he's seen so far (histCoach.ts). */
@@ -100,6 +104,40 @@ export function useProf() {
 /** Guided patient 2, first attempt: he's beside each step with you (the strip). */
 export const withYou = (p: Phase) => p === 'g2'
 
+/** His guide on a step: the briefing that covers it (every step has one, foundations.ts). 1 Dec (Samyak): no step notes
+ *  any more ("that is not useful at all… what if in the future we decide to change this from this patient to a
+ *  different patient as a guided? Then this guide would not work anymore"); notes stays in the type for ProfSide, which
+ *  isn't shown. Every phase but Guided patient 1 (the baseline). */
+export type Guide = { title: string; f: Foundation; notes?: Notes }
+export function guideOf(step: Step, phase: Phase): Guide | null {
+  if (!foundationsOn(phase)) return null
+  const f = foundationFor(step)
+  return f ? { title: f.title, f } : null
+}
+/** 1 Dec (Samyak: "the professor can say we talked about what to do in this page in this lecture. If you want to read
+ *  through that again, you can click here"): on a page that isn't a briefing's own, one line and a button, the first
+ *  time that kind of page comes up in the visit. */
+const pointed = new Set<string>()
+function pointerLine(step: Step): Line | null {
+  if (!foundationsOn(st.phase)) return null
+  const f = foundationFor(step)
+  if (f && playsHere(step)) {
+    // Its own page: it opens by itself, unless they said they're confident; then he offers it, once.
+    if (st.walk !== false || !withYou(st.phase) || lecture.met(f.n) || pointed.has(`own|${f.n}`)) return null
+    pointed.add(`own|${f.n}`)
+    return { n: Date.now(), kind: 'own', step: step.id, text: 'I have a short briefing for this page. Want to watch it?', brief: { n: f.n, go: 'Watch it' } }
+  }
+  const key = `${/^POD/.test(step.section) ? 'day' : step.section === 'Send Home' ? 'home' : ''}|${step.title}`
+  if (!f || pointed.has(key)) return null
+  pointed.add(key)
+  const met = lecture.met(f.n)
+  return { n: Date.now(), kind: 'own', step: step.id,
+    text: met ? `We covered this in the ${f.title} briefing. Want to go over it again?` : `The ${f.title} briefing covers this. Want to watch it?`,
+    brief: { n: f.n, go: met ? 'Watch it again' : 'Watch it' } }
+}
+/** What he says from his guide: this step's note, its lead and one line per part. */
+const linesOf = (step: Step): { text: string; sec: number }[] => briefFor(step)
+
 export const prof = {
   say(l: Omit<Line, 'n'>) {
     if (l.kind === 'own' && st.quiet) return
@@ -109,6 +147,9 @@ export const prof = {
     st.line = { ...l, n: Date.now() }; emit()
   },
   hush() { st.line = null; emit() },
+  /** Prototype bar, Reset briefings / As a later rotation (2 Dec): his "help, or confident?" answer is forgotten, so
+   *  briefings open by themselves again, and a pointer line about a briefing ("We covered this…") is taken back. */
+  briefingsReset() { st.walk = null; pointed.clear(); if (st.line?.brief) st.line = null; emit() },
   setPhase(p: Phase) { st.phase = p; try { localStorage.setItem('sim-phase', p) } catch { /* private window */ } prof.reset() },
   setQuiet(q: boolean) { st.quiet = q; if (q && st.line?.kind === 'own') st.line = null; emit() },
   setOpen(o: boolean) { st.open = o; emit() },
@@ -123,19 +164,17 @@ export const prof = {
     // 26 Nov (Samyak): "whenever… you refresh the thing, the professor pops up again." His hello, walk-through offer and
     // page tours only come when a visit is started from the patient's start page; a reload or a jump to a page opens
     // straight onto the page, with him quiet in his corner (still there to click).
-    if (!st.greeted && !fromStart) { st.greeted = true; st.tourOff = true; st.walk = false }
+    if (!st.greeted && !fromStart) { st.greeted = true; st.tourOff = true; st.walk = null }
+    // 30 Nov: after Guided patient 2 his guide (Foundations) is still there to open on each step, shut to start with.
+    if (!withYou(st.phase)) { st.brief = []; st.briefAt = 0; st.briefStep = step.id; st.notes = false }
     if (withYou(st.phase)) {
       if (step.kind === 'history') st.hist = freshHist()
       // v63: the first step opens with his pop-up, which asks whether to walk you through the case.
       if (!st.greeted) { st.greeted = true; st.intro = 'g2'; st.introStep = step; st.briefStep = step.id; st.brief = []; st.briefAt = 0; st.notes = false; emit(); return }
       // Walking you through: his notes for this step, talked through part by part (v53–55). A line carried over from
       // the step before (the tries rule) comes first. Not walking: the line stays on his card, and Notes opens them.
-      if (st.walk) {
-        startBrief(step, carry ? [carry.text] : [])
-        st.line = null
-      } else {
-        st.brief = []; st.briefAt = 0; st.briefStep = step.id; st.notes = false
-      }
+      // 1 Dec: no step notes to walk through any more; his briefings teach (lecture.tsx).
+      st.brief = []; st.briefAt = 0; st.briefStep = step.id; st.notes = false
     } else if (st.phase === 'g1') {
       // v63: the first step opens with his pop-up; then each new kind of page gets its own short tour (unless skipped).
       if (!st.greeted) { st.greeted = true; st.intro = 'g1'; st.introStep = step }
@@ -150,13 +189,8 @@ export const prof = {
       prof.say({ text: `I’m ${PROF_NAME}, and I’ll be keeping an eye on things. Click me if you get stuck on how something works, or when you want to stop.`, kind: 'own', step: step.id })
       return
     }
+    if (!st.line && !st.quiet) { const l = pointerLine(step); if (l) st.line = l }
     emit()
-  },
-  /** He checks in once per step when you've been still a while (Guided patient 2). */
-  stuck(step: Step) {
-    if (st.stuck.has(step.id) || st.quiet || st.open) return
-    st.stuck.add(step.id)
-    prof.say({ text: 'Stuck? My guide for this step might help.', kind: 'own', step: step.id, think: true })
   },
   /** AI history taking (Guided patient 2): after an answer, one short nudge if something slipped (histCoach.ts). */
   historyTurn(step: Step, t: Turn) {
@@ -179,7 +213,7 @@ export const prof = {
   /** His opening pop-up is answered. Guided 2: walk (yes) or not; Guided 1: tour (yes) or skip it. */
   introDone(yes: boolean) {
     const step = st.introStep
-    if (st.intro === 'g2') { st.walk = yes; if (yes && step) startBrief(step, []) }
+    if (st.intro === 'g2') { st.walk = yes; if (step && !st.line) { const l = pointerLine(step); if (l) st.line = l } }
     // Skip the tour skips this page's; each new kind of page still gets its own short one (End stops it).
     if (st.intro === 'g1' && !yes) { st.tour = null; if (afterTour) { st.line = { ...afterTour, n: Date.now() }; afterTour = null } }
     st.intro = null; st.introStep = null; emit()
@@ -200,16 +234,16 @@ export const prof = {
   },
   /** The learner pressed Start on the patient's page: a fresh visit, with his hello and tours. */
   start() { prof.reset(); fromStart = true },
-  reset() { pending = null; afterTour = null; st.missed.clear(); st.scored.clear(); st.seen.clear(); st.stuck.clear(); st.greeted = false; st.toured = false; st.entered = ''; st.tour = null; st.line = null; st.open = false; st.hist = freshHist(); st.brief = []; st.briefSec = []; st.notes = false; st.briefAt = 0; st.briefStep = ''; st.intro = null; st.walk = null; st.tourOff = false; st.introStep = null; st.gate = null; st.oops = null; emit() },
+  reset() { pending = null; afterTour = null; st.missed.clear(); st.scored.clear(); st.seen.clear(); st.greeted = false; st.toured = false; st.entered = ''; st.tour = null; st.line = null; st.open = false; st.hist = freshHist(); st.brief = []; st.briefSec = []; st.notes = false; st.briefAt = 0; st.briefStep = ''; st.intro = null; st.walk = null; st.tourOff = false; st.introStep = null; st.gate = null; st.oops = null; pointed.clear(); emit() },
 }
 
 /** Start his talk-through of a step's notes (v53–55), with any lines that come first (a line carried over). */
 function startBrief(step: Step, lead: string[]) {
-  const lines = briefFor(step)
+  const lines = linesOf(step)
   const all = lines.length ? lines : [{ text: introLine(step), sec: -2 }]
   st.brief = [...lead, ...all.map((l) => l.text)]
   st.briefSec = [...lead.map(() => -2), ...all.map((l) => l.sec)]
-  st.notes = lines.length > 0
+  st.notes = lines.length > 0 // 1 Dec: his note opens on every step; a new briefing opens over it (lecture.tsx)
   // v67: he talks them through in the side panel (ProfSide), alongside the page, so nothing is "before you start".
   st.briefAt = st.brief.length; st.briefStep = step.id; st.briefN++
 }
@@ -310,6 +344,7 @@ function Said({ line, step }: { line: Line; step?: Step }) {
       {line.pre && <p className="oc-prof-say-pre">{line.pre}</p>}
       <p className="oc-prof-say-t">{line.text}{line.show && <> <button type="button" className="oc-link" onClick={() => prof.showMe(line.show!, line.text)}>Show me</button></>}</p>
       {line.hint && <p className="oc-prof-say-h">{line.hint}</p>}
+      {line.brief && <button type="button" className="oc-btn oc-btn-2 oc-btn-sm oc-prof-think-b" onClick={() => { lecture.open(line.brief!.n, true); prof.hush() }}>{line.brief.go}</button>}
       {line.think && step && (
         <>
           {level >= 1 && <p className="oc-prof-say-h">{thinkLine(step)}</p>}
@@ -485,7 +520,7 @@ function setVoice(v: boolean) {
   voiceSubs.forEach((f) => f())
 }
 /** His voice on or off, the same everywhere he speaks. */
-function useVoice(): [boolean, (v: boolean) => void] {
+export function useVoice(): [boolean, (v: boolean) => void] {
   const v = useSyncExternalStore((f) => { voiceSubs.add(f); return () => voiceSubs.delete(f) }, () => voiceNow)
   return [v, setVoice]
 }
@@ -500,19 +535,20 @@ const quickMs = (t: string) => 380 + t.split(/\s+/).length * 18 + t.length * 8
 /* 26 Nov: his recorded voice (profClips.ts). A line plays from its clip, or from several clips in a row when it's
    built from recorded pieces (a page line plus "Once you submit a page…", a day reminder). Anything else, or a clip
    that won't play, falls back to the browser voice below. */
-const CLIP_TEXTS = Object.keys(PROF_CLIPS).sort((a, b) => b.length - a.length)
+const CLIPS: Record<string, string> = { ...PROF_CLIPS, ...LECTURE_CLIPS } // 30 Nov: the lectures too
+const CLIP_TEXTS = Object.keys(CLIPS).sort((a, b) => b.length - a.length)
 function clipsFor(text: string): string[] | null {
   let rest = text.trim()
   const out: string[] = []
   while (rest) {
     const k = CLIP_TEXTS.find((c) => rest.startsWith(c))
     if (!k) return null
-    out.push(PROF_CLIPS[k]); rest = rest.slice(k.length).trim()
+    out.push(CLIPS[k]); rest = rest.slice(k.length).trim()
   }
   return out.length ? out : null
 }
 let clipNow: HTMLAudioElement | null = null
-function sayAloud(text: string, voiceOn: boolean, done: () => void, fast = false): () => void {
+export function sayAloud(text: string, voiceOn: boolean, done: () => void, fast = false): () => void {
   const clips = voiceOn && !callOn ? clipsFor(text) : null
   if (clips) {
     let over = false, i = 0
@@ -522,9 +558,19 @@ function sayAloud(text: string, voiceOn: boolean, done: () => void, fast = false
     const next = () => {
       if (over) return
       if (i >= clips.length) { window.clearTimeout(guard); guard = window.setTimeout(finish, 120); return }
-      const a = new Audio(`audio/prof/${clips[i++]}.mp3`)
+      // A lecture sentence is a stretch of its slide's file ("file|start|end", lectureClips.ts): the #t= fragment starts it
+      // there and pauses it at the end; timeupdate is the backstop. Either way it moves on once.
+      const [file, from, to] = clips[i++].split('|')
+      const a = new Audio(`audio/prof/${file}.mp3${from ? `#t=${from},${to}` : ''}`)
       clipNow = a
-      a.onended = next
+      let moved = false
+      const onward = () => { if (moved) return; moved = true; next() }
+      a.onended = onward
+      if (from) {
+        const end = Number(to)
+        a.ontimeupdate = () => { if (a.currentTime >= end) a.pause() }
+        a.onpause = () => { if (a.currentTime >= end - 0.15) onward() }
+      }
       a.onerror = () => { reportMissing(a.src, 'sound'); window.clearTimeout(guard); guard = window.setTimeout(finish, readMs(text)) }
       // Blocked before the first click on the page: carry on at reading pace.
       a.play().catch(() => { window.clearTimeout(guard); guard = window.setTimeout(finish, fast ? quickMs(text) : readMs(text)) })
@@ -579,7 +625,7 @@ const useSideTalk = () => useSyncExternalStore((f) => { sideSubs.add(f); return 
    been still a while) it comes as a bubble beside the tile, and goes again. */
 /** v84 (Samyak, 26 Nov): with the chart on screen (1200 px and wider) the professor is his card beside his guide, as in
     v81; when the chart is a drawer, Guide sits on the patient's stage next to Patient chart (ProfStage). */
-const WIDE = '(min-width: 1200px)'
+const WIDE = '(min-width: 1440px)' // 1 Dec: was 1200; 150% zoom on a 1920 screen is 1280 px wide (zoomed layout, chart.css E)
 export function useWide() {
   return useSyncExternalStore((f) => { const mq = matchMedia(WIDE); mq.addEventListener('change', f); return () => mq.removeEventListener('change', f) }, () => matchMedia(WIDE).matches)
 }
@@ -587,26 +633,21 @@ export function useWide() {
 export function ProfCoach({ step }: { step: Step }) {
   const p = useProf()
   const wide = useWide()
-  const notes = notesFor(step)
-  const open = p.notes && !!notes && p.briefStep === step.id && !p.intro && !p.gate
+  const notes = guideOf(step, p.phase)
+  const lec = useLecture()
+  // 1 Dec: his button is the briefing that covers this page; open while it's on screen (not minimised).
+  const open = !!notes && lec.open === notes.f.n && !lec.min
   const sideTalking = useSideTalk()
   const [voiceOn, setVoiceOn] = useVoice()
   const remote = useRemote()
   const [arriving, setArriving] = useState(false)
   const [talking, setTalking] = useState(false)
   const [shut, setShut] = useState(0) // the line you closed, or that went by itself
-  const line = p.line && p.line.kind !== 'tip' && (!p.line.step || p.line.step === step.id) ? p.line : null
+  // After Guided patient 2 his lines stay in his corner (ProfDock); this card is only his guide's opener.
+  const line = withYou(p.phase) && p.line && p.line.kind !== 'tip' && (!p.line.step || p.line.step === step.id) ? p.line : null
   const live = line && shut !== line.n ? line : null
   const text = live ? (live.hint ? `${live.text} ${live.hint}` : live.text) : ''
-  // Still for a while on a step, with his notes shut: he checks in once (25 s; the prototype's stand-in for "stuck").
-  useEffect(() => {
-    if (open || p.intro || p.gate) return
-    let t = 0
-    const arm = () => { clearTimeout(t); t = window.setTimeout(() => prof.stuck(step), 25000) }
-    arm()
-    window.addEventListener('pointerdown', arm); window.addEventListener('keydown', arm)
-    return () => { clearTimeout(t); window.removeEventListener('pointerdown', arm); window.removeEventListener('keydown', arm) }
-  }, [step, open, !!p.intro, !!p.gate]) // eslint-disable-line react-hooks/exhaustive-deps
+  // (The 25-second "Stuck? My guide for this step might help." check-in was removed, Samyak 30 Nov: "annoying".)
   // He says each new line once; a nudge goes a little after he's said it.
   useEffect(() => {
     if (!live || p.intro || p.gate) { setTalking(false); return }
@@ -663,7 +704,9 @@ export function ProfCoach({ step }: { step: Step }) {
     window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up)
   }
   if (!wide || p.intro || p.gate || !notes) return null
-  const toggle = () => { if (live) setShut(live.n); if (open) window.speechSynthesis?.cancel(); prof.setNotes(!open) }
+  // 1 Dec: his button opens the briefing that covers this page (reopens it where they stopped), or puts it away.
+  const toggle = () => { if (live) setShut(live.n); lecture.toggle(notes.f.n) }
+  const watch = (n: number) => { if (live) setShut(live.n); lecture.open(n, true) }
   const picClick = () => { if (dragged.current) { dragged.current = false; return } toggle() }
   const name = PROF_NAME.replace('Professor ', 'Prof. ')
   return createPortal(
@@ -672,8 +715,8 @@ export function ProfCoach({ step }: { step: Step }) {
         <div className={`oc-ptile-say ${live.kind === 'rule' ? 'oc-ptile-miss' : ''}`} key={live.n} role="status">
           <p>{text}</p>
           <div className="oc-ptile-saybtns">
-            {live.think && !open && <button type="button" className="oc-ptile-go" onClick={toggle}><Icon name="books" size={14} />Open my guide</button>}
-            <button type="button" className="oc-ptile-ok" onClick={() => setShut(live.n)}>{live.think ? 'I’m fine' : 'Got it'}</button>
+            {live.brief && <button type="button" className="oc-ptile-go" onClick={() => watch(live.brief!.n)}><Icon name="play" size={13} />{live.brief.go}</button>}
+            <button type="button" className="oc-ptile-ok" onClick={() => setShut(live.n)}>{live.brief ? 'Not now' : live.think ? 'I’m fine' : 'Got it'}</button>
           </div>
         </div>
       )}
@@ -699,7 +742,7 @@ export function ProfCoach({ step }: { step: Step }) {
           </div>
         )}
         <button type="button" className={`oc-pcard-btn ${open ? 'oc-pcard-close' : ''}`} aria-expanded={open} onClick={toggle}>
-          <Icon name={open ? 'x' : 'books'} size={14} />{open ? 'Close guide' : 'Open guide'}
+          <Icon name={open ? 'x' : 'books'} size={14} />{open ? 'Close briefing' : 'Briefing'}
         </button>
       </div>
     </div>,
@@ -717,23 +760,15 @@ export function ProfCoach({ step }: { step: Step }) {
 export function ProfStage({ step }: { step: Step }) {
   const p = useProf()
   const chart = useChartBtn()
-  const notes = withYou(p.phase) ? notesFor(step) : null
-  const open = p.notes && !!notes && p.briefStep === step.id && !p.intro && !p.gate
+  const notes = guideOf(step, p.phase)
+  const lec = useLecture()
+  const open = !!notes && lec.open === notes.f.n && !lec.min
   const sideTalking = useSideTalk()
   const [voiceOn] = useVoice()
   const [talking, setTalking] = useState(false)
   const [shut, setShut] = useState(0)
-  const line = notes && p.line && p.line.kind !== 'tip' && p.line.kind !== 'rule' && (!p.line.step || p.line.step === step.id) ? p.line : null
+  const line = notes && withYou(p.phase) && p.line && p.line.kind !== 'tip' && p.line.kind !== 'rule' && (!p.line.step || p.line.step === step.id) ? p.line : null
   const live = line && shut !== line.n && !open && !p.oops ? line : null
-  // Still for a while with the guide shut: he checks in once (25 s; the prototype's stand-in for "stuck").
-  useEffect(() => {
-    if (!notes || open || p.intro || p.gate) return
-    let t = 0
-    const arm = () => { clearTimeout(t); t = window.setTimeout(() => prof.stuck(step), 25000) }
-    arm()
-    window.addEventListener('pointerdown', arm); window.addEventListener('keydown', arm)
-    return () => { clearTimeout(t); window.removeEventListener('pointerdown', arm); window.removeEventListener('keydown', arm) }
-  }, [step, open, !!notes, !!p.intro, !!p.gate]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!live || p.intro || p.gate) { setTalking(false); return }
     setTalking(true)
@@ -751,7 +786,8 @@ export function ProfStage({ step }: { step: Step }) {
   const [host, setHost] = useState<HTMLElement | null>(null)
   useEffect(() => {
     const find = () => {
-      const el = document.querySelector<HTMLElement>('.cp-grid > .cp-scene') ?? document.querySelector<HTMLElement>('.cp-grid > :nth-child(2):not(.cp-chart)')
+      // 30 Nov: pages with no stage (Medication, Inputs: one wide panel) carry Guide in that panel's corner instead.
+      const el = document.querySelector<HTMLElement>('.cp-grid > .cp-scene') ?? document.querySelector<HTMLElement>('.cp-grid > :nth-child(2):not(.cp-chart)') ?? document.querySelector<HTMLElement>('.cp-grid > .cp-wide')
       setHost((h) => (h === el ? h : el))
     }
     find()
@@ -760,7 +796,8 @@ export function ProfStage({ step }: { step: Step }) {
     return () => mo.disconnect()
   }, [step.id, wide])
   if (wide || !host || p.intro || (!notes && !chart)) return null
-  const toggle = () => { if (live) setShut(live.n); if (open) window.speechSynthesis?.cancel(); prof.setNotes(!open) }
+  const toggle = () => { if (live) setShut(live.n); if (notes) lecture.toggle(notes.f.n) }
+  const watch = (n: number) => { if (live) setShut(live.n); lecture.open(n, true) }
   const isTalking = talking || sideTalking
   return createPortal(
     <div className="oc-sb">
@@ -768,7 +805,7 @@ export function ProfStage({ step }: { step: Step }) {
         {notes && (
           <button type="button" className={`oc-sb-btn oc-sb-guide ${isTalking ? 'oc-sb-talk' : ''}`} aria-expanded={open} onClick={toggle}>
             <span className="oc-sb-face" ref={face} aria-hidden="true"><img src={deskPhoto} alt="" /></span>
-            <span className="oc-sb-lab">Guide</span>
+            <span className="oc-sb-lab">Briefing</span>
             {isTalking && <span className="oc-conv-wave" aria-hidden="true"><i /><i /><i /></span>}
           </button>
         )}
@@ -783,8 +820,8 @@ export function ProfStage({ step }: { step: Step }) {
           <p>{live.text}</p>
           {live.hint && <p className="oc-sb-say-h">{live.hint}</p>}
           <div className="oc-sb-saybtns">
-            {live.think && <button type="button" className="oc-sb-go" onClick={toggle}>Open my guide</button>}
-            <button type="button" className="oc-sb-ok" onClick={() => setShut(live.n)}>{live.think ? 'I’m fine' : 'Got it'}</button>
+            {live.brief && <button type="button" className="oc-sb-go" onClick={() => watch(live.brief!.n)}>{live.brief.go}</button>}
+            <button type="button" className="oc-sb-ok" onClick={() => setShut(live.n)}>{live.brief ? 'Not now' : live.think ? 'I’m fine' : 'Got it'}</button>
           </div>
         </div>
       )}
@@ -948,9 +985,26 @@ const INTRO = {
   },
   g2: {
     // Medical help: what to do on each step for this patient, from his notes.
-    lines: [`Hi, I’m ${PROF_NAME}.`, `I’ll be with you for ${FIRST}’s visit.`, `Before each step, I can talk you through the medical side: what to ask ${FIRST}, what to examine, what to watch out for.`, 'Would that help, or do you feel confident on your own?'],
-    yes: 'Yes, talk me through it', no: 'I’m confident',
-    afterYes: 'Okay. I’ll open my guide on the side and talk you through it while you work.', afterNo: 'Sounds good. I’ll be here if you get stuck.',
+    // 1 Dec: his briefings for this rotation were already shown (another Guided patient 2 in it). Nothing to choose.
+    lines: [`Hi, I’m ${PROF_NAME}.`, `I’ll be with you for ${FIRST}’s visit.`, 'Each page has a short briefing under Briefing, whenever you want it.'],
+    yes: 'Sounds good', no: '',
+    afterYes: 'Great. Let’s start.', afterNo: '',
+  },
+  /* 30 Nov (Samyak): "the very first case that they do, we open this for the students". The learner's first Guided
+     patient 2 (no briefing seen yet). 1 Dec (Samyak: "Before we had the line about them being confident or if they need
+     help, I think I would like that back"): he asks again. Yes: each briefing opens by itself on its page. I'm
+     confident: none opens by itself; on its page he offers it in one line instead (pointerLine). */
+  g2first: {
+    lines: [`Hi, I’m ${PROF_NAME}.`, `I’ll be with you for ${FIRST}’s visit.`, 'At each new part of the visit, I can open my screen first and take you through a short briefing on how to approach it.', 'Would that help, or do you feel confident on your own?'],
+    yes: 'Yes, take me through it', no: 'I’m confident',
+    afterYes: 'Great. Minimise it whenever you want to get on with the patient. It waits for you under Briefing.', afterNo: 'Sounds good. If you want one, it’s under Briefing on every page.',
+  },
+  /* 30 Nov (Samyak): the first Guided patient 2 of a later rotation. The basics were in an earlier rotation, so his
+     briefings here are this rotation's part only. */
+  g2later: {
+    lines: [`Hi, I’m ${PROF_NAME}.`, `I’ll be with you for ${FIRST}’s visit.`, `At each new part of the visit, I can take you through what’s specific to ${ROTATION}.`, 'Would that help, or do you feel confident on your own?'],
+    yes: 'Yes, take me through it', no: 'I’m confident',
+    afterYes: 'Great. Minimise it whenever you want to get on with the patient. It waits for you under Briefing.', afterNo: 'Sounds good. If you want one, it’s under Briefing on every page.',
   },
 }
 type Msg = { key: string; who: 'prof' | 'you'; text: string; quick?: boolean }
@@ -979,6 +1033,14 @@ export function ProfTalk({ step }: { step: Step }) {
   const [phoneNotes, setPhoneNotes] = useState(false)
   const [hideNotes, setHideNotes] = useState(false)
   const kind = p.intro
+  // 1 Dec fix: "You've seen my briefings" only once every briefing has come up in this rotation (opened by itself or
+  // watched). Otherwise he asks again: a learner who said "I'm confident", or stopped part-way, hasn't seen them all.
+  const resetN = useLecture().resetN // the prototype bar's resets change which hello he gives
+  const later = useMemo(() => lecture.newRotation(), [step.id, resetN]) // eslint-disable-line react-hooks/exhaustive-deps
+  const all = useMemo(() => lecture.allMet(), [step.id, resetN]) // eslint-disable-line react-hooks/exhaustive-deps
+  const base = kind === 'g2' ? (all ? INTRO.g2 : later ? INTRO.g2later : INTRO.g2first) : kind ? INTRO[kind] : null
+  // 1 Dec, prototype choice: briefings offered in his guide instead of opening by themselves; his hello says so.
+  const script = base
   // v67: the walk-through moved to the side panel (ProfSide); this conversation is his hello and question only.
   const briefing = false as boolean
   const notes = notesFor(step)
@@ -1007,7 +1069,7 @@ export function ProfTalk({ step }: { step: Step }) {
   // What he says next (null: he's waiting for you).
   let cur: { key: string; text: string; then: () => void } | null = null
   if (kind) {
-    const c = INTRO[kind]
+    const c = script!
     if (ii < c.lines.length) cur = { key: `i${ii}`, text: c.lines[ii], then: () => setIi(ii + 1) }
     else if (answer !== null) {
       const after = answer ? c.afterYes : c.afterNo
@@ -1053,11 +1115,11 @@ export function ProfTalk({ step }: { step: Step }) {
     if (!kind) return
     window.speechSynthesis?.cancel()
     if (box.current) setLock(box.current.offsetHeight)
-    setThread((th) => [...th, { key: 'you', who: 'you', text: yes ? INTRO[kind].yes : INTRO[kind].no }])
+    setThread((th) => [...th, { key: 'you', who: 'you', text: yes ? script!.yes : script!.no }])
     setAnswer(yes)
     // Walk me through it: straight into this step's notes, in the same conversation.
   }
-  const asking = kind && ii >= INTRO[kind].lines.length && answer === null
+  const asking = kind && ii >= script!.lines.length && answer === null
   const notesPanel = showNotes && notes && (
     <aside className={`oc-conv-notes ${phoneNotes ? 'oc-conv-notes-on' : ''}`} aria-label={`${PROF_NAME}’s guide`}>
       <header><Icon name="books" size={15} /><h3>{notes.title}</h3>
@@ -1106,7 +1168,7 @@ export function ProfTalk({ step }: { step: Step }) {
             {kind ? (
               <>
                 {/* Each of his lines has its place from the start (hidden until he says it), so nothing moves when it arrives. */}
-                {INTRO[kind].lines.map((t, i) => {
+                {script!.lines.map((t, i) => {
                   const saidM = thread.find((m) => m.key === `i${i}`), said = !!saidM
                   return (
                     <div key={i} className="oc-conv-slot">
@@ -1118,7 +1180,7 @@ export function ProfTalk({ step }: { step: Step }) {
                   )
                 })}
                 {thread.filter((m) => !m.key.startsWith('i')).map((m) => <p key={m.key} className={`oc-bubble oc-bubble-${m.who}`}><span className="oc-sr">{m.who === 'prof' ? `${PROF_NAME}: ` : 'You: '}</span>{m.quick ? <Words text={m.text} /> : m.text}</p>)}
-                {typing && ii >= INTRO[kind].lines.length && <p className="oc-bubble oc-bubble-prof oc-bubble-typing" aria-label={`${PROF_NAME} is typing`}><i /><i /><i /></p>}
+                {typing && ii >= script!.lines.length && <p className="oc-bubble oc-bubble-prof oc-bubble-typing" aria-label={`${PROF_NAME} is typing`}><i /><i /><i /></p>}
               </>
             ) : (
               <>
@@ -1130,8 +1192,8 @@ export function ProfTalk({ step }: { step: Step }) {
           {!(kind && answer !== null) && <div className="oc-conv-foot">
             {asking && kind && (
               <>
-                <button type="button" className="oc-conv-reply oc-conv-reply-yes" onClick={() => reply(true)} autoFocus>{INTRO[kind].yes}</button>
-                <button type="button" className="oc-conv-reply" onClick={() => reply(false)}>{INTRO[kind].no}</button>
+                <button type="button" className="oc-conv-reply oc-conv-reply-yes" onClick={() => reply(true)} autoFocus>{script!.yes}</button>
+                {script!.no && <button type="button" className="oc-conv-reply" onClick={() => reply(false)}>{script!.no}</button>}
               </>
             )}
             {briefing && (
@@ -1157,12 +1219,16 @@ export function ProfTalk({ step }: { step: Step }) {
    over when it starts talking, when it stops." The panel sits on the right while you work. He starts talking when you
    asked him to walk you through (each step); you can pause, go back or on, mute, tap any part to hear it, or close it
    (his card's Notes opens it again, quiet until you press play). */
+/** Not shown since 1 Dec (the step notes were dropped; App.tsx no longer renders it). Kept for the record. */
 export function ProfSide({ step }: { step: Step }) {
   const p = useProf()
   const [voiceOn] = useVoice()
-  const notes = notesFor(step)
-  const lines = briefFor(step)
+  const notes = guideOf(step, p.phase)
+  const lines = notes?.notes ? linesOf(step) : []
   const open = p.notes && !!notes && p.briefStep === step.id && !p.intro && !p.gate
+  // A briefing open in front (or playing in its small player): he waits, and talks through this step's note after.
+  const lec = useLecture()
+  const busy = lec.open > 0 && (!lec.min || lec.playing)
   const [at, setAt] = useState(0)
   const [playing, setPlaying] = useState(false)
   const [talking, setTalking] = useState(false)
@@ -1180,14 +1246,14 @@ export function ProfSide({ step }: { step: Step }) {
   // v79: its controls live on his tile.
   useEffect(() => () => setRemote(null), [])
   useEffect(() => {
-    if (!open || !playing || !lines[at]) { setTalking(false); return }
+    if (!open || !playing || busy || !lines[at]) { setTalking(false); return }
     setTalking(true); setHeard(true)
     const stop = sayAloud(lines[at].text, voiceOn, () => {
       setTalking(false)
       if (at < lines.length - 1) setAt(at + 1); else setPlaying(false)
     }, true)
     return () => { stop(); setTalking(false) }
-  }, [open, playing, at, voiceOn]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [open, playing, at, voiceOn, busy]) // eslint-disable-line react-hooks/exhaustive-deps
   const sec = lines[at]?.sec ?? -2
   useEffect(() => {
     const el = body.current?.querySelector('.oc-notes-on')
@@ -1202,7 +1268,8 @@ export function ProfSide({ step }: { step: Step }) {
   const hear = (i: number) => { const k = lines.findIndex((l) => l.sec === i); if (k >= 0) { setAt(k); setPlaying(true) } }
   const lit = heard ? sec : -2
   const ended = heard && !playing && at === lines.length - 1
-  setRemote({ at, n: lines.length, playing,
+  if (!lines.length) setRemote(null)
+  else setRemote({ at, n: lines.length, playing,
     back: () => { setAt(Math.max(0, at - 1)); setPlaying(true) },
     next: () => { setAt(Math.min(lines.length - 1, at + 1)); setPlaying(true) },
     play: () => { if (ended) { setAt(0); setPlaying(true) } else setPlaying(!playing) } })
@@ -1210,7 +1277,7 @@ export function ProfSide({ step }: { step: Step }) {
     <>
     {/* v88: on a phone the guide is a bottom sheet; tap outside it to close. */}
     <div className="oc-pside-scrim" onClick={close} aria-hidden="true" />
-    <aside className="oc-pside" aria-label={`${PROF_NAME}’s guide`}>
+    <aside className={`oc-pside ${notes.f ? 'oc-pside-fd' : ''}`} aria-label={`${PROF_NAME}’s guide`}>
       {wide ? (
       <header className="oc-pside-head">
         <h2><Icon name="books" size={15} />{notes.title}</h2>
@@ -1223,12 +1290,12 @@ export function ProfSide({ step }: { step: Step }) {
         <div className="oc-gd-t">
           <h2>{notes.title}</h2>
           <p>{PROF_NAME.replace('Professor ', 'Prof. ')}’s guide</p>
-          <div className="oc-gd-ctrl">
+          {lines.length > 0 && <div className="oc-gd-ctrl">
             <button type="button" className="oc-gd-play" onClick={() => { if (ended) { setAt(0); setPlaying(true) } else setPlaying(!playing) }}>
               <Icon name={playing ? 'pause' : 'play'} size={14} />{playing ? 'Pause' : ended ? 'Listen again' : 'Listen'}
             </button>
-            {heard && <span>Part {at + 1} of {lines.length}</span>}
-          </div>
+            {heard && lines.length > 0 && <span>Part {at + 1} of {lines.length}</span>}
+          </div>}
         </div>
         <button type="button" className="oc-coach-icon" onClick={close} aria-label="Close his guide" title="Close"><Icon name="x" size={17} /></button>
       </header>
@@ -1236,14 +1303,16 @@ export function ProfSide({ step }: { step: Step }) {
       {/* What he says, for screen readers and with his voice off; the lit part of the notes is the visible caption. */}
       {heard && lines[at] && <p className="oc-sr" aria-live="polite">{lines[at].text}</p>}
       <div className="oc-notes-body" ref={body}>
-        <button type="button" className={`oc-notes-lead oc-pside-part ${lit === -1 ? 'oc-notes-on' : ''}`} onClick={() => hear(-1)}>{notes.lead}</button>
-        {notes.sections.map((x, i) => (
+        {notes.notes && <>
+        <button type="button" className={`oc-notes-lead oc-pside-part ${lit === -1 ? 'oc-notes-on' : ''}`} onClick={() => hear(-1)}>{notes.notes.lead}</button>
+        {notes.notes.sections.map((x, i) => (
           <section key={x.title} className={`oc-notes-sec ${lit === i ? 'oc-notes-on' : ''}`}>
             <h3><button type="button" className="oc-pside-part" onClick={() => hear(i)} title="Hear this part"><span className="oc-notes-n">{i + 1}</span>{x.title}</button></h3>
             <ul>{x.points.map((pt, j) => typeof pt === 'string' ? <li key={j}>{pt}</li> : <li key={j} className="oc-notes-ex">“{pt.ex}”</li>)}</ul>
             {x.forPatient && <p className="oc-notes-for"><strong>For {FIRST}:</strong> {x.forPatient}</p>}
           </section>
         ))}
+        </>}
       </div>
     </aside>
     </>,

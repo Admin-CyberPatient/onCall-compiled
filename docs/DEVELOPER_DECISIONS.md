@@ -133,6 +133,7 @@ From `docs/current/01_Current_Rules.md`, the rules most often broken while porti
 - Rotations: 2 Guided · 2 Supervised · 2 Independent. The best attempt counts. The certificate (every skill at the
   rotation's target, default 80) is the gate to shifts. There is no sign-off patient.
 - One paused patient per learner.
+- The debrief is the **Focused** version only (1 Dec). Current and Coached are not to be built.
 - The charge nurse is outside the simulation; the professor is inside it and on the debrief.
 - The simulation is forward only: no going back to a page, no side menu inside a visit, the stepper never shows
   what's ahead, and "Pause visit, finish later" is the one way out.

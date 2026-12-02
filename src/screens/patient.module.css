@@ -41,7 +41,7 @@
 .rules li + li { border-left: 1px solid var(--hair); }
 .ruleIcon { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--learn-soft); color: var(--learn-ink, var(--learn)); }
 .ruleText { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.ruleText strong { font-size: var(--fs-sm); font-weight: var(--fw-strong); color: var(--ink); line-height: 1.35; text-wrap: balance; }
+.ruleText strong { font-size: var(--fs-sm); font-weight: var(--fw-strong); color: var(--ink); line-height: 1.35; }
 .ruleText span { font-size: var(--fs-cap); color: var(--body); line-height: 1.45; }
 .ruleOff .ruleIcon { background: var(--s2); color: var(--muted); }
 @media (max-width: 760px) { .rules { grid-template-columns: minmax(0, 1fr); } .rules li + li { border-left: 0; border-top: 1px solid var(--hair); } }

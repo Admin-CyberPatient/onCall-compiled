@@ -26,6 +26,7 @@ Start with [`AGENTS.md`](AGENTS.md) (written for Codex, useful for anyone), then
 | [09 · Content model](09-content-model.md) | The case data shape, what is real and what is made up |
 | [10 · Backend integration](10-backend-integration.md) | **Everything faked here and what it must become**: data, APIs, events |
 | [11 · Prototype only](11-prototype-only.md) | What not to port |
+| [12 · Briefings](12-briefings.md) | **The professor's briefings: which plays on which page, first rotation vs later, help-or-confident, pointer lines, saved places** |
 
 Background, kept for context: `docs/simulation/history/` (every design decision with its reason, the current rules, the raw
 handoff notes), `docs/simulation/reference/` (the professor plan, the baseline brief, the design critique, the scoring sections

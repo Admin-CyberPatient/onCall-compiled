@@ -330,7 +330,7 @@ input[type='radio'], input[type='checkbox'] { accent-color: var(--lime-dark); wi
 .cp-ai-intro strong { font-size: 13px; color: var(--ink); }
 .cp-ai-intro span { font-size: 12px; color: var(--text); }
 .cp-ai-log { display: flex; flex-direction: column; gap: 10px; padding: 8px 4px 4px; }
-.cp-ai-empty { margin: auto; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; color: var(--text); max-width: 260px; padding: 20px 0; }
+.cp-ai-empty { margin: auto; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; color: var(--text); padding: 20px 0; }
 .cp-ai-empty strong { font-size: 16px; color: #5d596f; }
 .cp-ai-empty span { font-size: 14px; }
 .cp-msg { display: flex; flex-direction: column; gap: 4px; max-width: 82%; }
@@ -428,6 +428,9 @@ input[type='radio'], input[type='checkbox'] { accent-color: var(--lime-dark); wi
 .cp-jump:hover, .cp-jump:focus-within { opacity: 1; }
 .cp-jump-x { display: grid; place-items: center; flex: none; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.14); color: #fff; cursor: pointer; }
 .cp-jump-x:hover { background: rgba(255, 255, 255, 0.28); }
+/* What a prototype-bar button just did (2 Dec: Reset briefings had no feedback). */
+.cp-jump-note { position: fixed; z-index: 95; top: 14px; left: 50%; transform: translateX(-50%); margin: 0; display: flex; align-items: center; gap: 8px; width: max-content; max-width: calc(100vw - 32px); padding: 8px 12px; border-radius: 12px; background: #e8f5ec; color: #14532d; font-weight: 600; line-height: 1.4; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18); }
+.cp-jump-note svg { flex: none; }
 /* Hidden: a small round button where the bar was. */
 .cp-jump-show { position: fixed; left: 92px; bottom: 10px; z-index: 70; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: #23232b; color: #fff; opacity: 0.55; cursor: pointer; transition: opacity 140ms ease-out; }
 .cp-jump-show:hover, .cp-jump-show:focus-visible { opacity: 1; }

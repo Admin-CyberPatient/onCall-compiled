@@ -30,6 +30,44 @@ export interface Fix {
 }
 
 export const FIXES: Fix[] = [
+  { key: '01-12-first-rotation-q', state: 'OB4', title: 'Onboarding: everyone picks their first rotation; Grace speaks on the plan and account pages', date: '1 Dec' },
+  { key: '01-12-welcome-hello-back', state: 'TR1', title: 'Welcome: Grace introduces herself again', date: '1 Dec' },
+  { key: '01-12-grace-recorded', state: 'OB0', title: 'Grace speaks in her recorded voice (onboarding, welcome, tours)', date: '1 Dec' },
+  { key: '01-12-tour-fixed-frame', state: 'RT2', title: 'Tour card: Grace’s frame stays one size; long lines widen the card', date: '1 Dec' },
+  { key: '01-12-RT-tour-phase', state: 'RT2', title: 'Rotations tour: each phase lights its own pips and patients', date: '1 Dec' },
+  { key: '01-12-tour-week', state: 'NR4', title: 'Home tour: This week explained properly', date: '1 Dec' },
+  { key: '01-12-SU7-before', state: 'SU7', title: 'About you moved before making the account', date: '1 Dec' },
+  { key: '01-12-OB1-heading-only', state: 'OB1', title: 'Onboarding: Grace says only the heading, not the line under it', date: '1 Dec' },
+  { key: '01-12-YP0-tile', state: 'YP0', title: 'Your plan: Grace thinks in her talking portrait, not a round photo', date: '1 Dec' },
+  { key: '01-12-OB1-talking-face', state: 'OB1', title: 'Onboarding questions: Grace\'s talking portrait, and she says each line', date: '1 Dec' },
+  { key: '01-12-OB0-center', state: 'OB0', title: 'Onboarding intro centred; Grace flies into the first question, and says hello only once', date: '1 Dec' },
+  { key: '01-12-OB0-cut', state: 'OB0', title: 'Onboarding intro cut down: Grace says hello, one line, Let\'s start', date: '1 Dec' },
+  { key: '01-12-OB0-intro', state: 'OB0', title: 'Onboarding intro: Grace talks, one track instead of a wall of text', date: '1 Dec' },
+  { key: '01-12-NR4-tour-voice', state: 'NR4', title: 'Grace talks on her tours: voice and moving mouth by default', date: '1 Dec' },
+  { key: '01-12-TR1-cert-radar', state: 'TR1', title: 'Welcome, Certificate: radar climbs past 80%, then the real certificate and Shifts open', date: '1 Dec' },
+  { key: '01-12-TR1-plain-lines', state: 'TR1', title: 'Welcome: Grace\u2019s lines in plain words; rotations are where you learn, shifts where you perform', date: '1 Dec' },
+  { key: '01-12-TR1-rot-library', state: 'TR1', title: 'Welcome, Rotations: Professor observes, no face, the rotation\u2019s library strip', date: '1 Dec' },
+  { key: '01-12-TR1-reorder', state: 'TR1', title: 'Welcome reordered: How it works first, then Patients, Debrief, Rotations, Certificate, Shifts', date: '1 Dec' },
+  { key: '01-12-TR1-cert-help', state: 'TR1', title: 'Welcome, Certificate: professor help and tries (no Hints or Start over); phone rows', date: '1 Dec' },
+  { key: '01-12-TR1-our-prof', state: 'TR1', title: 'Welcome, Debrief: "one of our professors"', date: '1 Dec' },
+  { key: '01-12-TR1-phone-handoff', state: 'TR1', title: 'Phone: your initial top right; Grace glides from the welcome into the bottom bar', date: '1 Dec' },
+  { key: '01-12-TR1-virtual-prof', state: 'TR1', title: 'Welcome, Debrief: "a virtual professor", six skills', date: '1 Dec' },
+  { key: '01-12-TR1-map-stations', state: 'TR1', title: 'Welcome, Your rotation: patients in three phase stations on the line', date: '1 Dec' },
+  { key: '01-12-TR1-rotation-line', state: 'TR1', title: 'Welcome: Grace says your rotation came from your sign-up answers, never its name', date: '1 Dec' },
+  { key: '01-12-TR1-full-name', state: 'TR1', s: 'new-long', title: 'Welcome badge: the full name, first name large and surname under it', date: '1 Dec' },
+  { key: '01-12-TR1-longer-name', state: 'TR1', s: 'new-longer', title: 'Welcome badge: a long surname wraps between words', date: '1 Dec' },
+  { key: '01-12-TR1-ending', state: 'TR1', title: 'Welcome: no pause between stops, "your professor", ends on Show me where to start', date: '1 Dec' },
+  { key: '01-12-TR1-soap', state: 'TR1', title: 'Welcome: the note is SOAP, with an assessment line', date: '1 Dec' },
+  { key: '01-12-TR1-voice-cut', state: 'TR1', title: 'Welcome: Grace no longer stops mid-sentence', date: '1 Dec' },
+  { key: '01-12-TR1-badge-head', state: 'TR1', title: 'Welcome badge: navy head with the OnCall logo, the stray line gone', date: '1 Dec' },
+  { key: '01-12-TR1-voice-badge', state: 'TR1', title: 'Welcome: Grace talks in her own words, not the screen text; a vertical hospital ID', date: '1 Dec' },
+  { key: '01-12-TR1-badge', state: 'TR1', title: 'Welcome: the hospital badge without a photo, the name set large', date: '1 Dec' },
+  { key: '01-12-grace-photo', state: 'NR4', title: 'Grace is her photo everywhere; she talks in the tour card too', date: '1 Dec' },
+  { key: '01-12-TR1-sprite', state: 'TR1', title: 'Welcome: Grace is her photo-real sprite, lips moving with her voice, blinking', date: '1 Dec' },
+  { key: '01-12-TR1-hello', state: 'TR1', title: 'Welcome: Grace introduces herself first, with your hospital badge', date: '1 Dec' },
+  { key: '01-12-TR1-flip', state: 'TR1', title: 'Welcome: Grace on the left, the scene on the right', date: '1 Dec' },
+  { key: '01-12-TR1-path-bar', state: 'TR1', title: 'Welcome: the bottom cut to one row of six stops; pause and sound on Grace', date: '1 Dec' },
+  { key: '01-12-TR1-briefing', state: 'TR1', title: 'Welcome: laid out like a briefing, Grace as a portrait, the path along the bottom', date: '1 Dec' },
   { key: '27-11-TR1-path', state: 'TR1', title: 'Welcome: the list is a path with room to breathe, the whole loop as the first scene', date: '27 Nov' },
   { key: '20-11-TR1-slower', state: 'TR1', title: 'Welcome: Real patients gives time to read', date: '20 Nov' },
   { key: '20-11-HM2-nochecklist', state: 'HM2', title: 'Home: Your first week checklist removed', date: '20 Nov' },
@@ -125,7 +163,7 @@ export const tipsSeen = (on: boolean) => (on ? {} : Object.fromEntries(ALL_PAGES
 export function presetPlace(id: string, over?: { s?: string; plan?: PlanTier; v?: View }): FrameState | null {
   const p = ALL_PRESETS.find((x) => x.id === id)
   if (!p) return null
-  const sc = SCENARIOS.find((s) => s.id === (over?.s ?? p.s)) ?? SCENARIOS[3]
+  const sc = SCENARIOS.find((s) => s.id === (over?.s ?? p.s)) ?? SCENARIOS.find((s) => s.id === 'paused')!
   let l: Learner = sc.build()
   const plan = over?.plan ?? p.plan
   if (plan) l = { ...l, plan, trialEnds: plan === 'trial' ? '15 Nov' : l.trialEnds }

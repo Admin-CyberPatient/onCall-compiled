@@ -16,10 +16,10 @@
 .secH { margin: 0 0 14px; font-size: var(--fs-sm, 14px); font-weight: 600; line-height: 1.3; color: var(--learn); }
 
 /* Tier 1: the readings */
-.picks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 28px; max-width: 68ch; }
+.picks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 28px; }
 .pick { position: relative; }
 .n { position: absolute; left: -50px; top: 2px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; color: var(--learn); box-shadow: inset 0 0 0 1.5px var(--learn); font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.title { margin: 0; font-size: 19px; font-weight: 600; line-height: 1.4; color: var(--ink); text-wrap: pretty; }
+.title { margin: 0; font-size: 19px; font-weight: 600; line-height: 1.4; color: var(--ink); }
 .title a { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--ink) 25%, transparent); text-underline-offset: 4px; text-decoration-thickness: 1px; transition: text-decoration-color var(--t-fast) var(--ease); }
 .title a:hover { text-decoration-color: currentColor; }
 .title a:focus-visible { outline: 2px solid var(--learn); outline-offset: 3px; border-radius: 4px; }
@@ -38,9 +38,9 @@
 .flagDone { display: inline-flex; align-items: center; gap: 6px; margin: 12px 0 0; font-size: 13px; color: var(--muted); }
 
 /* Tier 2: the library, a plain list */
-.libLine { margin: 0; max-width: 68ch; font-size: 15px; line-height: 1.55; color: var(--body); }
+.libLine { margin: 0; font-size: 15px; line-height: 1.55; color: var(--body); }
 .lib { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; }
-.libItem { display: flex; align-items: flex-start; gap: 10px; width: 100%; max-width: 68ch; padding: 10px 0; border: 0; border-bottom: 1px solid var(--hair); background: none; font: inherit; text-align: left; cursor: pointer; }
+.libItem { display: flex; align-items: flex-start; gap: 10px; width: 100%; padding: 10px 0; border: 0; border-bottom: 1px solid var(--hair); background: none; font: inherit; text-align: left; cursor: pointer; }
 .libIcon { margin-top: 2px; color: var(--muted); }
 .libText { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
 .libTitle { font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--ink); }
@@ -62,7 +62,7 @@
 .personRole { display: inline-flex; align-items: center; gap: 6px; margin: 2px 0 0; font-size: 12px; color: var(--muted); }
 .etAl { margin-top: 14px; padding: 0; border: 0; background: none; font: inherit; font-size: 14px; font-weight: 600; font-style: italic; color: var(--learn); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .cta { padding-left: 24px; border-left: 1px solid var(--hair); }
-.ctaTitle { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.35; color: var(--ink); text-wrap: balance; }
+.ctaTitle { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.35; color: var(--ink); }
 .ctaBody { margin: 8px 0 12px; font-size: 14px; line-height: 1.55; color: var(--body); }
 .ctaLink { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: var(--learn); text-decoration: none; }
 .ctaLink:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -73,7 +73,7 @@
 /* The folded References' summary is a description, not a status, so it's muted (not the Breakdown's green). */
 .sum { color: var(--muted); }
 .refList { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
-.ref { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 2px 8px; max-width: 78ch; font-size: 14px; line-height: 1.5; color: var(--body); }
+.ref { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 2px 8px; font-size: 14px; line-height: 1.5; color: var(--body); }
 .refN { grid-row: span 2; color: var(--muted); font-variant-numeric: tabular-nums; }
 .refText { overflow-wrap: anywhere; }
 .refLink { display: inline-flex; align-items: center; gap: 4px; justify-self: start; font-size: 13px; color: var(--learn); text-decoration: none; }

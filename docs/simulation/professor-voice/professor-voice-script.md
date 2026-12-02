@@ -103,7 +103,7 @@ g2-01 and g2-02 are the same words as g1-01 and g1-02, so one recording can serv
 
 | ID | Line |
 |---|---|
-| stuck-01 | Stuck? My guide for this step might help. |
+| stuck-01 | ~~Stuck? My guide for this step might help.~~ (removed 30 Nov; no longer said) |
 
 ### As each step opens
 

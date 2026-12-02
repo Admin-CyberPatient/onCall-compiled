@@ -362,6 +362,10 @@ export const TOUR_PLACES: { id: string; label: string; pages?: string[]; desktop
   { id: 'map', label: 'Skills map', pages: ['home', 'rotations', 'progress'] },
   { id: 'reading', label: 'Reading', pages: ['home', 'rotations'] },
   { id: 'patients', label: 'The six patients', pages: ['rotations'] },
+  // 1 Dec: one phase at a time, its pips and its two patients together.
+  { id: 'phase-0', label: 'Guided: pips and patients', pages: ['rotations'] },
+  { id: 'phase-1', label: 'Supervised: pips and patients', pages: ['rotations'] },
+  { id: 'phase-2', label: 'Independent: pips and patients', pages: ['rotations'] },
   { id: 'oncall-status', label: 'On-call status', pages: ['oncall'] },
   { id: 'board', label: 'Shift board', pages: ['oncall'] },
   { id: 'past', label: 'Past shift patients', pages: ['oncall'] },
@@ -438,15 +442,18 @@ export const DEFAULT_TOUR: TourSetup = {
     { target: 'patient', text: 'This is who’s next. I always put your next patient at the top.' },
     { target: 'path', text: 'Six patients a rotation, two at a time. Guided first, then Supervised, then Independent, and your professor steps back a bit each time.' },
     { target: 'map', text: 'I keep an eye on your skills here. See the grey ring? That’s 80%, and that’s what you’re aiming for.' },
-    { target: 'week', text: 'Your visits this week. Shift patients count too.' },
+    // 1 Dec (Samyak: "not descriptive enough and it sounds very AI"): what the goal is, where it came from, and how the days fill.
+    { target: 'week', text: 'Your weekly goal, set from the time you gave me. Each patient you finish fills in that day. Shift patients count too.' },
     { target: 'nurse', text: 'And this is me. If you’re not sure who to see or where something is, just ask.' },
     { target: 'nav-rotations', text: 'Have a look at Rotations when you’re done here. I’ll show you who I’ve lined up.' },
   ] },
   rotations: { tip: 'Six patients, three phases. Click a skill on the map if you want the detail.', stops: [
-    // Three stops on the path, one per phase (01: help and tries).
-    { target: 'path', text: 'You start with two Guided patients. Your professor shows you where to go next and gives you hints, and you get three tries when you get something wrong.' },
-    { target: 'path', text: 'Then two Supervised. Your professor still shows you where to go next, but the hints stop, and you’re down to two tries.' },
-    { target: 'path', text: 'The last two are Independent. No help and one try at each answer, the same as a real shift. I’ll open each phase once you’ve finished the one before.' },
+    // Three stops, one per phase (01: help and tries); each lights that phase's pips and its two patients (1 Dec).
+    // 1 Dec (Samyak: "look at how we do technical and medical help for guided now"): 01 §7, Guided 1 is the baseline with
+    // technical help only; Guided 2 adds medical help (his briefings and hints, never the answer).
+    { target: 'phase-0', text: 'Two Guided patients first. Your professor shows you around on the first, then talks you through the second, with hints. Three tries at each answer.' },
+    { target: 'phase-1', text: 'Then two Supervised. Your professor still shows you where to go next, but the hints stop, and you’re down to two tries.' },
+    { target: 'phase-2', text: 'The last two are Independent. No help and one try at each answer, the same as a real shift. I’ll open each phase once you’ve finished the one before.' },
     { target: 'patients', text: 'These are your six patients. Click one to open their page.' },
     { target: 'map', text: 'Your scores for the rotation. Click a skill and I’ll tell you who’s worth seeing again.' },
     { target: 'reading', text: 'I’ve left some reading here for this rotation, if you want it.' },
