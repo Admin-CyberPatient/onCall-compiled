@@ -34,18 +34,25 @@ In order:
 1. Save `answers[step.id] = value`.
 2. Find the next step. If this step is an `either` listed in `optionalAfter` and the learner chose its `choice`
    (e.g. Skip the exam), the next step (`skip`) is jumped over.
-3. **Day note gate (every phase).** If this is the last page of a hospital day and that day's progress note has an
-   empty S, O, A or P, the professor's gate pop-up opens ("Write your Day 2 note… Subjective is still empty… Then
-   press the same button again") and the visit waits. Pressing the button again checks again.
-4. **Chart gate (Guided and Guided replay; not Baseline since 3 Dec).** If the next step writes to a different chart tab and this
-   tab still has empty fields (`emptyFields`), the gate pop-up opens ("Fill in your chart first. Part of History
-   taking is still empty… Then press Continue"). It offers to take you to the chart's first empty field.
+3. **Chart reminders, not gates (3 Dec).** Nothing ever holds the learner. Both reminders below use the professor's
+   pop-up `ProfGate` (professor.tsx): a title with the count, the empty fields as tags (never what to write), the line
+   "You can move on and come back to it. The more you write, the higher your Documentation score.", **Fill in my
+   chart** (opens the chart on the first empty field; the gate is hidden, and pressing the page's button again checks
+   again) and **Move on** (runs `gate.next`, which goes to the next step). A checkbox, **Don't remind me again for this
+   patient**, sets `st.chartQuiet`; `prof.shouldRemind()` is false after that. `prof.reset()` (a new patient) clears it.
+   - **Day note reminder (every phase).** On the last page of a hospital day, if that day's progress note has an
+     empty S, O, A or P: "Your Day 2 note isn't written yet".
+   - **Chart part reminder (every phase).** On leaving any page whose chart tab (`step.chartTab`, except Progress
+     Notes, which the day reminder covers) has empty fields (`emptyFields(...).filter(f => f.tab === step.chartTab)`):
+     "3 fields in History taking are empty". It fires on every page, including two pages that share a tab (Physical
+     exam → Emergent care), and every time, until the checkbox is ticked.
 5. Show the toast: "Submitted." In the OnCall look a scored question never says right or wrong here (the professor
    already did); other pages say "That wasn't the expected answer" only where the key says so.
 6. If the section changes and the learner answered scored questions in it with no misses, the professor says "Nice.
    No slips in that section." on the next page (`prof.sectionDone`).
-7. **End check.** After the last step, if any chart field is empty, a dialog lists them by tab: "Go to the chart" or
-   "Finish anyway". Then the visit ends: OnCall records the attempt and opens its debrief (`onFinish` in
+7. **End check (always; `st.chartQuiet` never skips it).** After the last step, if any chart field is empty, a
+   dialog says "{n} chart fields are still empty · You can finish now. The more you write, the higher your
+   Documentation score.", lists them by tab, and offers **Go to the chart** or **Finish the visit**. Then the visit ends: OnCall records the attempt and opens its debrief (`onFinish` in
    `src/simulation/App.tsx`, see `docs/SIMULATION_IN_ONCALL.md`).
 
 ## The tries rule (`useTries` in professor.tsx)
@@ -61,8 +68,8 @@ no tries.
 - Wrong, no tries left: "Let's keep going. That's not the one. We'll go through it together in your debrief." The
   answer is locked and the visit moves on.
 - Right after a miss: "There it is. Nice recovery." (said on the next page, not over the gate).
-- Once settled (right, or out of tries), the answer is locked. If a chart gate holds the page, the button only says
-  Continue and only re-checks the chart.
+- Once settled (right, or out of tries), the answer is locked and the button says Continue. If the chart reminder was
+  closed with Fill in my chart, Continue checks the chart again.
 - The pop-up has a Report a problem flag ("Not quite" may itself be wrong).
 
 ## Hospital days (POD1 … PODn)
@@ -120,8 +127,9 @@ and whether this is a first attempt or a replay. What changes by phase:
 | Page tours | yes | no | no | no | no |
 | His notes and medical help | no | yes | no | no | no |
 | Hints after a miss | no | yes | no | no | no |
-| Chart gate between chart parts | no (3 Dec) | yes | yes | no | no |
-| Day note gate | yes | yes | yes | yes | yes |
+| Chart part reminder (3 Dec: a reminder, never a hold) | yes | yes | yes | yes | yes |
+| Day note reminder | yes | yes | yes | yes | yes |
+| End-of-visit check (ignores Don't remind me) | yes | yes | yes | yes | yes |
 | How do I… (technical help) | yes | yes | yes | yes | yes |
 
 Check `profHelp.ts` and `professor.tsx` for the exact conditions; see 04.

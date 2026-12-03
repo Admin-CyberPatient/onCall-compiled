@@ -613,8 +613,8 @@ export function RadioStep({ step, done }: { step: Kind<'radio'>; done: Done }) {
   const [tried, setTried] = useState<string | null>(null)
   const [pick, setPick] = useState<string | null>(() => (typeof answers[step.id] === 'string' ? (answers[step.id] as string) : null))
   const [when, setWhen] = useState(step.timing?.options[0] ?? '')
-  // 26 Nov (Samyak): OnCall drops the "don't forget the discharge summary" reminder; the chart rule already holds you
-  // on the page until that part of the chart is filled in.
+  // 26 Nov (Samyak): OnCall drops the "don't forget the discharge summary" reminder; the professor's chart reminder
+  // (3 Dec: a reminder, no longer a hold) already names that part of the chart when it's empty.
   const [reminder, setReminder] = useState(!!step.reminder && useSim().look !== 'oncall')
   const timed = step.timing && pick && step.timing.when.includes(pick)
   return (

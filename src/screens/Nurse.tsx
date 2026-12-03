@@ -291,9 +291,25 @@ export function NurseBar({ page, oncallMode = false }: { page: string; oncallMod
     if (chime === 'short') return
     chimedThisSession = true
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
-    const t = setTimeout(() => setChime(chime === 'typing' ? 'intro' : 'short'), chime === 'typing' ? (reduce ? 0 : 1100) : 9000)
+    const t = setTimeout(() => setChime(chime === 'typing' ? 'intro' : 'short'), chime === 'typing' ? (reduce ? 0 : 1100) : 5000) // 3 Dec: 5 s (was 9), like every nudge
     return () => clearTimeout(t)
   }, [chime])
+  // 3 Dec (Samyak: "if I don't click on it for… 5 seconds… they should go away"): her first-time offer goes by itself
+  // 5 s after it shows, as if Not now was pressed, but never while the pointer or keyboard focus is on it. Show me around
+  // stays in her panel.
+  const tipRef = useRef<HTMLDivElement>(null)
+  const tipOpen = !expanded && !chat && showTip
+  useEffect(() => {
+    if (!tipOpen) return
+    let t = 0
+    const tick = () => {
+      const e = tipRef.current
+      if (e && (e.matches(':hover') || e.contains(document.activeElement))) t = window.setTimeout(tick, 1000)
+      else markTip()
+    }
+    t = window.setTimeout(tick, 5000)
+    return () => window.clearTimeout(t)
+  }, [tipOpen, tipKey]) // eslint-disable-line react-hooks/exhaustive-deps
   const intro = `Hi ${l.name}, I’m ${NURSE.name}, your charge nurse. Ask me who to see next, or anything else.`
   const labelRef = useRef<HTMLSpanElement>(null)
   const [shut, setShut] = useState(52)
@@ -391,7 +407,7 @@ export function NurseBar({ page, oncallMode = false }: { page: string; oncallMod
           shifts, progress, library"): her bubble names the page, says what it's for in one line and offers the tour.
           Once per page; after that the pinned Show me around in her panel is always there. */}
       {!expanded && !chat && showTip && (
-        <div className={[n.introBubble, n.firstTip].join(' ')} role="status">
+        <div ref={tipRef} className={[n.introBubble, n.firstTip].join(' ')} role="status">
           {tipKey !== 'home-return' && TOUR_PAGE_NAME[page] && <strong className={n.firstTipHead}>First time on {TOUR_PAGE_NAME[page]}?</strong>}
           <p>{text}</p>
           <span className={n.firstTipActions}>

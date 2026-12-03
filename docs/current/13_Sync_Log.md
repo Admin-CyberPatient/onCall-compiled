@@ -722,3 +722,15 @@ The page now plays the real Player in a frame (`src/admin/BriefingFrame.tsx`, ro
 ### 3 Dec 2026 (latest) · Admin → Briefings: basics or one rotation; drafts live by group · Info
 The page plays the basics alone or one rotation's part alone (`adminDeck`, `briefingFrameProtocol.ts`; `lecture.tsx` handles a one-part deck). Drafts go live by group (the basics, or a rotation). Learner behaviour unchanged. Admin chat: nothing to do.
 
+
+### 3 Dec 2026 (latest) · Simulation: the chart reminds instead of holding · Info
+`src/simulation/professor.tsx`, `App.tsx`, `prof.css` only. The chart gate is now a reminder with Fill in my chart and Move on, once per chart part per visit, with Don't remind me again for this patient. The end-of-visit check copy changed. Docs 01 §7, 04, 06, 11. Admin chat: nothing to do.
+
+### 3 Dec 2026 (latest) · Chart reminder in every phase · Info
+The simulation's chart reminder now shows in every phase, every time a chart part is left with empty fields, until Don't remind me again (per patient). `src/simulation/App.tsx`, `professor.tsx`; docs 01 §7, 04, 06, 11. Admin chat: nothing to do.
+
+### 3 Dec 2026 (latest) · Nudges hide after 5 seconds · Info
+The professor's lines and Grace's hello and first-time offer hide 5 s after they appear unless hovered or focused (`hideLater`, `NUDGE_MS` in `src/simulation/professor.tsx`; `src/screens/Nurse.tsx`). Pop-ups that ask for a decision are unchanged. Docs 01 §7, 06. Admin chat: nothing to do.
+
+### 3 Dec 2026 (latest) · Chart reminder checks every page · Info
+`src/simulation/App.tsx` only: the reminder now fires on leaving any page whose chart part has empty fields; Don't remind me never affects the end-of-visit check. Docs 01 §7, 06. Admin chat: nothing to do.

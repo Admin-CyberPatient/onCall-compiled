@@ -59,6 +59,16 @@ Every doc, what it's for and how fresh it is: [`docs/README.md`](docs/README.md)
   recorded (rotation parts, Treatment, documentation slides, drafts, every patient but Daniel) aren't in the repo; the
   portrait is tentative and the rest plays in the browser's voice. CyberPatient needs to add them
   (`docs/BRIEFINGS_FOR_DEVELOPERS.md` §8).
+- **Patient chart: reminded, never forced (3 Dec, later).** Leaving any page whose part of the chart has empty
+  fields, in every phase, opens the professor's reminder (`ProfGate`): the empty fields, "The more you write, the
+  higher your Documentation score", **Fill in my chart** or **Move on**, and **Don't remind me again for this
+  patient** (`st.chartQuiet`, reset for each new patient). Hospital days have one reminder for the day's note. The
+  end-of-visit check always shows when fields are empty, whatever the checkbox says. Logic: `done()` in
+  `src/simulation/App.tsx`; details `docs/simulation/03-visit-logic.md`. The reminder's line still needs recording.
+- **Nudges hide after 5 seconds (3 Dec, later).** The professor's lines and Grace's hello and first-time offers go by
+  themselves 5 s after they appear unless hovered, focused or still being spoken (`hideLater`, `NUDGE_MS` in
+  `src/simulation/professor.tsx`; `src/screens/Nurse.tsx`). Decision pop-ups don't time out. See
+  `docs/simulation/04-professor.md` §4a.
 - The story behind each change: `docs/current/06_Design_Process_Log.md`, 3 Dec entries.
 
 **Porting the UI with Codex:** add the skill in `codex-skills/oncall-ui/` to Codex (copy the folder into your Codex

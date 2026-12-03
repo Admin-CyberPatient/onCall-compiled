@@ -82,8 +82,11 @@ const st = {
   /** The step you were on when the pop-up opened (so a yes can start that step's walk-through). */
   introStep: null as Step | null,
   /** v63: Finish was pressed with this step's part of the chart still empty (Baseline and Guided). next() moves on. */
-  /** hidden: the pop-up was closed (Fill in my chart); the step's Finish or Submit works again and checks again. */
+  /** 3 Dec (Samyak: "instead of forcing a student to fill out the patient chart… remind them"): a reminder, not a hold.
+   *  Move on runs next(); Fill in my chart hides it (hidden), and the step's button checks again. */
   gate: null as null | { stepId: string; tab: string; next: () => void; hidden?: boolean; day?: number },
+  /** Don't remind me again for this patient: no more part-by-part reminders this visit (the end-of-visit check still shows). */
+  chartQuiet: false,
   /** v82: his pop-up after a Submit that wasn't right (Samyak, 26 Nov: "it should be a pop when you press submit, and
    *  then after you say okay, it goes away"). act runs when it closes. */
   oops: null as null | Oops,
@@ -218,8 +221,11 @@ export const prof = {
     if (st.intro === 'base' && !yes) { st.tour = null; if (afterTour) { st.line = { ...afterTour, n: Date.now() }; afterTour = null } }
     st.intro = null; st.introStep = null; emit()
   },
-  /** Finish pressed with this step's part of the chart empty: he asks you to fill it in first. */
+  /** Leaving a part of the chart with empty fields: his reminder (3 Dec: a reminder, not a hold). */
   setGate(g: typeof st.gate) { st.gate = g; emit() },
+  /** Should leaving a part of the chart with empty fields remind you? Yes, until Don't remind me again (this patient only). */
+  shouldRemind() { return !st.chartQuiet },
+  setChartQuiet(on: boolean) { st.chartQuiet = on; emit() },
   oops(o: Omit<Oops, 'n'>) { st.oops = { ...o, n: Date.now() }; emit() },
   /** The pop-up closes: its action runs (Try again does nothing more; out of tries moves on). */
   oopsDone() { const o = st.oops; st.oops = null; emit(); o?.act() },
@@ -241,7 +247,7 @@ export const prof = {
   },
   /** The learner pressed Start on the patient's page: a fresh visit, with his hello and tours. */
   start() { prof.reset(); lecture.newVisit(); fromStart = true },
-  reset() { pending = null; afterTour = null; st.missed.clear(); st.scored.clear(); st.seen.clear(); st.greeted = false; st.toured = false; st.entered = ''; st.tour = null; st.line = null; st.open = false; st.hist = freshHist(); st.brief = []; st.briefSec = []; st.notes = false; st.briefAt = 0; st.briefStep = ''; st.intro = null; st.walk = null; st.tourOff = false; st.introStep = null; st.gate = null; st.oops = null; pointed.clear(); emit() },
+  reset() { pending = null; afterTour = null; st.missed.clear(); st.scored.clear(); st.seen.clear(); st.greeted = false; st.toured = false; st.entered = ''; st.tour = null; st.line = null; st.open = false; st.hist = freshHist(); st.brief = []; st.briefSec = []; st.notes = false; st.briefAt = 0; st.briefStep = ''; st.intro = null; st.walk = null; st.tourOff = false; st.introStep = null; st.gate = null; st.chartQuiet = false; st.oops = null; pointed.clear(); emit() },
 }
 
 /** Start his talk-through of a step's notes (v53–55), with any lines that come first (a line carried over). */
@@ -318,7 +324,7 @@ export function ProfOops() {
   )
   return createPortal(<Pop key={o.n} title={o.title} text={o.text} btn={o.btn} onGo={() => prof.oopsDone()} extra={extra} />, document.body)
 }
-function Pop({ title, text, btn, onGo, extra }: { title: string; text: string; btn: string; onGo: () => void; extra?: React.ReactNode }) {
+function Pop({ title, text, btn, onGo, extra, alt, foot }: { title: string; text: string; btn: string; onGo: () => void; extra?: React.ReactNode; alt?: { label: string; onClick: () => void }; foot?: React.ReactNode }) {
   const id = useId()
   return (
     <div className="oc-pop-wrap">
@@ -328,7 +334,11 @@ function Pop({ title, text, btn, onGo, extra }: { title: string; text: string; b
           <span className="oc-pop-face"><img src={deskPhoto} alt={PROF_NAME} /></span>
           <div className="oc-pop-say"><h2 id={`${id}-h`}>{title}</h2><p id={`${id}-p`}>{text}</p>{extra}</div>
         </div>
-        <button type="button" className="oc-pop-go" autoFocus onClick={onGo}>{btn}</button>
+        <div className={alt ? 'oc-pop-btns' : undefined}>
+          {alt && <button type="button" className="oc-pop-alt" onClick={alt.onClick}>{alt.label}</button>}
+          <button type="button" className="oc-pop-go" autoFocus onClick={onGo}>{btn}</button>
+        </div>
+        {foot}
       </section>
     </div>
   )
@@ -392,6 +402,13 @@ export function ProfDock({ step, onStop }: { step?: Step; onStop: () => void }) 
   const [confirm, setConfirm] = useState(false)
   useDismiss(p.open, wrap, btn)
   const line = p.line && (!withYou(p.phase) || p.line.kind === 'tip') ? p.line : null
+  // 3 Dec: his line in the corner goes by itself after 5 s, like the X (hideLater).
+  const sayRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (!line || p.open) return
+    const n = line.n
+    return hideLater(sayRef, () => false, () => { if (st.line?.n === n) prof.hush() })
+  }, [line?.n, p.open]) // eslint-disable-line react-hooks/exhaustive-deps
   useLayoutEffect(() => { if (!p.intro && profFly && !withYou(p.phase)) flyIn(btn.current?.querySelector('img') ?? null) }, [p.intro]) // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div className="oc-prof" ref={wrap}>
@@ -401,7 +418,7 @@ export function ProfDock({ step, onStop }: { step?: Step; onStop: () => void }) 
         <Icon name="chevR" size={14} stroke={2} />
       </button>
       {line && !p.open && (
-        <div className="oc-prof-say" key={line.n} role="status" aria-live="polite">
+        <div ref={sayRef} className="oc-prof-say" key={line.n} role="status" aria-live="polite">
           {line.kind === 'tip' && <p className="oc-prof-kicker">How OnCall works</p>}
           <Said line={line} step={step} />
           <button type="button" className="oc-prof-x" aria-label={line.kind === 'tip' ? 'Got it' : 'Close'} onClick={() => prof.hush()}><Icon name="x" size={14} /></button>
@@ -562,6 +579,20 @@ function clipsFor(text: string): string[] | null {
   return out.length ? out : null
 }
 let clipNow: HTMLAudioElement | null = null
+/** 3 Dec (Samyak: "if I don't click on it for… 5 seconds… they should go away… It should not be there persistently until
+ *  I click on not now or watch it"): every line he puts beside you, nudge or offer, goes by itself 5 seconds after it
+ *  appears, never while he's still saying it or while the pointer or keyboard focus is on it. */
+export const NUDGE_MS = 5000
+export function hideLater(el: React.RefObject<HTMLElement | null>, busy: () => boolean, hide: () => void): () => void {
+  let t = 0
+  const tick = () => {
+    const e = el.current
+    if (busy() || (e && (e.matches(':hover') || e.contains(document.activeElement)))) t = window.setTimeout(tick, 1000)
+    else hide()
+  }
+  t = window.setTimeout(tick, NUDGE_MS)
+  return () => window.clearTimeout(t)
+}
 export function sayAloud(text: string, voiceOn: boolean, done: () => void, fast = false): () => void {
   const clips = voiceOn && !callOn ? clipsFor(text) : null
   if (clips) {
@@ -662,14 +693,16 @@ export function ProfCoach({ step }: { step: Step }) {
   const live = line && shut !== line.n ? line : null
   const text = live ? (live.hint ? `${live.text} ${live.hint}` : live.text) : ''
   // (The 25-second "Stuck? My guide for this step might help." check-in was removed, Samyak 30 Nov: "annoying".)
-  // He says each new line once; a nudge goes a little after he's said it.
+  // He says each new line once; any line goes by itself 5 s after it appears if you don't answer it (hideLater).
+  const sayRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
     if (!live || p.intro || p.gate) { setTalking(false); return }
     setTalking(true)
-    const n = live.n, nudge = !!live.nudge
-    let t = 0
-    const stop = sayAloud(text, voiceOn, () => { setTalking(false); if (nudge) t = window.setTimeout(() => setShut(n), 6000) })
-    return () => { stop(); clearTimeout(t); setTalking(false) }
+    const n = live.n
+    let speaking = true
+    const stop = sayAloud(text, voiceOn, () => { speaking = false; setTalking(false) })
+    const unhide = hideLater(sayRef, () => speaking, () => setShut(n))
+    return () => { stop(); unhide(); setTalking(false) }
   }, [live?.n, voiceOn, !!p.intro, !!p.gate]) // eslint-disable-line react-hooks/exhaustive-deps
   const cam = useRef<HTMLSpanElement>(null)
   // Arrived by gliding from the pop-up: no entry animation of its own (a CSS animation would override the glide's start).
@@ -726,7 +759,7 @@ export function ProfCoach({ step }: { step: Step }) {
   return createPortal(
     <div ref={tile} style={{ '--lift': `${lift}px` } as React.CSSProperties} className={`oc-ptile ${open ? 'oc-ptile-open' : ''} ${flying ? 'oc-ptile-fly' : ''} ${arriving ? 'oc-ptile-arrive' : ''}`}>
       {live && (
-        <div className={`oc-ptile-say ${live.kind === 'rule' ? 'oc-ptile-miss' : ''}`} key={live.n} role="status">
+        <div ref={sayRef} className={`oc-ptile-say ${live.kind === 'rule' ? 'oc-ptile-miss' : ''}`} key={live.n} role="status">
           <p>{text}</p>
           <div className="oc-ptile-saybtns">
             {live.brief && <button type="button" className="oc-ptile-go" onClick={() => watch(live.brief!.n)}><Icon name="play" size={13} />{live.brief.go}</button>}
@@ -783,13 +816,15 @@ export function ProfStage({ step }: { step: Step }) {
   const [shut, setShut] = useState(0)
   const line = notes && withYou(p.phase) && p.line && p.line.kind !== 'tip' && p.line.kind !== 'rule' && (!p.line.step || p.line.step === step.id) ? p.line : null
   const live = line && shut !== line.n && !open && !p.oops ? line : null
+  const sayRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
     if (!live || p.intro || p.gate) { setTalking(false); return }
     setTalking(true)
-    const n = live.n, nudge = !!live.nudge
-    let t = 0
-    const stop = sayAloud(live.hint ? `${live.text} ${live.hint}` : live.text, voiceOn, () => { setTalking(false); if (nudge) t = window.setTimeout(() => setShut(n), 6000) })
-    return () => { stop(); clearTimeout(t); setTalking(false) }
+    const n = live.n
+    let speaking = true
+    const stop = sayAloud(live.hint ? `${live.text} ${live.hint}` : live.text, voiceOn, () => { speaking = false; setTalking(false) })
+    const unhide = hideLater(sayRef, () => speaking, () => setShut(n)) // 3 Dec: goes by itself after 5 s
+    return () => { stop(); unhide(); setTalking(false) }
   }, [live?.n, voiceOn, !!p.intro, !!p.gate]) // eslint-disable-line react-hooks/exhaustive-deps
   // His picture glides from the hello pop-up into the Guide button.
   const face = useRef<HTMLSpanElement>(null)
@@ -830,7 +865,7 @@ export function ProfStage({ step }: { step: Step }) {
         )}
       </div>
       {live && (
-        <div className={`oc-sb-say ${live.think ? 'oc-sb-say-think' : ''}`} key={live.n} role="status">
+        <div ref={sayRef} className={`oc-sb-say ${live.think ? 'oc-sb-say-think' : ''}`} key={live.n} role="status">
           <p>{live.text}</p>
           {live.hint && <p className="oc-sb-say-h">{live.hint}</p>}
           <div className="oc-sb-saybtns">
@@ -1338,30 +1373,34 @@ export function ProfSide({ step }: { step: Step }) {
   )
 }
 
-/* ---------- v63: Finish held until this step's part of the chart is filled (the Guided patient; not Baseline since 3 Dec) ----------
-   v82 (Samyak, 26 Nov): a pop-up like the others, with one button. Fill in my chart opens the chart on the first empty
-   field; once it's filled you press Finish again (no second move-on button). */
-const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine']
+/* ---------- The chart reminder (3 Dec; was v63–v82's hold) ----------
+   v63 held Finish until this step's part of the chart was filled; v82 made it his pop-up with one button. 3 Dec (Samyak:
+   "instead of forcing a student to fill out the patient chart… remind them… they have the option to either stay back
+   on the screen to fill out the patient chart or move to the next section"): it reminds and never holds. It names the
+   empty fields (never what to write), says the chart is scored, and offers Fill in my chart or Move on. It shows every
+   time you leave a part of the chart with fields empty, in every phase, and Don't remind me again stops it for the rest
+   of this patient (the next patient reminds again); the end-of-visit check (App.tsx) always lists everything left. */
 /** day: the end of a hospital day (26 Nov, Samyak): "before you go to the next day", write that day's SOAP note. */
-export function ProfGate({ tab, left, verb, day, onChart, onClose }: { tab: string; left: string[]; verb: string; day?: number; onChart: () => void; onNext?: () => void; onClose: () => void }) {
+export function ProfGate({ tab, left, day, onChart, onNext, onClose }: { tab: string; left: string[]; day?: number; onChart: () => void; onNext: () => void; onClose: () => void }) {
   const [voiceOn] = useVoice()
+  const { chartQuiet } = useProf()
   const n = left.length
-  const again = `${verb}${verb === 'Continue' ? '' : ' again'}`
-  const list = left.length > 1 ? `${left.slice(0, -1).join(', ')} and ${left[left.length - 1]}` : left[0] ?? ''
-  const title = day ? `Write your Day ${day} note` : 'Fill in your chart first'
-  const text = day
-    ? `Before you leave Day ${day}, fill in its progress note. ${list} ${n === 1 ? 'is' : 'are'} still empty. Then press the same button again.`
-    : `${WORDS[n] ?? n} ${n === 1 ? 'field' : 'fields'} in ${tab} ${n === 1 ? 'is' : 'are'} still empty. Then press ${again}.`
-  // Spoken from the recorded pieces: the list is said in full only when all four (or one) are empty; otherwise "Some of
-  // it is still empty". The chart reminder names the section. The words on screen stay exact.
-  const spoken = day
-    ? `${title}. Before you leave Day ${day}, fill in its progress note. ${n === 4 || n === 1 ? `${list} ${n === 1 ? 'is' : 'are'} still empty.` : 'Some of it is still empty.'} Then press the same button again.`
-    : `${title}. Part of ${tab === 'History' ? 'History taking' : tab} is still empty. Then press ${again}.`
-  useEffect(() => sayAloud(clipsFor(spoken) ? spoken : `${title}. ${text}`, voiceOn, () => {}), []) // eslint-disable-line react-hooks/exhaustive-deps
+  const title = day ? `Your Day ${day} note isn’t written yet` : `${n} ${n === 1 ? 'field' : 'fields'} in ${tab} ${n === 1 ? 'is' : 'are'} empty`
+  const text = 'You can move on and come back to it. The more you write, the higher your Documentation score.'
+  // No recorded clip says this yet (11_Backend_Handoff): the browser voice reads it until one is recorded.
+  useEffect(() => sayAloud(`${title}. ${text}`, voiceOn, () => {}), []) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     const k = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }
     window.addEventListener('keydown', k)
     return () => window.removeEventListener('keydown', k)
   }, [onClose])
-  return createPortal(<Pop title={title} text={text} btn={day ? 'Write my note' : 'Fill in my chart'} onGo={() => { onClose(); onChart() }} />, document.body)
+  const empty = <ul className="oc-pop-left" aria-label="Still empty">{left.map((l) => <li key={l}>{l}</li>)}</ul>
+  const quiet = (
+    <label className="oc-pop-quiet">
+      <input type="checkbox" checked={chartQuiet} onChange={(e) => prof.setChartQuiet(e.target.checked)} />
+      <span>Don’t remind me again for this patient</span>
+    </label>
+  )
+  return createPortal(<Pop title={title} text={text} extra={empty} btn={day ? 'Write my note' : 'Fill in my chart'}
+    onGo={() => { onClose(); onChart() }} alt={{ label: 'Move on', onClick: onNext }} foot={quiet} />, document.body)
 }

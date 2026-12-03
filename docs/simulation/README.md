@@ -17,7 +17,7 @@ Start with [`AGENTS.md`](AGENTS.md) (written for Codex, useful for anyone), then
 |---|---|
 | [01 · What this is](01-what-this-is.md) | The product, the words we use, a visit from start to finish |
 | [02 · Architecture](02-architecture.md) | Files, state, routing, storage, styles, assets, build |
-| [03 · Visit logic](03-visit-logic.md) | Step kinds, answers, moving on, the tries rule, chart gates, hospital days, Repeat, monitoring |
+| [03 · Visit logic](03-visit-logic.md) | Step kinds, answers, moving on, the tries rule, chart reminders, hospital days, Repeat, monitoring |
 | [04 · The professor](04-professor.md) | Phases, his four kinds of help, tours, briefings, his voice |
 | [05 · History taking](05-history-taking.md) | AI conversation (talk or type), choose questions, Inquiry, the talking patient |
 | [06 · Physical exam](06-physical-exam.md) | Tools, views, places to examine, vital signs, framing |

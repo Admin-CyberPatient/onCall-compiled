@@ -195,19 +195,22 @@ export function App({ base, onStop, onExit, onFinish }: Props) {
     let next = STEPS.indexOf(step) + 1
     const opt = OPTIONAL_AFTER[step.id]
     if (opt && value === opt.choice && STEPS[next]?.id === opt.skip) next += 1
-    // v63, Baseline and Guided: you can't leave a part of the chart (History Taking, Physical Exam…) with it still empty.
+    // v63 held you in a part of the chart (History Taking, Physical Exam…) until it was filled. 3 Dec (Samyak): it only
+    // reminds now, every time you leave a part with fields empty, in every phase, until Don't remind me again (professor.tsx
+    // ProfGate; Samyak, 3 Dec: "it should be there for all of them… when they start a new patient, we remind them").
     if (gate?.stepId === step.id) prof.setGate(null)
     // 26 Nov (Samyak): the last page of a hospital day waits for that day's progress note (S, O, A, P), in every phase.
     const day = look === 'oncall' ? podOf(step.section) : 0
-    if (day && STEPS[next]?.section !== step.section && ['s', 'o', 'a', 'p'].some((k) => !(chart[`pod${day}:${k}`] ?? '').trim())) {
+    if (day && STEPS[next]?.section !== step.section && prof.shouldRemind() && ['s', 'o', 'a', 'p'].some((k) => !(chart[`pod${day}:${k}`] ?? '').trim())) {
       const to = STEPS[next]
       prof.setGate({ stepId: step.id, tab: 'Progress Notes', day, next: () => { prof.setGate(null); if (to) go(to.id); else finish() } })
       return
     }
-    // 3 Dec: not on Baseline, which plays like Independent (only the end-of-visit check), so its score shows what the
-    // learner does unprompted. Flagged in 04.
-    const guided = look === 'oncall' && (phase === 'guided' || phase === 'guidedR')
-    if (guided && STEPS[next] && STEPS[next].chartTab !== step.chartTab) {
+    // Every phase (3 Dec, Samyak: Documentation is scored on every patient, not only Guided), and on leaving every page
+    // whose part of the chart has empty fields, not only when the next page uses another part (Samyak, 3 Dec: Physical
+    // exam → Emergent care, which share the Physical exam part, gave no reminder). Progress notes are left to the day
+    // reminder above. Don't remind me again stops this one only; the end-of-visit check below always runs.
+    if (look === 'oncall' && STEPS[next] && step.chartTab !== 'Progress Notes' && prof.shouldRemind()) {
       const a2 = { ...answers, [step.id]: value }
       if (emptyFields(chart, a2, step.chartTab, step.section).some((f) => f.tab === step.chartTab)) {
         const to = STEPS[next]
@@ -278,7 +281,6 @@ export function App({ base, onStop, onExit, onFinish }: Props) {
             <ProfGate key={gate.stepId} tab={CHART_NAME[gate.tab as ChartTab] ?? gate.tab} day={gate.day}
               left={gate.day ? SOAP_LABELS.filter(([k]) => !(chart[`pod${gate.day}:${k}`] ?? '').trim()).map(([, l]) => l)
                 : emptyFields(chart, answers, gate.tab as ChartTab, step.section).filter((f) => f.tab === gate.tab).map((f) => f.label)}
-              verb={step.kind === 'radio' || step.kind === 'check' || step.kind === 'orders' || step.kind === 'tags' ? 'Continue' : 'Finish'}
               onChart={() => { if (gate.day) setChartState((c) => ({ ...c, podDay: `Day ${gate.day}` })); setTab(gate.tab as ChartTab); requestAnimationFrame(() => window.dispatchEvent(new CustomEvent(GOTO_EMPTY, { detail: gate.tab }))) }}
               onNext={gate.next} onClose={() => prof.setGate({ ...gate, hidden: true })} />
           )}
@@ -304,8 +306,8 @@ export function App({ base, onStop, onExit, onFinish }: Props) {
         <div className="oc-ov" onClick={(e) => { if (e.target === e.currentTarget) setCheck(null) }}>
           <div className="oc-sheet oc-check" role="dialog" aria-modal="true" aria-labelledby="oc-check-h">
             <div className="oc-sheet-intro">
-              <h2 id="oc-check-h">Your chart has {check.length} empty field{check.length === 1 ? '' : 's'}</h2>
-              <p>Your chart is part of your score. You can fill these in now, or finish without them.</p>
+              <h2 id="oc-check-h">{check.length} chart field{check.length === 1 ? ' is' : 's are'} still empty</h2>
+              <p>You can finish now. The more you write, the higher your Documentation score.</p>
             </div>
             <ul className="oc-check-l">
               {CHART_TABS.filter((t) => check.some((f) => f.tab === t)).map((t) => {
@@ -314,7 +316,7 @@ export function App({ base, onStop, onExit, onFinish }: Props) {
               })}
             </ul>
             <div className="oc-sheet-foot">
-              <button type="button" className="oc-btn-2 oc-btn" onClick={() => { setCheck(null); finish() }}>Finish anyway</button>
+              <button type="button" className="oc-btn-2 oc-btn" onClick={() => { setCheck(null); finish() }}>Finish the visit</button>
               <button type="button" className="oc-btn" autoFocus onClick={() => { setCheck(null); requestAnimationFrame(() => window.dispatchEvent(new Event(GOTO_EMPTY))) }}>Go to the chart</button>
             </div>
           </div>

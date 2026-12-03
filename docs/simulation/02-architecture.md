@@ -14,7 +14,7 @@ is in [`../SIMULATION_IN_ONCALL.md`](../SIMULATION_IN_ONCALL.md).
 | `src/simulation/index.ts` | Which OnCall patients open the simulation (`hasSimulation`). Every patient; all play Daniel Carter's case in the prototype. |
 | `src/simulation/Simulation.tsx` | What OnCall mounts: adds the simulation's stylesheets (in order) while a visit is open and removes them after; sets `html[data-sim]`. Default export, loaded with `React.lazy`. |
 | `src/simulation/visitScore.ts` | The visit's overall score (average of the scored pages, unanswered = 0) handed to OnCall on finish. Prototype stand-in. |
-| `src/simulation/App.tsx` | The shell: which screen is open, the answers and chart state, `done()` (submit a page and move on), the chart gates, the end-of-visit check, the toast, the prototype bar. |
+| `src/simulation/App.tsx` | The shell: which screen is open, the answers and chart state, `done()` (submit a page and move on), the chart reminders, the end-of-visit check, the toast, the prototype bar. |
 | `src/simulation/OnCallFrame.tsx` | The bare visit frame (logo, patient, Report a problem, professor slot) and the section `Stepper`. `SECTION_LABEL` turns `POD3` into "Day 3". |
 | `src/simulation/state.tsx` | `SimCtx` (answers, chart, look, history mode…), `yours()` (an answer as lines of text), `expected()` (the answer key), `score()`, `isRight()`, `modeFor()`, `sentence()` (sentence case). |
 
@@ -42,7 +42,7 @@ is in [`../SIMULATION_IN_ONCALL.md`](../SIMULATION_IN_ONCALL.md).
 ### Professor
 | File | What it does |
 |---|---|
-| `src/simulation/professor.tsx` | Everything he does: the store `prof` (state `st`), `useTries` (the tries rule), his top-bar dock and menu, the intro pop-up (`ProfTalk`), tours (`ProfTour`), the chart gate pop-up (`ProfGate`), the wrong-answer pop-up (`ProfOops`), his notes panel (`ProfSide`), his card (`ProfCoach`), the stage buttons (`ProfStage`), and speaking (`sayAloud`). |
+| `src/simulation/professor.tsx` | Everything he does: the store `prof` (state `st`), `useTries` (the tries rule), his top-bar dock and menu, the intro pop-up (`ProfTalk`), tours (`ProfTour`), the chart reminder pop-up (`ProfGate`), `hideLater` (lines go after 5 s), the wrong-answer pop-up (`ProfOops`), his notes panel (`ProfSide`), his card (`ProfCoach`), the stage buttons (`ProfStage`), and speaking (`sayAloud`). |
 | `src/simulation/profHelp.ts` | Phases and tries (`PHASES`, `TRIES`), How do I… answers, Help me think lines, hints after a miss. |
 | `src/simulation/profBrief.ts` | His notes per step (title, lead, sections of points) and the one sentence he says per section. |
 | `src/simulation/profClips.ts` | His recorded lines: exact words → clip id (`public/audio/prof/<id>.mp3`). |

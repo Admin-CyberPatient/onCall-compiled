@@ -105,10 +105,20 @@ slides scroll the lit point into view. Tabs: Lecture and Notes (doc 30 with a co
 it pauses him). `lecture.toggle` from Guide reopens on the saved slide and sentence, paused, unless the lecture was
 never started (`started` in `oc-lectures`). Class names use `oc-lp` for a point (`oc-pt` is taken elsewhere).
 
-## 4. The tries rule and the gates (always)
+## 4. The tries rule and the chart reminder (always)
 
-See 03. He says "Not quite" in a pop-up (`ProfOops`) with the tries left, and asks for the chart to be filled in
-(`ProfGate`) before you move on. Both pop-ups are his: his face, a title, one line, one button.
+See 03. He says "Not quite" in a pop-up (`ProfOops`) with the tries left (one button). When you leave a page with
+empty chart fields he reminds you (`ProfGate`): Fill in my chart or Move on, plus Don't remind me again for this
+patient (3 Dec; it used to hold you). Both pop-ups wait for an answer. The reminder's line has no recorded clip yet,
+so the browser voice reads it; the old "Fill in your chart first…" clips (chart-01 … chart-07) are no longer played.
+
+## 4a. His lines go by themselves (3 Dec)
+
+Every line he shows beside you (his card by the chart `ProfCoach`, his bubble on the stage `ProfStage`, his corner
+line `ProfDock`) hides 5 s after it appears if it isn't answered: `hideLater()` and `NUDGE_MS` in professor.tsx. It
+waits while he's still speaking and while the pointer or keyboard focus is on the bubble. Grace does the same on the
+learner site (`src/screens/Nurse.tsx`: her hello after 5 s, her first-time page offer as if Not now was pressed).
+Pop-ups that ask for a decision never time out.
 
 ## His voice
 

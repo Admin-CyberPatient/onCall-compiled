@@ -726,6 +726,16 @@ body:has(.cp-jump) .oc-remote { bottom: 60px; }
 .oc-pop-go { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; border: 0; border-radius: var(--r-btn, 10px); background: var(--learn, #113358); color: #fff; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
 .oc-pop-go:hover { filter: brightness(1.15); }
 .oc-pop-go:focus-visible { outline: 2px solid var(--learn); outline-offset: 3px; }
+/* 3 Dec: the chart reminder. The empty fields as a short list, Move on beside Fill in my chart, and a quiet opt-out. */
+.oc-pop-left { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.oc-pop-left li { padding: 4px 10px; border-radius: 999px; background: var(--o-tint, #eef2f7); color: var(--o-ink); font-size: 13px; font-weight: 600; line-height: 1.35; }
+.oc-pop-btns { display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; }
+.oc-pop-alt { display: flex; align-items: center; justify-content: center; min-height: 48px; border: 1px solid var(--o-hair-strong, #cfd6e0); border-radius: var(--r-btn, 10px); background: var(--o-surface, #fff); color: var(--o-ink); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+.oc-pop-alt:hover { background: #f3f5f8; }
+.oc-pop-alt:focus-visible { outline: 2px solid var(--learn); outline-offset: 3px; }
+.oc-pop-quiet { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: -6px; font-size: 13px; color: var(--o-muted); cursor: pointer; }
+.oc-pop-quiet input { width: 16px; height: 16px; margin: 0; accent-color: var(--learn, #113358); }
+@media (max-width: 360px) { .oc-pop-btns { grid-template-columns: 1fr; } .oc-pop-btns .oc-pop-go { order: -1; } }
 @media (max-width: 420px) { .oc-pop { gap: 18px; } .oc-pop-face { width: 68px; } }
 @media (prefers-reduced-motion: reduce) { .oc-pop, .oc-pop-scrim, .oc-sb-say { animation: none; } }
 
