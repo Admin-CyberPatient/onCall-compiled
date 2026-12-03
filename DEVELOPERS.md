@@ -44,7 +44,21 @@ Every doc, what it's for and how fresh it is: [`docs/README.md`](docs/README.md)
   every try (`lecture.openForVisit`); briefings have no mini player (a click outside, Esc or X closes; it reopens where
   you stopped); his menu has **Show me around** (`prof.showAround`); "How do I talk to Daniel?" highlights the Talk
   button row.
-- **Admin not updated yet** for the four phases (`13_Sync_Log.md` lists what's left).
+- **Admin reworked (3 Dec, later):** pages are Rotations · Briefings · Emails · Certificates · Show me around ·
+  Settings (Overview, Cohorts, Learners, AI prompt, Plans, Review/Publish and the hidden pages were deleted). Edits go
+  live at once; a new rotation stays off the site until Publish. Each rotation has four phase boxes with tries and
+  Professor's debrief on/off (`PhaseSetup`, `PHASE_DEFAULTS`, `phaseSetup` in `src/types/index.ts`; read by
+  `triesFor`/`setupFor` in `src/simulation/profHelp.ts` and by the debrief, which shows "Your scores" when off).
+  Briefings change only by uploading a briefing pack (format: `docs/current/41_Briefing_Packs.md`): `src/admin/Briefings.tsx`, `src/simulation/briefingEdits.ts`, applied in
+  `foundations.ts` (`applyBriefingEdits`). Emails: `src/admin/Emails.tsx`, `emailTemplates.ts`. Remake audio and
+  sending are simulated (11 §17–18). Admin spec: 10 §0.
+- **Briefings, end to end (3 Dec):** read **[`docs/BRIEFINGS_FOR_DEVELOPERS.md`](docs/BRIEFINGS_FOR_DEVELOPERS.md)**:
+  the content, briefing packs (how briefings change after launch), scenes, the player, Admin → Briefings (the
+  learner's player in a frame, drafts with Make live, upload at the top) and what production needs.
+- **Missing: the professor's assets.** His final portrait and photos, and his recorded voice for everything not yet
+  recorded (rotation parts, Treatment, documentation slides, drafts, every patient but Daniel) aren't in the repo; the
+  portrait is tentative and the rest plays in the browser's voice. CyberPatient needs to add them
+  (`docs/BRIEFINGS_FOR_DEVELOPERS.md` §8).
 - The story behind each change: `docs/current/06_Design_Process_Log.md`, 3 Dec entries.
 
 **Porting the UI with Codex:** add the skill in `codex-skills/oncall-ui/` to Codex (copy the folder into your Codex
@@ -364,7 +378,8 @@ It is forward only: there's no going back, and the stepper never shows what's ah
 - **Chart gates:** in Guided (and its replay), he holds the visit until that part of the chart is filled. Not in Baseline.
 - **His briefings:** eight short slide briefings (the doctor's basics plus a part for the learner's rotation from the
   professor). Which one plays where and when, the first rotation vs a later one, the help-or-confident question, and
-  the pointer lines are all in **[`docs/simulation/12-briefings.md`](docs/simulation/12-briefings.md)**. Read it before
+  the pointer lines are all in **[`docs/simulation/12-briefings.md`](docs/simulation/12-briefings.md)**; how they're
+  made, changed by packs, animated and shown in the Admin is in **[`docs/BRIEFINGS_FOR_DEVELOPERS.md`](docs/BRIEFINGS_FOR_DEVELOPERS.md)**. Read it before
   porting; most of these rules aren't visible from the screen.
 - **Pause visit, finish later** is in his menu.
 

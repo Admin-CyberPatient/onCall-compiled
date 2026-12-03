@@ -1,11 +1,12 @@
-// What changed between the published version and the working copy, in plain before/after lines.
-// Review shows the lines for one change; Publish shows them all.
+// What changed between two versions of the content, in plain before/after lines. Since 3 Dec (no Review or Publish)
+// only the rotation file upload uses it, to show what a file will change before it's applied.
 import type { Patient, PatientId, RotationId } from '../types'
+import { PHASES, phaseSetup } from '../types'
 import { TOUR_PAGES, TOUR_PLACES } from '../data/content'
 const placeName = (id: string) => TOUR_PLACES.find((x) => x.id === id)?.label ?? id
-import { slotLabel, type Change, type Snapshot } from './store'
+import { slotLabel, type Snapshot } from './store'
 
-export type Scope = 'order' | 'rotation' | 'look' | 'reading' | 'patient' | 'debrief' | 'setting' | 'firstShift' | 'onboarding' | 'certificate' | 'tour' | 'aiPrompt'
+export type Scope = 'order' | 'rotation' | 'look' | 'reading' | 'patient' | 'debrief' | 'setting' | 'firstShift' | 'onboarding' | 'certificate' | 'tour'
 export interface Diff { scope: Scope; rotation?: RotationId; patient?: PatientId; label: string; before: string; after: string }
 
 const NONE = '—'
@@ -33,6 +34,11 @@ export function diff(pub: Snapshot, cur: Snapshot): Diff[] {
     field('blurb', was.blurb, r.blurb)
     field('on the learner site', was.live === false ? 'Unpublished' : 'On the site', r.live === false ? 'Unpublished' : 'On the site')
     field('target', `${was.target ?? 80}%`, `${r.target ?? 80}%`)
+    for (const ph of PHASES) {
+      const b = phaseSetup(was, ph), a = phaseSetup(r, ph)
+      field(`${ph} tries`, b.tries, a.tries)
+      field(`${ph} debrief`, b.debrief ? 'On' : 'Off', a.debrief ? 'On' : 'Off')
+    }
     if (was.objectives.join('\n') !== r.objectives.join('\n')) out.push({ ...at, label: `${r.name} · objectives`, before: `${was.objectives.length} objectives`, after: `${r.objectives.length} objectives: ${r.objectives.filter((o) => !was.objectives.includes(o)).map((o) => `“${o}”`).join(', ') || 'reordered'}` })
     for (let i = 0; i < Math.max(was.patients.length, r.patients.length); i++) field(slotLabel(i), nameOf(pub, was.patients[i]), nameOf(cur, r.patients[i]))
     const added = r.pool.filter((x) => !was.pool.includes(x)).map((x) => nameOf(cur, x))
@@ -98,12 +104,6 @@ export function diff(pub: Snapshot, cur: Snapshot): Diff[] {
     }
   }
 
-  // AI prompt
-  if (pub.aiPrompt != null && cur.aiPrompt != null && pub.aiPrompt !== cur.aiPrompt) {
-    const words = (t: string) => t.trim().split(/\s+/).length
-    out.push({ scope: 'aiPrompt', label: 'Progress AI prompt', before: `${words(pub.aiPrompt)} words`, after: `${words(cur.aiPrompt)} words${cur.aiPrompt.trim() === '' ? ' (empty)' : ''}` })
-  }
-
   // Certificates
   const pc = pub.certificate, cc = cur.certificate
   if (pc && cc) {
@@ -129,24 +129,4 @@ export function diff(pub: Snapshot, cur: Snapshot): Diff[] {
   }
 
   return out
-}
-
-/** The lines that belong to one recorded change. */
-export function diffFor(all: Diff[], c: Change): Diff[] {
-  if (c.area === 'Rotation order') return all.filter((d) => d.scope === 'order')
-  if (c.area === 'First shift') return all.filter((d) => d.scope === 'firstShift')
-  if (c.area === 'Certificates') return all.filter((d) => d.scope === 'certificate')
-  if (c.area === 'Show me around') return all.filter((d) => d.scope === 'tour')
-  if (c.area === 'AI prompt') return all.filter((d) => d.scope === 'aiPrompt')
-  if (c.area.endsWith(' · on the site')) return all.filter((d) => d.rotation === c.rotation && d.label.endsWith('on the learner site'))
-  if (c.area.endsWith(' · scores')) return all.filter((d) => d.rotation === c.rotation && /target|pass mark/.test(d.label))
-  if (c.area === 'Onboarding') return all.filter((d) => d.scope === 'onboarding')
-  if (c.area === 'Shift settings') return all.filter((d) => d.scope === 'setting')
-  if (c.area.endsWith(' · imported from JSON')) return all.filter((d) => d.rotation === c.rotation)
-  if (c.area.endsWith(' · debrief')) return all.filter((d) => d.scope === 'debrief' && d.patient === c.patient)
-  if (c.patient) return all.filter((d) => d.patient === c.patient && d.scope !== 'debrief')
-  if (c.area.endsWith(' · look')) return all.filter((d) => d.scope === 'look' && d.rotation === c.rotation)
-  if (c.area.endsWith(' · reading')) return all.filter((d) => d.scope === 'reading' && d.rotation === c.rotation)
-  if (c.rotation) return all.filter((d) => d.scope === 'rotation' && d.rotation === c.rotation)
-  return []
 }

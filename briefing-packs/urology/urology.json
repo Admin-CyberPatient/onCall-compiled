@@ -1,0 +1,999 @@
+{
+ "name": "Urology, briefings 3 to 9 and documentation (draft, 3 Dec)",
+ "parts": [
+  {
+   "briefing": 1,
+   "part": "Urology",
+   "documentation": {
+    "title": "Documentation: History taking",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       "**Timeline and baseline.** Record last void, measured urine output, urinary symptoms, baseline and current creatinine and recent medication or fluid changes."
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "text": "For the urinary history, the chart should build a clear timeline.",
+      "hl": []
+     },
+     {
+      "text": "Record the last void, measured urine output, and the urinary symptoms.",
+      "hl": [
+       0
+      ]
+     },
+     {
+      "text": "Add the baseline and current creatinine, and any recent medication or fluid changes.",
+      "hl": [
+       0
+      ]
+     }
+    ],
+    "scene": {
+     "lines": 1,
+     "kind": "chart",
+     "head": "Patient chart",
+     "items": [
+      {
+       "label": "Timeline and baseline",
+       "text": "Record last void, measured urine output, urinary symptoms, baseline and current creatinine and recent…"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "briefing": 2,
+   "part": "Urology",
+   "documentation": {
+    "title": "Documentation: Physical examination",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       "**Objective findings.** Chart suprapubic examination, bladder scan volume, urinalysis, potassium and relevant imaging results or pending tests."
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "text": "Keep the exam note to objective findings.",
+      "hl": []
+     },
+     {
+      "text": "Record the suprapubic exam, the bladder scan volume, and the urinalysis.",
+      "hl": [
+       0
+      ]
+     },
+     {
+      "text": "Add potassium and relevant imaging results, or note what's still pending.",
+      "hl": [
+       0
+      ]
+     }
+    ],
+    "scene": {
+     "lines": 1,
+     "kind": "chart",
+     "head": "Patient chart",
+     "items": [
+      {
+       "label": "Objective findings",
+       "text": "Chart suprapubic examination, bladder scan volume, urinalysis, potassium and relevant imaging results or…"
+      }
+     ]
+    }
+   },
+   "scenes": {
+    "General picture, fluid and abdomen": {
+     "lines": 1,
+     "kind": "steps",
+     "head": "General picture, fluid and abdomen",
+     "items": [
+      {
+       "label": "General and vital signs",
+       "text": "overall appearance; temperature, pulse, respiratory rate, blood pressure and oxygen saturation; pallor or…"
+      },
+      {
+       "label": "Volume status",
+       "text": "weight, mucous membranes, capillary refill, postural blood pressure, JVP, peripheral or sacral edema, and…"
+      },
+      {
+       "label": "Abdomen",
+       "text": "inspect for distension or scars; palpate for masses or enlarged kidneys; auscultate for renal bruits."
+      }
+     ]
+    },
+    "The urinary tract, focused and bedside checks": {
+     "lines": 1,
+     "kind": "steps",
+     "head": "The urinary tract, focused and bedside checks",
+     "items": [
+      {
+       "label": "Renal tract",
+       "text": "assess costovertebral-angle tenderness; palpate and percuss the suprapubic area for bladder distension or…"
+      },
+      {
+       "label": "Focused examination when indicated",
+       "text": "external genitalia, pelvic examination, and digital rectal or prostate examination."
+      },
+      {
+       "label": "Systemic and bedside checks",
+       "text": "rash or purpura, joints, neuropathy, retinopathy and vascular disease; inspect urine, dipstick, measure…"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "briefing": 3,
+   "part": "Urology",
+   "slides": [
+    {
+     "title": "Clinical decision making",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Escalate complications.** Severe hyperkalemia, pulmonary edema, acidosis or uremic complications need urgent assessment."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "First, look for complications that can't wait.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Severe hyperkalemia, which means a high potassium, fluid in the lungs, acidosis or complications of uremia all need urgent assessment.",
+       "hl": [
+        0
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "alert",
+      "items": [
+       {
+        "label": "Escalate complications",
+        "text": "Severe hyperkalemia, pulmonary edema, acidosis or uremic complications need urgent assessment."
+       }
+      ]
+     }
+    },
+    {
+     "title": "Initial management",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Treat complications.** Escalate suspected infected upper-tract obstruction or serious AKI complications such as severe hyperkalemia, pulmonary edema or acidosis."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Treat those complications early.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Escalate if you suspect an infected obstruction of the upper urinary tract.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Escalate too for serious complications of acute kidney injury, such as severe hyperkalemia, pulmonary edema or acidosis.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Document it the way we covered in the basics.",
+       "hl": []
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "focus",
+      "items": [
+       {
+        "label": "Treat complications",
+        "text": "Escalate suspected infected upper-tract obstruction or serious AKI complications such as severe hyperkalemia…"
+       }
+      ]
+     }
+    }
+   ],
+   "after": [
+    "That's checking whether the patient is stable in general.",
+    "Now let's see what it looks like in Urology."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of checking whether the patient is stable.",
+    "This time, we'll look only at what's specific to Urology.",
+    "You can watch the basics again whenever you like."
+   ]
+  },
+  {
+   "briefing": 4,
+   "part": "Urology",
+   "slides": [
+    {
+     "title": "Clinical reasoning",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "For example, an older adult with a weak urinary stream develops low urine output and rising creatinine. The suprapubic area is distended and tender."
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**Leading diagnosis.** Retention with possible postrenal acute kidney injury (AKI) fits the symptoms. Baseline creatinine and urine output help establish the change.",
+        "**Competing diagnoses.** Fluid losses or shock suggest reduced renal perfusion. Blood and protein on urine dipstick, without infection or catheter trauma, can suggest intrinsic kidney disease."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Let's take an example.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Suppose an older adult with a weak urinary stream is now passing little urine, and the creatinine is rising.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "The area above the pubic bone is distended and tender.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "In an example like this, the leading diagnosis would be urinary retention, possibly with a postrenal acute kidney injury, meaning the problem lies after the kidneys.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "That fits the symptoms.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Compare the creatinine and urine output with the baseline to see how much has changed.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Keep other causes in mind.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Fluid losses or shock point towards reduced blood flow to the kidneys.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Blood and protein on a urine dipstick, without infection or catheter trauma, can point to disease within the kidney itself.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Document it the way we covered in the basics.",
+       "hl": []
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "columns",
+      "items": [
+       {
+        "label": "Leading diagnosis",
+        "text": "Retention with possible postrenal acute kidney injury (AKI) fits the symptoms."
+       },
+       {
+        "label": "Competing diagnoses",
+        "text": "Fluid losses or shock suggest reduced renal perfusion."
+       }
+      ]
+     }
+    }
+   ],
+   "after": [
+    "That's clinical reasoning in general.",
+    "Now let's see what it looks like in Urology.",
+    "You'll name the leading diagnosis and what supports it.",
+    "And you'll weigh the competing diagnoses against it."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of clinical reasoning.",
+    "This time, we'll look only at what's specific to Urology.",
+    "You'll name the leading diagnosis and what supports it.",
+    "And you'll weigh the competing diagnoses against it.",
+    "You can watch the basics again whenever you like."
+   ]
+  },
+  {
+   "briefing": 5,
+   "part": "Urology",
+   "slides": [
+    {
+     "title": "Clinical reasoning",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Discriminating findings.** Check bladder volume, volume status, creatinine, potassium and urinalysis. Review recent medications and assess for fever or flank pain."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "These findings help separate the causes.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Check the bladder volume, the patient's volume status, creatinine, potassium and a urinalysis.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Go over recent medications, and ask about fever or flank pain.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Document it the way we covered in the basics.",
+       "hl": []
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "focus",
+      "items": [
+       {
+        "label": "Discriminating findings",
+        "text": "Check bladder volume, volume status, creatinine, potassium and urinalysis."
+       }
+      ]
+     }
+    }
+   ],
+   "after": [
+    "That's choosing tests in general.",
+    "Now let's see what it looks like in Urology."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of choosing tests.",
+    "This time, we'll look only at what's specific to Urology.",
+    "You can watch the basics again whenever you like."
+   ]
+  },
+  {
+   "briefing": 6,
+   "part": "Urology",
+   "slides": [
+    {
+     "title": "Clinical decision making",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**If retention is confirmed.** Arrange prompt bladder drainage when appropriate. Monitor urine output, electrolytes and kidney function after relief.",
+        "**If obstruction remains possible.** Obtain urgent urinary tract imaging when indicated. Escalate immediately for suspected infected obstruction or obstruction of a solitary kidney.",
+        "**If a different cause emerges.** Treat volume depletion or the identified trigger and seek nephrology input for unexplained, worsening or suspected intrinsic AKI."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "If retention is confirmed, arrange prompt bladder drainage when appropriate.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "After relief, keep watching urine output, electrolytes and kidney function.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "If obstruction is still possible, get urgent imaging of the urinary tract when indicated.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Escalate straight away if you suspect an infected obstruction, or an obstruction of a solitary kidney.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "If a different cause turns up, treat volume depletion or whatever triggered it.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Ask nephrology, the kidney team, for input if the AKI is unexplained, getting worse, or may be intrinsic.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Document it the way we covered in the basics.",
+       "hl": []
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "steps",
+      "head": "Clinical decision making",
+      "items": [
+       {
+        "label": "If retention is confirmed",
+        "text": "Arrange prompt bladder drainage when appropriate."
+       },
+       {
+        "label": "If obstruction remains possible",
+        "text": "Obtain urgent urinary tract imaging when indicated."
+       },
+       {
+        "label": "If a different cause emerges",
+        "text": "Treat volume depletion or the identified trigger and seek nephrology input for unexplained, worsening or…"
+       }
+      ]
+     }
+    }
+   ],
+   "after": [
+    "That's reaching a working diagnosis in general.",
+    "Now let's see what it looks like in Urology."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of reaching a working diagnosis.",
+    "This time, we'll look only at what's specific to Urology.",
+    "You can watch the basics again whenever you like."
+   ]
+  },
+  {
+   "briefing": 7,
+   "part": "Urology",
+   "slides": [
+    {
+     "title": "Initial management",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "For example, acute urinary retention is suspected in an adult with oliguria, suprapubic distension and rising creatinine."
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**Relieve confirmed retention.** Arrange prompt catheter drainage when appropriate. Seek urology help if catheterization is difficult or urethral injury is suspected.",
+        "**Monitor after decompression.** Track urine output, volume status, creatinine and electrolytes. Watch for post-obstructive diuresis and replace fluid and electrolytes as indicated."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Here's an example to work through.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Imagine an adult is passing very little urine, the area above the pubic bone is distended, and the creatinine is rising.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "In that example, you'd suspect acute urinary retention.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "When retention is confirmed, relieve it.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Arrange prompt catheter drainage when appropriate.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "If the catheter is hard to pass, or you suspect injury to the urethra, get urology help.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "After decompression, keep monitoring.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Track urine output, volume status, creatinine and electrolytes.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Watch for post-obstructive diuresis, a heavy urine flow once the blockage is relieved, and replace fluid and electrolytes as indicated.",
+       "hl": [
+        2
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "columns",
+      "items": [
+       {
+        "label": "Relieve confirmed retention",
+        "text": "Arrange prompt catheter drainage when appropriate."
+       },
+       {
+        "label": "Monitor after decompression",
+        "text": "Track urine output, volume status, creatinine and electrolytes."
+       }
+      ]
+     }
+    }
+   ],
+   "after": [
+    "That's managing the patient in general.",
+    "Now let's see what it looks like in Urology.",
+    "You'll relieve retention once it's confirmed.",
+    "And you'll know what to watch after the bladder is decompressed."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of managing the patient.",
+    "This time, we'll look only at what's specific to Urology.",
+    "You'll relieve retention once it's confirmed.",
+    "And you'll know what to watch after the bladder is decompressed.",
+    "You can watch the basics again whenever you like."
+   ],
+   "documentation": {
+    "title": "Documentation: Patient management",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       "**Intervention and response.** If catheterized, record indication, time, catheter details and initial drainage. Chart subsequent urine output and complications, and why specialist input was sought if applicable."
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "text": "Chart the intervention and how the patient responded.",
+      "hl": []
+     },
+     {
+      "text": "If you placed a catheter, record why, when, the catheter details, and how much drained at first.",
+      "hl": [
+       0
+      ]
+     },
+     {
+      "text": "Then chart urine output afterward, any complications, and why you sought specialist input if you did.",
+      "hl": [
+       0
+      ]
+     }
+    ],
+    "scene": {
+     "lines": 1,
+     "kind": "chart",
+     "head": "Patient chart",
+     "items": [
+      {
+       "label": "Intervention and response",
+       "text": "If catheterized, record indication, time, catheter details and initial drainage."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "briefing": 8,
+   "part": "Urology",
+   "slides": [
+    {
+     "title": "Follow-up and prevention",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Address the cause.** Review medications and arrange assessment for outlet obstruction, stones or other causes. If a catheter remains in place, give care instructions and arrange review and a voiding trial as appropriate.",
+        "**Check kidney recovery.** Repeat creatinine and electrolytes according to severity and recovery. Reassess for chronic kidney disease if abnormalities persist.",
+        "**Plan referral and safety-netting.** Coordinate urology or nephrology follow-up as indicated. Explain when recurrent retention, fever or reduced urine output warrants urgent assessment."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Before discharge, deal with the cause.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Review medications, and arrange assessment for outlet obstruction, stones or other causes.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "If the catheter stays in, give care instructions and arrange review and a voiding trial as appropriate.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Next, check that the kidneys recover.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Repeat creatinine and electrolytes based on severity and recovery, and reassess for chronic kidney disease if the results stay abnormal.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Finally, plan referral and safety-netting.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Coordinate urology or nephrology follow-up as needed.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Explain that recurrent retention, fever or reduced urine output means urgent assessment.",
+       "hl": [
+        2
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "columns",
+      "items": [
+       {
+        "label": "Address the cause",
+        "text": "Review medications and arrange assessment for outlet obstruction, stones or other causes."
+       },
+       {
+        "label": "Check kidney recovery",
+        "text": "Repeat creatinine and electrolytes according to severity and recovery."
+       },
+       {
+        "label": "Plan referral and safety-netting",
+        "text": "Coordinate urology or nephrology follow-up as indicated."
+       }
+      ]
+     }
+    },
+    {
+     "title": "References",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "Reference: [NICE acute kidney injury guideline](https://www.nice.org.uk/guidance/ng148/chapter/Recommendations)"
+      }
+     ],
+     "lines": [
+      {
+       "text": "This is the source behind this part, the NICE guideline on acute kidney injury, if you want to read further.",
+       "hl": [
+        0
+       ]
+      }
+     ]
+    }
+   ],
+   "after": [
+    "That's discharge and follow-up in general.",
+    "Now let's see what it looks like in Urology."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of discharge and follow-up.",
+    "This time, we'll look only at what's specific to Urology.",
+    "You can watch the basics again whenever you like."
+   ],
+   "documentation": {
+    "title": "Documentation: Discharge, follow-up and the discharge summary",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       "**Follow-up.** Record the catheter or voiding-trial plan, repeat labs, who will check recovery and advice for fever, reduced output or recurrent retention."
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "text": "The last note should spell out the next steps.",
+      "hl": []
+     },
+     {
+      "text": "Record the catheter or voiding-trial plan, the repeat labs, and who will check recovery.",
+      "hl": [
+       0
+      ]
+     },
+     {
+      "text": "Document the advice to return for fever, reduced output, or retention coming back.",
+      "hl": [
+       0
+      ]
+     }
+    ],
+    "scene": {
+     "lines": 1,
+     "kind": "chart",
+     "head": "Patient chart",
+     "items": [
+      {
+       "label": "Follow-up",
+       "text": "Record the catheter or voiding-trial plan, repeat labs, who will check recovery and advice for fever, reduced…"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "briefing": 9,
+   "part": "Urology",
+   "slides": [
+    {
+     "title": "First-line and urgent treatment",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "For example, oliguria, a distended bladder and rising creatinine suggest acute retention with postrenal acute kidney injury."
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**Drain the bladder.** Use a urethral catheter when appropriate. Seek urology assistance if catheterization fails or urethral injury is suspected. Specialist suprapubic drainage may be needed.",
+        "**Treat upper-tract obstruction differently.** Suspected infected obstruction requires urgent antibiotics and source control. Urology may decompress the upper tract with a ureteral stent or nephrostomy.",
+        "**Replace losses after relief if needed.** Monitor for post-obstructive diuresis and tailor fluid and electrolyte replacement to volume status and measured losses."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Let's work through an example.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Say someone is passing little urine, the bladder is distended and creatinine is climbing.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "That would suggest acute retention, with acute kidney injury caused by the blockage downstream.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Drain the bladder.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "A urethral catheter is usually the first step, but get urology if it fails or you suspect urethral injury.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Specialist suprapubic drainage may be needed.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Blockage of the upper tract is managed differently.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "If infected obstruction is suspected, give antibiotics urgently and control the source.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Urology may decompress it with a ureteral stent or nephrostomy.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Once the blockage is relieved, watch the output.",
+       "hl": [
+        3
+       ]
+      },
+      {
+       "text": "Look for post-obstructive diuresis and replace fluid and electrolytes based on volume status and measured losses.",
+       "hl": [
+        3
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "alert",
+      "items": [
+       {
+        "label": "Drain the bladder",
+        "text": "Use a urethral catheter when appropriate."
+       },
+       {
+        "label": "Treat upper-tract obstruction differently",
+        "text": "Suspected infected obstruction requires urgent antibiotics and source control."
+       },
+       {
+        "label": "Replace losses after relief if needed",
+        "text": "Monitor for post-obstructive diuresis and tailor fluid and electrolyte replacement to volume status and…"
+       }
+      ],
+      "head": "First-line and urgent treatment"
+     }
+    },
+    {
+     "title": "Treatment selection and monitoring",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**If benign prostatic obstruction is likely.** Consider an alpha blocker such as tamsulosin before a supervised trial without catheter, when appropriate. Check for dizziness or orthostatic hypotension.",
+        "**If retention recurs or renal impairment persists.** Refer for definitive treatment of the obstruction. Options include outlet surgery or an individualized catheter plan depending on the cause and fitness.",
+        "**Confirm recovery.** Repeat creatinine and electrolytes after decompression and review catheter care, follow-up and signs of recurrent obstruction."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "If benign prostatic obstruction is the likely cause, consider an alpha blocker like tamsulosin.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Start it before a supervised trial without the catheter, when appropriate.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Ask about dizziness and check for orthostatic hypotension.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "If retention comes back or renal impairment persists, refer for definitive treatment.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "That may mean outlet surgery or an individualized catheter plan, depending on cause and fitness.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Finally, confirm recovery.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Repeat creatinine and electrolytes after decompression.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Review catheter care, follow-up and the signs that the obstruction is returning.",
+       "hl": [
+        2
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "steps",
+      "head": "Treatment selection and monitoring",
+      "items": [
+       {
+        "label": "If benign prostatic obstruction is likely",
+        "text": "Consider an alpha blocker such as tamsulosin before a supervised trial without catheter, when appropriate."
+       },
+       {
+        "label": "If retention recurs or renal impairment persists",
+        "text": "Refer for definitive treatment of the obstruction."
+       },
+       {
+        "label": "Confirm recovery",
+        "text": "Repeat creatinine and electrolytes after decompression and review catheter care, follow-up and signs of…"
+       }
+      ]
+     }
+    },
+    {
+     "title": "References",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "Reference: [NICE acute kidney injury guideline](https://www.nice.org.uk/guidance/ng148/chapter/Recommendations)"
+      },
+      {
+       "t": "p",
+       "text": "Reference: [NICE lower urinary tract symptoms and retention guideline](https://www.nice.org.uk/guidance/cg97/chapter/recommendations)"
+      }
+     ],
+     "lines": [
+      {
+       "text": "These are the references behind this part, if you want to read further.",
+       "hl": "all"
+      },
+      {
+       "text": "Document it the way we covered in the basics.",
+       "hl": []
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

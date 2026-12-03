@@ -1,0 +1,1126 @@
+{
+ "name": "Dermatology, briefings 3 to 9 and documentation (draft, 3 Dec)",
+ "parts": [
+  {
+   "briefing": 1,
+   "part": "Dermatology",
+   "documentation": {
+    "title": "Documentation: History taking",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       "**Lesion history.** Record onset and change in size, shape or colour, symptoms, relevant skin cancer history and patient concern."
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "text": "For a skin lesion, the history is mostly about change.",
+      "hl": []
+     },
+     {
+      "text": "Record when it appeared and how its size, shape or color has changed.",
+      "hl": [
+       0
+      ]
+     },
+     {
+      "text": "Note any symptoms, relevant skin cancer history, and what worries the patient about it.",
+      "hl": [
+       0
+      ]
+     }
+    ],
+    "scene": {
+     "lines": 1,
+     "kind": "chart",
+     "head": "Patient chart",
+     "items": [
+      {
+       "label": "Lesion history",
+       "text": "Record onset and change in size, shape or colour, symptoms, relevant skin cancer history and patient concern."
+      }
+     ]
+    }
+   },
+   "scenes": {
+    "Onset and symptoms": {
+     "lines": 1,
+     "kind": "columns",
+     "items": [
+      {
+       "label": "Onset and evolution",
+       "text": "Ask when and where the problem began and how it spread or changed."
+      },
+      {
+       "label": "Symptoms",
+       "text": "Ask about itch, pain, fever, drainage and involvement of eyes, mouth or genitals."
+      }
+     ]
+    },
+    "Exposures, background and change": {
+     "lines": 1,
+     "kind": "steps",
+     "head": "Exposures, background and change",
+     "items": [
+      {
+       "label": "Exposures",
+       "text": "Review new medicines, skin products, work exposures, contacts, travel and sun exposure."
+      },
+      {
+       "label": "Background",
+       "text": "Ask about eczema, psoriasis, allergies, immunosuppression, diabetes and personal or family skin cancer."
+      },
+      {
+       "label": "Lesion change",
+       "text": "Ask about changing size, shape or color, bleeding or failure to heal."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "briefing": 2,
+   "part": "Dermatology",
+   "documentation": {
+    "title": "Documentation: Physical examination",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       "**Examination and images.** Describe exact site and side, dimensions, border, colour and surface. If images are taken, document consent as applicable and store them in the approved record."
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "text": "Your exam note should let someone else find and picture the lesion.",
+      "hl": []
+     },
+     {
+      "text": "Describe the exact site and side, its dimensions, border, color and surface.",
+      "hl": [
+       0
+      ]
+     },
+     {
+      "text": "If you take images, document consent as applicable and store them in the approved record.",
+      "hl": [
+       0
+      ]
+     }
+    ],
+    "scene": {
+     "lines": 1,
+     "kind": "chart",
+     "head": "Patient chart",
+     "items": [
+      {
+       "label": "Examination and images",
+       "text": "Describe exact site and side, dimensions, border, colour and surface."
+      }
+     ]
+    }
+   },
+   "scenes": {
+    "What, and where": {
+     "lines": 1,
+     "kind": "steps",
+     "head": "What, and where",
+     "items": [
+      {
+       "label": "General and vital signs",
+       "text": "Assess systemic illness and perfusion when the presentation suggests infection or a severe reaction."
+      },
+      {
+       "label": "Morphology",
+       "text": "Describe primary lesions, size, shape, surface, borders and color."
+      },
+      {
+       "label": "Distribution",
+       "text": "Note symmetry, flexural or extensor involvement and examine other sites as indicated."
+      }
+     ]
+    },
+    "Feel, and the focused checks": {
+     "lines": 1,
+     "kind": "columns",
+     "items": [
+      {
+       "label": "Palpation",
+       "text": "Assess warmth, tenderness, induration, fluctuance and blanching where relevant."
+      },
+      {
+       "label": "Focused checks",
+       "text": "Inspect mucosa, scalp, nails and regional nodes as indicated."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "briefing": 3,
+   "part": "Dermatology",
+   "slides": [
+    {
+     "title": "The whole patient first",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Overall condition.** Before the skin, check temperature, pulse, perfusion, alertness, hydration and breathing, and how unwell the patient looks.",
+        "**Fever with a spreading rash.** Fever with rapidly spreading non-blanching lesions, poor perfusion or reduced alertness needs emergency assessment.",
+        "**Purpura.** Escalate purpura that is progressing rapidly."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "With a rash, look at the whole patient before you look at the skin.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Check the temperature, pulse, circulation, alertness, hydration and breathing, and how unwell they look.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Fever with non-blanching spots that spread quickly, poor circulation or reduced alertness means emergency assessment.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Purpura that's spreading fast goes up the line quickly too.",
+       "hl": [
+        2
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "steps",
+      "head": "The whole patient first",
+      "items": [
+       {
+        "label": "Overall condition",
+        "text": "Before the skin, check temperature, pulse, perfusion, alertness, hydration and breathing, and how unwell the…"
+       },
+       {
+        "label": "Fever with a spreading rash",
+        "text": "Fever with rapidly spreading non-blanching lesions, poor perfusion or reduced alertness needs emergency…"
+       },
+       {
+        "label": "Purpura",
+        "text": "Escalate purpura that is progressing rapidly."
+       }
+      ]
+     }
+    },
+    {
+     "title": "Skin signs that need escalation",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Deep infection.** Severe pain beyond the visible changes, rapid progression, haemorrhagic blisters, crepitus or systemic toxicity: get urgent senior and surgical assessment.",
+        "**Blisters and sore membranes.** Escalate widespread painful blistering, skin detachment, or sores in the mouth, eyes or genitals, especially after a new medicine or with systemic illness.",
+        "**Around the eye.** A rash on the forehead or around the eye with eye pain, redness or visual symptoms needs urgent eye assessment.",
+        "**A weak immune system.** Widespread vesicles in an immunocompromised patient need prompt review and infection-control precautions."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Pain that's worse than the skin looks, fast spread, blood-filled blisters, crackling under the skin or a patient who looks toxic can all mean a deep infection.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "If you suspect it, get a senior and the surgeons urgently.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Widespread painful blisters, skin coming away, or sores in the mouth, eyes or genitals go up the line, especially after a new medicine.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "A rash on the forehead or around the eye, with eye pain, redness or changes in vision, needs an urgent eye assessment.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "And widespread small blisters in someone with a weak immune system need a prompt review, with infection-control precautions.",
+       "hl": [
+        3
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "alert",
+      "items": [
+       {
+        "label": "Deep infection",
+        "text": "Severe pain beyond the visible changes, rapid progression, haemorrhagic blisters, crepitus or systemic…"
+       },
+       {
+        "label": "Blisters and sore membranes",
+        "text": "Escalate widespread painful blistering, skin detachment, or sores in the mouth, eyes or genitals, especially…"
+       },
+       {
+        "label": "Around the eye",
+        "text": "A rash on the forehead or around the eye with eye pain, redness or visual symptoms needs urgent eye…"
+       },
+       {
+        "label": "A weak immune system",
+        "text": "Widespread vesicles in an immunocompromised patient need prompt review and infection-control precautions."
+       }
+      ],
+      "head": "Skin signs that need escalation"
+     }
+    },
+    {
+     "title": "Protect other patients",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Separate early.** If measles or varicella is plausible, move the patient out of shared waiting areas, alert the supervising team and follow local airborne precautions.",
+        "**Varicella.** Also needs contact precautions in healthcare settings.",
+        "**Testing and reporting.** Coordinate them with infection control or public health."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Some rashes put other patients at risk.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "If measles or chickenpox is possible, move the patient out of shared waiting areas, tell the team and follow the local airborne precautions.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Chickenpox also needs contact precautions in a clinic or hospital.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Sort out testing, and any reporting, with infection control or public health.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Document it the way we covered in the basics.",
+       "hl": []
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "steps",
+      "head": "Protect other patients",
+      "items": [
+       {
+        "label": "Separate early",
+        "text": "If measles or varicella is plausible, move the patient out of shared waiting areas, alert the supervising…"
+       },
+       {
+        "label": "Varicella",
+        "text": "Also needs contact precautions in healthcare settings."
+       },
+       {
+        "label": "Testing and reporting",
+        "text": "Coordinate them with infection control or public health."
+       }
+      ]
+     }
+    }
+   ],
+   "after": [
+    "That's checking whether the patient is stable in general.",
+    "Now let's see what it looks like in Dermatology."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of checking whether the patient is stable.",
+    "This time, we'll look only at what's specific to Dermatology.",
+    "You can watch the basics again whenever you like."
+   ]
+  },
+  {
+   "briefing": 4,
+   "part": "Dermatology",
+   "slides": [
+    {
+     "title": "Read the lesion",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Start with a clean area.** Describe a representative area that has had little scratching or crusting.",
+        "**Name the primary lesion.** A macule is flat, a papule is a small raised solid lesion, a plaque is a broader raised lesion and a vesicle is a small fluid-filled blister.",
+        "**Describe it.** Size, shape, borders, colour and arrangement, then secondary findings such as scale, crust, erosion or excoriation.",
+        "**Feel as well as look.** Inflammation can be subtle on darker skin. Palpate for warmth, swelling, texture and tenderness, and compare with nearby unaffected skin."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Your differential starts with a good description.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Pick an area that hasn't been scratched or crusted over, so you see the lesion as it is.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Then name the primary lesion: a flat spot is a macule, a small raised bump is a papule, a broader raised area is a plaque, and a small blister is a vesicle.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Describe its size, shape, borders, colour and arrangement, and then what sits on top, like scale, crust, erosions or scratch marks.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "On darker skin, redness can be hard to see, so feel for warmth, swelling, texture and tenderness, and compare with the normal skin nearby.",
+       "hl": [
+        3
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "steps",
+      "head": "Read the lesion",
+      "items": [
+       {
+        "label": "Start with a clean area",
+        "text": "Describe a representative area that has had little scratching or crusting."
+       },
+       {
+        "label": "Name the primary lesion",
+        "text": "A macule is flat, a papule is a small raised solid lesion, a plaque is a broader raised lesion and a vesicle…"
+       },
+       {
+        "label": "Describe it",
+        "text": "Size, shape, borders, colour and arrangement, then secondary findings such as scale, crust, erosion or…"
+       },
+       {
+        "label": "Feel as well as look",
+        "text": "Inflammation can be subtle on darker skin."
+       }
+      ]
+     }
+    },
+    {
+     "title": "Patterns that point somewhere",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Fever, cough, coryza and conjunctivitis.** Followed by a rash spreading from the face, they should raise concern for measles.",
+        "**Itchy crops at different stages.** These suggest varicella. Oral sores with lesions on the palms or soles can suggest hand, foot and mouth disease.",
+        "**Grouped blisters in a band.** Painful grouped blisters in a band on one side can suggest shingles. A single blister at a clear pressure point supports friction.",
+        "**Golden crust.** Superficial sores with a golden crust can suggest impetigo."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Some patterns point you in a direction.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Fever, cough, a runny nose and red eyes, then a rash that spreads down from the face, should make you think of measles.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Itchy spots that come in crops, at different stages, suggest chickenpox, and mouth sores with spots on the palms or soles suggest hand, foot and mouth disease.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Painful blisters grouped in a band on one side suggest shingles, while a single blister over a pressure point is more likely friction.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Superficial sores with a golden crust suggest impetigo.",
+       "hl": [
+        3
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "steps",
+      "head": "Patterns that point somewhere",
+      "items": [
+       {
+        "label": "Fever, cough, coryza and conjunctivitis",
+        "text": "Followed by a rash spreading from the face, they should raise concern for measles."
+       },
+       {
+        "label": "Itchy crops at different stages",
+        "text": "These suggest varicella."
+       },
+       {
+        "label": "Grouped blisters in a band",
+        "text": "Painful grouped blisters in a band on one side can suggest shingles."
+       },
+       {
+        "label": "Golden crust",
+        "text": "Superficial sores with a golden crust can suggest impetigo."
+       }
+      ]
+     }
+    },
+    {
+     "title": "Red, swollen skin and its mimics",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Diffuse or focal.** Spreading, diffuse warmth and tenderness can suggest cellulitis. Focal fluctuance or drainage suggests an abscess.",
+        "**When you can't tell.** Bedside ultrasound can help when the examination is uncertain.",
+        "**Mimics.** Consider dermatitis, venous disease or deep vein thrombosis when the history or distribution fits. Examine nearby joint movement if there is joint pain.",
+        "**Medicines.** A medication eruption can resemble a viral rash, so compare the onset with the medication timeline."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "With a red, swollen area, ask whether it's spread out or focused in one spot.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Diffuse warmth and tenderness that's spreading suggests cellulitis, and a soft, fluctuant spot or drainage suggests an abscess.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "If the exam leaves you unsure, bedside ultrasound can help.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Keep the mimics in mind: dermatitis, venous disease or a deep vein thrombosis, when the history or the distribution fits, and check the nearby joint if it hurts.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "And a medicine reaction can look like a viral rash, so line the rash up against the medicine timeline.",
+       "hl": [
+        3
+       ]
+      },
+      {
+       "text": "Document it the way we covered in the basics.",
+       "hl": []
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "steps",
+      "head": "Red, swollen skin and its mimics",
+      "items": [
+       {
+        "label": "Diffuse or focal",
+        "text": "Spreading, diffuse warmth and tenderness can suggest cellulitis."
+       },
+       {
+        "label": "When you can't tell",
+        "text": "Bedside ultrasound can help when the examination is uncertain."
+       },
+       {
+        "label": "Mimics",
+        "text": "Consider dermatitis, venous disease or deep vein thrombosis when the history or distribution fits."
+       },
+       {
+        "label": "Medicines",
+        "text": "A medication eruption can resemble a viral rash, so compare the onset with the medication timeline."
+       }
+      ]
+     }
+    }
+   ],
+   "after": [
+    "That's clinical reasoning in general.",
+    "Now let's see what it looks like in Dermatology.",
+    "You'll describe the lesion so the pattern is clear.",
+    "You'll know the patterns that point somewhere.",
+    "And you'll keep the mimics in mind."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of clinical reasoning.",
+    "This time, we'll look only at what's specific to Dermatology.",
+    "You'll describe the lesion so the pattern is clear.",
+    "You'll know the patterns that point somewhere.",
+    "And you'll keep the mimics in mind.",
+    "You can watch the basics again whenever you like."
+   ]
+  },
+  {
+   "briefing": 5,
+   "part": "Dermatology",
+   "slides": [
+    {
+     "title": "Tests and samples",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Blisters.** For unexplained, infected or extensive blisters, discuss what sampling or specialist review is needed and follow local pathways.",
+        "**Pus.** If a drainable abscess is present, discuss whether to culture the pus.",
+        "**Infectious rashes.** If measles or varicella is plausible, coordinate testing and any reporting with infection control or public health.",
+        "**Bedside ultrasound.** It can help find a collection when the examination is uncertain."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "For blisters that are unexplained, infected or widespread, talk through what sampling or specialist review is needed, and follow the local pathway.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "If there's an abscess to drain, decide with your team whether to send the pus for culture.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "If measles or chickenpox is possible, arrange testing, and any reporting, with infection control or public health.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "And when the exam can't tell you whether there's a collection, bedside ultrasound can help.",
+       "hl": [
+        3
+       ]
+      },
+      {
+       "text": "Document it the way we covered in the basics.",
+       "hl": []
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "steps",
+      "head": "Tests and samples",
+      "items": [
+       {
+        "label": "Blisters",
+        "text": "For unexplained, infected or extensive blisters, discuss what sampling or specialist review is needed and…"
+       },
+       {
+        "label": "Pus",
+        "text": "If a drainable abscess is present, discuss whether to culture the pus."
+       },
+       {
+        "label": "Infectious rashes",
+        "text": "If measles or varicella is plausible, coordinate testing and any reporting with infection control or public…"
+       },
+       {
+        "label": "Bedside ultrasound",
+        "text": "It can help find a collection when the examination is uncertain."
+       }
+      ]
+     }
+    }
+   ],
+   "after": [
+    "That's choosing tests in general.",
+    "Now let's see what it looks like in Dermatology."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of choosing tests.",
+    "This time, we'll look only at what's specific to Dermatology.",
+    "You can watch the basics again whenever you like."
+   ]
+  },
+  {
+   "briefing": 6,
+   "part": "Dermatology",
+   "slides": [
+    {
+     "title": "Settle on a leading diagnosis",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Name the leading possibilities.** For a stable patient, document them with the exposure and medication history.",
+        "**What kind of problem is it.** Decide whether there is a drainable collection, a deeper process or a reason for urgent escalation.",
+        "**Recurrent or unexplained blisters.** Multiple unexplained or recurrent blisters warrant broader assessment.",
+        "**A description others can use.** A reproducible description helps you explain your differential and gives the next clinician a baseline for comparison."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "When you settle on a working diagnosis, write down the leading possibilities, with the exposures and medicines that go with them.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "For red, painful skin, the question is whether there's a collection to drain, something deeper, or a reason to escalate now.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "If blisters keep coming back or have no clear cause, look wider.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "And a description someone else can reproduce lets you explain your thinking and gives the next clinician something to compare against.",
+       "hl": [
+        3
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "steps",
+      "head": "Settle on a leading diagnosis",
+      "items": [
+       {
+        "label": "Name the leading possibilities",
+        "text": "For a stable patient, document them with the exposure and medication history."
+       },
+       {
+        "label": "What kind of problem is it",
+        "text": "Decide whether there is a drainable collection, a deeper process or a reason for urgent escalation."
+       },
+       {
+        "label": "Recurrent or unexplained blisters",
+        "text": "Multiple unexplained or recurrent blisters warrant broader assessment."
+       },
+       {
+        "label": "A description others can use",
+        "text": "A reproducible description helps you explain your differential and gives the next clinician a baseline for…"
+       }
+      ]
+     }
+    }
+   ],
+   "after": [
+    "That's reaching a working diagnosis in general.",
+    "Now let's see what it looks like in Dermatology."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of reaching a working diagnosis.",
+    "This time, we'll look only at what's specific to Dermatology.",
+    "You can watch the basics again whenever you like."
+   ],
+   "documentation": {
+    "title": "Documentation: Working and final diagnosis",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       "**Assessment and procedure.** State the level of concern and planned referral or biopsy. If performed, document consent, site verification, technique and specimen labelling."
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "text": "When you chart your assessment, state your level of concern plainly.",
+      "hl": []
+     },
+     {
+      "text": "Write the planned referral or biopsy.",
+      "hl": [
+       0
+      ]
+     },
+     {
+      "text": "If you do a procedure, document consent, how you verified the site, the technique, and how the specimen was labeled.",
+      "hl": [
+       0
+      ]
+     }
+    ],
+    "scene": {
+     "lines": 1,
+     "kind": "chart",
+     "head": "Patient chart",
+     "items": [
+      {
+       "label": "Assessment and procedure",
+       "text": "State the level of concern and planned referral or biopsy."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "briefing": 7,
+   "part": "Dermatology",
+   "slides": [
+    {
+     "title": "Who needs what",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Suspected deep infection.** Seek urgent senior and surgical assessment.",
+        "**Unexplained, infected or extensive blisters.** Discuss sampling or specialist review and follow local pathways.",
+        "**A stable patient.** Document the leading possibilities, exposure and medication history, precautions and follow-up.",
+        "**Write the plan down.** Record relevant medicine dates and the escalation plan."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "If you suspect a deep infection, get a senior and the surgeons involved urgently.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Blisters that are unexplained, infected or widespread need a conversation about sampling or a specialist, along the local pathway.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "For a patient who's stable, the plan goes in the notes: the likely causes, exposures and medicines, any precautions and the follow-up.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Write down the dates of any relevant medicines and what you'll do if things get worse.",
+       "hl": [
+        3
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "steps",
+      "head": "Who needs what",
+      "items": [
+       {
+        "label": "Suspected deep infection",
+        "text": "Seek urgent senior and surgical assessment."
+       },
+       {
+        "label": "Unexplained, infected or extensive blisters",
+        "text": "Discuss sampling or specialist review and follow local pathways."
+       },
+       {
+        "label": "A stable patient",
+        "text": "Document the leading possibilities, exposure and medication history, precautions and follow-up."
+       },
+       {
+        "label": "Write the plan down",
+        "text": "Record relevant medicine dates and the escalation plan."
+       }
+      ]
+     }
+    },
+    {
+     "title": "Reassess early",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Mark it.** Mark or measure the affected area when useful.",
+        "**Spreading or worse.** Reassess early if symptoms spread or worsen.",
+        "**No improvement.** Seek review if improvement has not begun within two to three days."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Mark or measure the area when it helps, so the next person can see whether it's spreading.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "If it spreads or gets worse, reassess early.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "And if it hasn't started to improve within two to three days, get it reviewed.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Document it the way we covered in the basics.",
+       "hl": []
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "columns",
+      "items": [
+       {
+        "label": "Mark it",
+        "text": "Mark or measure the affected area when useful."
+       },
+       {
+        "label": "Spreading or worse",
+        "text": "Reassess early if symptoms spread or worsen."
+       },
+       {
+        "label": "No improvement",
+        "text": "Seek review if improvement has not begun within two to three days."
+       }
+      ]
+     }
+    }
+   ],
+   "after": [
+    "That's managing the patient in general.",
+    "Now let's see what it looks like in Dermatology.",
+    "You'll know who needs a senior or a specialist.",
+    "And you'll plan an early reassessment."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of managing the patient.",
+    "This time, we'll look only at what's specific to Dermatology.",
+    "You'll know who needs a senior or a specialist.",
+    "And you'll plan an early reassessment.",
+    "You can watch the basics again whenever you like."
+   ]
+  },
+  {
+   "briefing": 8,
+   "part": "Dermatology",
+   "slides": [
+    {
+     "title": "Before the patient leaves",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Document it.** The site and side, distribution, extent, severity, treatment and who owns follow-up.",
+        "**Return advice after a rash.** Worsening fever, breathing difficulty, increasing sleepiness, poor intake or a rapidly changing rash.",
+        "**Return advice after skin infection or blisters.** Spreading redness, fever or worsening pain.",
+        "**Prevent the next episode.** After the acute episode, address recurrence risks such as skin breaks or chronic oedema."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Before the patient goes, the note should say where it is and on which side, how far it extends, how severe it is, what you treated it with, and who owns the follow-up.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "After a rash, tell them to come back for worsening fever, trouble breathing, getting sleepier, not drinking or a rash that changes quickly.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "After a skin infection or blisters, they come back for spreading redness, fever or worse pain.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Once the acute episode settles, deal with what makes it come back, like breaks in the skin or long-standing swelling.",
+       "hl": [
+        3
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "steps",
+      "head": "Before the patient leaves",
+      "items": [
+       {
+        "label": "Document it",
+        "text": "The site and side, distribution, extent, severity, treatment and who owns follow-up."
+       },
+       {
+        "label": "Return advice after a rash",
+        "text": "Worsening fever, breathing difficulty, increasing sleepiness, poor intake or a rapidly changing rash."
+       },
+       {
+        "label": "Return advice after skin infection or blisters",
+        "text": "Spreading redness, fever or worsening pain."
+       },
+       {
+        "label": "Prevent the next episode",
+        "text": "After the acute episode, address recurrence risks such as skin breaks or chronic oedema."
+       }
+      ]
+     }
+    }
+   ],
+   "after": [
+    "That's discharge and follow-up in general.",
+    "Now let's see what it looks like in Dermatology."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of discharge and follow-up.",
+    "This time, we'll look only at what's specific to Dermatology.",
+    "You can watch the basics again whenever you like."
+   ],
+   "documentation": {
+    "title": "Documentation: Discharge, follow-up and the discharge summary",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       "**Result tracking.** Assign a clinician to review pathology, notify the patient and arrange further care. Document the expected contact plan and what to do if it is missed."
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "text": "With pathology pending, the chart is how results don't get lost.",
+      "hl": []
+     },
+     {
+      "text": "Name the clinician who will review the pathology, tell the patient, and arrange further care.",
+      "hl": [
+       0
+      ]
+     },
+     {
+      "text": "Document when the patient should expect to hear back and what to do if that contact doesn't come.",
+      "hl": [
+       0
+      ]
+     }
+    ],
+    "scene": {
+     "lines": 1,
+     "kind": "chart",
+     "head": "Patient chart",
+     "items": [
+      {
+       "label": "Result tracking",
+       "text": "Assign a clinician to review pathology, notify the patient and arrange further care."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "briefing": 9,
+   "part": "Dermatology",
+   "slides": [
+    {
+     "title": "First treatment",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Uncomplicated cellulitis.** Discuss antibiotics using local guidance, allergy history, exposures and severity.",
+        "**Abscess.** If a drainable abscess is present, discuss drainage and whether to use adjunctive antibiotics.",
+        "**Friction blister.** Protect it with a dressing, reduce friction and leave intact skin in place.",
+        "**A medicine as the cause.** Compare the onset with the medication timeline and record the relevant medicine dates."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "For uncomplicated cellulitis, choose the antibiotic with your team, using local guidance, the allergy history, exposures and how severe it is.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "An abscess that can be drained is discussed for drainage, and for whether antibiotics are needed on top.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "A simple friction blister gets a dressing and less friction, and you leave the intact skin in place.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "If a medicine might be the cause, line the rash up against when it was started, and write those dates down.",
+       "hl": [
+        3
+       ]
+      },
+      {
+       "text": "Document it the way we covered in the basics.",
+       "hl": []
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "columns",
+      "items": [
+       {
+        "label": "Uncomplicated cellulitis",
+        "text": "Discuss antibiotics using local guidance, allergy history, exposures and severity."
+       },
+       {
+        "label": "Abscess",
+        "text": "If a drainable abscess is present, discuss drainage and whether to use adjunctive antibiotics."
+       },
+       {
+        "label": "Friction blister",
+        "text": "Protect it with a dressing, reduce friction and leave intact skin in place."
+       },
+       {
+        "label": "A medicine as the cause",
+        "text": "Compare the onset with the medication timeline and record the relevant medicine dates."
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

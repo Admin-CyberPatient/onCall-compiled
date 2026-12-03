@@ -24,7 +24,7 @@ The format stays (01 §12): His read · What you did well (0–2) · What I'd ch
 
 1. **He starts from the patient, not the score.** What happened to her because of what the learner did.
 2. **He says what he saw, not what the learner is.** One specific action, linked to its Breakdown rows ("Show in breakdown").
-3. **Each point names the professional activity in plain words** (the EPA, without the jargon): Taking a history · Examining the patient · Recognising urgency · Building a differential · Choosing and reading tests · Ordering and prescribing · Planning discharge and follow-up · Charting.
+3. **Each point names the professional activity in plain words** (the EPA, without the jargon): Taking a history · Examining the patient · Recognising urgency · Building a differential · Choosing and reading tests · Ordering and prescribing · Planning discharge and follow-up · Documentation.
 4. **Why it matters is a consequence for this patient,** then What I'd do, concretely.
 5. **When the score and good practice differ, he says so.** The point carries the tag "Didn't affect your score" and one plain line: "The score didn't mark this down. I would."
 6. **His read ends with a trust line** (proposed). EPAs are about trust, and it is how a preceptor talks: "Next time I'd do this part with you" · "Next time you'd go ahead and I'd check your orders" · "Next time you'd go ahead and I'd only check the key points". About this patient and this skill only. Never stored, never a status, never on the e-portfolio.

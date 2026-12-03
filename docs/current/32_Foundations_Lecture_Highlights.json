@@ -427,8 +427,7 @@
   "In this briefing": [
    0,
    2,
-   3,
-   4
+   3
   ],
   "Manage the patient, not just the disease": [
    0,
@@ -478,28 +477,6 @@
    2,
    2,
    2
-  ],
-  "A plan for this patient": [
-   "*",
-   6
-  ],
-  "Is it working?": [
-   0,
-   [
-    1,
-    2
-   ],
-   [
-    3,
-    4
-   ],
-   5,
-   1,
-   0,
-   4,
-   4,
-   0,
-   0
   ],
   "The cycle of management": [
    "*",
@@ -561,6 +538,35 @@
    3,
    3,
    4,
+   0
+  ]
+ },
+ "9": {
+  "In this briefing": [
+   0,
+   2,
+   3
+  ],
+  "A plan for this patient": [
+   "*",
+   6
+  ],
+  "Is it working?": [
+   0,
+   [
+    1,
+    2
+   ],
+   [
+    3,
+    4
+   ],
+   5,
+   1,
+   0,
+   4,
+   4,
+   0,
    0
   ]
  }

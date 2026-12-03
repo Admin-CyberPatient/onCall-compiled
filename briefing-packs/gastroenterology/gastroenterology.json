@@ -1,0 +1,1071 @@
+{
+ "name": "Gastroenterology, briefings 3 to 9 and documentation (draft, 3 Dec)",
+ "parts": [
+  {
+   "briefing": 1,
+   "part": "Gastroenterology",
+   "documentation": {
+    "title": "Documentation: History taking",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       "**History and risk.** Record bleeding onset, estimated amount and last episode. Distinguish patient-reported melena or hematemesis from witnessed findings. Record NSAID use, antithrombotics and last dose, and relevant ulcer or liver history."
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "text": "For a bleeding history, the chart needs detail and a clear source.",
+      "hl": []
+     },
+     {
+      "text": "Record when the bleeding started, roughly how much, and when the last episode was.",
+      "hl": [
+       0
+      ]
+     },
+     {
+      "text": "Be clear whether melena or hematemesis was reported by the patient or seen by staff.",
+      "hl": [
+       0
+      ]
+     },
+     {
+      "text": "Then note NSAID use, any antithrombotics with the last dose, and relevant ulcer or liver history.",
+      "hl": [
+       0
+      ]
+     }
+    ],
+    "scene": {
+     "lines": 1,
+     "kind": "chart",
+     "head": "Patient chart",
+     "items": [
+      {
+       "label": "History and risk",
+       "text": "Record bleeding onset, estimated amount and last episode."
+      }
+     ]
+    }
+   },
+   "scenes": {
+    "Pain and the gut": {
+     "lines": 1,
+     "kind": "columns",
+     "items": [
+      {
+       "label": "Pain",
+       "text": "Ask about location, radiation, onset and relation to meals, movement or bowel movements."
+      },
+      {
+       "label": "Upper GI symptoms",
+       "text": "Ask about dysphagia, reflux, vomiting, blood or coffee-ground material."
+      },
+      {
+       "label": "Bowel changes",
+       "text": "Ask about stool frequency, consistency, melena, rectal bleeding and nocturnal symptoms."
+      }
+     ]
+    },
+    "The liver and the context": {
+     "lines": 1,
+     "kind": "steps",
+     "head": "The liver and the context",
+     "items": [
+      {
+       "label": "Hepatobiliary symptoms",
+       "text": "Ask about jaundice, dark urine, pale stools, pruritus and abdominal swelling."
+      },
+      {
+       "label": "Context",
+       "text": "Review weight loss, alcohol, NSAIDs, anticoagulants, recent antibiotics, travel, surgery and family history."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "briefing": 2,
+   "part": "Gastroenterology",
+   "documentation": {
+    "title": "Documentation: Physical examination",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       "**Hemodynamic trajectory.** Capture time-stamped BP, pulse and perfusion before and after resuscitation. Include serial hemoglobin, crossmatch and relevant risk score if used."
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "text": "For the exam, chart how the patient changes over time.",
+      "hl": []
+     },
+     {
+      "text": "Time-stamp blood pressure, pulse and perfusion before and after resuscitation.",
+      "hl": [
+       0
+      ]
+     },
+     {
+      "text": "Add serial hemoglobin values, the crossmatch, and any risk score you used.",
+      "hl": [
+       0
+      ]
+     }
+    ],
+    "scene": {
+     "lines": 1,
+     "kind": "chart",
+     "head": "Patient chart",
+     "items": [
+      {
+       "label": "Hemodynamic trajectory",
+       "text": "Capture time-stamped BP, pulse and perfusion before and after resuscitation."
+      }
+     ]
+    }
+   },
+   "scenes": {
+    "General picture, look and listen": {
+     "lines": 1,
+     "kind": "columns",
+     "items": [
+      {
+       "label": "General and vitals",
+       "text": "Check perfusion, hydration, pallor, jaundice and nutritional status."
+      },
+      {
+       "label": "Inspection and auscultation",
+       "text": "Look for distension, scars or hernias."
+      }
+     ]
+    },
+    "Percuss, feel, and the focused checks": {
+     "lines": 1,
+     "kind": "steps",
+     "head": "Percuss, feel, and the focused checks",
+     "items": [
+      {
+       "label": "Percussion and palpation",
+       "text": "Assess tenderness, guarding, masses, liver and spleen, and signs of ascites as indicated."
+      },
+      {
+       "label": "Focused examination",
+       "text": "Check for hernias and consider a rectal examination if it will answer a clinical question, with consent and a…"
+      },
+      {
+       "label": "Systemic signs",
+       "text": "Assess for confusion or asterixis in suspected liver decompensation."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "briefing": 3,
+   "part": "Gastroenterology",
+   "slides": [
+    {
+     "title": "Clinical decision making",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Stabilize first.** Activate the major bleeding pathway as appropriate, establish IV access, resuscitate and reassess perfusion."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Stabilize the patient first.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Activate the major bleeding pathway when it fits, get IV access, meaning a line into a vein, and resuscitate.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Then check perfusion again.",
+       "hl": [
+        0
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "focus",
+      "items": [
+       {
+        "label": "Stabilize first",
+        "text": "Activate the major bleeding pathway as appropriate, establish IV access, resuscitate and reassess perfusion."
+       }
+      ]
+     }
+    },
+    {
+     "title": "Initial management",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Resuscitate.** Obtain IV access and crossmatch, activate the major hemorrhage pathway when indicated, and reassess perfusion and ongoing bleeding. Review anticoagulants and discuss reversal when indicated."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Begin resuscitation.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Get IV access and send a crossmatch, and activate the major hemorrhage pathway when it's indicated.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Keep reassessing perfusion and whether the bleeding is continuing.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Review any anticoagulants, and discuss reversing them when indicated.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Document it the way we covered in the basics.",
+       "hl": []
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "focus",
+      "items": [
+       {
+        "label": "Resuscitate",
+        "text": "Obtain IV access and crossmatch, activate the major hemorrhage pathway when indicated, and reassess perfusion…"
+       }
+      ]
+     }
+    }
+   ],
+   "after": [
+    "That's checking whether the patient is stable in general.",
+    "Now let's see what it looks like in Gastroenterology."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of checking whether the patient is stable.",
+    "This time, we'll look only at what's specific to Gastroenterology.",
+    "You can watch the basics again whenever you like."
+   ]
+  },
+  {
+   "briefing": 4,
+   "part": "Gastroenterology",
+   "slides": [
+    {
+     "title": "Clinical reasoning",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "For example, a 64-year-old taking NSAIDs presents with black stools and lightheadedness. Pulse is 112/min and BP is 92/58 mmHg."
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**Leading diagnosis.** Melena suggests upper GI bleeding. NSAID exposure supports an ulcer, and tachycardia with hypotension indicates hemodynamic compromise.",
+        "**Competing diagnoses.** Cirrhosis or portal hypertension increases the likelihood of variceal bleeding. Other upper GI sources remain possible."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Let's take an example.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Say a 64-year-old who takes NSAIDs comes in with black stools and feels lightheaded.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "And say the pulse is 112 a minute and the blood pressure is 92 over 58.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "In an example like this, the leading diagnosis would come from three clues.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Melena, the black stool, points to bleeding from the upper gut.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "NSAID use makes an ulcer more likely.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "And a fast pulse with low blood pressure tells you the circulation is compromised.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "For the competing diagnoses, cirrhosis or portal hypertension makes bleeding from varices more likely.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Other upper GI sources are still possible.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Document it the way we covered in the basics.",
+       "hl": []
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "columns",
+      "items": [
+       {
+        "label": "Leading diagnosis",
+        "text": "Melena suggests upper GI bleeding."
+       },
+       {
+        "label": "Competing diagnoses",
+        "text": "Cirrhosis or portal hypertension increases the likelihood of variceal bleeding."
+       }
+      ]
+     }
+    }
+   ],
+   "after": [
+    "That's clinical reasoning in general.",
+    "Now let's see what it looks like in Gastroenterology.",
+    "First, you'll name the leading diagnosis, the one that fits best.",
+    "Then you'll weigh the competing diagnoses that could also explain the picture."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of clinical reasoning.",
+    "This time, we'll look only at what's specific to Gastroenterology.",
+    "First, you'll name the leading diagnosis, the one that fits best.",
+    "Then you'll weigh the competing diagnoses that could also explain the picture.",
+    "You can watch the basics again whenever you like."
+   ]
+  },
+  {
+   "briefing": 5,
+   "part": "Gastroenterology",
+   "slides": [
+    {
+     "title": "Clinical reasoning",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Discriminating findings.** Assess perfusion and ongoing bleeding, review antithrombotics, and obtain CBC, coagulation studies and a type and crossmatch. An early hemoglobin may underestimate acute blood loss."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "These findings help you judge the bleed.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Check perfusion and whether bleeding is ongoing, and review any antithrombotic drugs.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Send a CBC, the blood count, along with coagulation studies and a type and crossmatch.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Be careful with an early hemoglobin, because it may underestimate how much blood has been lost.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Document it the way we covered in the basics.",
+       "hl": []
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "focus",
+      "items": [
+       {
+        "label": "Discriminating findings",
+        "text": "Assess perfusion and ongoing bleeding, review antithrombotics, and obtain CBC, coagulation studies and a type…"
+       }
+      ]
+     }
+    }
+   ],
+   "after": [
+    "That's choosing tests in general.",
+    "Now let's see what it looks like in Gastroenterology."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of choosing tests.",
+    "This time, we'll look only at what's specific to Gastroenterology.",
+    "You can watch the basics again whenever you like."
+   ]
+  },
+  {
+   "briefing": 6,
+   "part": "Gastroenterology",
+   "slides": [
+    {
+     "title": "Clinical decision making",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Coordinate urgent source control.** Arrange endoscopy after initial resuscitation. If variceal bleeding is suspected, use the local variceal bleeding pathway and alert the team.",
+        "**Use risk to guide disposition.** The patient in this case requires hospital care. Consider outpatient management only for selected very-low-risk patients under a validated pathway."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Next, get the source under control urgently.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Once the initial resuscitation is done, arrange endoscopy.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "If you suspect variceal bleeding, follow the local variceal bleeding pathway and alert the team.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Then let the risk decide where the patient goes.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "This patient needs hospital care.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Outpatient management is only for selected very-low-risk patients, under a validated pathway.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Document it the way we covered in the basics.",
+       "hl": []
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "alert",
+      "items": [
+       {
+        "label": "Coordinate urgent source control",
+        "text": "Arrange endoscopy after initial resuscitation."
+       },
+       {
+        "label": "Use risk to guide disposition",
+        "text": "The patient in this case requires hospital care."
+       }
+      ]
+     }
+    }
+   ],
+   "after": [
+    "That's reaching a working diagnosis in general.",
+    "Now let's see what it looks like in Gastroenterology."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of reaching a working diagnosis.",
+    "This time, we'll look only at what's specific to Gastroenterology.",
+    "You can watch the basics again whenever you like."
+   ]
+  },
+  {
+   "briefing": 7,
+   "part": "Gastroenterology",
+   "slides": [
+    {
+     "title": "Initial management",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "For example, an adult taking NSAIDs has melena, tachycardia and hypotension."
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**Control the source.** Coordinate urgent endoscopy after resuscitation. If variceal bleeding is suspected, initiate the local vasoactive drug and antibiotic pathway and alert the endoscopy team.",
+        "**Monitor for rebleeding.** Follow vital signs and hemoglobin trends. Recurrent bleeding or instability warrants urgent reassessment for repeat endoscopy or other intervention."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Here's an example to work through.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Imagine an adult taking NSAIDs who has melena, a fast pulse and low blood pressure.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "First, control the source.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "After resuscitation, coordinate urgent endoscopy.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "If variceal bleeding is suspected, start the local pathway for the vasoactive drug and antibiotic, and alert the endoscopy team.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Then monitor for rebleeding.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Follow the vital signs and the hemoglobin trend.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "If bleeding comes back or the patient becomes unstable, reassess urgently for repeat endoscopy or another intervention.",
+       "hl": [
+        2
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "columns",
+      "items": [
+       {
+        "label": "Control the source",
+        "text": "Coordinate urgent endoscopy after resuscitation."
+       },
+       {
+        "label": "Monitor for rebleeding",
+        "text": "Follow vital signs and hemoglobin trends."
+       }
+      ]
+     }
+    }
+   ],
+   "after": [
+    "That's managing the patient in general.",
+    "Now let's see what it looks like in Gastroenterology.",
+    "You'll control the source of the bleeding.",
+    "And you'll monitor for rebleeding."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of managing the patient.",
+    "This time, we'll look only at what's specific to Gastroenterology.",
+    "You'll control the source of the bleeding.",
+    "And you'll monitor for rebleeding.",
+    "You can watch the basics again whenever you like."
+   ],
+   "documentation": {
+    "title": "Documentation: Patient management",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       "**Actions and source control.** Record access, fluids or blood actually given, escalation times, the endoscopy indication and its findings or pending status."
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "text": "Your management note should show what you did and when.",
+      "hl": []
+     },
+     {
+      "text": "Record the access you placed and the fluids or blood actually given.",
+      "hl": [
+       0
+      ]
+     },
+     {
+      "text": "Note the times you escalated, why endoscopy was indicated, and what it found, or that it's still pending.",
+      "hl": [
+       0
+      ]
+     }
+    ],
+    "scene": {
+     "lines": 1,
+     "kind": "chart",
+     "head": "Patient chart",
+     "items": [
+      {
+       "label": "Actions and source control",
+       "text": "Record access, fluids or blood actually given, escalation times, the endoscopy indication and its findings or…"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "briefing": 8,
+   "part": "Gastroenterology",
+   "slides": [
+    {
+     "title": "Clinical decision making",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**After hemostasis.** Review NSAID use, address the identified source and plan follow-up."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Once the bleeding has been stopped, review the patient's NSAID use.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Deal with the source that was found, and plan follow-up.",
+       "hl": [
+        0
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "focus",
+      "items": [
+       {
+        "label": "After hemostasis",
+        "text": "Review NSAID use, address the identified source and plan follow-up."
+       }
+      ]
+     }
+    },
+    {
+     "title": "Follow-up and prevention",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Treat the identified cause.** After endoscopic hemostasis of a high-risk ulcer, give proton pump inhibitor therapy as directed. Test for H. pylori, treat if positive and confirm eradication.",
+        "**Reduce recurrence.** Stop unnecessary NSAIDs. Coordinate the plan for restarting indicated antiplatelet or anticoagulant therapy with the treating team.",
+        "**Plan follow-up.** Review anemia and iron replacement as indicated. Give clear return precautions for recurrent melena, hematemesis or fainting."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Start by treating the cause.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "If a high-risk ulcer was treated at endoscopy, give proton pump inhibitor therapy as directed.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Test for H. pylori, treat it if positive, and confirm it's gone.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Then reduce the chance of recurrence.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Stop NSAIDs the patient doesn't need, and agree with the treating team on when to restart any antiplatelet or anticoagulant that is still indicated.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Finally, plan follow-up.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Review anemia and iron replacement where needed.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Tell the patient clearly to come back if the black stools return, if they vomit blood, or if they faint.",
+       "hl": [
+        2
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "steps",
+      "head": "Follow-up and prevention",
+      "items": [
+       {
+        "label": "Treat the identified cause",
+        "text": "After endoscopic hemostasis of a high-risk ulcer, give proton pump inhibitor therapy as directed."
+       },
+       {
+        "label": "Reduce recurrence",
+        "text": "Stop unnecessary NSAIDs."
+       },
+       {
+        "label": "Plan follow-up",
+        "text": "Review anemia and iron replacement as indicated."
+       }
+      ]
+     }
+    },
+    {
+     "title": "References",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "Reference: [NICE acute upper GI bleeding guideline](https://www.nice.org.uk/guidance/cg141/chapter/Recommendations)"
+      }
+     ],
+     "lines": [
+      {
+       "text": "This guideline is the source behind this part.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "It's there if you want to read further.",
+       "hl": [
+        0
+       ]
+      }
+     ]
+    }
+   ],
+   "after": [
+    "That's discharge and follow-up in general.",
+    "Now let's see what it looks like in Gastroenterology.",
+    "You'll know what to review after hemostasis, meaning the bleeding is controlled.",
+    "You'll treat the cause that was found.",
+    "You'll lower the risk of it happening again.",
+    "And you'll plan follow-up."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of discharge and follow-up.",
+    "This time, we'll look only at what's specific to Gastroenterology.",
+    "You'll know what to review after hemostasis, meaning the bleeding is controlled.",
+    "You'll treat the cause that was found.",
+    "You'll lower the risk of it happening again.",
+    "And you'll plan follow-up.",
+    "You can watch the basics again whenever you like."
+   ],
+   "documentation": {
+    "title": "Documentation: Discharge, follow-up and the discharge summary",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       "**Follow-up ownership.** Assign review of pathology, H. pylori testing, anemia and the medication restart plan. Document rebleeding advice given at discharge."
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "text": "At discharge, the chart has to say who owns each loose end.",
+      "hl": []
+     },
+     {
+      "text": "Name who will review pathology, H. pylori testing, anemia, and the plan for restarting medications.",
+      "hl": [
+       0
+      ]
+     },
+     {
+      "text": "Then document the rebleeding advice you gave before the patient left.",
+      "hl": [
+       0
+      ]
+     }
+    ],
+    "scene": {
+     "lines": 1,
+     "kind": "chart",
+     "head": "Patient chart",
+     "items": [
+      {
+       "label": "Follow-up ownership",
+       "text": "Assign review of pathology, H."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "briefing": 9,
+   "part": "Gastroenterology",
+   "slides": [
+    {
+     "title": "First-line and urgent treatment",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "For example, an adult taking NSAIDs presents with melena and hypotension."
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**Treat a bleeding ulcer endoscopically.** High-risk ulcer bleeding may require clips or thermal therapy. If epinephrine injection is used, combine it with another hemostatic method.",
+        "**If variceal bleeding is suspected.** Start a vasoactive agent such as octreotide or terlipressin according to local policy, plus antibiotic prophylaxis. Esophageal varices are generally treated with endoscopic band ligation.",
+        "**If bleeding recurs.** Repeat endoscopy when appropriate. After failed endoscopic treatment, consider angiographic embolization for ulcer bleeding or a shunt procedure for selected refractory variceal bleeding with specialist input."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Let's work through an example.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Suppose an adult taking NSAIDs comes in with black, tarry stool, which is melena, and low blood pressure.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "If the source is a bleeding ulcer, endoscopy is where you stop it.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "High-risk ulcers may need clips or thermal therapy, and epinephrine injection should always be paired with another method.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "If you suspect varices, start a vasoactive drug like octreotide or terlipressin, following local policy.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Give antibiotic prophylaxis too, and expect band ligation for esophageal varices.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "If bleeding comes back, repeat the endoscopy when it makes sense.",
+       "hl": [
+        3
+       ]
+      },
+      {
+       "text": "When endoscopy fails, specialists may consider embolization for an ulcer, or a shunt procedure for selected stubborn variceal bleeding.",
+       "hl": [
+        3
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "alert",
+      "items": [
+       {
+        "label": "Treat a bleeding ulcer endoscopically",
+        "text": "High-risk ulcer bleeding may require clips or thermal therapy."
+       },
+       {
+        "label": "If variceal bleeding is suspected",
+        "text": "Start a vasoactive agent such as octreotide or terlipressin according to local policy, plus antibiotic…"
+       },
+       {
+        "label": "If bleeding recurs",
+        "text": "Repeat endoscopy when appropriate."
+       }
+      ],
+      "head": "First-line and urgent treatment"
+     }
+    },
+    {
+     "title": "Treatment selection and monitoring",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Protect the ulcer after hemostasis.** Use high-dose proton pump inhibitor therapy after successful endoscopic treatment of a high-risk ulcer, then transition to an oral regimen per protocol.",
+        "**Treat H.** pylori if detected. Choose eradication therapy based on local resistance, allergies and prior antibiotic exposure. Confirm eradication after treatment.",
+        "**Adjust medicines that affect bleeding.** Avoid unnecessary NSAIDs and coordinate resumption of indicated antithrombotics according to rebleeding and thrombosis risks."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Once the bleeding has stopped, the work shifts to keeping it stopped.",
+       "hl": []
+      },
+      {
+       "text": "After a high-risk ulcer is treated endoscopically, protect it with high-dose proton pump inhibitor therapy.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Then move to an oral regimen following your protocol.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "If H. pylori turns up, treat it.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Pick the regimen with local resistance, allergies and past antibiotics in mind, and confirm afterward that it's gone.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Finally, look at the medicines that affect bleeding.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Drop NSAIDs that aren't needed.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "If they need antithrombotics, plan when to restart them by weighing rebleeding against thrombosis risk.",
+       "hl": [
+        2
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "steps",
+      "head": "Treatment selection and monitoring",
+      "items": [
+       {
+        "label": "Protect the ulcer after hemostasis",
+        "text": "Use high-dose proton pump inhibitor therapy after successful endoscopic treatment of a high-risk ulcer, then…"
+       },
+       {
+        "label": "Treat H",
+        "text": "pylori if detected."
+       },
+       {
+        "label": "Adjust medicines that affect bleeding",
+        "text": "Avoid unnecessary NSAIDs and coordinate resumption of indicated antithrombotics according to rebleeding and…"
+       }
+      ]
+     }
+    },
+    {
+     "title": "References",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "Reference: [NICE acute upper GI bleeding guideline](https://www.nice.org.uk/guidance/cg141/chapter/Recommendations)"
+      },
+      {
+       "t": "p",
+       "text": "Reference: [ACG guideline on upper gastrointestinal and ulcer bleeding](https://pubmed.ncbi.nlm.nih.gov/33929377/)"
+      }
+     ],
+     "lines": [
+      {
+       "text": "These are the references behind this part, if you want to read further.",
+       "hl": "all"
+      },
+      {
+       "text": "Document it the way we covered in the basics.",
+       "hl": []
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

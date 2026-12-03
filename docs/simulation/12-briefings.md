@@ -1,5 +1,7 @@
 # 12 · The professor's briefings: what plays, when (current as of 2 Dec 2026)
 
+For the whole system (content, briefing packs, scenes, the Admin page, production and the missing professor assets) start with [`../BRIEFINGS_FOR_DEVELOPERS.md`](../BRIEFINGS_FOR_DEVELOPERS.md); this file is the rules for when each plays.
+
 This is the one place for the briefing rules as they work today. `04-professor.md` §3b–3c tells the story of how they got here, day by day; where the two disagree, **this file wins**. The learner-facing word is "briefing". In the code it's still "lecture" (`lecture.tsx`, `lectureStore.ts`).
 
 Code: `src/simulation/foundations.ts` (content, decks, which page), `lectureStore.ts` (what the learner has seen, saved places), `lecture.tsx` (the player and auto-open), `professor.tsx` (his hello, `walk`, pointer lines), `App.tsx` (prototype bar buttons).
@@ -121,3 +123,7 @@ Prototype: all of this lives in `localStorage` `oc-briefings`, format `{ v: 2, s
   - a slide line `Reference: [title](https://…)` becomes a link that opens in a new tab (Cardiology).
 - Voice: the basics play from ElevenLabs recordings (`public/audio/prof/lectures/`, mapped by exact sentence in `lectureClips.ts`). The rotation parts and the title-slide lines aren't recorded yet and use the browser voice. An edited sentence also falls back to the browser voice until it's re-recorded.
 - Pictures from doc 30 are third-party, so they show as "Picture to come". **Never ship the originals.**
+
+## Scenes (3 Dec)
+
+A slide can open on a Stage Show scene (`lectureScenes.tsx`; kinds and rules in `docs/current/41_Briefing_Packs.md`, Scenes). It plays under the title while the professor says the slide's first sentence or two; he waits for it if he's quicker; then the points come in and light as usual. Replay by the title. None with reduced motion. Scenes come only from briefing packs.

@@ -237,7 +237,7 @@ for (const s of sections) {
   if (!s.core || !s.blocks.length) throw new Error(`Section ${s.n} has no core idea or no content; check doc 30.`)
   if (!s.lecture.length || s.lecture.some((l) => !l.say || !l.blocks.length)) throw new Error(`Lecture ${s.n} is missing, or a slide has no Say: or nothing to show; check doc 32.`)
 }
-if (sections.filter((s) => !s.draft).length !== 8) throw new Error('Doc 30 no longer has 8 sections; check the parser.')
+if (sections.filter((s) => !s.draft).length !== 9) throw new Error('Doc 30 no longer has 9 sections; check the parser.')
 writeFileSync(join(root, 'src/simulation/foundations.json'), JSON.stringify({ source: [TEXT, DECK, ROT, ...(WITH_DRAFTS ? [NEW] : [])], sections, rotations }, null, 1) + '\n')
 const words = (s) => s.lecture.reduce((n, l) => n + l.say.split(/\s+/).length, 0)
 console.log(`foundations.json: ${sections.length} sections, ${sections.reduce((n, s) => n + s.blocks.length, 0)} text blocks`)

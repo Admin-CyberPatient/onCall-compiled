@@ -1,17 +1,18 @@
-// Admin content store. Loads today's content, keeps the working copy, records changes for review.
+// Admin content store. Loads today's content and keeps it. Every edit goes live at once (3 Dec: no Review or Publish).
 // Prototype: browser storage only, no server. The learner site reads the same storage on load (data/catalog.ts).
 // Production: the developers replace this file's saving with the real API (10_Admin_Tool_Brief.md §6).
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
-import type { Material, Patient, PatientId, Rotation, RotationId } from '../types'
+import type { Material, Patient, PatientId, Phase, PhaseSetup, Rotation, RotationId } from '../types'
+import { PHASES, PHASE_DEFAULTS, PHASE_SLOTS } from '../types'
 import { ADMIN_KEY, SEED, TARGET, dropSignoff, renameOld } from '../data/catalog'
 import { ROTATION_LOOK, mendLook, type RotationLook } from '../data/rotationLook'
-import { DEFAULT_AI_PROMPT } from '../data/aiPrompt'
 import { DEFAULT_CERTIFICATE, DEFAULT_ONBOARDING, DEFAULT_TOUR, WRITTEN_DEBRIEFS, genericMaterials, type CertificateSetup, type DebriefContent, type Onboarding, type TourSetup } from '../data/content'
 import { check, slug, type Problem } from './rules'
 import { suggestSetting } from './hospital'
-import { SHOW_DEBRIEFS } from './features'
 import { applyRotationFile, type RotationFile } from './rotationFile'
 import rosterRaw from './roster.json'
+import type { BriefingEdits } from '../simulation/briefingEdits'
+import { DEFAULT_EMAILS, type EmailTemplate } from './emailTemplates'
 
 // The Admin always starts from the imported content, never from its own saved edits.
 const { rotations: ROTATIONS, patients: PATIENTS, firstShift: FIRST_SHIFT } = SEED
@@ -39,15 +40,8 @@ export const CATEGORY_FOR: Record<RotationId, string> = {
 }
 
 export interface Meta { status: Status; updatedBy: string; updatedAt: string; /** true once learners could see it: the id is then locked (rule 1) */ everPublished: boolean }
-export type ChangeStatus = 'draft' | 'review' | 'returned' | 'approved'
-export interface Change {
-  id: string; area: string; rotation?: RotationId; patient?: PatientId; summary: string; by: string; at: string; status: ChangeStatus
-  /** Who approved it or sent it back, and the reviewer's note when sent back. */
-  reviewer?: string; note?: string
-}
-/** What learners see: the content at the last publish. */
-export type Snapshot = Pick<AdminContent, 'rotations' | 'patients' | 'firstShift' | 'looks' | 'materials' | 'debriefs' | 'onboarding' | 'certificate' | 'tour' | 'aiPrompt'>
-export interface Version { version: number; at: string; by: string; summary: string[] }
+/** What learners see. Since 3 Dec every edit is copied here at once (no Review or Publish). */
+export type Snapshot = Pick<AdminContent, 'rotations' | 'patients' | 'firstShift' | 'looks' | 'materials' | 'debriefs' | 'onboarding' | 'certificate' | 'tour' | 'briefings'>
 
 export interface AdminContent {
   rotations: Rotation[]
@@ -64,22 +58,28 @@ export interface AdminContent {
   certificate: CertificateSetup
   /** The charge nurse's first-visit tips and Show me around stops, per learner page (Show me around). */
   tour: TourSetup
-  /** The wording of the Progress page's AI prompt, with {{placeholders}} (Admin → AI prompt). */
-  aiPrompt: string
+  /** Edits to the professor's briefings: slides, script, motion, uploaded decks (Admin → Briefings, 3 Dec). */
+  briefings: BriefingEdits
+  /** Email templates (Admin → Emails, 3 Dec). Admin only: never sent to the learner site. */
+  emails: EmailTemplate[]
   meta: { rotations: Record<RotationId, Meta> }
   /** Faculty-only link from an OnCall patient to its CyberPatient case. */
   caseOf: Record<PatientId, string>
-  changes: Change[]
-  version: number
+  /** When the last edit went live. */
   publishedAt: string | null
   published: Snapshot
-  versions: Version[]
 }
 
 export type Place = { kind: 'slot'; index: number } | { kind: 'pool' }
 export const SLOTS = 6
-export const PHASE_NAMES = ['Guided', 'Supervised', 'Independent'] as const
-export const slotLabel = (i: number) => `${PHASE_NAMES[Math.floor(i / 2)]} ${(i % 2) + 1}`
+/** The four phase boxes (3 Dec): Baseline 1, Guided 1, Supervised 2, Independent 2. */
+export const PHASE_NAMES = PHASES
+/** "Baseline", "Guided", "Supervised 1" … "Independent 2". */
+export const slotLabel = (i: number) => {
+  const ph = PHASES.find((x) => i >= PHASE_SLOTS[x][0] && i < PHASE_SLOTS[x][1]) ?? 'Independent'
+  const [from, to] = PHASE_SLOTS[ph]
+  return to - from > 1 ? `${ph} ${i - from + 1}` : ph
+}
 
 const KEY = ADMIN_KEY
 const DEMO_USER: Record<Role, string> = { author: 'Samyak', reviewer: 'Dr Reviewer', admin: 'Mohib' }
@@ -99,17 +99,15 @@ function seed(): AdminContent {
     onboarding: DEFAULT_ONBOARDING,
     certificate: DEFAULT_CERTIFICATE,
     tour: DEFAULT_TOUR,
-    aiPrompt: DEFAULT_AI_PROMPT,
+    briefings: {},
+    emails: DEFAULT_EMAILS,
     meta: { rotations: Object.fromEntries(ROTATIONS.map((r) => [r.id, { status: 'published' as Status, updatedBy: 'Content import', updatedAt: now, everPublished: true }])) },
     caseOf: ROSTER.links,
-    changes: [],
-    version: 1,
     publishedAt: now,
-    published: { rotations: ROTATIONS, patients: PATIENTS, firstShift: FIRST_SHIFT, looks: ROTATION_LOOK, materials: {}, debriefs: writtenDebriefs(), onboarding: DEFAULT_ONBOARDING, certificate: DEFAULT_CERTIFICATE, tour: DEFAULT_TOUR, aiPrompt: DEFAULT_AI_PROMPT },
-    versions: [{ version: 1, at: now, by: 'Content import', summary: ['Today’s content: 12 rotations, 145 patients, first shift'] }],
+    published: { rotations: ROTATIONS, patients: PATIENTS, firstShift: FIRST_SHIFT, looks: ROTATION_LOOK, materials: {}, debriefs: writtenDebriefs(), onboarding: DEFAULT_ONBOARDING, certificate: DEFAULT_CERTIFICATE, tour: DEFAULT_TOUR, briefings: {} },
   })
 }
-const snapshot = (c: AdminContent): Snapshot => structuredClone({ rotations: c.rotations, patients: c.patients, firstShift: c.firstShift, looks: c.looks, materials: c.materials, debriefs: c.debriefs, onboarding: c.onboarding, certificate: c.certificate, tour: c.tour, aiPrompt: c.aiPrompt })
+const snapshot = (c: AdminContent): Snapshot => structuredClone({ rotations: c.rotations, patients: c.patients, firstShift: c.firstShift, looks: c.looks, materials: c.materials, debriefs: c.debriefs, onboarding: c.onboarding, certificate: c.certificate, tour: c.tour, briefings: c.briefings })
 function load(): AdminContent {
   try {
     const raw = localStorage.getItem(KEY)
@@ -129,9 +127,14 @@ function load(): AdminContent {
       // Saved before tips and tours were editable (10 Nov).
       c.tour ??= structuredClone(DEFAULT_TOUR)
       c.published.tour ??= structuredClone(DEFAULT_TOUR)
-      // Saved before the AI prompt was editable (12 Nov).
-      c.aiPrompt ??= DEFAULT_AI_PROMPT
-      c.published.aiPrompt ??= DEFAULT_AI_PROMPT
+      // Saved before 3 Dec: briefings and emails, and the review flow, AI prompt and version list that were removed.
+      c.briefings ??= {}
+      c.emails ??= structuredClone(DEFAULT_EMAILS)
+      const old = c as AdminContent & { changes?: unknown; version?: unknown; versions?: unknown; aiPrompt?: unknown }
+      delete old.changes; delete old.version; delete old.versions; delete old.aiPrompt
+      delete (c.published as Snapshot & { aiPrompt?: unknown }).aiPrompt
+      // Working copy and published copy are one again: edits go live at once.
+      c.published = snapshot(c)
       // Saved before every patient had a setting (9 Nov): today's setting from cases.json, else one suggested from the
       // case. Both copies, so it isn't shown as a change.
       for (const ps of [c.patients, c.published.patients]) {
@@ -217,10 +220,14 @@ interface Ctx {
   moveRotation: (id: RotationId, by: -1 | 1) => void
   createRotation: (name: string) => RotationId
   updateRotation: (id: RotationId, patch: Partial<Pick<Rotation, 'name' | 'blurb' | 'objectives' | 'target'>>) => void
-  /** Put a rotation on the learner site, or take it off (Unpublish). Goes through Review and Publish like any change. */
+  /** Put a rotation on the learner site, or take it off (Unpublish). Applies at once. */
   setLive: (id: RotationId, live: boolean) => void
-  /** The Progress AI prompt's wording. */
-  setAiPrompt: (t: string) => void
+  /** One phase box's tries and debrief switch. null goes back to the defaults. */
+  setPhase: (id: RotationId, phase: Phase, s: PhaseSetup | null) => void
+  /** The briefing edits (Briefings page). */
+  setBriefings: (b: BriefingEdits, summary?: string) => void
+  /** The email templates (Emails page). */
+  setEmails: (e: EmailTemplate[]) => void
   /** Only before the rotation has ever been published (rule 1). Returns the id actually used. */
   changeRotationId: (id: RotationId, next: string) => RotationId
   /** Put a roster case in a place. A case already in this rotation moves (swapping with whoever is there). Returns an error sentence or null. */
@@ -248,15 +255,6 @@ interface Ctx {
   setSettings: (patch: Record<PatientId, string | null>, summary: string) => void
   /** Replace the first shift's three patients. */
   setFirstShift: (ids: PatientId[]) => void
-  sendForReview: (changeId: string) => void
-  sendAllForReview: () => void
-  /** Reviewer or Admin, never on their own change. */
-  approve: (changeId: string) => void
-  sendBack: (changeId: string, note: string) => void
-  /** Put the working copy live. Needs every change approved and nothing to fix. Returns an error sentence or null. */
-  publish: () => string | null
-  /** Throw away every unpublished change: back to the last published version. */
-  discardAll: () => void
   /** Prototype only: back to the original imported content. */
   reset: () => void
   /** cases.json in exactly the 09 section 2 shape, from the published version or the working copy. */
@@ -277,18 +275,25 @@ export function AdminProvider({ children }: { children: ReactNode }) {
   useEffect(() => save(content), [content])
 
   const diagnoses = useMemo(() => Object.fromEntries(Object.entries(content.caseOf).map(([pid, cid]) => [pid, caseById.get(cid)?.diagnosis ?? ''])), [content.caseOf])
-  // Debrief checks are left out while Debriefs are hidden (features.ts): they're written in the case authoring tool.
-  const problems = useMemo(() => check({ ...content, diagnoses }).filter((p) => SHOW_DEBRIEFS || p.field !== 'debrief'), [content, diagnoses])
+  // Debrief checks are left out: debriefs are written in the case authoring tool.
+  const problems = useMemo(() => check({ ...content, diagnoses }).filter((p) => p.field !== 'debrief'), [content, diagnoses])
   const diagnosisOf = useCallback((id: PatientId) => diagnoses[id] || undefined, [diagnoses])
 
-  /** Apply an edit to a cloned copy and record it as a draft change (one open draft per area). */
-  const edit = useCallback((area: string, rotation: RotationId | undefined, summary: string, fn: (c: AdminContent) => void | false, patient?: PatientId) => {
+  /** Apply an edit to a cloned copy. It goes live at once (3 Dec): the published copy is the working copy.
+   *  area and summary name the edit for the backend's audit log (11_Backend_Handoff.md); the prototype keeps no log. */
+  const edit = useCallback((_area: string, rotation: RotationId | undefined, _summary: string, fn: (c: AdminContent) => void | false, _patient?: PatientId) => {
     setContent((prev) => {
       const c = structuredClone(prev)
       if (fn(c) === false) return prev
       if (rotation && c.meta.rotations[rotation]) c.meta.rotations[rotation] = { ...c.meta.rotations[rotation], updatedBy: user, updatedAt: today() }
-      // One open change per area. Editing an area again makes it a draft again, even if it was in review or approved.
-      c.changes = [...c.changes.filter((x) => x.area !== area), { id: area + ':' + Date.now(), area, rotation, patient, summary, by: user, at: today(), status: 'draft' }]
+      for (const r of c.rotations) {
+        const m = c.meta.rotations[r.id]
+        if (!m) continue
+        m.status = r.live === false ? 'retired' : 'published'
+        if (r.live !== false) m.everPublished = true
+      }
+      c.published = snapshot(c)
+      c.publishedAt = today()
       return c
     })
   }, [user])
@@ -310,7 +315,8 @@ export function AdminProvider({ children }: { children: ReactNode }) {
     let id = base
     for (let n = 2; taken.has(id); n++) id = base + '-' + 'abcdefghij'[n - 2]
     edit(`${name} · new rotation`, id, `New rotation “${name}”`, (c) => {
-      c.rotations.push({ id, name, blurb: '', objectives: [], patients: Array(SLOTS).fill(''), pool: [], presentations: Array(SLOTS).fill('') })
+      // Starts off the learner site: Publish puts it on once its patients are in (edits go live at once, 3 Dec).
+      c.rotations.push({ id, name, blurb: '', objectives: [], patients: Array(SLOTS).fill(''), pool: [], presentations: Array(SLOTS).fill(''), live: false })
       c.meta.rotations[id] = { status: 'draft', updatedBy: user, updatedAt: today(), everPublished: false }
       c.looks[id] = { image: null }
     })
@@ -337,9 +343,28 @@ export function AdminProvider({ children }: { children: ReactNode }) {
     })
   }, [content, edit])
 
-  const setAiPrompt = useCallback((t: string) => {
-    edit('AI prompt', undefined, 'Progress AI prompt edited', (c) => { c.aiPrompt = t })
+  const setPhase = useCallback((id: RotationId, phase: Phase, s: PhaseSetup | null) => {
+    edit(`${rotName(content, id)} · ${phase}`, id, `${phase} settings edited`, (c) => {
+      const r = c.rotations.find((x) => x.id === id)
+      if (!r) return false
+      const d = PHASE_DEFAULTS[phase]
+      const next = { ...(r.phases ?? {}) }
+      // Only what differs from the defaults is written down, so a rotation at the defaults follows any change to them.
+      if (!s || (s.tries === d.tries && s.debrief === d.debrief)) delete next[phase]
+      else next[phase] = { tries: Math.max(1, Math.min(5, Math.round(s.tries))), debrief: s.debrief }
+      if (Object.keys(next).length) r.phases = next
+      else delete r.phases
+    })
+  }, [content, edit])
+
+  const setBriefings = useCallback((b: BriefingEdits, summary = 'Briefing edited') => {
+    edit('Briefings', undefined, summary, (c) => { c.briefings = b })
   }, [edit])
+
+  const setEmails = useCallback((e: EmailTemplate[]) => {
+    // Admin only: emails never reach the learner site, so this skips the published copy's bookkeeping.
+    setContent((prev) => ({ ...prev, emails: e }))
+  }, [])
 
   const changeRotationId = useCallback((id: RotationId, next: string) => {
     if (content.meta.rotations[id]?.everPublished || id === next || !next || content.rotations.some((r) => r.id === next)) return id
@@ -351,7 +376,6 @@ export function AdminProvider({ children }: { children: ReactNode }) {
       c.looks[next] = c.looks[id] ?? { image: null }; delete c.looks[id]
       if (c.materials[id]) { c.materials[next] = c.materials[id]; delete c.materials[id] }
       for (const p of Object.values(c.patients)) if (p.rotation === id) p.rotation = next
-      c.changes = c.changes.map((x) => (x.rotation === id ? { ...x, rotation: next } : x))
     })
     return next
   }, [content, edit])
@@ -473,47 +497,6 @@ export function AdminProvider({ children }: { children: ReactNode }) {
     edit('First shift', undefined, 'First shift: ' + ids.map((id) => content.patients[id]?.name ?? id).join(', '), (c) => { c.firstShift = ids })
   }, [content, edit])
 
-  const sendForReview = useCallback((changeId: string) => {
-    setContent((c) => ({ ...c, changes: c.changes.map((x) => (x.id === changeId ? { ...x, status: 'review' as const, note: undefined } : x)) }))
-  }, [])
-
-  const sendAllForReview = useCallback(() => {
-    setContent((c) => ({ ...c, changes: c.changes.map((x) => (x.status === 'draft' || x.status === 'returned' ? { ...x, status: 'review' as const, note: undefined } : x)) }))
-  }, [])
-
-  const canReview = role !== 'author'
-  const approve = useCallback((changeId: string) => {
-    setContent((c) => ({ ...c, changes: c.changes.map((x) => (x.id === changeId && x.status === 'review' && canReview && x.by !== user ? { ...x, status: 'approved' as const, reviewer: user } : x)) }))
-  }, [canReview, user])
-  const sendBack = useCallback((changeId: string, note: string) => {
-    setContent((c) => ({ ...c, changes: c.changes.map((x) => (x.id === changeId && x.status === 'review' && canReview && x.by !== user ? { ...x, status: 'returned' as const, reviewer: user, note } : x)) }))
-  }, [canReview, user])
-
-  const publish = useCallback(() => {
-    if (role === 'author') return 'Only a reviewer or an admin can publish.'
-    if (problems.some((p) => p.level === 'block')) return 'Fix the problems first.'
-    if (!content.changes.length) return 'Nothing has changed since the last publish.'
-    if (content.changes.some((x) => x.status !== 'approved')) return 'Every change needs approving first.'
-    setContent((c) => {
-      const version = c.version + 1
-      const at = today()
-      const meta = Object.fromEntries(c.rotations.map((r) => [r.id, { ...c.meta.rotations[r.id], status: 'published' as Status, everPublished: true }]))
-      return {
-        ...c, version, publishedAt: at, published: snapshot(c), changes: [], meta: { rotations: meta },
-        versions: [{ version, at, by: user, summary: c.changes.map((x) => `${x.area}: ${x.summary}`) }, ...c.versions],
-      }
-    })
-    return null
-  }, [content.changes, problems, role, user])
-
-  const discardAll = useCallback(() => {
-    setContent((c) => {
-      const pub = structuredClone(c.published)
-      const meta = Object.fromEntries(pub.rotations.map((r) => [r.id, c.meta.rotations[r.id] ?? { status: 'published' as Status, updatedBy: '', updatedAt: '', everPublished: true }]))
-      return { ...c, ...pub, meta: { rotations: meta }, changes: [] }
-    })
-  }, [])
-
   const reset = useCallback(() => setContent(seed()), [])
 
   const exportCases = useCallback((which: 'published' | 'working' = 'published') => {
@@ -523,7 +506,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<Ctx>(() => ({
     content, problems, role, user, diagnosisOf, setRole, moveRotation, createRotation, updateRotation, changeRotationId,
-    placeCase, swapSlots, removePatient, updateLook, setMaterials, setDebrief, setOnboarding, setTour, setCertificate, setLive, setAiPrompt, importRotation, updatePatient, setSettings, setFirstShift, sendForReview, sendAllForReview, approve, sendBack, publish, discardAll, reset, exportCases,
-  }), [content, problems, role, user, diagnosisOf, moveRotation, createRotation, updateRotation, changeRotationId, placeCase, swapSlots, removePatient, updateLook, setMaterials, setDebrief, setOnboarding, setTour, setCertificate, setLive, setAiPrompt, importRotation, updatePatient, setSettings, setFirstShift, sendForReview, sendAllForReview, approve, sendBack, publish, discardAll, reset, exportCases])
+    placeCase, swapSlots, removePatient, updateLook, setMaterials, setDebrief, setOnboarding, setTour, setCertificate, setLive, setPhase, setBriefings, setEmails, importRotation, updatePatient, setSettings, setFirstShift, reset, exportCases,
+  }), [content, problems, role, user, diagnosisOf, moveRotation, createRotation, updateRotation, changeRotationId, placeCase, swapSlots, removePatient, updateLook, setMaterials, setDebrief, setOnboarding, setTour, setCertificate, setLive, setPhase, setBriefings, setEmails, importRotation, updatePatient, setSettings, setFirstShift, reset, exportCases])
   return <AdminCtx.Provider value={value}>{children}</AdminCtx.Provider>
 }

@@ -17,6 +17,16 @@ export interface Rotation {
   live?: boolean
   /** The rotation's competency target, 0–100. Missing = 80 (TARGET). */
   target?: number
+  /** Per-phase settings (Admin → the rotation → Patients, 3 Dec). A phase left out uses PHASE_DEFAULTS. */
+  phases?: Partial<Record<Phase, PhaseSetup>>
+}
+
+/** One phase box's settings: how many tries at each answer, and whether the professor's debrief is shown. */
+export interface PhaseSetup {
+  /** Tries at each answer, 1–5. 1 = one try: a mistake is pointed out and the learner moves on. */
+  tries: number
+  /** false = no professor debrief after this phase's patients (the scores still count). */
+  debrief: boolean
 }
 
 export interface Patient {
@@ -44,6 +54,15 @@ export const PHASES: Phase[] = ['Baseline', 'Guided', 'Supervised', 'Independent
 export const PHASE_SLOTS: Record<Phase, [number, number]> = { Baseline: [0, 1], Guided: [1, 2], Supervised: [2, 4], Independent: [4, 6] }
 /** How many patients each phase has. */
 export const phaseSize = (ph: Phase) => PHASE_SLOTS[ph][1] - PHASE_SLOTS[ph][0]
+/** Settings a phase has unless its rotation says otherwise (Samyak, 3 Dec): tries 1 · 3 · 2 · 1, debrief on. */
+export const PHASE_DEFAULTS: Record<Phase, PhaseSetup> = {
+  Baseline: { tries: 1, debrief: true },
+  Guided: { tries: 3, debrief: true },
+  Supervised: { tries: 2, debrief: true },
+  Independent: { tries: 1, debrief: true },
+}
+/** A rotation's settings for one phase, defaults filled in. */
+export const phaseSetup = (r: Pick<Rotation, 'phases'> | null | undefined, ph: Phase): PhaseSetup => ({ ...PHASE_DEFAULTS[ph], ...r?.phases?.[ph] })
 
 /** Six competency scores, 0–100, in this order. null = not tested by this patient. */
 export type Scores = (number | null)[]

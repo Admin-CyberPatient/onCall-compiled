@@ -1,0 +1,443 @@
+{
+ "name": "Documentation basics, briefings 1 to 9 (draft, 3 Dec)",
+ "parts": [
+  {
+   "briefing": 1,
+   "part": "basics",
+   "documentation": {
+    "title": "Documenting the history",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       "**The chief complaint.** In the patient's own words whenever possible, with how long it has been going on.",
+       "**The history of present illness.** The features that matter for this complaint.",
+       "**Relevant background.** The past history, medicines, allergies, family and social points that bear on this complaint.",
+       "**Your hypotheses.** The plausible causes that follow from the history so far, each with your reason."
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "text": "Write the chief complaint in the patient's own words where you can, with how long it's been going on.",
+      "hl": [
+       0
+      ]
+     },
+     {
+      "text": "Then the history of the present illness: the features that matter for this complaint.",
+      "hl": [
+       1
+      ]
+     },
+     {
+      "text": "Add the background that bears on it: past illnesses, medicines, allergies, family and social history.",
+      "hl": [
+       2
+      ]
+     },
+     {
+      "text": "Then write your hypotheses, the likely causes so far, and why you think each one.",
+      "hl": [
+       3
+      ]
+     }
+    ],
+    "scene": {
+     "lines": 1,
+     "kind": "chart",
+     "head": "Patient chart",
+     "items": [
+      {
+       "label": "The chief complaint",
+       "text": "In the patient's own words whenever possible, with how long it has been going on."
+      },
+      {
+       "label": "The history of present illness",
+       "text": "The features that matter for this complaint."
+      },
+      {
+       "label": "Relevant background",
+       "text": "The past history, medicines, allergies, family and social points that bear on this complaint."
+      },
+      {
+       "label": "Your hypotheses",
+       "text": "The plausible causes that follow from the history so far, each with your reason."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "briefing": 2,
+   "part": "basics",
+   "documentation": {
+    "title": "Documenting the exam",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       "**Accurately.** Record the findings as you found them, positive and negative.",
+       "**What they mean.** The key findings, interpreted, rather than the vital signs copied out.",
+       "**Against your hypotheses.** How the findings support or reject what you suspected from the history."
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "text": "Write down what you found, accurately, the positives and the negatives.",
+      "hl": [
+       0
+      ]
+     },
+     {
+      "text": "Say what the key findings mean, rather than copying out the vital signs.",
+      "hl": [
+       1
+      ]
+     },
+     {
+      "text": "Then link them back to the history: which of your hypotheses do they support, and which do they argue against?",
+      "hl": [
+       2
+      ]
+     }
+    ],
+    "scene": {
+     "lines": 1,
+     "kind": "chart",
+     "head": "Patient chart",
+     "items": [
+      {
+       "label": "Accurately",
+       "text": "Record the findings as you found them, positive and negative."
+      },
+      {
+       "label": "What they mean",
+       "text": "The key findings, interpreted, rather than the vital signs copied out."
+      },
+      {
+       "label": "Against your hypotheses",
+       "text": "How the findings support or reject what you suspected from the history."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "briefing": 3,
+   "part": "basics",
+   "documentation": {
+    "title": "Documenting stability",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       "**Emergent care, and why.** Write whether emergent care was needed, and the reason.",
+       "**Care comes first.** Never let routine documentation delay life-saving treatment."
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "text": "Write down whether the patient needed emergent care, and why or why not.",
+      "hl": [
+       0
+      ]
+     },
+     {
+      "text": "But never let the notes hold up life-saving treatment.",
+      "hl": [
+       1
+      ]
+     }
+    ],
+    "scene": {
+     "lines": 1,
+     "kind": "chart",
+     "head": "Patient chart",
+     "items": [
+      {
+       "label": "Emergent care, and why",
+       "text": "Write whether emergent care was needed, and the reason."
+      },
+      {
+       "label": "Care comes first",
+       "text": "Never let routine documentation delay life-saving treatment."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "briefing": 4,
+   "part": "basics",
+   "documentation": {
+    "title": "Documenting the differential",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       "**A reason for each diagnosis.** For or against every diagnosis on your list.",
+       "**Every step, with its rationale.** Write why you accept or reject each hypothesis as new evidence comes in."
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "text": "For every diagnosis on your list, write a reason for it or against it.",
+      "hl": [
+       0
+      ]
+     },
+     {
+      "text": "As new evidence comes in, write down why you keep a hypothesis or drop it.",
+      "hl": [
+       1
+      ]
+     }
+    ],
+    "scene": {
+     "lines": 1,
+     "kind": "chart",
+     "head": "Patient chart",
+     "items": [
+      {
+       "label": "A reason for each diagnosis",
+       "text": "For or against every diagnosis on your list."
+      },
+      {
+       "label": "Every step, with its rationale",
+       "text": "Write why you accept or reject each hypothesis as new evidence comes in."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "briefing": 5,
+   "part": "basics",
+   "documentation": {
+    "title": "Documenting the tests",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       "**The key results.** Name them, the abnormal ones especially.",
+       "**What they do to your hypotheses.** Say which hypothesis each result supports or rejects, and why."
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "text": "Name the key results, especially the abnormal ones.",
+      "hl": [
+       0
+      ]
+     },
+     {
+      "text": "Then say which of your hypotheses each one supports or rejects, and why.",
+      "hl": [
+       1
+      ]
+     }
+    ],
+    "scene": {
+     "lines": 1,
+     "kind": "chart",
+     "head": "Patient chart",
+     "items": [
+      {
+       "label": "The key results",
+       "text": "Name them, the abnormal ones especially."
+      },
+      {
+       "label": "What they do to your hypotheses",
+       "text": "Say which hypothesis each result supports or rejects, and why."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "briefing": 6,
+   "part": "basics",
+   "documentation": {
+    "title": "Documenting the diagnosis",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       "**Why this diagnosis.** Why it fits better than the alternatives, from this patient's findings.",
+       "**How certain you are.** Integrate the evidence and say how sure you are."
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "text": "Write why this diagnosis fits better than the others, using this patient's own findings.",
+      "hl": [
+       0
+      ]
+     },
+     {
+      "text": "And say how certain you are, from the evidence you have.",
+      "hl": [
+       1
+      ]
+     }
+    ],
+    "scene": {
+     "lines": 1,
+     "kind": "chart",
+     "head": "Patient chart",
+     "items": [
+      {
+       "label": "Why this diagnosis",
+       "text": "Why it fits better than the alternatives, from this patient's findings."
+      },
+      {
+       "label": "How certain you are",
+       "text": "Integrate the evidence and say how sure you are."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "briefing": 7,
+   "part": "basics",
+   "documentation": {
+    "title": "Documenting the plan",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       "**Why this plan.** And where the patient goes: surgery, admission or the clinic.",
+       "**Each hospital day.** A progress note: what the patient reports, what you found, your assessment and your plan, consistent with that day."
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "text": "Write why you chose this plan, and where the patient goes: surgery, a hospital bed or the clinic.",
+      "hl": [
+       0
+      ]
+     },
+     {
+      "text": "On every hospital day, write a progress note: what the patient tells you, what you find, your assessment and your plan for that day.",
+      "hl": [
+       1
+      ]
+     }
+    ],
+    "scene": {
+     "lines": 1,
+     "kind": "chart",
+     "head": "Patient chart",
+     "items": [
+      {
+       "label": "Why this plan",
+       "text": "And where the patient goes: surgery, admission or the clinic."
+      },
+      {
+       "label": "Each hospital day",
+       "text": "A progress note: what the patient reports, what you found, your assessment and your plan, consistent with…"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "briefing": 8,
+   "part": "basics",
+   "documentation": {
+    "title": "Documenting the discharge",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       "**The discharge summary.** The diagnosis, the course in hospital, the medicines, the follow-up and when to come back.",
+       "**Tell the story.** Explain the patient's progress and response to treatment, rather than listing medicines and tests."
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "text": "The discharge summary gives the diagnosis, what happened in hospital, the medicines, the follow-up, and when the patient should come back.",
+      "hl": [
+       0
+      ]
+     },
+     {
+      "text": "Tell the story of the stay: how the patient progressed and responded to treatment, rather than a list of medicines and tests.",
+      "hl": [
+       1
+      ]
+     }
+    ],
+    "scene": {
+     "lines": 1,
+     "kind": "chart",
+     "head": "Patient chart",
+     "items": [
+      {
+       "label": "The discharge summary",
+       "text": "The diagnosis, the course in hospital, the medicines, the follow-up and when to come back."
+      },
+      {
+       "label": "Tell the story",
+       "text": "Explain the patient's progress and response to treatment, rather than listing medicines and tests."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "briefing": 9,
+   "part": "basics",
+   "documentation": {
+    "title": "Documenting treatment",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       "**Why these orders.** The reason for the orders, fluids and medicines you chose.",
+       "**Changes to medicines.** Why important medicines were started, stopped or changed."
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "text": "Write the reason for each order, fluid and medicine you chose.",
+      "hl": [
+       0
+      ]
+     },
+     {
+      "text": "And whenever an important medicine is started, stopped or changed, write down why.",
+      "hl": [
+       1
+      ]
+     }
+    ],
+    "scene": {
+     "lines": 1,
+     "kind": "chart",
+     "head": "Patient chart",
+     "items": [
+      {
+       "label": "Why these orders",
+       "text": "The reason for the orders, fluids and medicines you chose."
+      },
+      {
+       "label": "Changes to medicines",
+       "text": "Why important medicines were started, stopped or changed."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

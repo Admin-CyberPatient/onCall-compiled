@@ -1,6 +1,6 @@
 ---
 title: OnCall Admin (authoring tool) brief
-updated: 2026-11-09
+updated: 2026-12-03
 status: Current. The plan for the Admin area: who uses it, every page and its states, the data it adds, and the build order. The content shapes it must produce are in `09_Content_Model_and_Authoring.md`, which wins if the two disagree.
 ---
 
@@ -12,11 +12,35 @@ status: Current. The plan for the Admin area: who uses it, every page and its st
 - **Since 11 Nov the Admin runs from `app-v2/`** (`src/admin/`, port 5181; `app/` is the frozen old prototype). Saves reach the learner app on any app-v2 port in local dev (08_Prototype_Brief).
 - Lives at `#admin` in the same app (`app/src/admin/`), sharing `src/types/` and `src/data/catalog.ts`. Reached from the demo bar's **Admin** button.
 - Authors are CyberPatient's team only. No institution faculty accounts in v1.
-- Every content change goes **Draft → In review → Published**, with one reviewer. Learners only ever see Published.
+- ~~Every content change goes **Draft → In review → Published**, with one reviewer.~~ **3 Dec: no Review or Publish.** Every edit goes live at once (see §0).
 - **Design only.** It shows the interaction; it doesn't need a database or server (Samyak, 9 Nov). Edits are kept in the browser and show on the learner site in the same prototype (see "Saving"). Developers build the real saving. It always exports `cases.json` in the §2 shapes.
 - First version covers all of: rotations, cases, materials, debriefs and breakdowns, shifts, learners, cohorts, plans and settings.
 
 ---
+
+## 0. The Admin since 3 Dec (Samyak) · wins over the rest of this file
+
+**Pages (left rail): Rotations · Briefings · Emails · Certificates · Show me around · Settings.** Rotations is the first page (`#admin` opens it).
+
+**Removed (code deleted; history in git, commit ce49742 and earlier):** Overview, Cohorts, Learners, AI prompt, Plans (read only), Review, Publish, and the hidden Cases, Shifts, Materials and Debriefs pages with their flags (`features.ts`). The first shift and the hospital list stay on Rotations (`Shifts.tsx` keeps only those two parts). Old links to removed pages open Rotations. The learner site's Progress AI prompt keeps its built-in wording (`data/aiPrompt.ts`); it just isn't editable any more. `people.ts` stays for Settings → Team and the demo learner's plan.
+
+**Edits go live at once.** No drafts, review or version list: `store.tsx`'s `edit()` copies the working copy to `published` on every edit. A **new rotation** starts off the learner site (`live: false`); **Publish** on the rotation puts it on, and is disabled while the rotation has a blocking problem. Unpublish takes it off at once. The role switcher stays for Settings → Team.
+
+**Rotations → a rotation → Patients: four phase boxes** (Baseline 1 patient · Guided 1 · Supervised 2 · Independent 2, `PHASE_SLOTS`). Each box has:
+- **Tries at each answer**, 1–5 (defaults 1 · 3 · 2 · 1). 1 = a mistake is pointed out and the learner moves on.
+- **Professor's debrief**, on or off (default on). Off: the learner's debrief page shows the visit's scores only (screens/Debrief.tsx), and the professor's out-of-tries line no longer promises a debrief.
+- Back to the defaults. Only settings that differ from the defaults are stored (`Rotation.phases`, 09 §2 and §2a).
+The Rotations table shows each rotation's tries as "1 · 3 · 2 · 1" and any phase with the debrief off. The simulation reads the setting for the visit's patient (`profHelp.ts` `setupFor`): tries in `useTries`, and the tries line he says.
+
+**Briefings** (`Briefings.tsx`, loads only when opened): the professor's eight briefings in the Guided patient. **No slide editing (Samyak, 3 Dec, later: changes are made in Claude Code and uploaded).** The page has three parts:
+- **Upload a briefing pack:** drop or choose the pack's .json file together with any CSS, pictures or clips it names. The pack says which briefing, which part (the basics or a rotation) and which patients, so there's nothing to fill in. It's checked (one sentence says what's wrong, and nothing is saved), then live at once. Download an example pack. Format: doc 41.
+- **Packs:** every pack, newest last (the later wins), with what it changes (click to see it), its files, On/Off, Download and Remove.
+- **What learners see:** briefing, part and (if a pack is for one patient) As seen by; the slide list; the slide preview with Play the motion and Screen: Desktop · Tablet · Phone (each screen's width and its own CSS); what he says, each sentence with its recording state (Recorded · New recording · Needs a recording) and the points it lights; **Remake audio** per slide or part. Prototype: it waits a moment and marks them recorded; nothing is generated (11, "Briefing audio").
+Packs are stored as `briefings.packs` in the Admin content and laid over the doctor's words when the simulation loads (`simulation/briefingEdits.ts`, `foundations.ts` `applyBriefingEdits`).
+
+**Emails** (`Emails.tsx`, `emailTemplates.ts`): every email OnCall sends, in four groups: **Account** (welcome, verify email, password reset, invitation), **Plan and billing** (trial started, trial ending, receipt, plan cancelled), **Progress nudges** from Grace (weekly summary, patient waiting, certificate earned, new shift ready) and **Announcements** (New announcement: blank, to everyone or one plan's learners). Each has From, Subject, Preview line, the email in a small markup (bold, link, heading, list, `{{placeholders}}`) with a toolbar, and an optional button. Preview at desktop or phone width with sample values; warnings for an empty subject or an unknown placeholder. **Send test** and, for announcements, **Send** (with a confirmation) are faked: they add a line to the template's history (11, "Emails"). Emails never reach the learner site.
+
+**Kept as they were:** Certificates, Show me around (Samyak: keep it as it is for now), Settings (onboarding answers, competencies and target, team).
 
 ## 1. Who uses it
 
@@ -38,7 +62,7 @@ In the prototype a role switcher sits in the Admin's top bar (demo only), so eac
 
 ## 3. Pages
 
-Navigation (left rail): **Overview · Rotations · Cases · Shifts · Certificates · Show me around · Materials · Learners · Cohorts · Plans · Settings** (Debriefs hidden since 9 Nov, see §7f), with **Review** (count badge) and **Publish** at the top right.
+Navigation (left rail), **since 3 Dec: Rotations · Briefings · Emails · Certificates · Show me around · Settings** (§0). Until 3 Dec: Overview · Rotations · Cases · Shifts · Certificates · Show me around · Materials · Learners · Cohorts · Plans · Settings, with Review and Publish at the top right. The table below is the original plan; rows for removed pages are history.
 
 | # | Page | What it does | Key states |
 |---|---|---|---|

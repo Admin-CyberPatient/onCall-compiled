@@ -187,9 +187,9 @@ const T = {
   labs2: ['CBC and differential, day 2', 'Electrolyte panel, day 2', 'Kidney function tests, day 2', 'Coagulation tests, day 2', 'Acute phase reactant (CRP), day 2'],
   ct: 'CT of the abdomen',
   // Management
-  emergent: 'Emergent care: yes', bed: 'Bed rest, head of the bed raised', npo: 'Diet: nothing by mouth', cont: 'Continuous monitoring', o2: 'Oxygen by nasal prongs', out: 'Output charted',
+  emergent: 'Emergent care: yes', bed: 'Bed rest, head of the bed raised', npo: 'Diet: nothing by mouth', cont: 'Continuous monitoring', o2: 'Oxygen by nasal prongs', out: 'Output documented',
   inputs: 'Inputs: IV fluids', nonInv: 'Management plan: non-invasive', admit: 'Admit to hospital',
-  ward1: 'Hospital setting, day 1: ward room', act1: 'Day 1: activity as tolerated', diet1: 'Day 1: low-salt, low-protein diet', mon1: 'Day 1: manual monitoring', air1: 'Day 1: room air', out1: 'Day 1: output charted',
+  ward1: 'Hospital setting, day 1: ward room', act1: 'Day 1: activity as tolerated', diet1: 'Day 1: low-salt, low-protein diet', mon1: 'Day 1: manual monitoring', air1: 'Day 1: room air', out1: 'Day 1: output documented',
   consult1: 'Ask gastroenterology to see her', // the case stores 1 consultation by id: inferred
   ward2: 'Hospital setting, day 2: ward room', diet2: 'Day 2: low-salt, low-protein diet', act2: 'Day 2: activity as tolerated', inputs2: 'Inputs, day 2: IV fluids',
   home3: 'Day 3: discharge',
@@ -257,8 +257,8 @@ function donnaBreakdownRaw(b: Band): CaseBreakdown {
     ],
   }
   const mg: BComp = {
-    takeaway: W ? 'Admitted, with the right team. The ward and orders weren’t set on day 1 or day 2, no fluids were charted, and none of the 5 pieces of advice fit her.'
-      : S ? 'Right ward every day. Day-2 orders weren’t updated from day 1, and day-2 fluids weren’t charted.'
+    takeaway: W ? 'Admitted, with the right team. The ward and orders weren’t set on day 1 or day 2, no fluids were documented, and none of the 5 pieces of advice fit her.'
+      : S ? 'Right ward every day. Day-2 orders weren’t updated from day 1, and day-2 fluids weren’t documented.'
       : A ? 'Right ward every day. Day-1 monitoring wasn’t ordered, the going-home advice was picked in bulk, and follow-up was a month away instead of a week.'
       : 'The right ward, orders and fluids every day, and the right advice and follow-up to go home.',
     groups: [
@@ -407,7 +407,7 @@ export const donnaHistory = (b: Band): HistoryReview => (hxCache[b] ??= b === 'w
 const WEAK_SKILLS: Partial<Record<SkillKey, ProfSkill>> = {
   ex: { read: 'Her abdomen was not examined on arrival or on day 2. The examination is what distinguishes SBP from a perforation.', well: [],
     change: [
-      // Needs correction (16 Nov): 21 §4 lists a wrong dose, a missed need for emergent care, charting what wasn't done
+      // Needs correction (16 Nov): 21 §4 lists a wrong dose, a missed need for emergent care, documentation what wasn't done
       // and disrespect; an acute abdomen never examined is treated the same here (flagged for Samyak in 06).
       { add: true, text: 'You went from her history straight to tests.', at: [T.shift, T.deep, T.rebound, T.guard], activity: 'Examining the patient', level: 'correction',
         why: 'A soft, tender abdomen with shifting dullness says SBP; a rigid abdomen with guarding says perforation. Only the exam tells them apart.',
@@ -430,7 +430,7 @@ const WEAK_SKILLS: Partial<Record<SkillKey, ProfSkill>> = {
     change: [
       { add: true, text: 'She had no IV fluids, on arrival or on either day.', at: [T.inputs, T.inputs2], activity: 'Ordering and prescribing',
         why: 'An infected patient with cirrhosis can drop her blood pressure fast. Fluids are part of her treatment.',
-        do: 'IV fluids from arrival, charted every day: what goes in, what comes out.' },
+        do: 'IV fluids from arrival, documented every day: what goes in, what comes out.' },
       { add: true, text: 'On days 1 and 2 there was no ward, no diet, no activity and no monitoring.', at: [T.ward1, T.ward2, T.act1, T.diet1, T.mon1], activity: 'Ordering and prescribing',
         why: 'The nurses work from the day’s orders. With none, nobody is told how closely to watch her.',
         do: 'Each day: where is she, what does she eat and do, and how often is she checked.' },
@@ -454,7 +454,7 @@ const VISIT: Record<Band, ProfVisit> = {
   strong: { opening: 'You found SBP and treated it. You lost points on day 2, when the antibiotic dropped to once a day and the orders weren’t updated.',
     chainKind: 'gaps', chain: [
       { skill: 'tx', text: 'Cefotaxime once a day on day 2 leaves her untreated most of the day, and she got morphine she didn’t need.' },
-      { skill: 'mg', text: 'Day-2 orders were copied from arrival (nothing by mouth), and day-2 fluids weren’t charted.' },
+      { skill: 'mg', text: 'Day-2 orders were copied from arrival (nothing by mouth), and day-2 fluids weren’t documented.' },
       { skill: 'dm', text: 'Two tests were missed, and a CT wasn’t needed once the fluid had answered.' },
     ], oneThing: 'Every morning, rewrite the plan for today: dose, diet, activity, fluids. Don’t carry yesterday’s forward.',
     strength: 'Your strongest skills were the examination and the history.' },
@@ -462,7 +462,7 @@ const VISIT: Record<Band, ProfVisit> = {
     chainKind: 'gaps', chain: [
       { skill: 'mg', text: 'You picked advice in bulk, including “Drink only in moderation” for a woman with cirrhosis, left out the liver clinic, and asked her back in a month.' },
       { skill: 'ex', text: 'The flap and the signs of liver disease weren’t looked for, and her abdomen wasn’t re-examined on day 2.' },
-      { skill: 'mg', text: 'Day-1 monitoring and output weren’t ordered, and day-2 fluids weren’t charted.' },
+      { skill: 'mg', text: 'Day-1 monitoring and output weren’t ordered, and day-2 fluids weren’t documented.' },
       { skill: 'dm', text: 'Three tests were left out, including the blood gas.' },
     ], oneThing: 'Going home is part of the plan. Choose two or three pieces of advice that fit her diagnosis, and a follow-up date that fits the risk.',
     strength: 'Your strongest skill was decision making: the right differential, tests and diagnosis.' },

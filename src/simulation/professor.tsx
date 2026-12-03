@@ -26,7 +26,7 @@ import { expected, isRight, modeFor, useSim, type HistoryMode } from './state'
 import { PROF_CLIPS } from './profClips'
 import { LECTURE_CLIPS } from './lectureClips'
 import { ReportFlag, reportMissing } from './report'
-import { PHASES, TRIES, deeperLine, howTos, introLine, missHint, thinkLine, type HowTo, type Phase } from './profHelp'
+import { PHASES, deeperLine, setupFor, triesFor, howTos, introLine, missHint, thinkLine, type HowTo, type Phase } from './profHelp'
 import { coachTurn, freshHist, type Turn } from './histCoach'
 const LIVE_TIPS = false // v87: the history-taking nudges are off (see historyTurn)
 import { briefFor, notesFor, type Notes } from './profBrief'
@@ -264,7 +264,7 @@ export function useTries(step: Step, done: (v: unknown) => void) {
   const { phase, gate } = useProf()
   const held = gate?.stepId === step.id
   const active = look === 'oncall' && expected(step).length > 0
-  const max = TRIES[phase]
+  const max = triesFor(phase) // 3 Dec: the rotation's setting for this phase (Admin), else the default
   const [used, setUsed] = useState(0)
   // 26 Nov (Samyak): once the question is settled (right, or out of tries) the answer is locked. If the chart still
   // needs filling, you stay on the page, but you can't pick again; the button only says Continue.
@@ -282,7 +282,7 @@ export function useTries(step: Step, done: (v: unknown) => void) {
     setUsed(u); st.missed.add(step.section)
     if (u >= max) {
       setSettled(true)
-      prof.oops({ title: 'Let’s keep going', text: 'That’s not the one. We’ll go through it together in your debrief.',
+      prof.oops({ title: 'Let’s keep going', text: setupFor(phase).debrief ? 'That’s not the one. We’ll go through it together in your debrief.' : 'That’s not the one. Your scores will show it at the end.',
         btn: 'Continue', act: () => done(v) })
       return
     }

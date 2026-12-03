@@ -16,7 +16,7 @@ import { chartFor } from '../data/patientChart'
 import { studentAttemptFor } from '../data/studentAttempts'
 import { PatientChart } from '../components/PatientChart'
 import { NewBest } from '../components/NewBest'
-import { PATIENTS, honorific, overall, phaseOf, rotation, targetFor } from '../data/catalog'
+import { COMPETENCIES, PATIENTS, honorific, overall, phaseOf, rotation, targetFor } from '../data/catalog'
 import { debriefFor, materialsFor, splitMaterials } from '../data/content'
 import { readingFor } from '../data/reading'
 import { RotationNext, ShiftNext, UpNextBar } from './DebriefNext'
@@ -24,6 +24,7 @@ import { Milestone } from './Milestone'
 import { Frame, useBackCrumb } from './Frame'
 import { WithInfo } from '../components/InfoTip'
 import type { Attempt } from '../types'
+import { phaseSetup } from '../types'
 import u from '../components/ui.module.css'
 import sc from './screens.module.css'
 import sh from '../components/shell.module.css'
@@ -100,6 +101,10 @@ export function Debrief({ id }: { id: string }) {
     : breakdownFor(id, c, scores, targetFor(r.id))
   const bd = bd0 && review ? { ...bd0, comps: bd0.comps.map((x, i) => (i === 0 ? { ...x, takeaway: review.takeaway } : x)) } : bd0
   const isShift = p.role === 'pool'
+  // 3 Dec (Samyak): each rotation can turn the professor's debrief off for a phase (Admin → the rotation → Patients).
+  // Then the visit ends on its scores only.
+  const phase = isShift ? null : phaseOf(r.patients.indexOf(id))
+  const noDebrief = !!phase && !phaseSetup(r, phase).debrief
   const now = thisAttempt ? overall(scores) : 0
   const waiting = l.shift.patients.filter((s) => s.seen == null && !s.swapped)
   const milestone = view.milestone as string | null
@@ -142,10 +147,23 @@ export function Debrief({ id }: { id: string }) {
       {/* Direction D (13 Nov): Breakdown and the professor side by side, one skill at a time, linked by numbered points.
           Replaces the Feedback and Breakdown tabs (and the one fix, radar and score plan they held). */}
       {/* 16 Nov: Direction E, the simple debrief, is the default; the demo bar switches back to D to compare. */}
-      <DebriefView first={p.name.split(' ')[0]} his={p.sex === 'Male' ? 'his' : p.sex === 'Female' ? 'her' : 'their'} happened={sa ? sa.happened : standIn ? as(debriefFor(PATIENTS[STAND_IN]).happened) : c.happened} comps={bd!.comps} scores={scores} target={targetFor(r.id)} overall={now}
+      {noDebrief ? (
+        <section className={u.card} aria-labelledby="scores-only-h">
+          <h2 id="scores-only-h" className={u.h2}>Your scores</h2>
+          <p className={u.cap}>{phase} patients in {r.name} don’t have a debrief with your professor. Here’s how this visit went. Your best visit with each patient is the one that counts.</p>
+          <dl className={sc.scoresOnly}>
+            {COMPETENCIES.map((c, i) => (
+              <div key={c.name}>
+                <dt>{c.name}</dt>
+                <dd>{scores[i] == null ? 'Not tested' : `${scores[i]}%`}{scores[i] != null && <span className={u.cap}> · {scores[i]! >= targetFor(r.id) ? 'at the target' : `target ${targetFor(r.id)}%`}</span>}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ) : <DebriefView first={p.name.split(' ')[0]} his={p.sex === 'Male' ? 'his' : p.sex === 'Female' ? 'her' : 'their'} happened={sa ? sa.happened : standIn ? as(debriefFor(PATIENTS[STAND_IN]).happened) : c.happened} comps={bd!.comps} scores={scores} target={targetFor(r.id)} overall={now}
         review={review} historyFix={hs?.toFix} doc={doc} docScore={docScore} prof={prof!} free={l.plan === 'free'} voice={l.voice}
         reading={readingFor(id, c, p.name.split(' ')[0], splitMaterials(materialsFor(r)).study.filter((m) => m.kind !== 'Grading'))}
-        sel={dbSkill} onSel={setDbSkill} onUnlock={() => setView({ modal: 'upgrade:professor' })} onChart={() => setChartOpen(true)} onLibrary={() => go('library')} />
+        sel={dbSkill} onSel={setDbSkill} onUnlock={() => setView({ modal: 'upgrade:professor' })} onChart={() => setChartOpen(true)} onLibrary={() => go('library')} />}
       {chartOpen && bd && (
         <Modal labelledBy="chart-title" size="wide" onClose={() => setChartOpen(false)}>
           <PatientChart chart={chartFor(p, bd)} name={p.name} facts={`${p.age} · ${p.sex} · ${new Date(thisAttempt.date + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}`} />

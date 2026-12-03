@@ -8,6 +8,7 @@ import { RotationIcon } from '../components/RotationIcon'
 import { MATERIAL_ICONS, genericMaterials } from '../data/content'
 import { NEW_ROTATION_COLOUR, ROTATION_LOOK, lookVars, type RotationLook } from '../data/rotationLook'
 import type { Material, MaterialKind, Rotation } from '../types'
+import { PHASE_SLOTS } from '../types'
 import { contrast, type Problem } from './rules'
 import { PHASE_NAMES, useAdmin } from './store'
 import { Field, LearnerSees, ProblemList, SkillTags } from './parts'
@@ -215,8 +216,10 @@ export function PreviewTab({ r }: { r: Rotation }) {
   const look = content.looks[r.id] ?? { image: null }
   const materials = content.materials[r.id] ?? genericMaterials(r)
   const name = r.name || 'Untitled rotation'
-  const state = (i: number): TileState => (i < 2 ? 'new' : 'locked')
-  const status = (i: number) => (i < 2 ? 'Not met yet' : `Opens after ${PHASE_NAMES[Math.floor(i / 2) - 1]}`)
+  // A new learner: the Baseline patient is open; each later phase opens after the one before (3 Dec: four phases).
+  const phaseAt = (i: number) => PHASE_NAMES.findIndex((ph) => i >= PHASE_SLOTS[ph][0] && i < PHASE_SLOTS[ph][1])
+  const state = (i: number): TileState => (i === 0 ? 'new' : 'locked')
+  const status = (i: number) => (i === 0 ? 'Not met yet' : `Opens after ${PHASE_NAMES[phaseAt(i) - 1]}`)
 
   return (
     <div className={a.stackLg}>
@@ -234,13 +237,13 @@ export function PreviewTab({ r }: { r: Rotation }) {
         <section className={[u.card, u.cardLearn].join(' ')}>
           <h4 className={u.h2}>Your path</h4>
           <p className={u.sub}>0 of 6 patients done. Each patient counts by your best attempt.</p>
-          <PhasePath summary="0 of 6 patients done" steps={PHASE_NAMES.map((ph, i) => ({ label: i === 0 ? `${ph} · now` : ph, state: i === 0 ? 'now' : 'next', filled: 0, locked: false }))} />
+          <PhasePath summary="0 of 6 patients done" steps={PHASE_NAMES.map((ph, i) => ({ label: i === 0 ? `${ph} · now` : ph, state: i === 0 ? 'now' : 'next', filled: 0, locked: false, total: PHASE_SLOTS[ph][1] - PHASE_SLOTS[ph][0], base: ph === 'Baseline' }))} />
           <div className={sc.phaseRow}>
-            {PHASE_NAMES.map((ph, k) => (
+            {PHASE_NAMES.map((ph) => (
               <div key={ph} className={u.stackSm}>
-                <h5 className={u.eyebrow}>{ph} · 0 of 2</h5>
+                <h5 className={u.eyebrow}>{ph} · 0 of {PHASE_SLOTS[ph][1] - PHASE_SLOTS[ph][0]}</h5>
                 <ul className={sc.pair}>
-                  {[2 * k, 2 * k + 1].map((i) => {
+                  {Array.from({ length: PHASE_SLOTS[ph][1] - PHASE_SLOTS[ph][0] }, (_x, j) => PHASE_SLOTS[ph][0] + j).map((i) => {
                     const p = content.patients[r.patients[i]]
                     return p
                       ? <PatientTile key={i} pt={p} state={state(i)} statusText={status(i)} onOpen={() => {}} compact />

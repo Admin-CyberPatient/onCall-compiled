@@ -4,7 +4,8 @@ import { useMemo, useState, type ReactNode } from 'react'
 import { useApp } from '../state/app'
 import { Icon, Modal, Portrait, SidePanel, Tabs } from '../components/basics'
 import { RotationIcon } from '../components/RotationIcon'
-import type { Patient, Rotation } from '../types'
+import type { Patient, Phase, Rotation } from '../types'
+import { PHASE_DEFAULTS, PHASE_SLOTS, phaseSetup } from '../types'
 import { problemsFor, slug, type Problem } from './rules'
 import { CASES, CATEGORY_FOR, PHASE_NAMES, PORTRAITS, SLOTS, patientForCase, placeOf, slotLabel, useAdmin, type Place } from './store'
 import { TARGET } from '../data/catalog'
@@ -16,7 +17,13 @@ import a from './admin.module.css'
 /** Where a patient's setting is edited now (12 Nov). */
 export const PATIENT_SETTINGS = 'Each patient’s setting, chief complaint and other details are edited with the patient: open a rotation, then Patients, then Edit details.'
 
-const PHASE_NOTE = ['Technical and medical help. Guided 1 is each learner’s baseline.', 'Two tries per step, no explanations.', 'One try per step.']
+/** What each phase is, for authors (3 Dec). The learner-facing words are PHASE_ABOUT in data/content.ts. */
+const PHASE_NOTE: Record<Phase, string> = {
+  Baseline: 'Shows what the learner already knows. The professor helps with OnCall itself, never the medicine.',
+  Guided: 'The professor helps with the medicine: hints after a miss, and a briefing on each part (Admin → Briefings).',
+  Supervised: 'Less help. The professor shows where to go next, but gives no hints.',
+  Independent: 'No help, like a real shift. The professor goes through everything in the debrief.',
+}
 
 type Tab = 'details' | 'patients' | 'look' | 'materials' | 'preview'
 
@@ -37,7 +44,6 @@ export function RotationEditor({ id, tab: start }: { id: string; tab?: string })
   }
   const ps = problemsFor(problems, r.id).filter((p) => p.field !== 'debrief')
   const meta = content.meta.rotations[r.id]
-  const edited = content.changes.some((c) => c.rotation === r.id && c.status === 'draft')
   const filled = r.patients.filter(Boolean).length
   const patientFields = new Set(['patients', 'pool', 'presentation', 'complaint', 'setting', 'portrait', 'id-patient'])
   const onPatients = ps.filter((p) => p.patient || patientFields.has(p.field ?? ''))
@@ -56,7 +62,6 @@ export function RotationEditor({ id, tab: start }: { id: string; tab?: string })
             <h1 className={a.h1}>{r.name || 'Untitled rotation'}</h1>
             <div className={a.row}>
               <StatusTag status={r.live === false ? 'retired' : meta?.status ?? 'draft'} />
-              {edited && meta?.status === 'published' && <span className={a.edited}>Unpublished changes</span>}
               <Checks ps={ps} />
             </div>
           </div>
@@ -68,7 +73,9 @@ export function RotationEditor({ id, tab: start }: { id: string; tab?: string })
       </div>
       {r.live === false && (
         <div className={a.banner} role="status">
-          <div><strong>Unpublished.</strong> <span className={a.muted}>Nobody new can start {r.name || 'this rotation'}. Learners already in it can finish it. You can keep editing it.</span></div>
+          <div>{meta?.everPublished
+            ? <><strong>Unpublished.</strong> <span className={a.muted}>Nobody new can start {r.name || 'this rotation'}. Learners already in it can finish it. You can keep editing it.</span></>
+            : <><strong>Not on the learner site yet.</strong> <span className={a.muted}>Put its six patients in, then Publish. Every other edit goes live at once.</span></>}</div>
         </div>
       )}
       <Tabs<Tab> label="Rotation" value={tab} onChange={setTab} tabs={[
@@ -114,7 +121,7 @@ function NewRotation() {
         {name.trim() && (taken
           ? <p className={a.blockText}>There’s already a rotation called {name.trim()}.</p>
           : <p className={a.hint}>Its id will be <code className={a.code}>{id || 'rotation'}</code>. You can change it until it’s published.</p>)}
-        <p className={a.hint}>It starts as a draft. Learners won’t see it until it’s reviewed and published.</p>
+        <p className={a.hint}>It starts off the learner site. Once its six patients are in, Publish puts it on.</p>
         <div className={a.row}>
           <button type="submit" className={a.primaryBtn} disabled={!name.trim() || taken}>Create rotation</button>
           <a href="#admin-rotations" className={a.linkBtn}>Cancel</a>
@@ -235,22 +242,28 @@ function Patients({ r, ps }: { r: Rotation; ps: Problem[] }) {
     <div className={a.stackLg}>
       <section aria-labelledby="six-h" className={a.section}>
         <div className={a.sectionHead}>
-          <h2 id="six-h" className={a.h2}>The six patients</h2>
-          <p className={a.hint}>In order, from common and foundational to acute or must-not-miss. Moving a patient moves it between phases.</p>
+          <h2 id="six-h" className={a.h2}>The four phases</h2>
+          <p className={a.hint}>Six patients in order, from common and foundational to acute or must-not-miss. Each phase has its own tries and debrief. Moving a patient up or down moves it between phases.</p>
         </div>
         <ProblemList ps={onField('patients')} compact />
         <div className={a.phases}>
-          {PHASE_NAMES.map((ph, pi) => (
-            <div key={ph} className={a.phase}>
-              <div>
-                <h3 className={a.h3}>{ph}</h3>
-                <p className={a.hint}>{PHASE_NOTE[pi]}</p>
-              </div>
-              {[pi * 2, pi * 2 + 1].map((i) => (
-                <SlotCard key={i} r={r} index={i} ps={ps} onEdit={setEditing} onPick={() => setPicking({ place: { kind: 'slot', index: i } })} onRemove={setRemoving} />
-              ))}
-            </div>
-          ))}
+          {PHASE_NAMES.map((ph) => {
+            const [from, to] = PHASE_SLOTS[ph]
+            return (
+              <section key={ph} className={a.phase} aria-labelledby={`ph-${ph}`}>
+                <div className={a.phaseHead}>
+                  <h3 id={`ph-${ph}`} className={a.h3}>{ph} <span className={a.tabCount}>{to - from === 1 ? '1 patient' : `${to - from} patients`}</span></h3>
+                  <p className={a.hint}>{PHASE_NOTE[ph]}</p>
+                  <PhaseSettings r={r} ph={ph} />
+                </div>
+                <div className={a.phaseSlots} data-n={to - from}>
+                  {Array.from({ length: to - from }, (_x, k) => from + k).map((i) => (
+                    <SlotCard key={i} r={r} index={i} ps={ps} onEdit={setEditing} onPick={() => setPicking({ place: { kind: 'slot', index: i } })} onRemove={setRemoving} />
+                  ))}
+                </div>
+              </section>
+            )
+          })}
         </div>
       </section>
 
@@ -279,11 +292,41 @@ function Patients({ r, ps }: { r: Rotation; ps: Problem[] }) {
   )
 }
 
+/** One phase box's settings (Samyak, 3 Dec): tries at each answer, and the professor's debrief on or off. */
+function PhaseSettings({ r, ph }: { r: Rotation; ph: Phase }) {
+  const { setPhase } = useAdmin()
+  const s = phaseSetup(r, ph)
+  const d = PHASE_DEFAULTS[ph]
+  const changed = s.tries !== d.tries || s.debrief !== d.debrief
+  const put = (next: Partial<typeof s>) => setPhase(r.id, ph, { ...s, ...next })
+  const tid = `tries-${ph}`
+  return (
+    <div className={a.phaseSet}>
+      <div className={a.triesRow}>
+        <label htmlFor={tid} className={a.labelSm}>Tries at each answer</label>
+        <span className={a.stepper}>
+          <button type="button" className={a.move} aria-label={`One try fewer in ${ph}`} disabled={s.tries <= 1} onClick={() => put({ tries: s.tries - 1 })}><Icon name="M5 12h14" size={14} /></button>
+          <input id={tid} className={a.stepperInput} type="number" min={1} max={5} inputMode="numeric" value={s.tries}
+            onChange={(e) => { const v = Number(e.target.value); if (v >= 1 && v <= 5) put({ tries: v }) }} />
+          <button type="button" className={a.move} aria-label={`One more try in ${ph}`} disabled={s.tries >= 5} onClick={() => put({ tries: s.tries + 1 })}><Icon name="M12 5v14M5 12h14" size={14} /></button>
+        </span>
+      </div>
+      <p className={a.hint}>{s.tries === 1 ? 'One try: a mistake is pointed out and they move on.' : `${s.tries} tries: after a miss they look again, up to ${s.tries} times.`} History taking has no tries.</p>
+      <label className={a.switchRow}>
+        <input type="checkbox" role="switch" checked={s.debrief} onChange={(e) => put({ debrief: e.target.checked })} />
+        <span>Professor’s debrief</span>
+      </label>
+      <p className={a.hint}>{s.debrief ? 'After each visit, the professor goes through it with them.' : 'Off: after each visit they see their scores only.'}</p>
+      {changed && <button type="button" className={a.linkBtn} onClick={() => setPhase(r.id, ph, null)}>Back to the defaults ({d.tries} {d.tries === 1 ? 'try' : 'tries'}, debrief on)</button>}
+    </div>
+  )
+}
+
 function SlotCard({ r, index, ps, onPick, onRemove, onEdit }: { r: Rotation; index: number; ps: Problem[]; onPick: () => void; onRemove: (p: Patient) => void; onEdit: (id: string) => void }) {
   const { content, swapSlots } = useAdmin()
   const id = r.patients[index]
   const p = id ? content.patients[id] : undefined
-  const label = slotLabel(index) + (index === 0 ? ' · baseline' : '')
+  const label = slotLabel(index)
   if (!p) return <EmptySlot label={label} onPick={onPick} />
   return (
     <PatientCard p={p} label={label} ps={ps} onEdit={() => onEdit(p.id)} onChange={onPick} onRemove={() => onRemove(p)}
@@ -481,18 +524,23 @@ function ScoreField({ id, label, note, value, dflt, onChange }: { id: string; la
 /* ---------- Unpublish (12 Nov) ---------- */
 
 function LiveButton({ r }: { r: Rotation }) {
-  const { content, setLive } = useAdmin()
+  const { content, problems, setLive } = useAdmin()
   const [asking, setAsking] = useState(false)
   const off = r.live === false
   const lastOn = !off && content.rotations.filter((x) => x.live !== false).length === 1
-  if (off) return <button type="button" className={a.secondary} onClick={() => setLive(r.id, true)}>Publish again</button>
+  if (off) {
+    // Edits go live at once (3 Dec), so a rotation goes on the site only once nothing in it blocks.
+    const blocked = problemsFor(problems, r.id).some((p) => p.level === 'block' && p.field !== 'debrief')
+    const again = !!content.meta.rotations[r.id]?.everPublished
+    return <button type="button" className={a.primaryBtn} disabled={blocked} title={blocked ? 'Fix the problems first.' : undefined} onClick={() => setLive(r.id, true)}>{again ? 'Publish again' : 'Publish'}</button>
+  }
   return (
     <>
       <button type="button" className={a.secondary} disabled={lastOn} title={lastOn ? 'Learners need at least one rotation.' : undefined} onClick={() => setAsking(true)}>Unpublish</button>
       {asking && (
         <Modal title={`Unpublish ${r.name}?`} onClose={() => setAsking(false)}>
           <h2 className={a.h2}>Unpublish {r.name}?</h2>
-          <p>Once this change is reviewed and published, nobody new can start {r.name}: it leaves the rotations list, onboarding and sign-up. Learners already in it can finish it, and keep their certificate and shift patients.</p>
+          <p>Nobody new can start {r.name}: it leaves the rotations list, onboarding and sign-up at once. Learners already in it can finish it, and keep their certificate and shift patients.</p>
           <p className={a.muted}>Nothing is deleted. Its patients, look and reading stay here, and you can publish it again any time.</p>
           <div className={a.row}>
             <button type="button" className={a.dangerBtn} onClick={() => { setLive(r.id, false); setAsking(false) }}>Unpublish</button>
@@ -579,7 +627,7 @@ function PatientPanel({ p, ps, onClose, onRemove }: { p: Patient; ps: Problem[];
           </div>
         </Field>
         {other.length > 0 && <ProblemList ps={other} compact />}
-        <p className={a.hint}>Edits are saved as you type and go through Review and Publish. They’re in the rotation’s JSON too.</p>
+        <p className={a.hint}>Edits are saved as you type and go live at once. They’re in the rotation’s JSON too.</p>
         <div className={a.panelActions}>
           <button type="button" className={a.primaryBtn} onClick={onClose}>Done</button>
           <button type="button" className={a.linkBtn} onClick={onRemove}>Remove from rotation</button>

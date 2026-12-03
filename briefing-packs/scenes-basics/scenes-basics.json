@@ -1,0 +1,1026 @@
+{
+ "name": "Scenes for the basics, briefings 1 to 9 (draft, 3 Dec)",
+ "parts": [
+  {
+   "briefing": 1,
+   "part": "basics",
+   "scenes": {
+    "Why the history comes first": {
+     "kind": "builtin",
+     "name": "why-history",
+     "lines": 2
+    },
+    "From symptom to diagnosis": {
+     "kind": "builtin",
+     "name": "symptom-to-diagnosis",
+     "lines": 1
+    },
+    "The chief complaint": {
+     "kind": "builtin",
+     "name": "chief-complaint",
+     "lines": 1
+    },
+    "The history of present illness: OLD CARTS": {
+     "kind": "builtin",
+     "name": "old-carts",
+     "lines": 2
+    },
+    "Questions that tell causes apart": {
+     "kind": "builtin",
+     "name": "causes-apart",
+     "lines": 2
+    },
+    "The background": {
+     "kind": "builtin",
+     "name": "background",
+     "lines": 1
+    },
+    "Review of systems": {
+     "kind": "builtin",
+     "name": "review-of-systems",
+     "lines": 1
+    }
+   }
+  },
+  {
+   "briefing": 2,
+   "part": "basics",
+   "scenes": {
+    "Why examine": {
+     "lines": 1,
+     "kind": "steps",
+     "head": "Why examine",
+     "items": [
+      {
+       "label": "Find objective signs of disease"
+      },
+      {
+       "label": "Confirm or challenge your hypotheses"
+      },
+      {
+       "label": "Judge how severe the illness is"
+      },
+      {
+       "label": "Find what the patient didn't mention"
+      },
+      {
+       "label": "Decide what tests you need"
+      },
+      {
+       "label": "Set a baseline to follow progress"
+      }
+     ]
+    },
+    "Let the history guide the exam": {
+     "lines": 1,
+     "kind": "steps",
+     "head": "Let the history guide the exam",
+     "items": [
+      {
+       "label": "Review the chief complaint and the history"
+      },
+      {
+       "label": "Name the most likely possibilities"
+      },
+      {
+       "label": "Decide which signs would support or challenge each one"
+      },
+      {
+       "label": "Choose your techniques"
+      },
+      {
+       "label": "Read the findings in the light of the history"
+      },
+      {
+       "label": "Refine your differential"
+      }
+     ]
+    },
+    "Look first, then the vital signs": {
+     "lines": 2,
+     "kind": "steps",
+     "head": "Look first, then the vital signs",
+     "items": [
+      {
+       "label": "Temperature",
+       "text": "Fever or hypothermia"
+      },
+      {
+       "label": "Heart rate",
+       "text": "Too fast or too slow"
+      },
+      {
+       "label": "Blood pressure",
+       "text": "Too high or too low"
+      },
+      {
+       "label": "Breathing rate",
+       "text": "Too fast or too slow"
+      },
+      {
+       "label": "Oxygen saturation",
+       "text": "Low oxygen"
+      },
+      {
+       "label": "Pain score",
+       "text": "How severe the pain is"
+      }
+     ]
+    },
+    "Four techniques": {
+     "lines": 1,
+     "kind": "columns",
+     "items": [
+      {
+       "label": "Inspection",
+       "text": "Look · Cyanosis, swelling, deformity"
+      },
+      {
+       "label": "Palpation",
+       "text": "Feel · Tenderness, masses, temperature"
+      },
+      {
+       "label": "Percussion",
+       "text": "Assess what's underneath · Fluid, air, an enlarged organ"
+      },
+      {
+       "label": "Auscultation",
+       "text": "Listen · Heart murmurs, lung crackles"
+      }
+     ]
+    },
+    "Systematic, but focused": {
+     "lines": 1,
+     "kind": "steps",
+     "head": "Systematic, but focused",
+     "items": [
+      {
+       "label": "Cardiovascular",
+       "text": "pulse, blood pressure, JVP, the heart, edema and perfusion"
+      },
+      {
+       "label": "Respiratory",
+       "text": "breathing pattern, chest shape and expansion, trachea, percussion, breath sounds"
+      },
+      {
+       "label": "Abdominal",
+       "text": "inspect, listen, percuss, palpate"
+      },
+      {
+       "label": "Neurological",
+       "text": "consciousness, cranial nerves, power and tone, sensation, reflexes, coordination and gait"
+      },
+      {
+       "label": "Musculoskeletal",
+       "text": "joints and limbs, swelling, tenderness, movement, strength, function"
+      }
+     ]
+    },
+    "Examine with a question in mind": {
+     "lines": 1,
+     "kind": "steps",
+     "head": "Examine with a question in mind",
+     "items": [
+      {
+       "label": "Crackles at both bases",
+       "text": "Pulmonary edema or interstitial disease"
+      },
+      {
+       "label": "Wheezing",
+       "text": "Airway obstruction"
+      },
+      {
+       "label": "Absent breath sounds on one side",
+       "text": "Pneumothorax or pleural effusion"
+      },
+      {
+       "label": "Raised JVP",
+       "text": "Raised right-sided heart pressure"
+      },
+      {
+       "label": "Swollen legs",
+       "text": "Heart failure or other fluid retention"
+      },
+      {
+       "label": "Dull to percussion",
+       "text": "Pleural fluid or consolidation"
+      }
+     ]
+    },
+    "Red flags": {
+     "lines": 1,
+     "kind": "alert",
+     "items": [
+      {
+       "label": "Low blood pressure, poor perfusion: possible shock"
+      },
+      {
+       "label": "Severe breathing difficulty: possible respiratory failure"
+      },
+      {
+       "label": "Altered consciousness: a neurological or metabolic emergency"
+      },
+      {
+       "label": "Stiff neck with fever: possible meningitis"
+      },
+      {
+       "label": "Peritonism: an acute problem in the abdomen"
+      }
+     ],
+     "head": "Red flags"
+    }
+   }
+  },
+  {
+   "briefing": 3,
+   "part": "basics",
+   "scenes": {
+    "Stable, or act now?": {
+     "lines": 2,
+     "kind": "alert",
+     "items": [
+      {
+       "label": "Unstable",
+       "text": "immediate assessment and resuscitation"
+      },
+      {
+       "label": "Stable",
+       "text": "go on with the fuller work-up"
+      },
+      {
+       "label": "Either way",
+       "text": "reassess, because patients can deteriorate"
+      }
+     ],
+     "head": "Stable, or act now?"
+    },
+    "ABCDE": {
+     "lines": 1,
+     "kind": "steps",
+     "head": "ABCDE",
+     "items": [
+      {
+       "label": "A · Airway",
+       "text": "Is it open?"
+      },
+      {
+       "label": "B · Breathing",
+       "text": "Rate, oxygen, effort"
+      },
+      {
+       "label": "C · Circulation",
+       "text": "Pulse, blood pressure, perfusion, bleeding"
+      },
+      {
+       "label": "D · Disability",
+       "text": "Consciousness, neurology, glucose"
+      },
+      {
+       "label": "E · Exposure",
+       "text": "Temperature, injuries, rashes, other findings"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "briefing": 4,
+   "part": "basics",
+   "scenes": {
+    "What clinical reasoning is": {
+     "lines": 1,
+     "kind": "steps",
+     "head": "What clinical reasoning is",
+     "items": [
+      {
+       "label": "Understand the problem"
+      },
+      {
+       "label": "Pick out the relevant information"
+      },
+      {
+       "label": "Generate hypotheses"
+      },
+      {
+       "label": "Weigh the evidence"
+      },
+      {
+       "label": "Build a differential"
+      },
+      {
+       "label": "Choose investigations"
+      }
+     ]
+    },
+    "Two directions of thinking": {
+     "lines": 1,
+     "kind": "steps",
+     "head": "Two directions of thinking",
+     "items": [
+      {
+       "label": "Observations"
+      },
+      {
+       "label": "Pattern recognition"
+      },
+      {
+       "label": "Hypothesis"
+      },
+      {
+       "label": "Hypothesis"
+      },
+      {
+       "label": "Expected findings"
+      },
+      {
+       "label": "Testing"
+      }
+     ]
+    },
+    "Good information first": {
+     "lines": 1,
+     "kind": "columns",
+     "items": [
+      {
+       "label": "History",
+       "text": "what the patient tells you"
+      },
+      {
+       "label": "Examination",
+       "text": "what you find"
+      },
+      {
+       "label": "Investigations",
+       "text": "labs, imaging, ECG and other tests"
+      }
+     ]
+    },
+    "Build the differential": {
+     "lines": 2,
+     "kind": "steps",
+     "head": "Build the differential",
+     "items": [
+      {
+       "label": "Acute coronary syndrome",
+       "text": "Pressure, exertion, radiation, sweating"
+      },
+      {
+       "label": "Pulmonary embolism",
+       "text": "Sudden breathlessness, pleuritic pain, risk factors"
+      },
+      {
+       "label": "Aortic dissection",
+       "text": "Abrupt severe pain, to the back, pulse deficit"
+      },
+      {
+       "label": "Pneumothorax",
+       "text": "Sudden pain, breathlessness, reduced breath sounds on one side"
+      },
+      {
+       "label": "Reflux",
+       "text": "Burning pain, regurgitation, linked to meals"
+      },
+      {
+       "label": "Musculoskeletal pain",
+       "text": "Local tenderness, pain on movement"
+      }
+     ]
+    },
+    "Most likely, or most dangerous?": {
+     "lines": 1,
+     "kind": "alert",
+     "items": [
+      {
+       "label": "What is the most likely diagnosis?"
+      },
+      {
+       "label": "What is the most dangerous one I must rule out?"
+      },
+      {
+       "label": "How common is it? Does the patient have risk factors?"
+      },
+      {
+       "label": "Does the picture fit? What supports it, what argues against it?"
+      },
+      {
+       "label": "What happens if I miss it?"
+      }
+     ],
+     "head": "Most likely, or most dangerous?"
+    },
+    "Test it, and update it": {
+     "lines": 1,
+     "kind": "steps",
+     "head": "Test it, and update it",
+     "items": [
+      {
+       "label": "Look for evidence that supports it"
+      },
+      {
+       "label": "Look just as hard for evidence against it"
+      },
+      {
+       "label": "Decide what would tell the possibilities apart"
+      }
+     ]
+    },
+    "Traps in your own thinking": {
+     "lines": 1,
+     "kind": "columns",
+     "items": [
+      {
+       "label": "Anchoring",
+       "text": "Getting stuck on the first diagnosis"
+      },
+      {
+       "label": "Premature closure",
+       "text": "Stopping the search too early"
+      },
+      {
+       "label": "Confirmation bias",
+       "text": "Only seeing evidence that agrees with you"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "briefing": 5,
+   "part": "basics",
+   "scenes": {
+    "Why order a test": {
+     "lines": 1,
+     "kind": "steps",
+     "head": "Why order a test",
+     "items": [
+      {
+       "label": "Support or confirm a suspected diagnosis"
+      },
+      {
+       "label": "Find what the exam can't"
+      },
+      {
+       "label": "Judge severity and spot complications"
+      },
+      {
+       "label": "Follow the disease and the response to treatment"
+      },
+      {
+       "label": "Screen selected people"
+      }
+     ]
+    },
+    "Start from a hypothesis": {
+     "lines": 1,
+     "kind": "columns",
+     "items": [
+      {
+       "label": "Clinical presentation"
+      },
+      {
+       "label": "Hypotheses"
+      },
+      {
+       "label": "The right tests"
+      },
+      {
+       "label": "Results, and a refined diagnosis"
+      }
+     ]
+    },
+    "The main kinds of test": {
+     "lines": 1,
+     "kind": "steps",
+     "head": "The main kinds of test",
+     "items": [
+      {
+       "label": "Hematology",
+       "text": "CBC, hemoglobin, platelets · Anemia, infection, bleeding"
+      },
+      {
+       "label": "Biochemistry",
+       "text": "Glucose, electrolytes, kidney function · Metabolic and organ problems"
+      },
+      {
+       "label": "Liver",
+       "text": "ALT, AST, bilirubin, ALP · Liver injury, cholestasis"
+      },
+      {
+       "label": "Microbiology",
+       "text": "Blood and urine cultures · The organism"
+      },
+      {
+       "label": "Immunology",
+       "text": "ANA, rheumatoid factor · Some autoimmune diseases"
+      },
+      {
+       "label": "Endocrine",
+       "text": "TSH, T4, cortisol · Hormone disorders"
+      }
+     ]
+    },
+    "Normal isn't always normal": {
+     "lines": 1,
+     "kind": "steps",
+     "head": "Normal isn't always normal",
+     "items": [
+      {
+       "label": "Reference ranges usually cover the middle 95% of a reference…"
+      },
+      {
+       "label": "About 5% of healthy people fall outside them"
+      },
+      {
+       "label": "Abnormal doesn't always mean disease"
+      },
+      {
+       "label": "Normal doesn't always rule it out"
+      }
+     ]
+    },
+    "Sensitivity and specificity": {
+     "lines": 1,
+     "kind": "steps",
+     "head": "Sensitivity and specificity",
+     "items": [
+      {
+       "label": "Sensitivity",
+       "text": "Picks up people who have the disease (few false negatives) · A negative result can help rule it out (SnNout)"
+      },
+      {
+       "label": "Specificity",
+       "text": "Clears people who don't (few false positives) · A positive result can help rule it in (SpPin)"
+      }
+     ]
+    },
+    "Choose the right test": {
+     "lines": 1,
+     "kind": "steps",
+     "head": "Choose the right test",
+     "items": [
+      {
+       "label": "What diagnosis am I investigating?"
+      },
+      {
+       "label": "Will this test change my decision?"
+      },
+      {
+       "label": "Is it accurate enough?"
+      },
+      {
+       "label": "What are the risks, costs and consequences?"
+      },
+      {
+       "label": "Is there a better test?"
+      }
+     ]
+    },
+    "Read it in context": {
+     "lines": 1,
+     "kind": "steps",
+     "head": "Read it in context",
+     "items": [
+      {
+       "label": "High white count",
+       "text": "Infection, inflammation, stress, other causes"
+      },
+      {
+       "label": "High creatinine",
+       "text": "Reduced kidney function or acute kidney injury"
+      },
+      {
+       "label": "High glucose",
+       "text": "Diabetes, stress hyperglycemia, other causes"
+      },
+      {
+       "label": "High ALT/AST",
+       "text": "Liver cell injury"
+      },
+      {
+       "label": "Low hemoglobin",
+       "text": "Anemia, bleeding, other causes"
+      },
+      {
+       "label": "High CRP",
+       "text": "Inflammation, infection, other causes"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "briefing": 6,
+   "part": "basics",
+   "scenes": {
+    "Your working diagnosis": {
+     "lines": 1,
+     "kind": "steps",
+     "head": "Your working diagnosis",
+     "items": [
+      {
+       "label": "The most likely explanation, with what you know now"
+      },
+      {
+       "label": "Built from the history, exam and any results so far"
+      },
+      {
+       "label": "Provisional: it can change"
+      },
+      {
+       "label": "Guides your next tests and first treatment"
+      }
+     ]
+    },
+    "Differential or working?": {
+     "lines": 1,
+     "kind": "columns",
+     "items": [
+      {
+       "label": "A list of possible diseases",
+       "text": "The leading suspected diagnosis"
+      },
+      {
+       "label": "Several possibilities",
+       "text": "The most likely explanation"
+      },
+      {
+       "label": "Guides investigation",
+       "text": "Guides initial management"
+      },
+      {
+       "label": "Includes serious alternatives",
+       "text": "Provisional, open to revision"
+      }
+     ]
+    },
+    "The final diagnosis": {
+     "lines": 1,
+     "kind": "columns",
+     "items": [
+      {
+       "label": "Presentation",
+       "text": "fever, productive cough, breathlessness, crackles in one area"
+      },
+      {
+       "label": "Working",
+       "text": "community-acquired pneumonia"
+      },
+      {
+       "label": "Investigations",
+       "text": "right lower-lobe infiltrate on the chest X-ray"
+      },
+      {
+       "label": "Final",
+       "text": "right lower-lobe community-acquired pneumonia"
+      }
+     ]
+    },
+    "From presentation to plan": {
+     "lines": 1,
+     "kind": "steps",
+     "head": "From presentation to plan",
+     "items": [
+      {
+       "label": "Presentation"
+      },
+      {
+       "label": "History and exam"
+      },
+      {
+       "label": "Differential"
+      },
+      {
+       "label": "Working diagnosis"
+      },
+      {
+       "label": "Investigations"
+      },
+      {
+       "label": "Final diagnosis"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "briefing": 7,
+   "part": "basics",
+   "scenes": {
+    "Manage the patient, not just the disease": {
+     "lines": 1,
+     "kind": "steps",
+     "head": "Manage the patient, not just the disease",
+     "items": [
+      {
+       "label": "Set the clinical priorities"
+      },
+      {
+       "label": "Plan the treatment"
+      },
+      {
+       "label": "Prevent complications"
+      },
+      {
+       "label": "Manage symptoms and the underlying disease"
+      },
+      {
+       "label": "Educate and counsel"
+      },
+      {
+       "label": "Monitor how treatment is working"
+      }
+     ]
+    },
+    "Six principles": {
+     "lines": 1,
+     "kind": "steps",
+     "head": "Six principles",
+     "items": [
+      {
+       "label": "Patient-centred",
+       "text": "their needs, values, concerns and preferences"
+      },
+      {
+       "label": "Evidence-based",
+       "text": "the best available evidence"
+      },
+      {
+       "label": "Individual",
+       "text": "age, other conditions, medicines, circumstances"
+      },
+      {
+       "label": "Safe",
+       "text": "see the risks, prevent avoidable harm"
+      },
+      {
+       "label": "Shared",
+       "text": "decide together with the patient"
+      },
+      {
+       "label": "Continuous",
+       "text": "follow-up and communication between providers"
+      }
+     ]
+    },
+    "Clinic or hospital?": {
+     "lines": 1,
+     "kind": "alert",
+     "items": [
+      {
+       "label": "Clinically stable",
+       "text": "Unstable or getting worse"
+      },
+      {
+       "label": "Nothing immediately life-threatening",
+       "text": "Possibly life-threatening"
+      },
+      {
+       "label": "Safe to treat at home",
+       "text": "Needs hospital-level treatment"
+      },
+      {
+       "label": "Reliable follow-up",
+       "text": "Needs close monitoring"
+      },
+      {
+       "label": "Can manage treatment safely",
+       "text": "Needs nursing or specialist support"
+      }
+     ]
+    },
+    "In the clinic, in hospital": {
+     "lines": 1,
+     "kind": "steps",
+     "head": "In the clinic, in hospital",
+     "items": [
+      {
+       "label": "Clinic",
+       "text": "diagnosis, severity and risk, a plan, medicines when needed, lifestyle advice, education, tests, follow-up"
+      },
+      {
+       "label": "Hospital",
+       "text": "a full assessment, stabilizing acute problems, investigations, medicine management and reconciliation…"
+      }
+     ]
+    },
+    "The cycle of management": {
+     "lines": 1,
+     "kind": "steps",
+     "head": "The cycle of management",
+     "items": [
+      {
+       "label": "Assess"
+      },
+      {
+       "label": "Diagnosis and priorities"
+      },
+      {
+       "label": "Plan"
+      },
+      {
+       "label": "Treat and monitor"
+      },
+      {
+       "label": "Reassess and adjust"
+      },
+      {
+       "label": "Continuity and follow-up"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "briefing": 8,
+   "part": "basics",
+   "scenes": {
+    "Discharge is a hand-over": {
+     "lines": 1,
+     "kind": "steps",
+     "head": "Discharge is a hand-over",
+     "items": [
+      {
+       "label": "Ready and clinically stable"
+      },
+      {
+       "label": "A clear medication list, with instructions"
+      },
+      {
+       "label": "The diagnosis and treatment explained"
+      },
+      {
+       "label": "Follow-up, referrals, rehabilitation"
+      },
+      {
+       "label": "Education for the patient and family"
+      },
+      {
+       "label": "Warning signs that need urgent help"
+      }
+     ]
+    },
+    "Why the summary matters": {
+     "lines": 1,
+     "kind": "steps",
+     "head": "Why the summary matters",
+     "items": [
+      {
+       "label": "The formal record of the stay and the plan after it"
+      },
+      {
+       "label": "Tells the family doctor, specialists, the community team and the…"
+      },
+      {
+       "label": "Keeps care continuous and cuts errors after discharge"
+      },
+      {
+       "label": "Names open problems, pending tests and follow-up"
+      }
+     ]
+    },
+    "What goes in it": {
+     "lines": 1,
+     "kind": "steps",
+     "head": "What goes in it",
+     "items": [
+      {
+       "label": "Who, and the admission and discharge dates"
+      },
+      {
+       "label": "Why they were admitted"
+      },
+      {
+       "label": "Relevant medical and surgical history"
+      },
+      {
+       "label": "Important examination findings"
+      },
+      {
+       "label": "Investigations and key results"
+      },
+      {
+       "label": "Final diagnosis and other conditions"
+      }
+     ]
+    },
+    "Diagnosis and condition at discharge": {
+     "lines": 1,
+     "kind": "columns",
+     "items": [
+      {
+       "label": "Final diagnosis",
+       "text": "the main one, other relevant diagnoses, complications; confirmed or still suspected"
+      },
+      {
+       "label": "Condition",
+       "text": "vital signs, breathing and oxygen, pain, eating and drinking, mobility, coping at home"
+      }
+     ]
+    },
+    "Medication reconciliation": {
+     "lines": 1,
+     "kind": "steps",
+     "head": "Medication reconciliation",
+     "items": [
+      {
+       "label": "Name, dose and route"
+      },
+      {
+       "label": "How often, and for how long"
+      },
+      {
+       "label": "New, stopped and changed medicines"
+      },
+      {
+       "label": "Monitoring and side effects to watch"
+      }
+     ]
+    },
+    "Prognosis, and follow-up": {
+     "lines": 1,
+     "kind": "columns",
+     "items": [
+      {
+       "label": "Prognosis",
+       "text": "good, guarded, poor or uncertain"
+      },
+      {
+       "label": "Follow-up",
+       "text": "who, when, where, what to check, which tests to repeat, who owns pending results"
+      }
+     ]
+    },
+    "Before they go": {
+     "lines": 1,
+     "kind": "alert",
+     "items": [
+      {
+       "label": "They understand the diagnosis, the medicines and the plan"
+      },
+      {
+       "label": "They know the warning signs: new or worse chest pain, more…"
+      },
+      {
+       "label": "Teach-back: they explain the plan in their own words"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "briefing": 9,
+   "part": "basics",
+   "scenes": {
+    "A plan for this patient": {
+     "lines": 1,
+     "kind": "steps",
+     "head": "A plan for this patient",
+     "items": [
+      {
+       "label": "Medicines",
+       "text": "the right drug, dose and route; interactions; side effects"
+      },
+      {
+       "label": "Without medicines",
+       "text": "nutrition, activity, stopping smoking, rehabilitation"
+      },
+      {
+       "label": "Prevention",
+       "text": "vaccines, screening, avoiding complications"
+      },
+      {
+       "label": "Support",
+       "text": "mental well-being, family, money and social barriers, culture"
+      },
+      {
+       "label": "Education",
+       "text": "the illness, the treatment, warning signs, when to seek help"
+      }
+     ]
+    },
+    "Is it working?": {
+     "lines": 1,
+     "kind": "steps",
+     "head": "Is it working?",
+     "items": [
+      {
+       "label": "Symptoms, better or worse"
+      },
+      {
+       "label": "Vital signs and examination"
+      },
+      {
+       "label": "Lab results"
+      },
+      {
+       "label": "Effect and side effects of medicines"
+      },
+      {
+       "label": "Function and quality of life"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

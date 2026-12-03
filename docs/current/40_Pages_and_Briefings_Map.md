@@ -1,7 +1,7 @@
 ---
 title: Which page plays which briefing, and what the professor says on every page
 updated: 2026-12-02
-status: PROPOSAL. The 1 Dec page rule (01) is in the app; the Treatment rows and the "link" sentences are new and not in the app yet.
+status: The page rule (01) and the Treatment rows are in the app (Treatment since 3 Dec, briefing 9). The "link" sentences are a proposal, not in the app yet.
 ---
 
 # Pages and briefings
@@ -11,9 +11,9 @@ Samyak, 2 Dec: "I want every single page mapped to a node, and if it's not mappe
 ## How it works
 - **Plays here:** the briefing's own page. In a rotation's Guided patient 2 it opens by itself (if the learner said "Yes, take me through it"); otherwise he offers it once.
 - **Points to it:** every other page is tied to the briefing whose idea it uses. The first time that kind of page comes up in a visit, he says one line: a short link sentence that names the shared idea ("This is the history again, for today."), then the offer to watch or rewatch. The link sentence is new (2 Dec); today the app says only the offer.
-- **Still to come (Samyak, 2 Dec: "we will add all that content"):** Pediatrics and Surgery (everything), Urology history taking, and the general basics for Treatment and Charting. These are in progress, so there is no fallback line for them; until they arrive a briefing without a rotation part plays its basics as today.
+- **Still to come (Samyak, 2 Dec: "we will add all that content"):** Pediatrics and Surgery (everything), and Urology history taking. The Treatment basics are the two treatment slides from the professor, moved out of Patient management (3 Dec); the documentation basics are drafted (doc 38). These are in progress, so there is no fallback line for them; until they arrive a briefing without a rotation part plays its basics as today.
 - **Briefing button:** on every page, his Briefing button opens the briefing that covers it (unchanged).
-- **New in this proposal:** a Treatment briefing (doc 39) plays on the first visit's Medication page; Inputs, and the hospital day's Inputs and Medication, point to it (they pointed to Patient management). Send home's Medication stays with Discharge (8).
+- **Treatment (in the app since 3 Dec, briefing 9):** a Treatment briefing (doc 39) plays on the first visit's Medication page; Inputs, and the hospital day's Inputs and Medication, point to it (they pointed to Patient management). Send home's Medication stays with Discharge (8).
 
 ## Every page
 
@@ -45,7 +45,7 @@ Samyak, 2 Dec: "I want every single page mapped to a node, and if it's not mappe
 | Send home | Consultations | 8 · Discharge, follow-up and the discharge summary | Points to it | *Briefing already watched:* "Arranging another team after discharge is part of sending the patient home. We covered it in the Discharge, follow-up and the discharge summary briefing. Want to go over it again?"<br>*Briefing not watched yet:* "Arranging another team after discharge is part of sending the patient home. The Discharge, follow-up and the discharge summary briefing covers it. Want to watch it?" | – |
 | Send home | Medication | 8 · Discharge, follow-up and the discharge summary | Points to it | *Briefing already watched:* "The medicines they go home with are part of the discharge plan. We covered it in the Discharge, follow-up and the discharge summary briefing. Want to go over it again?"<br>*Briefing not watched yet:* "The medicines they go home with are part of the discharge plan. The Discharge, follow-up and the discharge summary briefing covers it. Want to watch it?" | Kept on Discharge, not Treatment: briefing 8 covers going-home medicines. |
 | Send home | Follow up | 8 · Discharge, follow-up and the discharge summary | Points to it | *Briefing already watched:* "Follow-up is part of the discharge plan. We covered it in the Discharge, follow-up and the discharge summary briefing. Want to go over it again?"<br>*Briefing not watched yet:* "Follow-up is part of the discharge plan. The Discharge, follow-up and the discharge summary briefing covers it. Want to watch it?" | – |
-| Every page | The patient chart | C · Charting | No briefing | – | Not a page of its own: the chart is open beside every page. The charting notes (doc 38) have no briefing and no page yet. |
+| Every page | The patient chart | C · Documentation | No briefing | – | Not a page of its own: the chart is open beside every page. The documentation notes (doc 38) have no briefing and no page yet. |
 
 ## Which rotations have their own part, briefing by briefing
 
@@ -68,5 +68,5 @@ In the app = slides built; draft = slides in docs 37–39; – = still to come.
 
 ## Open
 
-- The patient chart has no briefing or page: decide whether the charting notes (doc 38) become a briefing, live in the debrief's Documentation feedback, or in the Library (doc 04).
+- The patient chart has no briefing or page: decide whether the documentation notes (doc 38) become a briefing, live in the debrief's Documentation feedback, or in the Library (doc 04).
 

@@ -9,7 +9,7 @@ status: Agreed with Samyak (13 and 16 Nov). The Documentation criteria in §2 ar
 ## 0. Why
 - Documentation is a competency (the sixth since 16 Nov, replacing Discharge and follow-up): "good charting is essential for a medical professional".
 - OnCall teaches **how to learn**, not only medicine: habit, consistency, practice again and again. Every learner action should carry a reason ("always have a rationale for why you did what you did"). Rationales stay even though real doctors don't write them every time: this is an education platform.
-- Not tied to any one country's charting standard (learners are in Canada, the Middle East and elsewhere). Grade content, never format or section order.
+- Not tied to any one country's documentation standard (learners are in Canada, the Middle East and elsewhere). Grade content, never format or section order.
 
 ## 1. Constraints (Samyak, 13 Nov)
 - The real simulation is CyberPatient's, shared with institutions. We may redesign parts of it, **frontend only**. No backend changes: institutions must still read old feedback for old cases.
@@ -71,10 +71,10 @@ What the professor focuses on, in this order:
 
 - **What you did well:** a habit, never a bare tick ("You tied each lab to a hypothesis, so your diagnosis reads as earned, not guessed"). Left out when there is nothing real.
 - **What I'd do:** one sentence the learner could have written for this patient, country-neutral ("Fever and WBC 18.7 point to infection; the fluid smear will tell us if it's in the peritoneum.").
-- **For your next patient:** one charting rule that carries over ("Every reason should name a finding from this patient."). With a high score, a stretch line instead.
+- **For your next patient:** one documentation rule that carries over ("Every reason should name a finding from this patient."). With a high score, a stretch line instead.
 - **Wrong decision, good reasoning:** say so plainly ("Your reasoning held together even though the diagnosis was wrong; Decision making covers the choice itself.").
 - **Empty chart:** His read says it in one sentence without blame; What I'd change starts with item 1 and the one line to write first.
-- Never praise or ask for length. Never name a country's charting standard.
+- Never praise or ask for length. Never name a country's documentation standard.
 
 ## 4. Chart changes inside the real simulation (frontend only, for OnCall and institutions; for the dev team, not the prototype unless Samyak asks)
 1. The chart opens the current step's tab and puts the cursor in its Rationale box when the step is submitted.

@@ -30,7 +30,7 @@ Each rotation lists its six patients with their diagnosis (the briefings open by
 | 7 · Patient management | management slide 1 |
 | 8 · Discharge and follow-up | management slide 2 and the decision-making slide's discharge points |
 | T · Treatment (new, 2 Dec) | treatment: both slides (first-line and urgent treatment; selection and monitoring) |
-| – · Charting (no briefing yet) | documentation: what to document, plus the example chart note |
+| – · Documentation (no briefing yet) | documentation: what to document, plus the example chart note |
 
 Body system → rotation: Cardiovascular → Cardiology, Respiratory → Respirology, Digestive → Gastroenterology, Musculoskeletal → Musculoskeletal, Nervous → Neurology, Endocrine → Endocrinology, Integumentary → Dermatology, Reproductive → OB-GYN, Urinary → Urology, Special senses → Ophthalmology. Hematologic and Lymphatic/immune have no rotation. Pediatrics and Surgery have no notes.
 
@@ -40,7 +40,7 @@ Body system → rotation: Cardiovascular → Cardiology, Respiratory → Respiro
 - **Built around one diagnosis, not the rotation's approach.** Samyak, 2 Dec: a rotation part doesn't have to fit the patient, as long as it's the rotation's general approach, something that improves every case in the rotation and doesn't only lift one case's score. Judged that way, each body system's notes mix general points worth keeping (what to rule out, what to check, when to escalate, what to record) with points that only apply to the worked example's diagnosis. Each rotation below says which is which. The safest route is for the professor to keep the general points and drop or generalise the diagnosis-specific ones.
 - **To confirm.** Many points defer to "the local protocol" or "the local pathway" without saying what it is (for example "start insulin under a monitored DKA pathway"). That's safe, but it leaves a student with little to do. The professor may want to name the key step (for example: check potassium before insulin), as some notes already do.
 - **To confirm.** The guidelines come from several countries: NICE and Resuscitation Council UK, AHA/ACC, ADA, AGA and AAO from the US, and CPSBC and CMPA from Canada. Units are SI (mmol/L, g/L). Worth confirming that's intended for a Canadian product.
-- **Missing.** Documentation (the chart) has no briefing of its own. Briefing 8 covers the discharge summary only. The 12 "what to document" notes are shown here as a separate Charting part until it's decided where they go.
+- **Missing.** Documentation (the chart) has no briefing of its own. Briefing 8 covers the discharge summary only. The 12 "what to document" notes are shown here as a separate Documentation part until it's decided where they go.
 - **To confirm.** The neurology example chart note has the stroke pathway activated at 10:20, an hour after the symptoms were found at 09:20. In a note meant as a model, the doctor may want to close that gap.
 - **To confirm.** I found nothing that reads as medically wrong. Every point is something for the doctor or professor to confirm, not a correction.
 
@@ -52,7 +52,7 @@ Worked example in the notes: A 62-year-old has new central chest pressure at res
 | Patient | Phase | Diagnosis | Named in |
 |---|---|---|---|
 | Steven Lampard | Guided 1 | Stable angina | – |
-| **Eric Thompson** | Guided 2 | Acute Myocardial Infarction | briefing 3: "Give aspirin when ACS is suspected and appropriate under the local protocol after checking contraindications and suspected aortic dissection."; briefing 4: "Pressure at rest with autonomic symptoms raises concern for acute coronary syndrome (ACS)."; briefing 6: "Continue a structured ACS evaluation with repeat ECGs and serial troponin as appropriate."; briefing 7: "Activate immediate reperfusion for STEMI."; treatment: "If timely PCI is unavailable, eligible patients may receive fibrinolysis followed by transfer under the STEMI pathway."; charting: "Suspected inferior STEMI." |
+| **Eric Thompson** | Guided 2 | Acute Myocardial Infarction | briefing 3: "Give aspirin when ACS is suspected and appropriate under the local protocol after checking contraindications and suspected aortic dissection."; briefing 4: "Pressure at rest with autonomic symptoms raises concern for acute coronary syndrome (ACS)."; briefing 6: "Continue a structured ACS evaluation with repeat ECGs and serial troponin as appropriate."; briefing 7: "Activate immediate reperfusion for STEMI."; treatment: "If timely PCI is unavailable, eligible patients may receive fibrinolysis followed by transfer under the STEMI pathway."; documentation: "Suspected inferior STEMI." |
 | Simon Robbins | Supervised 1 | Atrial Fibrillation | briefing 1: "Ask about coronary disease, heart failure, arrhythmia, valve disease, stroke and prior procedures."; briefing 3: "Obtain a prompt ECG and monitor for arrhythmia or shock." |
 | John Ray | Supervised 2 | Congestive heart failure | briefing 1: "Ask about coronary disease, heart failure, arrhythmia, valve disease, stroke and prior procedures."; briefing 7: "Follow pain, ECG changes, hemodynamics and signs of heart failure." |
 | Roger Shepherd | Independent 1 | Acute Pericarditis | – |
@@ -123,7 +123,7 @@ Worked example in the notes: A 62-year-old has new central chest pressure at res
 - **Treat ventricular dysfunction and support recovery.** Select therapies according to ejection fraction, blood pressure and comorbidities, and refer eligible patients for cardiac rehabilitation.
   - Source: `reference/professor-notes/Organ specific notes for clinical EPAs/Clinical treatment by body system/11 Cardiovascular system - treatment.docx`, slide 2
 
-#### – · Charting (no briefing yet)
+#### – · Documentation (no briefing yet)
 - **Symptom timeline.** Record onset, duration, exertion or rest, radiation and associated symptoms.
   - More: Note baseline cardiovascular disease and relevant drugs or bleeding history.
   - Source: `reference/professor-notes/Organ specific notes for clinical EPAs/Clinical documentation by body system/11 Cardiovascular system - documentation.docx`, slide 1
@@ -153,7 +153,7 @@ Worked example in the notes: A 28-year-old with episodic wheeze becomes breathle
 | Patient | Phase | Diagnosis | Named in |
 |---|---|---|---|
 | Tom Simpson | Guided 1 | Chronic Obstructive Pulmonary Disease | – |
-| **Mark Warleggan** | Guided 2 | Asthma Exacerbation | briefing 1: "Ask about wheeze, pleuritic pain, weight loss and night sweats."; briefing 2: "Compare anterior and posterior fields for reduced air entry, wheeze, crackles or bronchial breathing."; briefing 4: "An asthma exacerbation fits the variable symptoms and trigger."; briefing 6: "Start the acute asthma pathway if the presentation fits."; charting: "Adult with asthma reports worsening wheeze and breathlessness after a viral illness despite using the home reliever." |
+| **Mark Warleggan** | Guided 2 | Asthma Exacerbation | briefing 1: "Ask about wheeze, pleuritic pain, weight loss and night sweats."; briefing 2: "Compare anterior and posterior fields for reduced air entry, wheeze, crackles or bronchial breathing."; briefing 4: "An asthma exacerbation fits the variable symptoms and trigger."; briefing 6: "Start the acute asthma pathway if the presentation fits."; documentation: "Adult with asthma reports worsening wheeze and breathlessness after a viral illness despite using the home reliever." |
 | Anthony Baker | Supervised 1 | Pneumonia | briefing 4: "Fever and focal crackles suggest pneumonia." |
 | Adam Beach | Supervised 2 | Tuberculosis | – |
 | Hadi Derakhshani | Independent 1 | Spontaneous Pneumothorax | briefing 4: "Abrupt pain or asymmetric air entry raises concern for pneumothorax." |
@@ -228,7 +228,7 @@ Worked example in the notes: A 28-year-old with episodic wheeze becomes breathle
   - More: Reinforce the written action plan and review response after the flare.
   - Source: `reference/professor-notes/Organ specific notes for clinical EPAs/Clinical treatment by body system/01 Respiratory system - treatment.docx`, slide 2
 
-#### – · Charting (no briefing yet)
+#### – · Documentation (no briefing yet)
 - **History and baseline.** Record onset, trigger, current inhalers and recent reliever use.
   - More: Ask about previous admission, intensive care or intubation and note the source of the history if needed.
   - Source: `reference/professor-notes/Organ specific notes for clinical EPAs/Clinical documentation by body system/01 Respiratory system - documentation.docx`, slide 1
@@ -260,7 +260,7 @@ Worked example in the notes: A 64-year-old taking NSAIDs presents with black sto
 | Patient | Phase | Diagnosis | Named in |
 |---|---|---|---|
 | Shadi Maha | Guided 1 | Medication-Related Constipation | – |
-| **Mary Washington** | Guided 2 | Upper GI Bleeding | briefing 1: "Ask about stool frequency, consistency, melena, rectal bleeding and nocturnal symptoms."; briefing 4: "Melena suggests upper GI bleeding."; briefing 8: "Give clear return precautions for recurrent melena, hematemesis or fainting."; charting: "Distinguish patient-reported melena or hematemesis from witnessed findings." |
+| **Mary Washington** | Guided 2 | Upper GI Bleeding | briefing 1: "Ask about stool frequency, consistency, melena, rectal bleeding and nocturnal symptoms."; briefing 4: "Melena suggests upper GI bleeding."; briefing 8: "Give clear return precautions for recurrent melena, hematemesis or fainting."; documentation: "Distinguish patient-reported melena or hematemesis from witnessed findings." |
 | Adha Hunt | Supervised 1 | Crohn's Disease | – |
 | Donna Williams | Supervised 2 | Spontaneous Bacterial Peritonitis (SBP) | briefing 2: "Assess tenderness, guarding, masses, liver and spleen, and signs of ascites as indicated."; briefing 4: "Cirrhosis or portal hypertension increases the likelihood of variceal bleeding." |
 | Larry Simpson | Independent 1 | Acute Pancreatitis | – |
@@ -333,7 +333,7 @@ Worked example in the notes: A 64-year-old taking NSAIDs presents with black sto
 - **Adjust medicines that affect bleeding.** Avoid unnecessary NSAIDs and coordinate resumption of indicated antithrombotics according to rebleeding and thrombosis risks.
   - Source: `reference/professor-notes/Organ specific notes for clinical EPAs/Clinical treatment by body system/02 Digestive system - treatment.docx`, slide 2
 
-#### – · Charting (no briefing yet)
+#### – · Documentation (no briefing yet)
 - **History and risk.** Record bleeding onset, estimated amount and last episode.
   - More: Distinguish patient-reported melena or hematemesis from witnessed findings. Record NSAID use, antithrombotics and last dose, and relevant ulcer or liver history.
   - Source: `reference/professor-notes/Organ specific notes for clinical EPAs/Clinical documentation by body system/02 Digestive system - documentation.docx`, slide 1
@@ -435,7 +435,7 @@ Worked example in the notes: A 49-year-old has two months of symmetric hand swel
   - More: Review vaccination and minimize prolonged glucocorticoid use.
   - Source: `reference/professor-notes/Organ specific notes for clinical EPAs/Clinical treatment by body system/03 Musculoskeletal system - treatment.docx`, slide 2
 
-#### – · Charting (no briefing yet)
+#### – · Documentation (no briefing yet)
 - **Symptoms and function.** Record affected joints, duration, morning stiffness, swelling pattern and interference with grip, mobility or work.
   - Source: `reference/professor-notes/Organ specific notes for clinical EPAs/Clinical documentation by body system/03 Musculoskeletal system - documentation.docx`, slide 1
 - **Examination.** Specify joints and sides with objective synovitis, tenderness and movement restriction.
@@ -536,7 +536,7 @@ Worked example in the notes: A 71-year-old develops abrupt aphasia and right arm
 - **Treat modifiable risks and disability.** Select lipid-lowering and blood pressure treatment as appropriate and tailor physical, occupational and speech therapies to deficits.
   - Source: `reference/professor-notes/Organ specific notes for clinical EPAs/Clinical treatment by body system/04 Nervous system - treatment.docx`, slide 2
 
-#### – · Charting (no briefing yet)
+#### – · Documentation (no briefing yet)
 - **Timeline and source.** Chart the date and time last known well, the time symptoms were discovered, and who provided each time.
   - More: State uncertainty if either time is estimated.
   - Source: `reference/professor-notes/Organ specific notes for clinical EPAs/Clinical documentation by body system/04 Nervous system - documentation.docx`, slide 1
@@ -640,7 +640,7 @@ Worked example in the notes: A 22-year-old with type 1 diabetes has vomiting and
   - More: Confirm access to insulin and backup supplies.
   - Source: `reference/professor-notes/Organ specific notes for clinical EPAs/Clinical treatment by body system/05 Endocrine system - treatment.docx`, slide 2
 
-#### – · Charting (no briefing yet)
+#### – · Documentation (no briefing yet)
 - **Presentation and precipitant.** Record diabetes type, insulin regimen, time insulin delivery was interrupted, last dose if known, symptoms and precipitant assessment.
   - Source: `reference/professor-notes/Organ specific notes for clinical EPAs/Clinical documentation by body system/05 Endocrine system - documentation.docx`, slide 1
 - **Baseline and serial data.** Chart glucose, ketones, pH or bicarbonate, potassium, renal function, volume status and mental status.
@@ -736,7 +736,7 @@ Worked example in the notes: A 58-year-old reports a pigmented lesion that has e
 - **Anticipate adverse effects.** Review the oncologic monitoring plan and report possible immune-related toxicities such as persistent diarrhea, breathlessness or profound fatigue promptly.
   - Source: `reference/professor-notes/Organ specific notes for clinical EPAs/Clinical treatment by body system/06 Integumentary system - treatment.docx`, slide 2
 
-#### – · Charting (no briefing yet)
+#### – · Documentation (no briefing yet)
 - **Lesion history.** Record onset and change in size, shape or colour, symptoms, relevant skin cancer history and patient concern.
   - Source: `reference/professor-notes/Organ specific notes for clinical EPAs/Clinical documentation by body system/06 Integumentary system - documentation.docx`, slide 1
 - **Examination and images.** Describe exact site and side, dimensions, border, colour and surface.
@@ -767,7 +767,7 @@ Worked example in the notes: A 29-year-old with a missed period has unilateral p
 | Patient | Phase | Diagnosis | Named in |
 |---|---|---|---|
 | Anya Simmons | Guided 1 | Premenstrual syndrome (PMS) | – |
-| **Eva Hollander** | Guided 2 | Ectopic Pregnancy | briefing 1: "Ask about pregnancy possibility, contraception, prior pregnancies, ectopic pregnancy and fertility goals when relevant."; briefing 4: "Ectopic pregnancy is a priority until pregnancy location is established."; briefing 7: "Confirmed ectopic pregnancy may be managed expectantly, with methotrexate or surgically depending on symptoms, imaging, hCG, contraindications and ability to follow up."; treatment: "Selected stable, pain-free patients with a small unruptured tubal ectopic pregnancy and low hCG may qualify for expectant care."; charting: "Possible ectopic pregnancy." |
+| **Eva Hollander** | Guided 2 | Ectopic Pregnancy | briefing 1: "Ask about pregnancy possibility, contraception, prior pregnancies, ectopic pregnancy and fertility goals when relevant."; briefing 4: "Ectopic pregnancy is a priority until pregnancy location is established."; briefing 7: "Confirmed ectopic pregnancy may be managed expectantly, with methotrexate or surgically depending on symptoms, imaging, hCG, contraindications and ability to follow up."; treatment: "Selected stable, pain-free patients with a small unruptured tubal ectopic pregnancy and low hCG may qualify for expectant care."; documentation: "Possible ectopic pregnancy." |
 | Melisent McCraw | Supervised 1 | Endometriosis | – |
 | Emalia Dahill | Supervised 2 | Pelvic Inflammatory Disease (PID) | – |
 | Akiyama Kyoumi | Independent 1 | Polycystic Ovarian Syndrome (PCOS) | – |
@@ -832,7 +832,7 @@ Worked example in the notes: A 29-year-old with a missed period has unilateral p
 - **Watch for rupture during follow-up.** Worsening pain, fainting, shoulder-tip pain or heavy bleeding requires immediate assessment.
   - Source: `reference/professor-notes/Organ specific notes for clinical EPAs/Clinical treatment by body system/09 Reproductive system - treatment.docx`, slide 2
 
-#### – · Charting (no briefing yet)
+#### – · Documentation (no briefing yet)
 - **Pregnancy and symptoms.** Record last menstrual period or estimated gestation if known, pregnancy test, pain location, bleeding and risk factors.
   - More: Document stability and signs concerning for rupture.
   - Source: `reference/professor-notes/Organ specific notes for clinical EPAs/Clinical documentation by body system/09 Reproductive system - documentation.docx`, slide 1
@@ -863,7 +863,7 @@ Worked example in the notes: An older adult with a weak urinary stream develops 
 | Patient | Phase | Diagnosis | Named in |
 |---|---|---|---|
 | Maggan Spencer | Guided 1 | Acute Cystitis | – |
-| **Brandon Green** | Guided 2 | Benign Prostatic Hyperplasia | briefing 2: "Focused examination when indicated: external genitalia, pelvic examination, and digital rectal or prostate examination."; briefing 4: "Retention with possible postrenal acute kidney injury (AKI) fits the symptoms."; briefing 8: "Review medications and arrange assessment for outlet obstruction, stones or other causes."; charting: "Record the catheter or voiding-trial plan, repeat labs, who will check recovery and advice for fever, reduced output or recurrent retention." |
+| **Brandon Green** | Guided 2 | Benign Prostatic Hyperplasia | briefing 2: "Focused examination when indicated: external genitalia, pelvic examination, and digital rectal or prostate examination."; briefing 4: "Retention with possible postrenal acute kidney injury (AKI) fits the symptoms."; briefing 8: "Review medications and arrange assessment for outlet obstruction, stones or other causes."; documentation: "Record the catheter or voiding-trial plan, repeat labs, who will check recovery and advice for fever, reduced output or recurrent retention." |
 | Alberto Douglas | Supervised 1 | Renal Stone | briefing 5: "Review recent medications and assess for fever or flank pain."; briefing 8: "Review medications and arrange assessment for outlet obstruction, stones or other causes." |
 | Andrew Parker | Supervised 2 | Gonococcal Urethritis | – |
 | Edwin Johnson | Independent 1 | Acute Prostatitis | – |
@@ -937,7 +937,7 @@ Worked example in the notes: An older adult with a weak urinary stream develops 
 - **Confirm recovery.** Repeat creatinine and electrolytes after decompression and review catheter care, follow-up and signs of recurrent obstruction.
   - Source: `reference/professor-notes/Organ specific notes for clinical EPAs/Clinical treatment by body system/12 Urinary system - treatment.docx`, slide 2
 
-#### – · Charting (no briefing yet)
+#### – · Documentation (no briefing yet)
 - **Timeline and baseline.** Record last void, measured urine output, urinary symptoms, baseline and current creatinine and recent medication or fluid changes.
   - Source: `reference/professor-notes/Organ specific notes for clinical EPAs/Clinical documentation by body system/12 Urinary system - documentation.docx`, slide 1
 - **Objective findings.** Chart suprapubic examination, bladder scan volume, urinalysis, potassium and relevant imaging results or pending tests.
@@ -1030,7 +1030,7 @@ Worked example in the notes: A 61-year-old reports sudden flashes and floaters f
 - **Treat deterioration as urgent.** Worsening vision, a new field defect or increasing pain requires prompt ophthalmic reassessment.
   - Source: `reference/professor-notes/Organ specific notes for clinical EPAs/Clinical treatment by body system/10 Special senses - treatment.docx`, slide 2
 
-#### – · Charting (no briefing yet)
+#### – · Documentation (no briefing yet)
 - **Symptoms and laterality.** Record the exact eye involved, onset and progression, flashes, floaters, curtain or field loss, and relevant eye trauma or surgery.
   - Source: `reference/professor-notes/Organ specific notes for clinical EPAs/Clinical documentation by body system/10 Special senses - documentation.docx`, slide 1
 - **Eye findings.** Record visual acuity for each eye and whether correction was used.
@@ -1148,7 +1148,7 @@ Worked example in the notes: A 64-year-old man has fatigue, hemoglobin 93 g/L, M
   - More: Confirm that iron stores recover and arrange monitoring if the cause could recur.
   - Source: `reference/professor-notes/Organ specific notes for clinical EPAs/Clinical treatment by body system/07 Hematologic system - treatment.docx`, slide 2
 
-#### – · Charting (no briefing yet)
+#### – · Documentation (no briefing yet)
 - **Symptoms and bleeding history.** Document fatigue, exertional symptoms, bleeding, diet, prior GI surgery and relevant medications.
   - More: Record stability and pertinent examination findings.
   - Source: `reference/professor-notes/Organ specific notes for clinical EPAs/Clinical documentation by body system/07 Hematologic system - documentation.docx`, slide 1
@@ -1239,7 +1239,7 @@ Worked example in the notes: A 40-year-old develops hives, hoarseness and lighth
 - **Plan specialist-directed prevention.** Allergy assessment can clarify the trigger and whether specific prevention options are appropriate.
   - Source: `reference/professor-notes/Organ specific notes for clinical EPAs/Clinical treatment by body system/08 Lymphatic and immune systems - treatment.docx`, slide 2
 
-#### – · Charting (no briefing yet)
+#### – · Documentation (no briefing yet)
 - **Exposure and onset.** Record the suspected trigger, route of exposure, time to onset and symptoms by system.
   - More: Distinguish a suspected allergen from one confirmed by specialist assessment.
   - Source: `reference/professor-notes/Organ specific notes for clinical EPAs/Clinical documentation by body system/08 Lymphatic and immune systems - documentation.docx`, slide 1

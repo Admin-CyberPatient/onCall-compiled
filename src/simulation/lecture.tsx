@@ -27,9 +27,11 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { Icon } from './icons'
-import { FOUNDATIONS, deckOf, foundationFor, playsHere, stepLabel, type DeckMode, type FBlock, type Foundation } from './foundations'
+import { FOUNDATIONS, deckOf, foundationFor, playsHere, stepLabel, type DeckMode, type DeckSlide, type FBlock, type Foundation } from './foundations'
 import { Block, inline } from './foundationsView'
-import { ROTATION, deckId, lecture, useLecture } from './lectureStore'
+import { scopeCss, slideCss } from './briefingEdits'
+import { ROTATION, deckId, lecture, useLecture, type Pos } from './lectureStore'
+import { SlideScene, sceneLines } from './lectureScenes'
 import { PROF_NAME, sayAloud, useProf, useVoice, withYou } from './professor'
 import { CASE, type Step } from './data'
 import deskPhoto from './assets/professor-desk.webp'
@@ -180,12 +182,31 @@ function Notes({ f, onLecture }: { f: Foundation; onLecture: () => void }) {
 }
 
 /* ---------- The player ---------- */
-function Player({ f, mode }: { f: Foundation; mode: DeckMode }) {
+/** What the player needs from outside: the lecture store in a visit, or Admin → Briefings' preview (3 Dec), which
+ *  plays the same player over the Admin without touching the learner's saved places. */
+export type LecCtl = {
+  playing: boolean; min: boolean; auto: boolean
+  setPlaying(p: boolean): void; close(): void; minimise(m: boolean): void
+  pos(id: string): Pos | null; setPos(id: string, p: Pos): void; heard(id: string): void; finished(id: string): void
+}
+export function Player({ f, mode, rotation, deck: given, ctl: own, sample, endLabel, embedded, jump, onPlace }: {
+  f: Foundation; mode: DeckMode
+  /** The Admin's preview: which rotation's part, the deck to play, and its own controls. */
+  rotation?: string; deck?: DeckSlide[]; ctl?: LecCtl; sample?: boolean; endLabel?: string
+  /** Admin → Briefings (3 Dec, rebuilt): the player sits in the page, in a frame of its own: no close, no Esc. */
+  embedded?: boolean
+  /** Go to a slide from outside (a new `n` each time). */
+  jump?: { i: number; n: number }
+  /** Where it is, for the Admin's script beside it. */
+  onPlace?: (p: { s: number; k: number; ended: boolean; playing: boolean }) => void
+}) {
   const lec = useLecture()
+  const ctl: LecCtl = own ?? { ...lecture, playing: lec.playing, min: lec.min, auto: lec.auto }
+  const ROT = rotation ?? ROTATION
   const [voiceOn, setVoiceOn] = useVoice()
   /** The basics were seen in an earlier rotation: it starts on the rotation's part, the basics a tap away. */
   const alone = mode === 'rot'
-  const deck = deckOf(f, ROTATION, mode)
+  const deck = given ?? deckOf(f, ROT, mode)
   const id = deckId(f.n, mode)
   const title = f.title
   /* 2 Dec (Samyak): the two parts, told apart and easy to move between. A briefing with a rotation part is one deck:
@@ -199,7 +220,7 @@ function Player({ f, mode }: { f: Foundation; mode: DeckMode }) {
   const groups = hasRot ? [{ rot: !!deck[0].rot, from: 0, to: split }, { rot: !deck[0].rot, from: split, to: deck.length }] : [{ rot: false, from: 0, to: deck.length }]
   const home = 0 // where it starts, and Watch again goes back to
   // Where they stopped; otherwise the start of the part it opens on.
-  const [start] = useState(() => lecture.pos(id) ?? { s: home, k: 0 })
+  const [start] = useState(() => ctl.pos(id) ?? { s: home, k: 0 })
   const s0 = Math.min(start.s, deck.length - 1)
   const [s, setS] = useState(s0)
   const [k, setK] = useState(Math.min(start.k, deck[s0].lines.length - 1))
@@ -210,14 +231,14 @@ function Player({ f, mode }: { f: Foundation; mode: DeckMode }) {
   const [cc, setCcState] = useState(() => { try { return localStorage.getItem(CC_KEY) !== 'off' } catch { return true } })
   const setCc = (v: boolean) => { setCcState(v); try { localStorage.setItem(CC_KEY, v ? 'on' : 'off') } catch { /* private window */ } }
   const [talking, setTalking] = useState(false)
-  const playing = lec.playing && !ended && tab === 'talk'
+  const playing = ctl.playing && !ended && tab === 'talk'
   const slide = deck[s]
   const line = slide.lines[k] ?? { text: '', hl: [] }
   /* 1 Dec (Samyak): which part is playing should be plain to see. The basics are the app navy; the rotation's part is
      the rotation's colour (oncall.css [data-rotation]; navy where a rotation has none yet), and each slide says which
      part it's in. */
   const inRot = !!slide.rot
-  const partName = inRot ? ROTATION : 'The basics'
+  const partName = inRot ? ROT : 'The basics'
   const here = groups.find((g) => s >= g.from && s < g.to) ?? groups[0]
   const partFrom = here.from
   const partLen = here.to - here.from
@@ -232,26 +253,46 @@ function Player({ f, mode }: { f: Foundation; mode: DeckMode }) {
     const to = back ?? { s: rot ? rotAt : basicsAt, k: 0 }
     setEnded(false); setRotDone(false); setDir(to.s >= s ? 1 : -1); setS(to.s); setK(deck[to.s]?.chapter ? 0 : to.k); resumed.current = false
     if (tab !== 'talk') setTab('talk')
-    lecture.setPlaying(true)
+    ctl.setPlaying(true)
   }
 
+
+  /* 3 Dec (Samyak: the History taking scenes are "not overboard and not too subtle"; the template for the rest): a slide
+     with a scene opens on it while he says its first sentence or two; the points take over once he has said them and
+     the scene has played out (he waits for it if he's quicker). Replay brings it back. Reduced motion: no scene. */
+  const spec = !slide.chapter && !calm() ? slide.scene : undefined
+  const sLines = spec ? Math.min(sceneLines(spec), slide.lines.length) : 0
+  const [sceneDone, setSceneDone] = useState(false)
+  const [sceneRun, setSceneRun] = useState(0)
+  const doneRef = useRef(false)
+  const held = useRef<(() => void) | null>(null)
+  useEffect(() => { setSceneDone(false); doneRef.current = false; held.current = null }, [s])
+  const showScene = !!spec && !ended && (k < sLines || !sceneDone)
+  const sceneEnded = () => { doneRef.current = true; setSceneDone(true); const h = held.current; held.current = null; h?.() }
+  const replayScene = () => { doneRef.current = false; setSceneDone(false); setSceneRun((x) => x + 1) }
 
   // He says the slide's script a sentence at a time (the bubble follows), then a breath, then the next slide.
   useEffect(() => {
     if (!playing) { setTalking(false); return }
-    setTalking(true); resumed.current = false; lecture.heard(id)
+    setTalking(true); resumed.current = false; ctl.heard(id)
     let t = 0
     const next = () => {
+      // The scene's sentences are said: wait for the scene to finish before the points (or the next slide) come on.
+      if (spec && k === sLines - 1 && !doneRef.current) { held.current = advance; return }
+      advance()
+    }
+    const advance = () => {
       if (k < slide.lines.length - 1) { setK(k + 1); return }
-      if (alone && hasRot && s === split - 1) { setEnded(true); setRotDone(true); lecture.setPlaying(false); lecture.finished(id); return }
+      if (alone && hasRot && s === split - 1) { setEnded(true); setRotDone(true); ctl.setPlaying(false); ctl.finished(id); return }
       if (s < deck.length - 1) { t = window.setTimeout(() => { setDir(1); setS(s + 1); setK(0) }, 700); return }
-      setEnded(true); setRotDone(false); lecture.setPlaying(false); lecture.finished(id)
+      setEnded(true); setRotDone(false); ctl.setPlaying(false); ctl.finished(id)
     }
     const stop = sayAloud(line.text, voiceOn, () => { setTalking(false); next() })
-    return () => { stop(); clearTimeout(t); setTalking(false) }
+    return () => { stop(); clearTimeout(t); setTalking(false); held.current = null }
   }, [playing, s, k, voiceOn]) // eslint-disable-line react-hooks/exhaustive-deps
   // Where they are, kept as they go (finishing resets it to the start).
-  useEffect(() => { if (!ended) lecture.setPos(id, { s, k }) }, [s, k, ended, id])
+  useEffect(() => { if (!ended) ctl.setPos(id, { s, k }) }, [s, k, ended, id])
+  useEffect(() => { onPlace?.({ s, k, ended, playing: ctl.playing }) }, [s, k, ended, ctl.playing]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // "*": he runs his finger down the slide, one point after another, while he says the sentence.
   const total = countPoints(slide.blocks)
@@ -344,7 +385,7 @@ function Player({ f, mode }: { f: Foundation; mode: DeckMode }) {
     const ro = new ResizeObserver(fit)
     ro.observe(box)
     return () => ro.disconnect()
-  }, [s, tab]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [s, tab, showScene]) // eslint-disable-line react-hooks/exhaustive-deps
   // The part showing follows the point he's on.
   useLayoutEffect(() => {
     if (pg.n < 2 || !lit.on.size) return
@@ -356,13 +397,14 @@ function Player({ f, mode }: { f: Foundation; mode: DeckMode }) {
     const n = Math.max(0, Math.min(deck.length - 1, i))
     setEnded(false); setDir(n >= s ? 1 : -1); setS(n); setK(0); resumed.current = false
   }
+  useEffect(() => { if (jump) go(jump.i) }, [jump?.n]) // eslint-disable-line react-hooks/exhaustive-deps
   const toggle = () => {
-    if (ended) { go(home); lecture.setPlaying(true); return }
+    if (ended) { go(home); ctl.setPlaying(true); return }
     if (playing) window.speechSynthesis?.cancel()
-    lecture.setPlaying(!playing)
+    ctl.setPlaying(!playing)
   }
-  const toNotes = () => { if (playing) { window.speechSynthesis?.cancel(); lecture.setPlaying(false) } setTab('notes') }
-  const min = lec.min
+  const toNotes = () => { if (playing) { window.speechSynthesis?.cancel(); ctl.setPlaying(false) } setTab('notes') }
+  const min = ctl.min
   // Prototype only: the prototype bar wraps to several lines on a phone; the small player sits above it.
   useEffect(() => {
     if (!min) return
@@ -376,11 +418,11 @@ function Player({ f, mode }: { f: Foundation; mode: DeckMode }) {
   useEffect(() => {
     if (min) return
     const back = document.activeElement as HTMLElement | null
-    dlg.current?.focus()
+    if (!embedded) dlg.current?.focus()
     const key = (e: KeyboardEvent) => {
       const el = e.target instanceof Element ? e.target : document.body
       if (el.closest('input, textarea, select, [contenteditable]')) return
-      if (e.key === 'Escape') { e.preventDefault(); lecture.close(); return }
+      if (e.key === 'Escape') { if (!embedded) { e.preventDefault(); ctl.close() } return }
       if (tab !== 'talk') return
       if (e.key === 'ArrowRight') { e.preventDefault(); go(s + 1) }
       else if (e.key === 'ArrowLeft') { e.preventDefault(); go(s - 1) }
@@ -390,7 +432,7 @@ function Player({ f, mode }: { f: Foundation; mode: DeckMode }) {
     return () => { window.removeEventListener('keydown', key); if (back?.isConnected) back.focus() }
   }, [min, tab, s, playing, ended]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  const saying = ended && rotDone ? `That’s what’s specific to ${ROTATION}. The basics are there if you’d like a refresher.` : ended ? 'That’s it for this one. Back to the patient when you’re ready.' : resumed.current && !playing ? 'We stopped here last time. Press play when you’re ready.' : line.text
+  const saying = ended && rotDone ? `That’s what’s specific to ${ROT}. The basics are there if you’d like a refresher.` : ended ? 'That’s it for this one. Back to the patient when you’re ready.' : resumed.current && !playing ? 'We stopped here last time. Press play when you’re ready.' : line.text
   const state = playing ? 'Speaking' : ended ? 'Finished' : 'Paused'
   const playBtn = (cls: string, size = 20) => (
     <button type="button" className={cls} onClick={toggle} aria-label={ended ? 'Watch again' : playing ? 'Pause' : 'Play'} title={ended ? 'Watch again' : playing ? 'Pause (space)' : 'Play (space)'}>
@@ -401,7 +443,7 @@ function Player({ f, mode }: { f: Foundation; mode: DeckMode }) {
   if (min) {
     return createPortal(
       <section className="oc-lec-mini" aria-label={`${NAME}’s briefing: ${title}`} data-talking={(talking && playing) || undefined}>
-        <button type="button" className="oc-lec-mini-open" onClick={() => lecture.minimise(false)} title="Open the briefing">
+        <button type="button" className="oc-lec-mini-open" onClick={() => ctl.minimise(false)} title="Open the briefing">
           <span className="oc-lec-mini-face" aria-hidden="true"><img src={deskPhoto} alt="" /></span>
           <span className="oc-lec-mini-txt">
             <strong>{title}</strong>
@@ -409,8 +451,8 @@ function Player({ f, mode }: { f: Foundation; mode: DeckMode }) {
           </span>
         </button>
         {playBtn('oc-lec-mini-play', 17)}
-        <button type="button" onClick={() => lecture.minimise(false)} aria-label="Open the briefing" title="Open"><Icon name="expand" size={17} /></button>
-        <button type="button" onClick={() => lecture.close()} aria-label="Close the briefing" title="Close"><Icon name="x" size={17} /></button>
+        <button type="button" onClick={() => ctl.minimise(false)} aria-label="Open the briefing" title="Open"><Icon name="expand" size={17} /></button>
+        <button type="button" onClick={() => ctl.close()} aria-label="Close the briefing" title="Close"><Icon name="x" size={17} /></button>
         <span className="oc-lec-mini-bar" aria-hidden="true"><i style={{ width: `${((s + (k + 1) / slide.lines.length) / deck.length) * 100}%` }} /></span>
       </section>,
       document.body,
@@ -418,8 +460,8 @@ function Player({ f, mode }: { f: Foundation; mode: DeckMode }) {
   }
 
   return createPortal(
-    <div className="oc-lec-ov" onPointerDown={(e) => { if (e.target === e.currentTarget) lecture.close() }}>
-      <section ref={dlg} tabIndex={-1} className={`oc-lec oc-lec-${tab}`} data-part={tab === 'talk' && slide.rot ? 'rot' : undefined} data-sample={SAMPLE() || undefined} role="dialog" aria-modal="true" aria-labelledby="oc-lec-title">
+    <div className="oc-lec-ov" data-embedded={embedded || undefined} onPointerDown={(e) => { if (!embedded && e.target === e.currentTarget) ctl.close() }}>
+      <section ref={dlg} tabIndex={-1} className={`oc-lec oc-lec-${tab}`} data-part={tab === 'talk' && slide.rot ? 'rot' : undefined} data-sample={(sample ?? SAMPLE()) || undefined} role="dialog" aria-modal="true" aria-labelledby="oc-lec-title">
         <header className="oc-lec-head">
           <h2 id="oc-lec-title">{title}</h2>
           <div className="oc-lec-tabs" role="tablist" aria-label="Show">
@@ -429,15 +471,15 @@ function Player({ f, mode }: { f: Foundation; mode: DeckMode }) {
           {hasRot && (
             <div className="oc-lec-chap" role="group" aria-label="Parts of this briefing">
               {groups.map((g) => g.rot
-                ? <button key="rot" type="button" data-rot aria-current={inRot ? 'true' : undefined} onClick={() => toPart(true)} title={inRot ? `Playing now: ${ROTATION}` : `Go to what's specific to ${ROTATION}. You can come back to the basics where you left them.`}><i aria-hidden="true" />{ROTATION}</button>
-                : <button key="basics" type="button" aria-current={!inRot ? 'true' : undefined} onClick={() => toPart(false)} title={inRot ? `Go to the basics${alone ? ', a refresher' : ''}. You can come back to ${ROTATION} where you left it.` : 'Playing now: the basics'}><i aria-hidden="true" />{alone ? 'The basics (refresher)' : 'The basics'}</button>)}
+                ? <button key="rot" type="button" data-rot aria-current={inRot ? 'true' : undefined} onClick={() => toPart(true)} title={inRot ? `Playing now: ${ROT}` : `Go to what's specific to ${ROT}. You can come back to the basics where you left them.`}><i aria-hidden="true" />{ROT}</button>
+                : <button key="basics" type="button" aria-current={!inRot ? 'true' : undefined} onClick={() => toPart(false)} title={inRot ? `Go to the basics${alone ? ', a refresher' : ''}. You can come back to ${ROT} where you left it.` : 'Playing now: the basics'}><i aria-hidden="true" />{alone ? 'The basics (refresher)' : 'The basics'}</button>)}
             </div>
           )}
-          <div className="oc-lec-win">
+          {!embedded && <div className="oc-lec-win">
             {/* 3 Dec (Samyak: "either you're watching the slides or you're doing something"): no minimise or mini player.
                 Close, Esc or a click outside closes it; it reopens where you stopped, under Briefing. */}
-            <button type="button" onClick={() => lecture.close()} aria-label="Close the briefing" title="Close (Esc)"><Icon name="x" size={18} /></button>
-          </div>
+            <button type="button" onClick={() => ctl.close()} aria-label="Close the briefing" title="Close (Esc)"><Icon name="x" size={18} /></button>
+          </div>}
         </header>
 
         {tab === 'talk' ? (
@@ -448,20 +490,31 @@ function Player({ f, mode }: { f: Foundation; mode: DeckMode }) {
                   /* A part's title slide: which part, what it covers, and where it sits in the briefing. */
                   <div className="oc-lec-slide-in oc-lec-cover" key={s} data-dir={dir} data-rot={slide.rot || undefined}>
                     <p className="oc-lec-cover-k">{slide.rot ? 'Specific to this rotation' : alone ? 'A refresher, for every rotation' : 'For every rotation'}</p>
-                    <h3>{slide.rot ? ROTATION : 'The basics'}</h3>
-                    <p className="oc-lec-cover-sub">{slide.rot ? `${f.title} in ${ROTATION}` : f.title}</p>
+                    <h3>{slide.rot ? ROT : 'The basics'}</h3>
+                    <p className="oc-lec-cover-sub">{slide.rot ? `${f.title} in ${ROT}` : f.title}</p>
                     <ol className="oc-lec-cover-map" aria-label="This briefing">
                       {groups.map((g, q) => g.rot
-                        ? <li key="rot" data-rot aria-current={slide.rot ? 'step' : undefined}><span>{q + 1}</span>{ROTATION}</li>
+                        ? <li key="rot" data-rot aria-current={slide.rot ? 'step' : undefined}><span>{q + 1}</span>{ROT}</li>
                         : <li key="basics" aria-current={!slide.rot ? 'step' : undefined}><span>{q + 1}</span>{alone ? 'The basics, if you want them' : 'The basics'}</li>)}
                     </ol>
                   </div>
                 ) : (
-                  <div className="oc-lec-slide-in" key={s} data-dir={dir}>
+                  <div className="oc-lec-slide-in" key={s} data-dir={dir} data-key={slide.key} data-motion={slide.motion && slide.motion !== 'slide' ? slide.motion : undefined}>
+                    {/* Admin → Briefings (3 Dec): the slide's own CSS, scoped to it. */}
+                    {(slide.css || slide.phone || slide.tablet) && slide.key && <style>{scopeCss(slideCss(slide), slide.key)}</style>}
                     <div className="oc-lec-fit">
-                      {hasRot && <p className="oc-lec-part" data-rot={slide.rot || undefined}>{slide.rot ? ROTATION : 'The basics'}</p>}
-                      <h3>{slide.title}</h3>
-                      <SlideBody blocks={slide.blocks} lit={lit} reached={reached} />
+                      {hasRot && <p className="oc-lec-part" data-rot={slide.rot || undefined}>{slide.rot ? ROT : 'The basics'}</p>}
+                      <h3>{slide.title}{spec && !showScene && <button type="button" className="oc-lec-replay" onClick={replayScene} title="Play the scene again"><Icon name="restart" size={13} />Replay</button>}</h3>
+                      {showScene && spec
+                        ? <div className="oc-lec-scene"><SlideScene key={`${s}-${sceneRun}`} spec={spec} play={playing} onDone={sceneEnded} /></div>
+                        : <SlideBody blocks={slide.blocks} lit={lit} reached={reached} />}
+                      {slide.image && (
+                        <figure className="oc-lec-media">
+                          {slide.image.kind === 'video'
+                            ? <video src={slide.image.src} aria-label={slide.image.alt} autoPlay loop muted playsInline />
+                            : <img src={slide.image.src} alt={slide.image.alt} />}
+                        </figure>
+                      )}
                     </div>
                   </div>
                 )}
@@ -476,10 +529,10 @@ function Player({ f, mode }: { f: Foundation; mode: DeckMode }) {
                   <div className="oc-lec-end" role="status">
                     <svg className="oc-lec-end-tick" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" /><path d="M15 27l7 7 15-16" /></svg>
                     {rotDone
-                      ? <p><strong>That’s {ROTATION} done</strong>The basics are here as a refresher, whenever you want them.</p>
+                      ? <p><strong>That’s {ROT} done</strong>The basics are here as a refresher, whenever you want them.</p>
                       : <p><strong>Briefing finished</strong>It stays under Briefing, and the notes have everything in full.</p>}
                     <div>
-                      <button type="button" className="oc-lec-end-go" onClick={() => lecture.close()} autoFocus>Back to the patient</button>
+                      {!embedded && <button type="button" className="oc-lec-end-go" onClick={() => ctl.close()} autoFocus>{endLabel ?? 'Back to the patient'}</button>}
                       {rotDone && <button type="button" onClick={() => toPart(false)}><Icon name="play" size={15} />Refresh the basics</button>}
                       {!rotDone && <button type="button" onClick={toNotes}><Icon name="books" size={15} />Read the notes</button>}
                       <button type="button" onClick={toggle}><Icon name="restart" size={15} />Watch again</button>
@@ -499,7 +552,7 @@ function Player({ f, mode }: { f: Foundation; mode: DeckMode }) {
                 {cc && (
                   <p className="oc-lec-say" key={`${s}-${k}-${ended}-${resumed.current}`} aria-live="off">{saying}</p>
                 )}
-                {lec.auto && !ended && (
+                {ctl.auto && !ended && (
                   <p className="oc-lec-tip">Close it any time to carry on with the patient. It picks up where we stopped, under Briefing.</p>
                 )}
               </aside>
@@ -510,13 +563,13 @@ function Player({ f, mode }: { f: Foundation; mode: DeckMode }) {
               <div className="oc-lec-progs">
                 {groups.map((g) => (g === here ? (
                   <div key={String(g.rot)} className="oc-lec-pgroup" data-rot={g.rot || undefined} data-on>
-                    {hasRot && <span className="oc-lec-plabel">{g.rot ? ROTATION : 'The basics'}</span>}
-                    <ol className="oc-lec-prog" aria-label={hasRot ? `Slides: ${g.rot ? ROTATION : 'the basics'}` : 'Slides'}>
+                    {hasRot && <span className="oc-lec-plabel">{g.rot ? ROT : 'The basics'}</span>}
+                    <ol className="oc-lec-prog" aria-label={hasRot ? `Slides: ${g.rot ? ROT : 'the basics'}` : 'Slides'}>
                       {deck.slice(g.from, g.to).map((d, j) => {
                         const i = g.from + j
                         return (
                           <li key={i} data-rot={d.rot || undefined}>
-                            <button type="button" onClick={() => go(i)} aria-current={i === s ? 'step' : undefined} aria-label={`${hasRot ? `${g.rot ? ROTATION : 'The basics'}, slide` : 'Slide'} ${j + 1}: ${d.title}`} title={d.title}>
+                            <button type="button" onClick={() => go(i)} aria-current={i === s ? 'step' : undefined} aria-label={`${hasRot ? `${g.rot ? ROT : 'The basics'}, slide` : 'Slide'} ${j + 1}: ${d.title}`} title={d.title}>
                               <i style={{ width: i < s || (ended && i === s) ? '100%' : i > s ? '0%' : `${(k / d.lines.length) * 100}%` }} />
                             </button>
                           </li>
@@ -527,8 +580,8 @@ function Player({ f, mode }: { f: Foundation; mode: DeckMode }) {
                 ) : (
                   /* The other part, folded: one bar, full once it's behind you. Tap to go there. */
                   <div key={String(g.rot)} className="oc-lec-pgroup oc-lec-pfold" data-rot={g.rot || undefined}>
-                    <span className="oc-lec-plabel">{g.rot ? ROTATION : alone ? 'The basics (refresher)' : 'The basics'}</span>
-                    <button type="button" className="oc-lec-pchip" onClick={() => toPart(g.rot)} aria-label={`Go to ${g.rot ? ROTATION : 'the basics'}`} title={`Go to ${g.rot ? ROTATION : 'the basics'}`}>
+                    <span className="oc-lec-plabel">{g.rot ? ROT : alone ? 'The basics (refresher)' : 'The basics'}</span>
+                    <button type="button" className="oc-lec-pchip" onClick={() => toPart(g.rot)} aria-label={`Go to ${g.rot ? ROT : 'the basics'}`} title={`Go to ${g.rot ? ROT : 'the basics'}`}>
                       <i style={{ width: g.to <= s ? '100%' : '0%' }} />
                     </button>
                   </div>

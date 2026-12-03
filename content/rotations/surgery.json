@@ -1,7 +1,7 @@
 {
   "format": "oncall-rotation",
   "version": 1,
-  "about": "Everything about the Surgery rotation in OnCall. Upload it on Admin → Rotations; it becomes a draft change for Review and Publish. \"readOnly\" is ignored on upload. Format: docs/current/09_Content_Model_and_Authoring.md §2a.",
+  "about": "Everything about the Surgery rotation in OnCall. Upload it on Admin → Rotations; it goes live at once. \"readOnly\" is ignored on upload. Format: docs/current/09_Content_Model_and_Authoring.md §2a.",
   "rotation": {
     "id": "surgery",
     "name": "Surgery",
@@ -15,7 +15,25 @@
       "Plan peri-operative care, consent and discharge."
     ],
     "live": true,
-    "target": 80
+    "target": 80,
+    "phases": {
+      "Baseline": {
+        "tries": 1,
+        "debrief": true
+      },
+      "Guided": {
+        "tries": 3,
+        "debrief": true
+      },
+      "Supervised": {
+        "tries": 2,
+        "debrief": true
+      },
+      "Independent": {
+        "tries": 1,
+        "debrief": true
+      }
+    }
   },
   "look": {
     "image": "rotations/surgery.png",

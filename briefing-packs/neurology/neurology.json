@@ -1,0 +1,998 @@
+{
+ "name": "Neurology, briefings 3 to 9 and documentation (draft, 3 Dec)",
+ "parts": [
+  {
+   "briefing": 1,
+   "part": "Neurology",
+   "documentation": {
+    "title": "Documentation: History taking",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       "**Timeline and source.** Chart the date and time last known well, the time symptoms were discovered, and who provided each time. State uncertainty if either time is estimated."
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "text": "In the neurologic history, get the times right.",
+      "hl": []
+     },
+     {
+      "text": "Write the date and time the patient was last known well, and when the symptoms were discovered.",
+      "hl": [
+       0
+      ]
+     },
+     {
+      "text": "Note who gave you each time, and say so plainly if either one is an estimate.",
+      "hl": [
+       0
+      ]
+     }
+    ],
+    "scene": {
+     "lines": 1,
+     "kind": "chart",
+     "head": "Patient chart",
+     "items": [
+      {
+       "label": "Timeline and source",
+       "text": "Chart the date and time last known well, the time symptoms were discovered, and who provided each time."
+      }
+     ]
+    }
+   },
+   "scenes": {
+    "Time course and symptoms": {
+     "lines": 1,
+     "kind": "columns",
+     "items": [
+      {
+       "label": "Time course",
+       "text": "Ask about onset, last known well, progression and episodic versus persistent symptoms."
+      },
+      {
+       "label": "Motor and sensory symptoms",
+       "text": "Define side, distribution, weakness, numbness, pain and gait change."
+      },
+      {
+       "label": "Cranial and cognitive symptoms",
+       "text": "Ask about speech, swallowing, vision, headache, memory and behavior."
+      }
+     ]
+    },
+    "Events and context": {
+     "lines": 1,
+     "kind": "steps",
+     "head": "Events and context",
+     "items": [
+      {
+       "label": "Events and recovery",
+       "text": "For loss of awareness, obtain a witness account and ask about triggers, movements and recovery."
+      },
+      {
+       "label": "Context",
+       "text": "Review vascular risks, trauma, infection, cancer, medications, substances and baseline function."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "briefing": 2,
+   "part": "Neurology",
+   "documentation": {
+    "title": "Documentation: Physical examination",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       "**Baseline and deficits.** Record baseline function, deficit laterality, stroke scale if completed, blood glucose and anticoagulant use with last dose if known."
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "text": "Chart the exam against where the patient was before.",
+      "hl": []
+     },
+     {
+      "text": "Record baseline function and which side the deficit is on.",
+      "hl": [
+       0
+      ]
+     },
+     {
+      "text": "Add the stroke scale if you completed it, the blood glucose, and any anticoagulant with its last dose if known.",
+      "hl": [
+       0
+      ]
+     }
+    ],
+    "scene": {
+     "lines": 1,
+     "kind": "chart",
+     "head": "Patient chart",
+     "items": [
+      {
+       "label": "Baseline and deficits",
+       "text": "Record baseline function, deficit laterality, stroke scale if completed, blood glucose and anticoagulant use…"
+      }
+     ]
+    }
+   },
+   "scenes": {
+    "Mental state and cranial nerves": {
+     "lines": 1,
+     "kind": "columns",
+     "items": [
+      {
+       "label": "Mental status",
+       "text": "Assess consciousness, orientation, attention, language and speech."
+      },
+      {
+       "label": "Cranial nerves",
+       "text": "Check pupils, fields, eye movements, facial strength and other functions as indicated."
+      }
+     ]
+    },
+    "The limbs and walking": {
+     "lines": 1,
+     "kind": "columns",
+     "items": [
+      {
+       "label": "Motor and reflexes",
+       "text": "Compare bulk, tone, strength, deep tendon reflexes and plantar responses."
+      },
+      {
+       "label": "Sensation and coordination",
+       "text": "Map sensory loss and check finger-to-nose or heel-to-shin as appropriate."
+      },
+      {
+       "label": "Gait",
+       "text": "Assess stance and walking when safe."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "briefing": 3,
+   "part": "Neurology",
+   "slides": [
+    {
+     "title": "Clinical decision making",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Activate the stroke pathway immediately.** Document last known well, baseline function and anticoagulant use."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "This patient needs the stroke pathway activated straight away.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "As you do, write down when your patient was last known well, how they usually function and whether they take an anticoagulant.",
+       "hl": [
+        0
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "alert",
+      "items": [
+       {
+        "label": "Activate the stroke pathway immediately",
+        "text": "Document last known well, baseline function and anticoagulant use."
+       }
+      ]
+     }
+    },
+    {
+     "title": "Initial management",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Activate the stroke pathway.** Stabilize airway and circulation, check glucose, document last known well and obtain urgent brain imaging."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "With the stroke pathway activated, the order matters.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Stabilize the airway and circulation first, then check the glucose.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Document the last known well time and get urgent brain imaging.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Document it the way we covered in the basics.",
+       "hl": []
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "focus",
+      "items": [
+       {
+        "label": "Activate the stroke pathway",
+        "text": "Stabilize airway and circulation, check glucose, document last known well and obtain urgent brain imaging."
+       }
+      ]
+     }
+    }
+   ],
+   "after": [
+    "That's checking whether the patient is stable in general.",
+    "Now let's see what it looks like in Neurology."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of checking whether the patient is stable.",
+    "This time, we'll look only at what's specific to Neurology.",
+    "You can watch the basics again whenever you like."
+   ]
+  },
+  {
+   "briefing": 4,
+   "part": "Neurology",
+   "slides": [
+    {
+     "title": "Clinical reasoning",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "For example, a 71-year-old develops abrupt aphasia and right arm weakness. Last known well was 70 minutes ago."
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**Localization.** Aphasia plus right-sided weakness points to the dominant left cerebral hemisphere.",
+        "**Leading diagnosis.** Abrupt focal deficits suggest stroke. The examination alone cannot distinguish ischemia from hemorrhage.",
+        "**Competing diagnoses.** Hypoglycemia and postictal weakness can mimic stroke. Check bedside glucose and ask about a witnessed seizure while activating the stroke pathway."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Let's take an example.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Imagine a 71-year-old suddenly develops aphasia, trouble with language, and weakness in the right arm.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Say they were last known well 70 minutes ago.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "First, localize.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Language trouble together with right-sided weakness points to the left side of the brain, the dominant hemisphere.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Next, the leading diagnosis.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Focal deficits that come on suddenly suggest a stroke, but your examination can't tell you whether it's ischemia or hemorrhage.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Then look for the mimics.",
+       "hl": [
+        3
+       ]
+      },
+      {
+       "text": "Low blood sugar and weakness after a seizure can look like a stroke, so check a bedside glucose and ask whether anyone saw a seizure.",
+       "hl": [
+        3
+       ]
+      },
+      {
+       "text": "Do this while the stroke pathway is already moving.",
+       "hl": [
+        3
+       ]
+      },
+      {
+       "text": "Document it the way we covered in the basics.",
+       "hl": []
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "columns",
+      "items": [
+       {
+        "label": "Localization",
+        "text": "Aphasia plus right-sided weakness points to the dominant left cerebral hemisphere."
+       },
+       {
+        "label": "Leading diagnosis",
+        "text": "Abrupt focal deficits suggest stroke."
+       },
+       {
+        "label": "Competing diagnoses",
+        "text": "Hypoglycemia and postictal weakness can mimic stroke."
+       }
+      ]
+     }
+    }
+   ],
+   "after": [
+    "That's clinical reasoning in general.",
+    "Now let's see what it looks like in Neurology.",
+    "You'll work out where in the brain the problem sits.",
+    "You'll name the leading diagnosis.",
+    "And you'll know which conditions can look like it, and how to check for them."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of clinical reasoning.",
+    "This time, we'll look only at what's specific to Neurology.",
+    "You'll work out where in the brain the problem sits.",
+    "You'll name the leading diagnosis.",
+    "And you'll know which conditions can look like it, and how to check for them.",
+    "You can watch the basics again whenever you like."
+   ]
+  },
+  {
+   "briefing": 5,
+   "part": "Neurology",
+   "slides": [
+    {
+     "title": "Clinical decision making",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Image urgently.** Obtain noncontrast brain CT to assess for hemorrhage. Add vascular imaging as indicated by the stroke pathway."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "The key test here is imaging, and it's urgent.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "A noncontrast CT of the brain tells you whether there's a hemorrhage.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Add vascular imaging when the stroke pathway calls for it.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Document it the way we covered in the basics.",
+       "hl": []
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "alert",
+      "items": [
+       {
+        "label": "Image urgently",
+        "text": "Obtain noncontrast brain CT to assess for hemorrhage."
+       }
+      ]
+     }
+    }
+   ],
+   "after": [
+    "That's choosing tests in general.",
+    "Now let's see what it looks like in Neurology."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of choosing tests.",
+    "This time, we'll look only at what's specific to Neurology.",
+    "You can watch the basics again whenever you like."
+   ]
+  },
+  {
+   "briefing": 6,
+   "part": "Neurology",
+   "slides": [
+    {
+     "title": "Clinical decision making",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Use imaging and clinical context to choose treatment.** If hemorrhage is excluded, the stroke team assesses eligibility for thrombolysis or thrombectomy. If bleeding is present, use the hemorrhage pathway.",
+        "**Reassess.** Track neurologic changes and complete a swallow screen before oral intake."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Your treatment choice comes from the imaging and the clinical context together.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "If hemorrhage is excluded, the stroke team decides whether your patient is eligible for thrombolysis or thrombectomy.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "If there is bleeding, you switch to the hemorrhage pathway.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "After that, keep reassessing.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Watch for any neurological change, and complete a swallow screen before your patient takes anything by mouth.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Document it the way we covered in the basics.",
+       "hl": []
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "steps",
+      "head": "Clinical decision making",
+      "items": [
+       {
+        "label": "Use imaging and clinical context to choose treatment",
+        "text": "If hemorrhage is excluded, the stroke team assesses eligibility for thrombolysis or thrombectomy."
+       },
+       {
+        "label": "Reassess",
+        "text": "Track neurologic changes and complete a swallow screen before oral intake."
+       }
+      ]
+     }
+    }
+   ],
+   "after": [
+    "That's reaching a working diagnosis in general.",
+    "Now let's see what it looks like in Neurology."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of reaching a working diagnosis.",
+    "This time, we'll look only at what's specific to Neurology.",
+    "You can watch the basics again whenever you like."
+   ]
+  },
+  {
+   "briefing": 7,
+   "part": "Neurology",
+   "slides": [
+    {
+     "title": "Initial management",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "For example, a 71-year-old develops abrupt aphasia and right arm weakness within a potential reperfusion window."
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**Coordinate reperfusion.** If imaging excludes hemorrhage, assess eligibility for IV thrombolysis or thrombectomy with the stroke team. Use the hemorrhage pathway if bleeding is identified.",
+        "**Protect against early complications.** Admit to appropriate monitored stroke care, reassess neurologic status, and screen swallowing before food, drink or oral medication."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Here's an example to work through.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Suppose a 71-year-old suddenly develops aphasia and right arm weakness, and may still be within the window for reperfusion.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Reperfusion depends on the imaging.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "If it excludes hemorrhage, work with the stroke team to decide whether IV thrombolysis or thrombectomy is right.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "If bleeding is found, use the hemorrhage pathway instead.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Then guard against early complications.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Admit your patient to monitored stroke care and keep rechecking their neurological status.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Screen the swallow before any food, drink or medicine by mouth.",
+       "hl": [
+        2
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "steps",
+      "head": "Initial management",
+      "items": [
+       {
+        "label": "Coordinate reperfusion",
+        "text": "If imaging excludes hemorrhage, assess eligibility for IV thrombolysis or thrombectomy with the stroke team."
+       },
+       {
+        "label": "Protect against early complications",
+        "text": "Admit to appropriate monitored stroke care, reassess neurologic status, and screen swallowing before food…"
+       }
+      ]
+     }
+    }
+   ],
+   "after": [
+    "That's managing the patient in general.",
+    "Now let's see what it looks like in Neurology.",
+    "You'll coordinate reperfusion with the stroke team.",
+    "And you'll protect your patient against early complications."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of managing the patient.",
+    "This time, we'll look only at what's specific to Neurology.",
+    "You'll coordinate reperfusion with the stroke team.",
+    "And you'll protect your patient against early complications.",
+    "You can watch the basics again whenever you like."
+   ],
+   "documentation": {
+    "title": "Documentation: Patient management",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       "**Time-critical decisions.** Record stroke activation, imaging time and findings, specialist input, reperfusion decision and rationale, and consent discussion or emergency circumstances as applicable.",
+       "**Reassessment and handover.** Record serial neurologic changes, swallow-screen status and which team owns monitoring, pending results and next decisions."
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "text": "Management here moves fast, so the chart has to keep up.",
+      "hl": []
+     },
+     {
+      "text": "Record the stroke activation, the imaging time and findings, and what the specialist advised.",
+      "hl": [
+       0
+      ]
+     },
+     {
+      "text": "Write the reperfusion decision with your rationale, and the consent discussion or the emergency circumstances as they apply.",
+      "hl": [
+       0
+      ]
+     },
+     {
+      "text": "Afterward, chart each change in neurologic status and whether the swallow screen is done.",
+      "hl": [
+       1
+      ]
+     },
+     {
+      "text": "Then say which team owns monitoring, what results are pending, and what decisions come next.",
+      "hl": [
+       1
+      ]
+     }
+    ],
+    "scene": {
+     "lines": 1,
+     "kind": "chart",
+     "head": "Patient chart",
+     "items": [
+      {
+       "label": "Time-critical decisions",
+       "text": "Record stroke activation, imaging time and findings, specialist input, reperfusion decision and rationale…"
+      },
+      {
+       "label": "Reassessment and handover",
+       "text": "Record serial neurologic changes, swallow-screen status and which team owns monitoring, pending results and…"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "briefing": 8,
+   "part": "Neurology",
+   "slides": [
+    {
+     "title": "Follow-up and prevention",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Match prevention to the cause.** Investigate stroke mechanism and tailor antiplatelet or anticoagulant therapy and timing to the findings. Address blood pressure, lipids, diabetes and smoking as indicated.",
+        "**Begin rehabilitation.** Assess mobility, communication, cognition, swallowing and daily activities. Agree on goals and involve caregivers as appropriate.",
+        "**Plan the transition.** Reconcile medications, confirm follow-up and explain how to recognize and respond to recurrent stroke symptoms."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Prevention should match the cause, so first find out how the stroke happened.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Then tailor the antiplatelet or anticoagulant treatment, and its timing, to what you find.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Address blood pressure, lipids, diabetes and smoking where they apply.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Start rehabilitation.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Look at mobility, communication, thinking, swallowing and daily activities, agree on goals together, and involve caregivers where it helps.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Finally, plan the transition.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Reconcile the medicines, confirm follow-up, and make sure your patient knows how to spot stroke symptoms coming back and what to do.",
+       "hl": [
+        2
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "steps",
+      "head": "Follow-up and prevention",
+      "items": [
+       {
+        "label": "Match prevention to the cause",
+        "text": "Investigate stroke mechanism and tailor antiplatelet or anticoagulant therapy and timing to the findings."
+       },
+       {
+        "label": "Begin rehabilitation",
+        "text": "Assess mobility, communication, cognition, swallowing and daily activities."
+       },
+       {
+        "label": "Plan the transition",
+        "text": "Reconcile medications, confirm follow-up and explain how to recognize and respond to recurrent stroke…"
+       }
+      ]
+     }
+    },
+    {
+     "title": "References",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "Reference: [AHA/ASA acute ischemic stroke guideline](https://www.ahajournals.org/doi/10.1161/STR.0000000000000513)"
+      },
+      {
+       "t": "p",
+       "text": "Reference: [AHA/ASA secondary stroke prevention guideline](https://professional.heart.org/en/science-news/2021-guideline-for-the-prevention-of-stroke-in-patients-with-stroke-and-transient-ischemic-attack/top-things-to-know)"
+      }
+     ],
+     "lines": [
+      {
+       "text": "These are the sources behind this part, if you'd like to read further.",
+       "hl": "all"
+      },
+      {
+       "text": "One covers acute ischemic stroke, and the other covers secondary stroke prevention.",
+       "hl": [
+        0,
+        1
+       ]
+      },
+      {
+       "text": "Document it the way we covered in the basics.",
+       "hl": []
+      }
+     ]
+    }
+   ],
+   "after": [
+    "That's discharge and follow-up in general.",
+    "Now let's see what it looks like in Neurology."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of discharge and follow-up.",
+    "This time, we'll look only at what's specific to Neurology.",
+    "You can watch the basics again whenever you like."
+   ]
+  },
+  {
+   "briefing": 9,
+   "part": "Neurology",
+   "slides": [
+    {
+     "title": "First-line and urgent treatment",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "For example, an adult develops disabling aphasia and right arm weakness within a potential reperfusion window."
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**Reperfuse if eligible.** After intracranial hemorrhage is excluded, the stroke team may use IV tenecteplase or alteplase in eligible patients.",
+        "**Treat a large-vessel occlusion.** Select patients for mechanical thrombectomy based on imaging, time and clinical eligibility. Give IV thrombolysis promptly when indicated while coordinating thrombectomy.",
+        "**Check safety before and after treatment.** Review anticoagulant exposure, bleeding risks and blood pressure. After thrombolysis, follow the protocol for monitoring and repeat imaging before starting antithrombotics."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Let's work through an example.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Say an adult suddenly has disabling trouble with language and a weak right arm, and we may still be inside the window to restore blood flow.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Reperfusion comes first if they're eligible.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Once bleeding in the brain is excluded, the stroke team may give IV tenecteplase or alteplase.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "If a large vessel is blocked, think about mechanical thrombectomy.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Imaging, timing and clinical eligibility decide who gets it, and IV thrombolysis shouldn't be delayed while you arrange it.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Do the safety checks before and after.",
+       "hl": [
+        3
+       ]
+      },
+      {
+       "text": "Ask about anticoagulants, bleeding risks and blood pressure.",
+       "hl": [
+        3
+       ]
+      },
+      {
+       "text": "After thrombolysis, follow the monitoring protocol and repeat imaging before any antithrombotic.",
+       "hl": [
+        3
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "alert",
+      "items": [
+       {
+        "label": "Reperfuse if eligible",
+        "text": "After intracranial hemorrhage is excluded, the stroke team may use IV tenecteplase or alteplase in eligible…"
+       },
+       {
+        "label": "Treat a large-vessel occlusion",
+        "text": "Select patients for mechanical thrombectomy based on imaging, time and clinical eligibility."
+       },
+       {
+        "label": "Check safety before and after treatment",
+        "text": "Review anticoagulant exposure, bleeding risks and blood pressure."
+       }
+      ],
+      "head": "First-line and urgent treatment"
+     }
+    },
+    {
+     "title": "Treatment selection and monitoring",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Match antithrombotics to the mechanism.** Use antiplatelet treatment for most noncardioembolic ischemic strokes. For atrial fibrillation, consider anticoagulation with timing guided by infarct size and bleeding risk.",
+        "**Use dual antiplatelet therapy selectively.** A short course may be appropriate after selected minor noncardioembolic strokes or high-risk TIAs.",
+        "**Treat modifiable risks and disability.** Select lipid-lowering and blood pressure treatment as appropriate and tailor physical, occupational and speech therapies to deficits."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Choose antithrombotics based on what caused the stroke.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Most ischemic strokes that aren't from a cardiac embolus get antiplatelet treatment.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "With atrial fibrillation, consider anticoagulation, timed by infarct size and bleeding risk.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Dual antiplatelet therapy is for selected patients only.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "A short course may fit after some minor noncardioembolic strokes or high-risk TIAs.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Then look at the risks you can change and the disability left behind.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Treat lipids and blood pressure as appropriate.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Shape physical, occupational and speech therapy around the deficits they actually have.",
+       "hl": [
+        2
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "steps",
+      "head": "Treatment selection and monitoring",
+      "items": [
+       {
+        "label": "Match antithrombotics to the mechanism",
+        "text": "Use antiplatelet treatment for most noncardioembolic ischemic strokes."
+       },
+       {
+        "label": "Use dual antiplatelet therapy selectively",
+        "text": "A short course may be appropriate after selected minor noncardioembolic strokes or high-risk TIAs."
+       },
+       {
+        "label": "Treat modifiable risks and disability",
+        "text": "Select lipid-lowering and blood pressure treatment as appropriate and tailor physical, occupational and…"
+       }
+      ]
+     }
+    },
+    {
+     "title": "References",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "Reference: [AHA/ASA acute ischemic stroke guideline](https://www.ahajournals.org/doi/10.1161/STR.0000000000000513)"
+      },
+      {
+       "t": "p",
+       "text": "Reference: [AHA/ASA secondary stroke prevention guideline](https://professional.heart.org/en/science-news/2021-guideline-for-the-prevention-of-stroke-in-patients-with-stroke-and-transient-ischemic-attack/top-things-to-know)"
+      }
+     ],
+     "lines": [
+      {
+       "text": "These are the references behind this part, if you want to read further.",
+       "hl": "all"
+      },
+      {
+       "text": "Document it the way we covered in the basics.",
+       "hl": []
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

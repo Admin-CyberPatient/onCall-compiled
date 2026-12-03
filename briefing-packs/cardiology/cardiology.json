@@ -1,0 +1,1028 @@
+{
+ "name": "Cardiology, briefings 3 to 9 and documentation (draft, 3 Dec)",
+ "parts": [
+  {
+   "briefing": 1,
+   "part": "Cardiology",
+   "documentation": {
+    "title": "Documentation: History taking",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       "**Symptom timeline.** Record onset, duration, exertion or rest, radiation and associated symptoms. Note baseline cardiovascular disease and relevant drugs or bleeding history."
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "text": "Start the chart with the history.",
+      "hl": []
+     },
+     {
+      "text": "Lay out the symptom timeline: when it started, how long it lasted, whether it came on with exertion or at rest, where it spread, and what came with it.",
+      "hl": [
+       0
+      ]
+     },
+     {
+      "text": "Then add any known cardiovascular disease, the relevant drugs, and any bleeding history, because the next decisions lean on them.",
+      "hl": [
+       0
+      ]
+     }
+    ],
+    "scene": {
+     "lines": 1,
+     "kind": "chart",
+     "head": "Patient chart",
+     "items": [
+      {
+       "label": "Symptom timeline",
+       "text": "Record onset, duration, exertion or rest, radiation and associated symptoms."
+      }
+     ]
+    }
+   },
+   "scenes": {
+    "The symptoms": {
+     "lines": 1,
+     "kind": "steps",
+     "head": "The symptoms",
+     "items": [
+      {
+       "label": "Chest discomfort",
+       "text": "Ask about onset, location, radiation, quality, severity and duration."
+      },
+      {
+       "label": "Breathlessness and exercise tolerance",
+       "text": "Ask about changes in walking or stair climbing, breathlessness when lying flat, waking at night short of…"
+      },
+      {
+       "label": "Palpitations and fainting",
+       "text": "Ask about timing, duration, rhythm and triggers."
+      },
+      {
+       "label": "Leg symptoms",
+       "text": "Ask about calf pain on walking that eases with rest, pain at rest or poorly healing foot wounds."
+      }
+     ]
+    },
+    "The background": {
+     "lines": 1,
+     "kind": "steps",
+     "head": "The background",
+     "items": [
+      {
+       "label": "Past history and risk factors",
+       "text": "Ask about coronary disease, heart failure, arrhythmia, valve disease, stroke and prior procedures."
+      },
+      {
+       "label": "Medications and family history",
+       "text": "Review medications, adherence, alcohol and stimulant use."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "briefing": 2,
+   "part": "Cardiology",
+   "scenes": {
+    "First look and the circulation": {
+     "lines": 1,
+     "kind": "steps",
+     "head": "First look and the circulation",
+     "items": [
+      {
+       "label": "General appearance and vital signs",
+       "text": "Assess distress, pallor and cyanosis."
+      },
+      {
+       "label": "Peripheral circulation",
+       "text": "Check limb temperature and capillary refill."
+      },
+      {
+       "label": "Neck veins",
+       "text": "With the patient reclined at about 45°, assess jugular venous pressure and adjust the angle as needed to see…"
+      }
+     ]
+    },
+    "The heart and congestion": {
+     "lines": 1,
+     "kind": "columns",
+     "items": [
+      {
+       "label": "Precordial palpation",
+       "text": "Locate the apex beat and assess whether it is displaced."
+      },
+      {
+       "label": "Cardiac auscultation",
+       "text": "Listen over the aortic, pulmonic, tricuspid and mitral areas."
+      },
+      {
+       "label": "Signs of congestion",
+       "text": "Listen for basal crackles and check for pitting edema at the ankles or sacrum."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "briefing": 3,
+   "part": "Cardiology",
+   "slides": [
+    {
+     "title": "Initial management",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Start the emergency pathway.** Obtain a prompt ECG and monitor for arrhythmia or shock. Give aspirin when ACS is suspected and appropriate under the local protocol after checking contraindications and suspected aortic dissection."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Start the emergency pathway first.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Get an ECG, the heart tracing, promptly, and watch for an abnormal rhythm or shock.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "If you suspect ACS, acute coronary syndrome, give aspirin when the local protocol allows.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Before you do, check for contraindications and think about aortic dissection.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Document it the way we covered in the basics.",
+       "hl": []
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "alert",
+      "items": [
+       {
+        "label": "Start the emergency pathway",
+        "text": "Obtain a prompt ECG and monitor for arrhythmia or shock."
+       }
+      ]
+     }
+    }
+   ],
+   "after": [
+    "That's checking whether the patient is stable in general.",
+    "Now let's see what it looks like in Cardiology."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of checking whether the patient is stable.",
+    "This time, we'll look only at what's specific to Cardiology.",
+    "You can watch the basics again whenever you like."
+   ]
+  },
+  {
+   "briefing": 4,
+   "part": "Cardiology",
+   "slides": [
+    {
+     "title": "Clinical reasoning",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "For example, a 62-year-old has new central chest pressure at rest radiating to the left arm, with sweating and nausea."
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**Leading diagnosis.** Pressure at rest with autonomic symptoms raises concern for acute coronary syndrome (ACS).",
+        "**Competing diagnoses.** Abrupt maximal pain with pulse or neurologic changes suggests acute aortic syndrome. Pleuritic pain and clot risk support pulmonary embolism."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Let's take an example.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Say a 62-year-old has new pressure in the center of the chest, at rest, spreading to the left arm.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "It comes with sweating and nausea.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Start with the leading diagnosis.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "In an example like this, pressure at rest, together with autonomic symptoms, should make you concerned about acute coronary syndrome, or ACS.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Then keep the competing diagnoses in view.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Pain that starts suddenly and is at its worst straight away, with changes in the pulses or the nervous system, suggests an acute aortic syndrome.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Pain on breathing, together with a risk of clots, points toward a pulmonary embolism.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Document it the way we covered in the basics.",
+       "hl": []
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "columns",
+      "items": [
+       {
+        "label": "Leading diagnosis",
+        "text": "Pressure at rest with autonomic symptoms raises concern for acute coronary syndrome (ACS)."
+       },
+       {
+        "label": "Competing diagnoses",
+        "text": "Abrupt maximal pain with pulse or neurologic changes suggests acute aortic syndrome."
+       }
+      ]
+     }
+    }
+   ],
+   "after": [
+    "That's clinical reasoning in general.",
+    "Now let's see what it looks like in Cardiology.",
+    "First, you'll name the leading diagnosis, the one that fits best.",
+    "Then you'll weigh the competing diagnoses that could also explain the picture."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of clinical reasoning.",
+    "This time, we'll look only at what's specific to Cardiology.",
+    "First, you'll name the leading diagnosis, the one that fits best.",
+    "Then you'll weigh the competing diagnoses that could also explain the picture.",
+    "You can watch the basics again whenever you like."
+   ]
+  },
+  {
+   "briefing": 5,
+   "part": "Cardiology",
+   "slides": [
+    {
+     "title": "Clinical reasoning",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Discriminating findings.** Assess perfusion and obtain a prompt 12-lead ECG. If there is no diagnostic ST elevation, repeat ECGs and serial high-sensitivity troponin can clarify the picture."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "These are the findings that help you tell the possibilities apart.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "First check how well the patient is perfused, and get a 12-lead ECG without delay.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "If it doesn't show diagnostic ST elevation, the picture isn't settled yet.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Repeat the ECG and send serial high-sensitivity troponin to clarify it.",
+       "hl": [
+        0
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "focus",
+      "items": [
+       {
+        "label": "Discriminating findings",
+        "text": "Assess perfusion and obtain a prompt 12-lead ECG."
+       }
+      ]
+     }
+    }
+   ],
+   "after": [
+    "That's choosing tests in general.",
+    "Now let's see what it looks like in Cardiology."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of choosing tests.",
+    "This time, we'll look only at what's specific to Cardiology.",
+    "You can watch the basics again whenever you like."
+   ],
+   "documentation": {
+    "title": "Documentation: Laboratory tests",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       "**Time-stamped evidence.** Record arrival, first ECG and repeat ECGs, troponin sampling and results, vitals and clinical changes. Describe ECG findings and the interpreter or source where relevant."
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "text": "Once the results come in, the chart needs to show them in order.",
+      "hl": []
+     },
+     {
+      "text": "Time-stamp everything: arrival, the first ECG, each repeat ECG, when troponin was drawn and what it showed, plus vitals and any change in the patient.",
+      "hl": [
+       0
+      ]
+     },
+     {
+      "text": "Describe what the ECG actually shows in words, and say who read it or where the reading came from when that matters.",
+      "hl": [
+       0
+      ]
+     }
+    ],
+    "scene": {
+     "lines": 1,
+     "kind": "chart",
+     "head": "Patient chart",
+     "items": [
+      {
+       "label": "Time-stamped evidence",
+       "text": "Record arrival, first ECG and repeat ECGs, troponin sampling and results, vitals and clinical changes."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "briefing": 6,
+   "part": "Cardiology",
+   "slides": [
+    {
+     "title": "Clinical decision making",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**If the ECG indicates STEMI.** Activate the emergency reperfusion pathway immediately without waiting for troponin.",
+        "**If the initial ECG is nondiagnostic.** Continue a structured ACS evaluation with repeat ECGs and serial troponin as appropriate. Use risk and the clinical trajectory to guide disposition.",
+        "**If another emergency is suspected.** Use the corresponding aortic or pulmonary embolism pathway rather than assuming all chest pain is ACS.",
+        "**If low risk after evaluation.** Arrange appropriate follow-up and explain when to seek immediate reassessment."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Your next step depends on what you find.",
+       "hl": []
+      },
+      {
+       "text": "If the ECG shows a STEMI, activate the emergency reperfusion pathway straight away.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Don't wait for the troponin.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "If the first ECG isn't diagnostic, keep working through a structured ACS evaluation, with repeat ECGs and serial troponin as needed.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Let the patient's risk and how they're changing guide where they go next.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "If you suspect another emergency, switch to the aortic or pulmonary embolism pathway.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Not all chest pain is ACS.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "And if the patient is low risk after evaluation, arrange follow-up and tell them when to come straight back.",
+       "hl": [
+        3
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "alert",
+      "items": [
+       {
+        "label": "If the ECG indicates STEMI",
+        "text": "Activate the emergency reperfusion pathway immediately without waiting for troponin."
+       },
+       {
+        "label": "If the initial ECG is nondiagnostic",
+        "text": "Continue a structured ACS evaluation with repeat ECGs and serial troponin as appropriate."
+       },
+       {
+        "label": "If another emergency is suspected",
+        "text": "Use the corresponding aortic or pulmonary embolism pathway rather than assuming all chest pain is ACS."
+       },
+       {
+        "label": "If low risk after evaluation",
+        "text": "Arrange appropriate follow-up and explain when to seek immediate reassessment."
+       }
+      ]
+     }
+    }
+   ],
+   "after": [
+    "That's reaching a working diagnosis in general.",
+    "Now let's see what it looks like in Cardiology."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of reaching a working diagnosis.",
+    "This time, we'll look only at what's specific to Cardiology.",
+    "You can watch the basics again whenever you like."
+   ],
+   "documentation": {
+    "title": "Documentation: Working and final diagnosis",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       "**Decisions and treatment.** Record the working diagnosis, alternative emergencies considered, actual therapy and response, and time and rationale for cardiology or reperfusion activation."
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "text": "When you chart your diagnosis, the reader should see how you got there.",
+      "hl": []
+     },
+     {
+      "text": "Write the working diagnosis and the other emergencies you considered.",
+      "hl": [
+       0
+      ]
+     },
+     {
+      "text": "Record the therapy actually given and how the patient responded.",
+      "hl": [
+       0
+      ]
+     },
+     {
+      "text": "If you called cardiology or activated reperfusion, note the time and your reason.",
+      "hl": [
+       0
+      ]
+     }
+    ],
+    "scene": {
+     "lines": 1,
+     "kind": "chart",
+     "head": "Patient chart",
+     "items": [
+      {
+       "label": "Decisions and treatment",
+       "text": "Record the working diagnosis, alternative emergencies considered, actual therapy and response, and time and…"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "briefing": 7,
+   "part": "Cardiology",
+   "slides": [
+    {
+     "title": "Initial management",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "For example, new chest pressure at rest with sweating raises concern for acute coronary syndrome (ACS)."
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**Coordinate definitive care.** Activate immediate reperfusion for STEMI. For non-ST-elevation ACS, risk-stratify and coordinate antithrombotic and invasive management with cardiology.",
+        "**Reassess complications.** Follow pain, ECG changes, hemodynamics and signs of heart failure. Escalate recurrent ischemia or instability."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Here's an example to work through.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Suppose a patient has new chest pressure at rest, with sweating.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "In an example like this, that picture would raise concern for acute coronary syndrome, or ACS.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "First, get definitive care moving.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "For a STEMI, activate immediate reperfusion.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "For non-ST-elevation ACS, assess the patient's risk, then plan antithrombotic and invasive management together with cardiology.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Then keep reassessing for complications.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Follow the pain, the ECG changes, the hemodynamics, meaning the blood pressure and circulation, and any signs of heart failure.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "If ischemia comes back or the patient becomes unstable, escalate.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Document it the way we covered in the basics.",
+       "hl": []
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "columns",
+      "items": [
+       {
+        "label": "Coordinate definitive care",
+        "text": "Activate immediate reperfusion for STEMI."
+       },
+       {
+        "label": "Reassess complications",
+        "text": "Follow pain, ECG changes, hemodynamics and signs of heart failure."
+       }
+      ]
+     }
+    }
+   ],
+   "after": [
+    "That's managing the patient in general.",
+    "Now let's see what it looks like in Cardiology.",
+    "You'll coordinate the definitive care the patient needs.",
+    "And you'll keep reassessing for complications."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of managing the patient.",
+    "This time, we'll look only at what's specific to Cardiology.",
+    "You'll coordinate the definitive care the patient needs.",
+    "And you'll keep reassessing for complications.",
+    "You can watch the basics again whenever you like."
+   ]
+  },
+  {
+   "briefing": 8,
+   "part": "Cardiology",
+   "slides": [
+    {
+     "title": "Follow-up and prevention",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Prevent another event.** Reconcile the antiplatelet plan and bleeding precautions, use high-intensity lipid-lowering therapy as appropriate and address blood pressure, diabetes and smoking.",
+        "**Assess cardiac function.** Use ventricular function and comorbidities to guide additional medication and follow-up.",
+        "**Plan recovery.** Refer eligible patients to cardiac rehabilitation. Confirm follow-up and teach the emergency response to recurrent chest discomfort."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Before discharge, your aim is to prevent another event.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Make sure the antiplatelet plan is clear, with bleeding precautions in place.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Use high-intensity lipid-lowering therapy where it fits, and tackle blood pressure, diabetes and smoking.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Next, assess how well the heart is working.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Ventricular function and the patient's other conditions tell you which extra medicines and follow-up they need.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Finally, plan recovery.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Refer eligible patients to cardiac rehabilitation and confirm follow-up.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Teach the patient what to do in an emergency if chest discomfort comes back.",
+       "hl": [
+        2
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "steps",
+      "head": "Follow-up and prevention",
+      "items": [
+       {
+        "label": "Prevent another event",
+        "text": "Reconcile the antiplatelet plan and bleeding precautions, use high-intensity lipid-lowering therapy as…"
+       },
+       {
+        "label": "Assess cardiac function",
+        "text": "Use ventricular function and comorbidities to guide additional medication and follow-up."
+       },
+       {
+        "label": "Plan recovery",
+        "text": "Refer eligible patients to cardiac rehabilitation."
+       }
+      ]
+     }
+    },
+    {
+     "title": "References",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "Reference: [2025 ACC/AHA acute coronary syndromes guideline](https://professional.heart.org/en/science-news/2025-guideline-for-the-management-of-patients-with)"
+      }
+     ],
+     "lines": [
+      {
+       "text": "This guideline is the source behind this part.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "It's there if you want to read further.",
+       "hl": [
+        0
+       ]
+      }
+     ]
+    }
+   ],
+   "after": [
+    "That's discharge and follow-up in general.",
+    "Now let's see what it looks like in Cardiology."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of discharge and follow-up.",
+    "This time, we'll look only at what's specific to Cardiology.",
+    "You can watch the basics again whenever you like."
+   ],
+   "documentation": {
+    "title": "Documentation: Discharge, follow-up and the discharge summary",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       "**Handover and disposition.** Record accepting service, transport or monitoring needs and pending tests. At discharge, document the antiplatelet plan, cardiac rehabilitation referral and follow-up."
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "text": "At handover or discharge, the chart is what the next team relies on.",
+      "hl": []
+     },
+     {
+      "text": "Write who is accepting the patient, any transport or monitoring needs, and which tests are still pending.",
+      "hl": [
+       0
+      ]
+     },
+     {
+      "text": "If the patient goes home, document the antiplatelet plan, the cardiac rehabilitation referral, and the follow-up arrangements.",
+      "hl": [
+       0
+      ]
+     }
+    ],
+    "scene": {
+     "lines": 1,
+     "kind": "chart",
+     "head": "Patient chart",
+     "items": [
+      {
+       "label": "Handover and disposition",
+       "text": "Record accepting service, transport or monitoring needs and pending tests."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "briefing": 9,
+   "part": "Cardiology",
+   "slides": [
+    {
+     "title": "First-line and urgent treatment",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "For example, chest pressure at rest with sweating raises concern for acute coronary syndrome (ACS)."
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**Reperfuse STEMI promptly.** Primary percutaneous coronary intervention (PCI) is preferred when timely. If timely PCI is unavailable, eligible patients may receive fibrinolysis followed by transfer under the STEMI pathway.",
+        "**Treat non-ST-elevation ACS according to risk.** Use appropriate antiplatelet therapy and acute anticoagulation with cardiology input. Timing of angiography depends on instability and ischemic risk.",
+        "**Check contraindications before antithrombotics.** Consider bleeding risk, current anticoagulants and whether acute aortic syndrome is suspected."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Let's work through an example.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Imagine someone with new chest pressure at rest, with sweating.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "That picture would raise concern for acute coronary syndrome, or ACS.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "If it's a STEMI, restore blood flow fast.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Primary percutaneous coronary intervention, or PCI, is preferred when it can happen in time.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "If it can't, eligible patients may get fibrinolysis and then transfer on the STEMI pathway.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "For non-ST-elevation ACS, let risk guide you.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Give antiplatelet therapy and acute anticoagulation with cardiology input.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Instability and ischemic risk decide how soon angiography happens.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Before any antithrombotic, check for contraindications.",
+       "hl": [
+        3
+       ]
+      },
+      {
+       "text": "Think about bleeding risk, current anticoagulants and whether acute aortic syndrome is suspected.",
+       "hl": [
+        3
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "alert",
+      "items": [
+       {
+        "label": "Reperfuse STEMI promptly",
+        "text": "Primary percutaneous coronary intervention (PCI) is preferred when timely."
+       },
+       {
+        "label": "Treat non-ST-elevation ACS according to risk",
+        "text": "Use appropriate antiplatelet therapy and acute anticoagulation with cardiology input."
+       },
+       {
+        "label": "Check contraindications before antithrombotics",
+        "text": "Consider bleeding risk, current anticoagulants and whether acute aortic syndrome is suspected."
+       }
+      ],
+      "head": "First-line and urgent treatment"
+     }
+    },
+    {
+     "title": "Treatment selection and monitoring",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Individualize antiplatelet duration.** Aspirin plus a P2Y12 inhibitor is the usual starting strategy after ACS. The default is about 12 months in patients without high bleeding risk. Tailor duration to bleeding risk, PCI and any anticoagulation need.",
+        "**Lower atherogenic lipids.** Use a high-intensity statin when tolerated. Recheck lipids and consider a nonstatin agent when goals are unmet.",
+        "**Treat ventricular dysfunction and support recovery.** Select therapies according to ejection fraction, blood pressure and comorbidities, and refer eligible patients for cardiac rehabilitation."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Decide how long antiplatelets should continue for this patient.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "After ACS you'd usually start aspirin with a P2Y12 inhibitor, for about 12 months if bleeding risk isn't high.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Adjust that for bleeding risk, PCI and any need for anticoagulation.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Bring the atherogenic lipids down.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Use a high-intensity statin if tolerated, recheck lipids, and consider a nonstatin agent if goals aren't met.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Then look at heart function and recovery.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Choose therapies by ejection fraction, blood pressure and comorbidities.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Refer eligible patients to cardiac rehabilitation.",
+       "hl": [
+        2
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "steps",
+      "head": "Treatment selection and monitoring",
+      "items": [
+       {
+        "label": "Individualize antiplatelet duration",
+        "text": "Aspirin plus a P2Y12 inhibitor is the usual starting strategy after ACS."
+       },
+       {
+        "label": "Lower atherogenic lipids",
+        "text": "Use a high-intensity statin when tolerated."
+       },
+       {
+        "label": "Treat ventricular dysfunction and support recovery",
+        "text": "Select therapies according to ejection fraction, blood pressure and comorbidities, and refer eligible…"
+       }
+      ]
+     }
+    },
+    {
+     "title": "References",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "Reference: [2025 ACC/AHA acute coronary syndromes guideline](https://professional.heart.org/en/science-news/2025-guideline-for-the-management-of-patients-with-acute-coronary-syndromes)"
+      }
+     ],
+     "lines": [
+      {
+       "text": "These are the references behind this part, if you want to read further.",
+       "hl": "all"
+      },
+      {
+       "text": "Document it the way we covered in the basics.",
+       "hl": []
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

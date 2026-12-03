@@ -1,5 +1,5 @@
 // Rotation JSON files (Samyak, 9 Nov): download any rotation as one JSON file, upload one to update or add a rotation.
-// The upload is checked first and shows what will change; applying it records one draft change for Review and Publish.
+// The upload is checked first and shows what will change; applying it goes live at once (3 Dec).
 import { useRef, useState } from 'react'
 import { Icon } from '../components/basics'
 import { BREAKDOWNS } from '../data/breakdowns'
@@ -33,7 +33,7 @@ export function RotationDownload({ r }: { r: Rotation }) {
   )
 }
 
-/** Upload a rotation file on the Rotations page: check it, show what changes, then add it as a draft.
+/** Upload a rotation file on the Rotations page: check it, show what changes, then apply it (it goes live at once).
  *  Returns the button (for the page header) and the panel (below it). */
 export function useRotationUpload() {
   const { content, importRotation } = useAdmin()
@@ -72,7 +72,7 @@ export function useRotationUpload() {
     <>
       {done && (
         <div className={[a.banner, a.uploadCard].join(' ')} role="status">
-          <div><strong>{done.name} updated from the file.</strong> <span className={a.muted}>It’s a draft change: send it for review, then publish.</span></div>
+          <div><strong>{done.name} updated from the file.</strong> <span className={a.muted}>Learners see it on their next visit.</span></div>
           <a className={a.secondary} href={`#admin-rotation-${done.id}`}>Open {done.name}</a>
         </div>
       )}
@@ -86,7 +86,7 @@ export function useRotationUpload() {
             </>
           ) : (
             <>
-              <p className={a.muted}>{checked.file!.rotation.name}: {lines.length ? `${lines.length} ${lines.length === 1 ? 'change' : 'changes'}` : 'nothing changes'} against the working copy.</p>
+              <p className={a.muted}>{checked.file!.rotation.name}: {lines.length ? `${lines.length} ${lines.length === 1 ? 'change' : 'changes'}` : 'nothing changes'}.</p>
               {checked.warnings.length > 0 && <ul className={a.uploadList}>{checked.warnings.map((x) => <li key={x}>{x}</li>)}</ul>}
               {lines.length > 0 && (
                 <ul className={a.diffList}>
@@ -97,7 +97,7 @@ export function useRotationUpload() {
             </>
           )}
           <div className={a.row}>
-            {checked.file && lines.length > 0 && <button type="button" className={a.primaryBtn} onClick={apply}>Add as a draft change</button>}
+            {checked.file && lines.length > 0 && <button type="button" className={a.primaryBtn} onClick={apply}>Apply the file</button>}
             <button type="button" className={a.linkBtn} onClick={close}>{checked.file && lines.length ? 'Cancel' : 'Close'}</button>
           </div>
         </section>

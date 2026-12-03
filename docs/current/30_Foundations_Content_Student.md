@@ -829,37 +829,6 @@ Examples: acute myocardial infarction; severe pneumonia or respiratory failure; 
 
 Hospital management is dynamic: reassess regularly and adjust the plan to the clinical response.
 
-### An individualized treatment plan
-
-![Placeholder image: research.com journal page](https://images.openai.com/static-rsc-4/AQ8d02DjyG-NnD5v6m2arSG4zSKEaDNgSlqNKVUgzjlDhM_ARdhBYwaWaR2QFEuixk10pn3hrcu-QrHpLGDjUmuT0DMLW6DriADBGagdY4SFOR1kDrcEmcYB0uSQ9-ISasZkbWG0sDOJYN9QlEz-6DEW0hU6m-haXS7S_aT5cbA?purpose=inline)
-_Placeholder. Source: research.com_
-
-Address the immediate problems and the underlying disease, across five areas:
-1. **Pharmacological treatment:** appropriate medication selection; correct dose and route; drug interactions and contraindications; monitoring for adverse effects.
-2. **Non-pharmacological treatment:** nutrition; physical activity; smoking cessation; physiotherapy and rehabilitation.
-3. **Preventive care:** vaccinations; screening when appropriate; prevention of disease complications.
-4. **Psychological and social support:** mental well-being; family support; financial and social barriers; cultural considerations.
-5. **Patient education:** understanding the disease; understanding the treatment; recognizing warning signs; knowing when and where to seek help.
-
-The best treatment is not necessarily the most complicated. It is the one that is effective, safe, acceptable and achievable for this patient.
-
-### Is the treatment working?
-
-![Placeholder image: medical device design (FORTEC UK)](https://images.openai.com/static-rsc-4/rsnIJtoP3UyFrOoSS2eVtRkPb5cnNlll4sRBuudxAYJ-3CyVcwzDIUu33LXgGMi1bnhjw_M2EybFXliRtNVWy-Fm7LldEL-xEV8rG1ZUzoNnPSE51NsHjcbEKRvqOe6DRkIXEMxBb-GtkbOibwJl2hJsTWU-a7XMbUKdLGsPo2k?purpose=inline)
-_Placeholder. Source: fortec.uk_
-
-Starting treatment is only the beginning. Monitor:
-- Improvement or deterioration of symptoms.
-- Changes in vital signs.
-- Physical examination findings.
-- Laboratory results.
-- Medication effectiveness and adverse effects.
-- Functional status and quality of life.
-
-Example, a patient treated for hypertension: blood pressure control; medication adherence; kidney function and electrolytes when indicated by treatment; cardiovascular risk factors; medication-related adverse effects.
-
-If the patient does not respond as expected, reconsider the diagnosis, treatment choice, dosage, adherence and possible complications. Do not simply continue the same treatment without reassessment.
-
 ### Remember
 1. **Assess the patient:** history, examination and clinical stability.
 2. Establish the diagnosis and priorities.
@@ -1036,6 +1005,46 @@ A high-quality discharge summary answers five questions:
 
 ---
 
+## 9. Treatment
+
+**Supports:** Medication (first visit), Inputs, and Inputs and Medication on hospital days
+**Core idea:** The best treatment is not necessarily the most complicated. It is the one that is effective, safe, acceptable and achievable for this patient.
+
+_Moved here from section 7 (Samyak, 3 Dec: the Treatment basics are the doctor's treatment-plan and monitoring slides). Wording unchanged._
+
+### An individualized treatment plan
+
+![Placeholder image: research.com journal page](https://images.openai.com/static-rsc-4/AQ8d02DjyG-NnD5v6m2arSG4zSKEaDNgSlqNKVUgzjlDhM_ARdhBYwaWaR2QFEuixk10pn3hrcu-QrHpLGDjUmuT0DMLW6DriADBGagdY4SFOR1kDrcEmcYB0uSQ9-ISasZkbWG0sDOJYN9QlEz-6DEW0hU6m-haXS7S_aT5cbA?purpose=inline)
+_Placeholder. Source: research.com_
+
+Address the immediate problems and the underlying disease, across five areas:
+1. **Pharmacological treatment:** appropriate medication selection; correct dose and route; drug interactions and contraindications; monitoring for adverse effects.
+2. **Non-pharmacological treatment:** nutrition; physical activity; smoking cessation; physiotherapy and rehabilitation.
+3. **Preventive care:** vaccinations; screening when appropriate; prevention of disease complications.
+4. **Psychological and social support:** mental well-being; family support; financial and social barriers; cultural considerations.
+5. **Patient education:** understanding the disease; understanding the treatment; recognizing warning signs; knowing when and where to seek help.
+
+The best treatment is not necessarily the most complicated. It is the one that is effective, safe, acceptable and achievable for this patient.
+
+### Is the treatment working?
+
+![Placeholder image: medical device design (FORTEC UK)](https://images.openai.com/static-rsc-4/rsnIJtoP3UyFrOoSS2eVtRkPb5cnNlll4sRBuudxAYJ-3CyVcwzDIUu33LXgGMi1bnhjw_M2EybFXliRtNVWy-Fm7LldEL-xEV8rG1ZUzoNnPSE51NsHjcbEKRvqOe6DRkIXEMxBb-GtkbOibwJl2hJsTWU-a7XMbUKdLGsPo2k?purpose=inline)
+_Placeholder. Source: fortec.uk_
+
+Starting treatment is only the beginning. Monitor:
+- Improvement or deterioration of symptoms.
+- Changes in vital signs.
+- Physical examination findings.
+- Laboratory results.
+- Medication effectiveness and adverse effects.
+- Functional status and quality of life.
+
+Example, a patient treated for hypertension: blood pressure control; medication adherence; kidney function and electrolytes when indicated by treatment; cardiovascular risk factors; medication-related adverse effects.
+
+If the patient does not respond as expected, reconsider the diagnosis, treatment choice, dosage, adherence and possible complications. Do not simply continue the same treatment without reassessment.
+
+---
+
 ## What was removed, and why
 Kept in `29_Professor_Lectures_Source_ChatGPT.md`; nothing is lost.
 - **Teaching-only material:** ChatGPT's openings, slide numbers and timings, "students should", the series plans, "my recommendation", the classroom exercises and case questions for groups, and the "If you want, I can" offers.
@@ -1050,7 +1059,7 @@ Kept in `29_Professor_Lectures_Source_ChatGPT.md`; nothing is lost.
 |---|---|---|---|
 | Prescribing: drug, dose, route, frequency, duration, allergies, interactions, renal dosing | Medication (Ancillary, every POD day, Send Home) | Treatment | Whole competency; only touched in sections 7 and 8 |
 | Writing orders: admission orders (activity, diet, monitoring), inputs (IV fluids, blood), home orders | General orders, Inputs, Home orders | Management / Treatment | Large: where learners score 0 most (doc 26) |
-| Charting during the case: history summary, hypotheses, a rationale for each decision, supports/rejects per lab, SOAP progress notes | The patient chart's 10 tabs | Documentation | Large: section 8 covers only the discharge summary (1 of 10 items in doc 19) |
+| Documentation during the case: history summary, hypotheses, a rationale for each decision, supports/rejects per lab, SOAP progress notes | The patient chart's 10 tabs | Documentation | Large: section 8 covers only the discharge summary (1 of 10 items in doc 19) |
 | The hospital day: choosing the setting (ICU/CCU/ward/discharge), daily review, repeat vs new orders | Hospital setting, POD days | Management | Medium |
 | Consultations: when to refer and to whom | Consultations | Management | Small, could be a paragraph in section 7 |
 | Imaging | Imaging inside Lab tests | Decision making | Small, could fold into section 5 |

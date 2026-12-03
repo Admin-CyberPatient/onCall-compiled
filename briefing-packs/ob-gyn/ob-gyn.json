@@ -1,0 +1,1027 @@
+{
+ "name": "OB-GYN, briefings 3 to 9 and documentation (draft, 3 Dec)",
+ "parts": [
+  {
+   "briefing": 1,
+   "part": "OB-GYN",
+   "documentation": {
+    "title": "Documentation: History taking",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       "**Pregnancy and symptoms.** Record last menstrual period or estimated gestation if known, pregnancy test, pain location, bleeding and risk factors. Document stability and signs concerning for rupture."
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "text": "For this history, the chart needs pregnancy details and a clear sense of stability.",
+      "hl": []
+     },
+     {
+      "text": "Record the last menstrual period or estimated gestation if known, the pregnancy test, where the pain is, any bleeding, and risk factors.",
+      "hl": [
+       0
+      ]
+     },
+     {
+      "text": "Then document whether the patient is stable and any signs that worry you for rupture.",
+      "hl": [
+       0
+      ]
+     }
+    ],
+    "scene": {
+     "lines": 1,
+     "kind": "chart",
+     "head": "Patient chart",
+     "items": [
+      {
+       "label": "Pregnancy and symptoms",
+       "text": "Record last menstrual period or estimated gestation if known, pregnancy test, pain location, bleeding and…"
+      }
+     ]
+    }
+   },
+   "scenes": {
+    "Bleeding, pain and pregnancy": {
+     "lines": 1,
+     "kind": "steps",
+     "head": "Bleeding, pain and pregnancy",
+     "items": [
+      {
+       "label": "Bleeding and cycle",
+       "text": "Ask about the last menstrual period, cycle regularity, amount, intermenstrual or postcoital bleeding and…"
+      },
+      {
+       "label": "Pain and genital symptoms",
+       "text": "Ask about location, onset, discharge, ulcers, lumps and urinary symptoms."
+      },
+      {
+       "label": "Pregnancy and fertility",
+       "text": "Ask about pregnancy possibility, contraception, prior pregnancies, ectopic pregnancy and fertility goals when…"
+      }
+     ]
+    },
+    "Sexual history and context": {
+     "lines": 1,
+     "kind": "steps",
+     "head": "Sexual history and context",
+     "items": [
+      {
+       "label": "Sexual history",
+       "text": "Ask privately and respectfully about partners, practices, protection, prior STIs and symptoms as relevant."
+      },
+      {
+       "label": "Context",
+       "text": "Review medications, hormone treatment, surgeries and relevant cancer risks."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "briefing": 2,
+   "part": "OB-GYN",
+   "documentation": {
+    "title": "Documentation: Physical examination",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       "**Consent and exam.** For an intimate examination, document indication, consent, chaperone offer and outcome, and findings or why the exam was deferred."
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "text": "For an intimate exam, the chart has to cover more than findings.",
+      "hl": []
+     },
+     {
+      "text": "Document why the exam was needed, the consent, that a chaperone was offered, and what the patient chose.",
+      "hl": [
+       0
+      ]
+     },
+     {
+      "text": "Then record your findings, or why you deferred the exam.",
+      "hl": [
+       0
+      ]
+     }
+    ],
+    "scene": {
+     "lines": 1,
+     "kind": "chart",
+     "head": "Patient chart",
+     "items": [
+      {
+       "label": "Consent and exam",
+       "text": "For an intimate examination, document indication, consent, chaperone offer and outcome, and findings or why…"
+      }
+     ]
+    }
+   },
+   "scenes": {
+    "Consent, then the abdomen": {
+     "lines": 1,
+     "kind": "columns",
+     "items": [
+      {
+       "label": "Consent and privacy",
+       "text": "Explain the indication, obtain consent and offer a chaperone for intimate examination."
+      },
+      {
+       "label": "General and abdominal",
+       "text": "Assess vitals, perfusion and abdominal tenderness, masses or peritoneal signs."
+      }
+     ]
+    },
+    "The focused examinations": {
+     "lines": 1,
+     "kind": "steps",
+     "head": "The focused examinations",
+     "items": [
+      {
+       "label": "Pelvic examination",
+       "text": "When indicated, inspect external genitalia and use speculum or bimanual assessment to answer a specific…"
+      },
+      {
+       "label": "Scrotal examination",
+       "text": "Inspect and palpate testes, epididymides and groins as indicated."
+      },
+      {
+       "label": "Other focused checks",
+       "text": "Examine regional nodes or breasts when relevant to the presentation."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "briefing": 3,
+   "part": "OB-GYN",
+   "slides": [
+    {
+     "title": "Clinical decision making",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**If unstable or rupture is suspected.** Resuscitate and obtain emergency gynecology or surgical assessment."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Stability comes first.",
+       "hl": []
+      },
+      {
+       "text": "If the patient is unstable, or you suspect rupture, resuscitate and get emergency gynecology or surgical assessment.",
+       "hl": [
+        0
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "focus",
+      "items": [
+       {
+        "label": "If unstable or rupture is suspected",
+        "text": "Resuscitate and obtain emergency gynecology or surgical assessment."
+       }
+      ]
+     }
+    },
+    {
+     "title": "Initial management",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**If unstable or rupture is suspected.** Resuscitate and obtain immediate gynecology or surgical assessment."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "In practice, the first steps are the same.",
+       "hl": []
+      },
+      {
+       "text": "If the patient is unstable, or you suspect rupture, start resuscitation and call for immediate gynecology or surgical assessment.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Document it the way we covered in the basics.",
+       "hl": []
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "focus",
+      "items": [
+       {
+        "label": "If unstable or rupture is suspected",
+        "text": "Resuscitate and obtain immediate gynecology or surgical assessment."
+       }
+      ]
+     }
+    }
+   ],
+   "after": [
+    "That's checking whether the patient is stable in general.",
+    "Now let's see what it looks like in OB-GYN."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of checking whether the patient is stable.",
+    "This time, we'll look only at what's specific to OB-GYN.",
+    "You can watch the basics again whenever you like."
+   ]
+  },
+  {
+   "briefing": 4,
+   "part": "OB-GYN",
+   "slides": [
+    {
+     "title": "Clinical reasoning",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "For example, a 29-year-old with a missed period has unilateral pelvic pain, spotting and a positive urine pregnancy test."
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**Leading concern.** Ectopic pregnancy is a priority until pregnancy location is established. One-sided pain and bleeding raise concern even without prior risk factors.",
+        "**Competing diagnoses.** Early intrauterine pregnancy, miscarriage, ovarian cyst and adnexal torsion can present similarly."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Let's take an example.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Imagine a 29-year-old has missed a period.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Say she has pain on one side of the pelvis, some spotting, and a positive urine pregnancy test.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "In an example like this, the leading concern would be ectopic pregnancy.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Treat it as the priority until you know where the pregnancy is.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Pain on one side with bleeding should worry you, even if she has no earlier risk factors.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Other diagnoses can look similar: an early pregnancy inside the uterus, a miscarriage, an ovarian cyst, or adnexal torsion.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Document it the way we covered in the basics.",
+       "hl": []
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "steps",
+      "head": "Clinical reasoning",
+      "items": [
+       {
+        "label": "Leading concern",
+        "text": "Ectopic pregnancy is a priority until pregnancy location is established."
+       },
+       {
+        "label": "Competing diagnoses",
+        "text": "Early intrauterine pregnancy, miscarriage, ovarian cyst and adnexal torsion can present similarly."
+       }
+      ]
+     }
+    }
+   ],
+   "after": [
+    "That's clinical reasoning in general.",
+    "Now let's see what it looks like in OB-GYN.",
+    "You'll name the leading concern and why it comes first.",
+    "And you'll weigh the competing diagnoses alongside it."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of clinical reasoning.",
+    "This time, we'll look only at what's specific to OB-GYN.",
+    "You'll name the leading concern and why it comes first.",
+    "And you'll weigh the competing diagnoses alongside it.",
+    "You can watch the basics again whenever you like."
+   ]
+  },
+  {
+   "briefing": 5,
+   "part": "OB-GYN",
+   "slides": [
+    {
+     "title": "Clinical reasoning",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Discriminating findings.** Assess vitals, abdominal tenderness and signs of bleeding. Transvaginal ultrasound helps establish location. One serum hCG value cannot determine pregnancy location."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "These findings help you tell them apart.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Check the vitals, feel for abdominal tenderness, and look for signs of bleeding.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "A transvaginal ultrasound helps show where the pregnancy is.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "A single serum hCG value can't tell you the location on its own.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Document it the way we covered in the basics.",
+       "hl": []
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "focus",
+      "items": [
+       {
+        "label": "Discriminating findings",
+        "text": "Assess vitals, abdominal tenderness and signs of bleeding."
+       }
+      ]
+     }
+    }
+   ],
+   "after": [
+    "That's choosing tests in general.",
+    "Now let's see what it looks like in OB-GYN."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of choosing tests.",
+    "This time, we'll look only at what's specific to OB-GYN.",
+    "You can watch the basics again whenever you like."
+   ]
+  },
+  {
+   "briefing": 6,
+   "part": "OB-GYN",
+   "slides": [
+    {
+     "title": "Clinical decision making",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**If stable.** Arrange urgent early-pregnancy assessment with ultrasound. If the pregnancy location remains unknown, arrange serial hCG and repeat imaging as directed by the service.",
+        "**Use symptoms to reassess urgency.** Worsening pain, fainting, shoulder-tip pain or heavy bleeding require immediate reassessment regardless of prior results."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "If the patient is stable, arrange an urgent early-pregnancy assessment with ultrasound.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "If the location is still unknown, the service will direct serial hCG tests and repeat imaging.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Keep using symptoms to judge urgency.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Worsening pain, fainting, shoulder-tip pain or heavy bleeding need reassessment straight away, whatever earlier results showed.",
+       "hl": [
+        1
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "steps",
+      "head": "Clinical decision making",
+      "items": [
+       {
+        "label": "If stable",
+        "text": "Arrange urgent early-pregnancy assessment with ultrasound."
+       },
+       {
+        "label": "Use symptoms to reassess urgency",
+        "text": "Worsening pain, fainting, shoulder-tip pain or heavy bleeding require immediate reassessment regardless of…"
+       }
+      ]
+     }
+    }
+   ],
+   "after": [
+    "That's reaching a working diagnosis in general.",
+    "Now let's see what it looks like in OB-GYN."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of reaching a working diagnosis.",
+    "This time, we'll look only at what's specific to OB-GYN.",
+    "You can watch the basics again whenever you like."
+   ],
+   "documentation": {
+    "title": "Documentation: Working and final diagnosis",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       "**Diagnosis and contingency.** Record ultrasound findings, timed serum hCG values and whether pregnancy location is confirmed or unknown. Explain the rationale for urgent referral, observation or treatment."
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "text": "In the diagnosis note, say what's known and what isn't yet.",
+      "hl": []
+     },
+     {
+      "text": "Record the ultrasound findings and the serum hCG values with their times.",
+      "hl": [
+       0
+      ]
+     },
+     {
+      "text": "State whether the pregnancy location is confirmed or still unknown.",
+      "hl": [
+       0
+      ]
+     },
+     {
+      "text": "Then explain why you chose urgent referral, observation or treatment.",
+      "hl": [
+       0
+      ]
+     }
+    ],
+    "scene": {
+     "lines": 1,
+     "kind": "chart",
+     "head": "Patient chart",
+     "items": [
+      {
+       "label": "Diagnosis and contingency",
+       "text": "Record ultrasound findings, timed serum hCG values and whether pregnancy location is confirmed or unknown."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "briefing": 7,
+   "part": "OB-GYN",
+   "slides": [
+    {
+     "title": "Initial management",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "For example, an adult with a positive pregnancy test has unilateral pelvic pain and spotting."
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**If stable.** Arrange urgent early-pregnancy assessment and ultrasound. If pregnancy location is unknown, arrange serial hCG and repeat imaging with the treating service.",
+        "**Choose treatment with specialists.** Confirmed ectopic pregnancy may be managed expectantly, with methotrexate or surgically depending on symptoms, imaging, hCG, contraindications and ability to follow up."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Here's an example to work through.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Suppose an adult with a positive pregnancy test has pain on one side of the pelvis and spotting.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "When the patient is stable, arrange an urgent early-pregnancy assessment and ultrasound.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "If you still don't know where the pregnancy is, plan serial hCG and repeat imaging with the treating service.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Once an ectopic pregnancy is confirmed, choose treatment with the specialists.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "The options are watching and waiting, methotrexate, or surgery.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "The choice depends on symptoms, imaging, hCG, contraindications, and whether the patient can follow up.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Document it the way we covered in the basics.",
+       "hl": []
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "steps",
+      "head": "Initial management",
+      "items": [
+       {
+        "label": "If stable",
+        "text": "Arrange urgent early-pregnancy assessment and ultrasound."
+       },
+       {
+        "label": "Choose treatment with specialists",
+        "text": "Confirmed ectopic pregnancy may be managed expectantly, with methotrexate or surgically depending on…"
+       }
+      ]
+     }
+    }
+   ],
+   "after": [
+    "That's managing the patient in general.",
+    "Now let's see what it looks like in OB-GYN.",
+    "You'll know what to arrange when the patient is stable.",
+    "And you'll choose treatment together with specialists."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of managing the patient.",
+    "This time, we'll look only at what's specific to OB-GYN.",
+    "You'll know what to arrange when the patient is stable.",
+    "And you'll choose treatment together with specialists.",
+    "You can watch the basics again whenever you like."
+   ]
+  },
+  {
+   "briefing": 8,
+   "part": "OB-GYN",
+   "slides": [
+    {
+     "title": "Clinical decision making",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Close the loop.** Confirm responsibility for follow-up until the location or outcome is established."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Before she goes, be clear about who is responsible for follow-up until the location or the outcome is known.",
+       "hl": [
+        0
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "focus",
+      "items": [
+       {
+        "label": "Close the loop",
+        "text": "Confirm responsibility for follow-up until the location or outcome is established."
+       }
+      ]
+     }
+    },
+    {
+     "title": "Follow-up and prevention",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Monitor to resolution.** Follow the method-specific plan, including serial hCG when indicated. A plateau, rise or new symptoms requires reassessment.",
+        "**Give explicit return precautions.** Worsening pain, fainting, shoulder-tip pain or heavy bleeding merits immediate assessment.",
+        "**Discuss recovery.** Offer emotional support, discuss contraception or future pregnancy plans as appropriate and advise early assessment in a subsequent pregnancy."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Monitor until this resolves.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Follow the plan for the chosen method, with serial hCG when it's indicated.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "If the hCG plateaus or rises, or new symptoms appear, reassess.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Be explicit about when to come back.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Worsening pain, fainting, shoulder-tip pain or heavy bleeding need immediate assessment.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Then talk about recovery.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Offer emotional support, discuss contraception or future pregnancy plans where appropriate, and advise early assessment in any later pregnancy.",
+       "hl": [
+        2
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "steps",
+      "head": "Follow-up and prevention",
+      "items": [
+       {
+        "label": "Monitor to resolution",
+        "text": "Follow the method-specific plan, including serial hCG when indicated."
+       },
+       {
+        "label": "Give explicit return precautions",
+        "text": "Worsening pain, fainting, shoulder-tip pain or heavy bleeding merits immediate assessment."
+       },
+       {
+        "label": "Discuss recovery",
+        "text": "Offer emotional support, discuss contraception or future pregnancy plans as appropriate and advise early…"
+       }
+      ]
+     }
+    },
+    {
+     "title": "References",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "Reference: [NICE ectopic pregnancy diagnosis guidance](https://www.nice.org.uk/guidance/NG126/chapter/diagnosis-of-viable-intrauterine-pregnancy-and-of-tubal-ectopic-pregnancy)"
+      },
+      {
+       "t": "p",
+       "text": "Reference: [NICE management of tubal ectopic pregnancy](https://www.nice.org.uk/guidance/NG126/chapter/management-of-tubal-ectopic-pregnancy)"
+      }
+     ],
+     "lines": [
+      {
+       "text": "These are the sources behind this part, if you want to read further.",
+       "hl": "all"
+      },
+      {
+       "text": "The first is the NICE guidance on diagnosing ectopic pregnancy.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "The second is the NICE guidance on managing tubal ectopic pregnancy.",
+       "hl": [
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "after": [
+    "That's discharge and follow-up in general.",
+    "Now let's see what it looks like in OB-GYN.",
+    "You'll close the loop on who owns the follow-up.",
+    "You'll monitor until things resolve.",
+    "You'll give clear return precautions.",
+    "And you'll talk with the patient about recovery."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of discharge and follow-up.",
+    "This time, we'll look only at what's specific to OB-GYN.",
+    "You'll close the loop on who owns the follow-up.",
+    "You'll monitor until things resolve.",
+    "You'll give clear return precautions.",
+    "And you'll talk with the patient about recovery.",
+    "You can watch the basics again whenever you like."
+   ],
+   "documentation": {
+    "title": "Documentation: Discharge, follow-up and the discharge summary",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       "**Follow-up ownership.** Specify the next test, date and team responsible for reviewing it and contacting the patient. Record emergency precautions and any missed-appointment plan."
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "text": "Make follow-up someone's job in the chart.",
+      "hl": []
+     },
+     {
+      "text": "Write the next test, its date, and which team will review it and contact the patient.",
+      "hl": [
+       0
+      ]
+     },
+     {
+      "text": "Record the emergency precautions you gave and the plan if an appointment is missed.",
+      "hl": [
+       0
+      ]
+     }
+    ],
+    "scene": {
+     "lines": 1,
+     "kind": "chart",
+     "head": "Patient chart",
+     "items": [
+      {
+       "label": "Follow-up ownership",
+       "text": "Specify the next test, date and team responsible for reviewing it and contacting the patient."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "briefing": 9,
+   "part": "OB-GYN",
+   "slides": [
+    {
+     "title": "First-line and urgent treatment",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "For example, unilateral pelvic pain and spotting accompany a positive pregnancy test. The pathway depends on stability, imaging and pregnancy location."
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**Operate when bleeding or rupture is suspected.** Hemodynamic instability or suspected rupture requires emergency surgical assessment. Significant pain or inability to complete follow-up may also favor surgery.",
+        "**Choose a conservative option only when eligible.** Selected stable, pain-free patients with a small unruptured tubal ectopic pregnancy and low hCG may qualify for expectant care.",
+        "**Use methotrexate selectively.** Consider it for eligible stable patients with a confirmed unruptured ectopic pregnancy, no contraindications and reliable follow-up after viable intrauterine pregnancy has been excluded."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Let's work through an example.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Imagine a patient with pain on one side of the pelvis, some spotting and a positive pregnancy test.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "What you do next depends on stability, imaging and where the pregnancy is.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "If you suspect bleeding or rupture, think surgery.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "An unstable patient or suspected rupture needs emergency surgical assessment, and significant pain or unreliable follow-up can also point that way.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Watching and waiting is only for eligible patients.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "That means stable, pain-free patients with a small, unruptured tubal ectopic pregnancy and a low hCG.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Methotrexate is for selected patients too.",
+       "hl": [
+        3
+       ]
+      },
+      {
+       "text": "It fits stable patients with a confirmed unruptured ectopic, no contraindications and reliable follow-up, once a viable pregnancy in the uterus is excluded.",
+       "hl": [
+        3
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "alert",
+      "items": [
+       {
+        "label": "Operate when bleeding or rupture is suspected",
+        "text": "Hemodynamic instability or suspected rupture requires emergency surgical assessment."
+       },
+       {
+        "label": "Choose a conservative option only when eligible",
+        "text": "Selected stable, pain-free patients with a small unruptured tubal ectopic pregnancy and low hCG may qualify…"
+       },
+       {
+        "label": "Use methotrexate selectively",
+        "text": "Consider it for eligible stable patients with a confirmed unruptured ectopic pregnancy, no contraindications…"
+       }
+      ],
+      "head": "First-line and urgent treatment"
+     }
+    },
+    {
+     "title": "Treatment selection and monitoring",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**After methotrexate.** Check hCG on days 4 and 7, then weekly if declining appropriately until negative. Plateauing or rising hCG requires reassessment for further treatment.",
+        "**Choose the surgical approach with gynecology.** Laparoscopy is preferred when feasible. Salpingectomy or tube-sparing surgery depends on the clinical findings and fertility considerations. Follow hCG after tube-sparing surgery.",
+        "**Watch for rupture during follow-up.** Worsening pain, fainting, shoulder-tip pain or heavy bleeding requires immediate assessment."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "After methotrexate, follow hCG closely.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Check it on days 4 and 7, then weekly while it falls appropriately until negative.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "If it plateaus or rises, reassess for further treatment.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "If surgery is needed, plan the approach with gynecology.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Laparoscopy is preferred when feasible, and whether you remove the tube or spare it depends on findings and fertility.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "If the tube is spared, keep following hCG.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Throughout follow-up, stay alert to rupture.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Worsening pain, fainting, shoulder-tip pain or heavy bleeding needs assessing straight away.",
+       "hl": [
+        2
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "steps",
+      "head": "Treatment selection and monitoring",
+      "items": [
+       {
+        "label": "After methotrexate",
+        "text": "Check hCG on days 4 and 7, then weekly if declining appropriately until negative."
+       },
+       {
+        "label": "Choose the surgical approach with gynecology",
+        "text": "Laparoscopy is preferred when feasible."
+       },
+       {
+        "label": "Watch for rupture during follow-up",
+        "text": "Worsening pain, fainting, shoulder-tip pain or heavy bleeding requires immediate assessment."
+       }
+      ]
+     }
+    },
+    {
+     "title": "References",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "Reference: [NICE ectopic pregnancy diagnosis guidance](https://www.nice.org.uk/guidance/NG126/chapter/diagnosis-of-viable-intrauterine-pregnancy-and-of-tubal-ectopic-pregnancy)"
+      },
+      {
+       "t": "p",
+       "text": "Reference: [NICE management of tubal ectopic pregnancy](https://www.nice.org.uk/guidance/NG126/chapter/management-of-tubal-ectopic-pregnancy)"
+      }
+     ],
+     "lines": [
+      {
+       "text": "These are the references behind this part, if you want to read further.",
+       "hl": "all"
+      },
+      {
+       "text": "Document it the way we covered in the basics.",
+       "hl": []
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

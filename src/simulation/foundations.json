@@ -3950,65 +3950,6 @@
      "text": "Hospital management is dynamic: reassess regularly and adjust the plan to the clinical response."
     },
     {
-     "t": "h",
-     "text": "An individualized treatment plan"
-    },
-    {
-     "t": "img",
-     "alt": "research.com journal page",
-     "source": "research.com"
-    },
-    {
-     "t": "p",
-     "text": "Address the immediate problems and the underlying disease, across five areas:"
-    },
-    {
-     "t": "ol",
-     "items": [
-      "**Pharmacological treatment:** appropriate medication selection; correct dose and route; drug interactions and contraindications; monitoring for adverse effects.",
-      "**Non-pharmacological treatment:** nutrition; physical activity; smoking cessation; physiotherapy and rehabilitation.",
-      "**Preventive care:** vaccinations; screening when appropriate; prevention of disease complications.",
-      "**Psychological and social support:** mental well-being; family support; financial and social barriers; cultural considerations.",
-      "**Patient education:** understanding the disease; understanding the treatment; recognizing warning signs; knowing when and where to seek help."
-     ]
-    },
-    {
-     "t": "p",
-     "text": "The best treatment is not necessarily the most complicated. It is the one that is effective, safe, acceptable and achievable for this patient."
-    },
-    {
-     "t": "h",
-     "text": "Is the treatment working?"
-    },
-    {
-     "t": "img",
-     "alt": "medical device design (FORTEC UK)",
-     "source": "fortec.uk"
-    },
-    {
-     "t": "p",
-     "text": "Starting treatment is only the beginning. Monitor:"
-    },
-    {
-     "t": "ul",
-     "items": [
-      "Improvement or deterioration of symptoms.",
-      "Changes in vital signs.",
-      "Physical examination findings.",
-      "Laboratory results.",
-      "Medication effectiveness and adverse effects.",
-      "Functional status and quality of life."
-     ]
-    },
-    {
-     "t": "p",
-     "text": "Example, a patient treated for hypertension: blood pressure control; medication adherence; kidney function and electrolytes when indicated by treatment; cardiovascular risk factors; medication-related adverse effects."
-    },
-    {
-     "t": "p",
-     "text": "If the patient does not respond as expected, reconsider the diagnosis, treatment choice, dosage, adherence and possible complications. Do not simply continue the same treatment without reassessment."
-    },
-    {
      "t": "remember",
      "blocks": [
       {
@@ -4041,12 +3982,11 @@
        "t": "ul",
        "items": [
         "Manage the patient, not just the disease",
-        "Decide between the clinic and the hospital",
-        "Build a plan, and check it's working"
+        "Decide between the clinic and the hospital"
        ]
       }
      ],
-     "say": "Now, what to do for the patient. By the end of this briefing, you'll see why management is much more than prescribing. You'll be able to decide whether someone can be treated in the clinic or needs the hospital. And you'll know how to build a plan and check that it's working.",
+     "say": "Now, what to do for the patient. By the end of this briefing, you'll see why management is much more than prescribing. And you'll be able to decide whether someone can be treated in the clinic or needs the hospital.",
      "lines": [
       {
        "text": "Now, what to do for the patient.",
@@ -4059,15 +3999,9 @@
        ]
       },
       {
-       "text": "You'll be able to decide whether someone can be treated in the clinic or needs the hospital.",
+       "text": "And you'll be able to decide whether someone can be treated in the clinic or needs the hospital.",
        "hl": [
         2
-       ]
-      },
-      {
-       "text": "And you'll know how to build a plan and check that it's working.",
-       "hl": [
-        3
        ]
       }
      ]
@@ -4293,110 +4227,6 @@
        "hl": [
         1
        ]
-      }
-     ]
-    },
-    {
-     "title": "A plan for this patient",
-     "blocks": [
-      {
-       "t": "ol",
-       "items": [
-        "**Medicines:** the right drug, dose and route; interactions; side effects",
-        "**Without medicines:** nutrition, activity, stopping smoking, rehabilitation",
-        "**Prevention:** vaccines, screening, avoiding complications",
-        "**Support:** mental well-being, family, money and social barriers, culture",
-        "**Education:** the illness, the treatment, warning signs, when to seek help"
-       ]
-      },
-      {
-       "t": "quote",
-       "text": "Effective, safe, acceptable and achievable for this patient."
-      }
-     ],
-     "say": "A good plan covers all five areas, the immediate problems as well as the underlying disease. And the best treatment is the one this patient can manage.",
-     "lines": [
-      {
-       "text": "A good plan covers all five areas, the immediate problems as well as the underlying disease.",
-       "hl": "all"
-      },
-      {
-       "text": "And the best treatment is the one this patient can manage.",
-       "hl": [
-        5
-       ]
-      }
-     ]
-    },
-    {
-     "title": "Is it working?",
-     "blocks": [
-      {
-       "t": "ul",
-       "items": [
-        "Symptoms, better or worse",
-        "Vital signs and examination",
-        "Lab results",
-        "Effect and side effects of medicines",
-        "Function and quality of life"
-       ]
-      }
-     ],
-     "say": "Starting treatment is only the beginning. Keep checking their symptoms, their vital signs and their exam. Look at the lab results and at what the medicines are doing. And ask how they're managing day to day. If the patient doesn't respond the way you expected, step back. Is the diagnosis right? The treatment, the dose? Are they taking it? Is there a complication? Never just carry on with the same treatment without reassessing.",
-     "lines": [
-      {
-       "text": "Starting treatment is only the beginning.",
-       "hl": []
-      },
-      {
-       "text": "Keep checking their symptoms, their vital signs and their exam.",
-       "hl": [
-        0,
-        1
-       ]
-      },
-      {
-       "text": "Look at the lab results and at what the medicines are doing.",
-       "hl": [
-        2,
-        3
-       ]
-      },
-      {
-       "text": "And ask how they're managing day to day.",
-       "hl": [
-        4
-       ]
-      },
-      {
-       "text": "If the patient doesn't respond the way you expected, step back.",
-       "hl": [
-        0
-       ]
-      },
-      {
-       "text": "Is the diagnosis right?",
-       "hl": []
-      },
-      {
-       "text": "The treatment, the dose?",
-       "hl": [
-        3
-       ]
-      },
-      {
-       "text": "Are they taking it?",
-       "hl": [
-        3
-       ]
-      },
-      {
-       "text": "Is there a complication?",
-       "hl": []
-      },
-      {
-       "text": "Never just carry on with the same treatment without reassessing.",
-       "hl": []
       }
      ]
     },
@@ -5101,6 +4931,214 @@
       },
       {
        "text": "A patient is truly discharged once the next stage of their care is clearly planned and communicated.",
+       "hl": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "title": "Treatment",
+   "supports": "Medication (first visit), Inputs, and Inputs and Medication on hospital days",
+   "core": "The best treatment is not necessarily the most complicated. It is the one that is effective, safe, acceptable and achievable for this patient.",
+   "blocks": [
+    {
+     "t": "h",
+     "text": "An individualized treatment plan"
+    },
+    {
+     "t": "img",
+     "alt": "research.com journal page",
+     "source": "research.com"
+    },
+    {
+     "t": "p",
+     "text": "Address the immediate problems and the underlying disease, across five areas:"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "**Pharmacological treatment:** appropriate medication selection; correct dose and route; drug interactions and contraindications; monitoring for adverse effects.",
+      "**Non-pharmacological treatment:** nutrition; physical activity; smoking cessation; physiotherapy and rehabilitation.",
+      "**Preventive care:** vaccinations; screening when appropriate; prevention of disease complications.",
+      "**Psychological and social support:** mental well-being; family support; financial and social barriers; cultural considerations.",
+      "**Patient education:** understanding the disease; understanding the treatment; recognizing warning signs; knowing when and where to seek help."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "The best treatment is not necessarily the most complicated. It is the one that is effective, safe, acceptable and achievable for this patient."
+    },
+    {
+     "t": "h",
+     "text": "Is the treatment working?"
+    },
+    {
+     "t": "img",
+     "alt": "medical device design (FORTEC UK)",
+     "source": "fortec.uk"
+    },
+    {
+     "t": "p",
+     "text": "Starting treatment is only the beginning. Monitor:"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "Improvement or deterioration of symptoms.",
+      "Changes in vital signs.",
+      "Physical examination findings.",
+      "Laboratory results.",
+      "Medication effectiveness and adverse effects.",
+      "Functional status and quality of life."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "Example, a patient treated for hypertension: blood pressure control; medication adherence; kidney function and electrolytes when indicated by treatment; cardiovascular risk factors; medication-related adverse effects."
+    },
+    {
+     "t": "p",
+     "text": "If the patient does not respond as expected, reconsider the diagnosis, treatment choice, dosage, adherence and possible complications. Do not simply continue the same treatment without reassessment."
+    }
+   ],
+   "lecture": [
+    {
+     "title": "In this briefing",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "By the end of this briefing, you'll be able to:"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Build a treatment plan for this patient",
+        "Check that the treatment is working"
+       ]
+      }
+     ],
+     "say": "Now, the treatment itself. By the end of this briefing, you'll be able to build a treatment plan for this patient. And you'll know how to check that it's working.",
+     "lines": [
+      {
+       "text": "Now, the treatment itself.",
+       "hl": []
+      },
+      {
+       "text": "By the end of this briefing, you'll be able to build a treatment plan for this patient.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "And you'll know how to check that it's working.",
+       "hl": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "title": "A plan for this patient",
+     "blocks": [
+      {
+       "t": "ol",
+       "items": [
+        "**Medicines:** the right drug, dose and route; interactions; side effects",
+        "**Without medicines:** nutrition, activity, stopping smoking, rehabilitation",
+        "**Prevention:** vaccines, screening, avoiding complications",
+        "**Support:** mental well-being, family, money and social barriers, culture",
+        "**Education:** the illness, the treatment, warning signs, when to seek help"
+       ]
+      },
+      {
+       "t": "quote",
+       "text": "Effective, safe, acceptable and achievable for this patient."
+      }
+     ],
+     "say": "A good plan covers all five areas, the immediate problems as well as the underlying disease. And the best treatment is the one this patient can manage.",
+     "lines": [
+      {
+       "text": "A good plan covers all five areas, the immediate problems as well as the underlying disease.",
+       "hl": "all"
+      },
+      {
+       "text": "And the best treatment is the one this patient can manage.",
+       "hl": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Is it working?",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "Symptoms, better or worse",
+        "Vital signs and examination",
+        "Lab results",
+        "Effect and side effects of medicines",
+        "Function and quality of life"
+       ]
+      }
+     ],
+     "say": "Starting treatment is only the beginning. Keep checking their symptoms, their vital signs and their exam. Look at the lab results and at what the medicines are doing. And ask how they're managing day to day. If the patient doesn't respond the way you expected, step back. Is the diagnosis right? The treatment, the dose? Are they taking it? Is there a complication? Never just carry on with the same treatment without reassessing.",
+     "lines": [
+      {
+       "text": "Starting treatment is only the beginning.",
+       "hl": []
+      },
+      {
+       "text": "Keep checking their symptoms, their vital signs and their exam.",
+       "hl": [
+        0,
+        1
+       ]
+      },
+      {
+       "text": "Look at the lab results and at what the medicines are doing.",
+       "hl": [
+        2,
+        3
+       ]
+      },
+      {
+       "text": "And ask how they're managing day to day.",
+       "hl": [
+        4
+       ]
+      },
+      {
+       "text": "If the patient doesn't respond the way you expected, step back.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Is the diagnosis right?",
+       "hl": []
+      },
+      {
+       "text": "The treatment, the dose?",
+       "hl": [
+        3
+       ]
+      },
+      {
+       "text": "Are they taking it?",
+       "hl": [
+        3
+       ]
+      },
+      {
+       "text": "Is there a complication?",
+       "hl": []
+      },
+      {
+       "text": "Never just carry on with the same treatment without reassessing.",
        "hl": []
       }
      ]

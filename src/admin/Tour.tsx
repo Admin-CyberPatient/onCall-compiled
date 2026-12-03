@@ -1,6 +1,6 @@
 // Show me around (Samyak, 10 Nov): the charge nurse's first-visit tip on each learner page, and the stops of her
 // "Show me around" tour (where she points, in order, and what she says there). Add, edit, reorder or remove them.
-// Learner-facing content, so edits go through review. Rule 28 (and 19 for time words).
+// Learner-facing content; edits go live at once (3 Dec). Rule 28 (and 19 for time words).
 import { useState } from 'react'
 import { Icon, Segmented } from '../components/basics'
 import { DEFAULT_TOUR, TOUR_PAGES, TOUR_PLACES, tourPlacesFor, type TourPage as TourPageContent, type TourStop } from '../data/content'
@@ -11,7 +11,7 @@ import a from './admin.module.css'
 const placeLabel = (id: string) => TOUR_PLACES.find((x) => x.id === id)?.label ?? id
 
 export function TourPage() {
-  const { content, problems, setTour, sendForReview } = useAdmin()
+  const { content, problems, setTour } = useAdmin()
   const [page, setPage] = useState(TOUR_PAGES[0].id)
   const [shown, setShown] = useState(0)
   const all = content.tour
@@ -20,7 +20,6 @@ export function TourPage() {
   const unused = places.filter((x) => !t.stops.some((s) => s.target === x.id))
   const ps = problems.filter((p) => p.field === 'tour')
   const here = ps.filter((p) => p.page === page)
-  const ch = content.changes.find((c) => c.area === 'Show me around')
   const pageLabel = TOUR_PAGES.find((x) => x.id === page)?.label ?? page
 
   const put = (next: TourPageContent) => setTour({ ...structuredClone(all), [page]: next })
@@ -36,8 +35,6 @@ export function TourPage() {
           <h1 className={a.h1}>Show me around</h1>
           <p className={a.sub}>What the charge nurse says the first time a learner opens each page, and the stops of her “Show me around” tour.</p>
         </div>
-        {ch && (ch.status === 'draft' || ch.status === 'returned') && <button type="button" className={a.secondary} onClick={() => sendForReview(ch.id)}>Send for review</button>}
-        {ch && ch.status !== 'draft' && ch.status !== 'returned' && <span className={a.edited}>{ch.status === 'review' ? 'In review' : 'Approved, not published'}</span>}
       </div>
 
       <div className={a.tabScroll}>

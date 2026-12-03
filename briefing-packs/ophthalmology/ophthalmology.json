@@ -1,0 +1,1302 @@
+{
+ "name": "Ophthalmology, briefings 3 to 9 and documentation (draft, 3 Dec)",
+ "parts": [
+  {
+   "briefing": 1,
+   "part": "Ophthalmology",
+   "documentation": {
+    "title": "Documentation: History taking",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       "**Symptoms and laterality.** Record the exact eye involved, onset and progression, flashes, floaters, curtain or field loss, and relevant eye trauma or surgery."
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "text": "For an eye history, start the chart with which eye.",
+      "hl": []
+     },
+     {
+      "text": "Record the exact eye involved, when it began and how it has progressed.",
+      "hl": [
+       0
+      ]
+     },
+     {
+      "text": "Note flashes, floaters, a curtain or field loss, and any relevant eye trauma or surgery.",
+      "hl": [
+       0
+      ]
+     }
+    ],
+    "scene": {
+     "lines": 1,
+     "kind": "chart",
+     "head": "Patient chart",
+     "items": [
+      {
+       "label": "Symptoms and laterality",
+       "text": "Record the exact eye involved, onset and progression, flashes, floaters, curtain or field loss, and relevant…"
+      }
+     ]
+    }
+   },
+   "scenes": {
+    "Vision": {
+     "lines": 1,
+     "kind": "focus",
+     "items": [
+      {
+       "label": "Vision",
+       "text": "Ask about onset, one eye or both, pain, redness, flashes, floaters, field loss and double vision."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "briefing": 2,
+   "part": "Ophthalmology",
+   "documentation": {
+    "title": "Documentation: Physical examination",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       "**Eye findings.** Record visual acuity for each eye and whether correction was used. Include pupils and fields if tested and state limitations of the bedside exam."
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "text": "Your eye exam note should be precise.",
+      "hl": []
+     },
+     {
+      "text": "Record visual acuity for each eye, and whether correction was used.",
+      "hl": [
+       0
+      ]
+     },
+     {
+      "text": "Include pupils and fields if you tested them, and state what a bedside exam can't tell you.",
+      "hl": [
+       0
+      ]
+     }
+    ],
+    "scene": {
+     "lines": 1,
+     "kind": "chart",
+     "head": "Patient chart",
+     "items": [
+      {
+       "label": "Eye findings",
+       "text": "Record visual acuity for each eye and whether correction was used."
+      }
+     ]
+    }
+   },
+   "scenes": {
+    "Examining the eyes": {
+     "lines": 1,
+     "kind": "columns",
+     "items": [
+      {
+       "label": "Eyes",
+       "text": "Measure visual acuity in each eye with correction as available."
+      },
+      {
+       "label": "Focused eye examination",
+       "text": "Use fluorescein or fundoscopy when indicated and within skill."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "briefing": 3,
+   "part": "Ophthalmology",
+   "slides": [
+    {
+     "title": "First aid comes first",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Chemical splash.** Start copious irrigation at once with saline or clean water, and take the history while you irrigate. A trained team can check the pH and keep irrigating until it stays normal after a pause.",
+        "**Suspected open globe.** Don't press on or move the eye. Leave any embedded object in place, cover the eye with a rigid shield that touches neither the eye nor the object, and get ophthalmology and emergency help now.",
+        "**Both at once.** With a chemical splash and a suspected penetrating injury, get specialist advice now and don't direct irrigation into the injured eye.",
+        "**Vision when it's safe.** Check acuity only when it won't delay first aid. Leave tonometry and lid manipulation until later."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "With an eye injury, how it happened decides what you do first.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "After a chemical splash, start rinsing the eye right away with saline or clean water, and take the history while you rinse.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "If the team can check the pH, keep rinsing until it stays normal after a pause.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "If the eye may be open, don't press on it or move it.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Leave anything stuck in it where it is, put a rigid shield over it that doesn't touch the eye, and call ophthalmology and emergency now.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "If it's both, a splash and a possible penetrating injury, get specialist advice and don't rinse into the injured eye.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Check the vision when you can do it without holding up first aid, and leave the pressure check and the lids alone for now.",
+       "hl": [
+        3
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "alert",
+      "items": [
+       {
+        "label": "Chemical splash",
+        "text": "Start copious irrigation at once with saline or clean water, and take the history while you irrigate."
+       },
+       {
+        "label": "Suspected open globe",
+        "text": "Don't press on or move the eye."
+       },
+       {
+        "label": "Both at once",
+        "text": "With a chemical splash and a suspected penetrating injury, get specialist advice now and don't direct…"
+       },
+       {
+        "label": "Vision when it's safe",
+        "text": "Check acuity only when it won't delay first aid."
+       }
+      ],
+      "head": "First aid comes first"
+     }
+    },
+    {
+     "title": "Escalate now",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Sudden painless loss in one eye.** Needs immediate assessment. If you suspect retinal ischemia, even after a brief episode that has passed, activate the local stroke pathway.",
+        "**Age 50 or older.** Ask about a new headache, scalp tenderness and jaw pain with chewing. Suspected giant cell arteritis with visual symptoms needs immediate escalation.",
+        "**Neurologic signs.** Focal deficits, or a new field defect in both eyes that suggests a stroke, need immediate escalation.",
+        "**Severe pain with halos.** Severe pain with halos, headache, nausea or an abnormal pupil needs emergency evaluation."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "If one eye loses its vision suddenly and without pain, the patient needs to be seen now.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "If you think the retina isn't getting enough blood, start the local stroke pathway, even if the episode has already passed.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "In anyone 50 or older, ask about a new headache, a tender scalp and jaw pain when they chew.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "If you suspect giant cell arteritis and the vision is affected, escalate straight away.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "The same goes for focal neurologic signs, or a new field loss in both eyes that looks like a stroke.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "And severe eye pain with halos, headache, nausea or an odd-looking pupil needs emergency care.",
+       "hl": [
+        3
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "alert",
+      "items": [
+       {
+        "label": "Sudden painless loss in one eye",
+        "text": "Needs immediate assessment."
+       },
+       {
+        "label": "Age 50 or older",
+        "text": "Ask about a new headache, scalp tenderness and jaw pain with chewing."
+       },
+       {
+        "label": "Neurologic signs",
+        "text": "Focal deficits, or a new field defect in both eyes that suggests a stroke, need immediate escalation."
+       },
+       {
+        "label": "Severe pain with halos",
+        "text": "Severe pain with halos, headache, nausea or an abnormal pupil needs emergency evaluation."
+       }
+      ],
+      "head": "Escalate now"
+     }
+    },
+    {
+     "title": "See the eye team today",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Flashes, floaters, a curtain.** New flashes or floaters with a curtain or field loss need urgent same-day eye assessment.",
+        "**A red eye with warning signs.** Reduced vision, significant pain or photophobia, or a corneal opacity or defect need same-day assessment.",
+        "**Contact lenses.** With pain, photophobia or reduced vision, the patient removes the lenses if they safely can and is seen urgently.",
+        "**After eye surgery.** New pain or reduced vision after an eye operation is escalated immediately."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "New flashes or floaters, with a curtain or a gap in the vision, mean an eye assessment the same day.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "A red eye needs the same if the vision is down, there's real pain or light sensitivity, or you can see a spot or a defect on the cornea.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "A contact lens wearer with pain, light sensitivity or blurred vision takes the lenses out if they safely can and is seen urgently.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "After eye surgery, new pain or worse vision goes up the line straight away.",
+       "hl": [
+        3
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "alert",
+      "items": [
+       {
+        "label": "Flashes, floaters, a curtain",
+        "text": "New flashes or floaters with a curtain or field loss need urgent same-day eye assessment."
+       },
+       {
+        "label": "A red eye with warning signs",
+        "text": "Reduced vision, significant pain or photophobia, or a corneal opacity or defect need same-day assessment."
+       },
+       {
+        "label": "Contact lenses",
+        "text": "With pain, photophobia or reduced vision, the patient removes the lenses if they safely can and is seen…"
+       },
+       {
+        "label": "After eye surgery",
+        "text": "New pain or reduced vision after an eye operation is escalated immediately."
+       }
+      ]
+     }
+    },
+    {
+     "title": "Blunt injury and handover",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Blunt injury.** Reduced vision, restricted eye movement, double vision or visible blood in front of the iris need urgent assessment.",
+        "**Hand over.** Give the onset or last-known-normal time, the side, the acuity, the other findings and where the patient is going."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "After a blunt injury, reduced vision, an eye that doesn't move fully, double vision or blood in front of the iris all need urgent assessment.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "When you hand over, give the time it started or when they last saw normally, which side, the acuity, what else you found, and where the patient is going.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Document it the way we covered in the basics.",
+       "hl": []
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "steps",
+      "head": "Blunt injury and handover",
+      "items": [
+       {
+        "label": "Blunt injury",
+        "text": "Reduced vision, restricted eye movement, double vision or visible blood in front of the iris need urgent…"
+       },
+       {
+        "label": "Hand over",
+        "text": "Give the onset or last-known-normal time, the side, the acuity, the other findings and where the patient is…"
+       }
+      ]
+     }
+    }
+   ],
+   "after": [
+    "That's checking whether the patient is stable in general.",
+    "Now let's see what it looks like in Ophthalmology."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of checking whether the patient is stable.",
+    "This time, we'll look only at what's specific to Ophthalmology.",
+    "You can watch the basics again whenever you like."
+   ]
+  },
+  {
+   "briefing": 4,
+   "part": "Ophthalmology",
+   "slides": [
+    {
+     "title": "Place the problem",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**One eye or both.** If symptoms are still present, have the patient cover each eye in turn, without pressing on it.",
+        "**How it came on.** Ask when the patient last saw normally, how quickly it developed, and whether it is persistent or came and went.",
+        "**Which part of the field.** Ask whether the loss affects the centre, the periphery or one side.",
+        "**What comes with it.** Pain, redness, flashes, new floaters, a curtain-like shadow and focal neurologic symptoms."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Start by placing the problem: is it one eye or both?",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "If it's still there, have the patient cover each eye in turn, without pressing on it.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Ask when they last saw normally, how fast it came on, and whether it's constant or came and went.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Find out whether it's the centre of the vision, the edges or one side.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Then ask what comes with it: pain, redness, flashes, new floaters, a shadow like a curtain, or any neurologic symptoms.",
+       "hl": [
+        3
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "steps",
+      "head": "Place the problem",
+      "items": [
+       {
+        "label": "One eye or both",
+        "text": "If symptoms are still present, have the patient cover each eye in turn, without pressing on it."
+       },
+       {
+        "label": "How it came on",
+        "text": "Ask when the patient last saw normally, how quickly it developed, and whether it is persistent or came and…"
+       },
+       {
+        "label": "Which part of the field",
+        "text": "Ask whether the loss affects the centre, the periphery or one side."
+       },
+       {
+        "label": "What comes with it",
+        "text": "Pain, redness, flashes, new floaters, a curtain-like shadow and focal neurologic symptoms."
+       }
+      ]
+     }
+    },
+    {
+     "title": "Patterns in gradual change",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Glare and night driving.** Difficulty with these can suggest a lens problem.",
+        "**Wavy lines or missing central detail.** These can point to macular disease.",
+        "**Narrowing at the edges.** Slowly narrowing peripheral vision raises concern for a field disorder.",
+        "**The pinhole.** Improvement suggests an optical contribution. Persistent reduction warrants evaluation for a refractive, lens, retinal or optic nerve problem."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "When vision changes slowly, the pattern helps.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Trouble with glare and night driving suggests the lens.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Wavy lines, or detail missing from the centre, point to the macula.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Vision slowly closing in from the edges raises concern for a field problem.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "And if the acuity is down, try a pinhole: if it improves, part of the problem is optical, and if it doesn't, the cause needs working out, whether that's refraction, the lens, the retina or the optic nerve.",
+       "hl": [
+        3
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "steps",
+      "head": "Patterns in gradual change",
+      "items": [
+       {
+        "label": "Glare and night driving",
+        "text": "Difficulty with these can suggest a lens problem."
+       },
+       {
+        "label": "Wavy lines or missing central detail",
+        "text": "These can point to macular disease."
+       },
+       {
+        "label": "Narrowing at the edges",
+        "text": "Slowly narrowing peripheral vision raises concern for a field disorder."
+       },
+       {
+        "label": "The pinhole",
+        "text": "Improvement suggests an optical contribution."
+       }
+      ]
+     }
+    },
+    {
+     "title": "The red eye",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Itch in both eyes.** Bilateral itch with preserved acuity can fit allergy.",
+        "**Discharge.** Irritation with watery or mucopurulent discharge may suggest conjunctivitis, but discharge alone cannot establish the cause.",
+        "**Contact lenses.** Pain or photophobia in a contact lens wearer should raise concern for corneal infection.",
+        "**Deep or severe pain.** Ask whether the discomfort is itchy or gritty, or deep and severe. Severe pain with halos, headache, nausea or an abnormal pupil needs emergency evaluation."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "With a red eye, itch in both eyes and normal vision can fit allergy.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Irritation with a watery or sticky discharge may be conjunctivitis, though discharge alone won't tell you the cause.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "In a contact lens wearer, pain or light sensitivity should make you worry about a corneal infection.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Ask whether it feels itchy or gritty, or deep and severe, because severe pain with halos, headache, nausea or an odd pupil needs emergency care.",
+       "hl": [
+        3
+       ]
+      },
+      {
+       "text": "Document it the way we covered in the basics.",
+       "hl": []
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "steps",
+      "head": "The red eye",
+      "items": [
+       {
+        "label": "Itch in both eyes",
+        "text": "Bilateral itch with preserved acuity can fit allergy."
+       },
+       {
+        "label": "Discharge",
+        "text": "Irritation with watery or mucopurulent discharge may suggest conjunctivitis, but discharge alone cannot…"
+       },
+       {
+        "label": "Contact lenses",
+        "text": "Pain or photophobia in a contact lens wearer should raise concern for corneal infection."
+       },
+       {
+        "label": "Deep or severe pain",
+        "text": "Ask whether the discomfort is itchy or gritty, or deep and severe."
+       }
+      ]
+     }
+    }
+   ],
+   "after": [
+    "That's clinical reasoning in general.",
+    "Now let's see what it looks like in Ophthalmology.",
+    "You'll place the problem by its pattern.",
+    "You'll read the clues in a slow change.",
+    "And you'll sort out the red eye."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of clinical reasoning.",
+    "This time, we'll look only at what's specific to Ophthalmology.",
+    "You'll place the problem by its pattern.",
+    "You'll read the clues in a slow change.",
+    "And you'll sort out the red eye.",
+    "You can watch the basics again whenever you like."
+   ]
+  },
+  {
+   "briefing": 5,
+   "part": "Ophthalmology",
+   "slides": [
+    {
+     "title": "Tests at the bedside",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Acuity by eye.** Use a distance chart with the usual correction, one eye at a time, and a pinhole when acuity is reduced. If the patient can't read the chart, record counting fingers, hand movements or light perception.",
+        "**Pupils.** A swinging flashlight test checks for a relative afferent pupillary defect, which can support asymmetric optic nerve or significant retinal dysfunction.",
+        "**Fluorescein.** Under supervision and when safe, use fluorescein and blue light to look for corneal epithelial defects.",
+        "**pH after a splash.** A trained team checks the ocular surface pH and keeps irrigating until it stays physiologic after a pause."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "In the eye, most of your tests are done at the bedside.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Check the acuity one eye at a time, with their usual glasses, and use a pinhole if it's reduced.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "If they can't read the chart, record whether they can count fingers, see hand movements or only see light.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Do a swinging flashlight test for a relative afferent pupillary defect, which can point to an optic nerve problem or significant retinal damage on one side.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "With supervision, and when it's safe, fluorescein and a blue light show defects in the corneal surface.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "After a chemical splash, a trained team checks the pH and keeps rinsing until it stays normal after a pause.",
+       "hl": [
+        3
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "steps",
+      "head": "Tests at the bedside",
+      "items": [
+       {
+        "label": "Acuity by eye",
+        "text": "Use a distance chart with the usual correction, one eye at a time, and a pinhole when acuity is reduced."
+       },
+       {
+        "label": "Pupils",
+        "text": "A swinging flashlight test checks for a relative afferent pupillary defect, which can support asymmetric…"
+       },
+       {
+        "label": "Fluorescein",
+        "text": "Under supervision and when safe, use fluorescein and blue light to look for corneal epithelial defects."
+       },
+       {
+        "label": "pH after a splash",
+        "text": "A trained team checks the ocular surface pH and keeps irrigating until it stays physiologic after a pause."
+       }
+      ]
+     }
+    },
+    {
+     "title": "Know the limits",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**The fundus.** If trained, describe the optic disc and the area actually seen. A limited view cannot clear the peripheral retina.",
+        "**A normal-looking eye.** It can still have a serious cause of visual loss.",
+        "**A possible open globe.** Defer any pressure, lid manipulation or tonometry.",
+        "**Record what you left out.** Note which tests were omitted or limited."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "If you're trained to look at the fundus, describe the optic disc and only the area you actually saw.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "A limited view doesn't clear the edges of the retina.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "An eye that looks normal from the outside can still have a serious cause of vision loss.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "If the eye might be open, don't press on it, lift the lids or check the pressure.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "And write down which tests you skipped or couldn't complete.",
+       "hl": [
+        3
+       ]
+      },
+      {
+       "text": "Document it the way we covered in the basics.",
+       "hl": []
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "columns",
+      "items": [
+       {
+        "label": "The fundus",
+        "text": "If trained, describe the optic disc and the area actually seen."
+       },
+       {
+        "label": "A normal-looking eye",
+        "text": "It can still have a serious cause of visual loss."
+       },
+       {
+        "label": "A possible open globe",
+        "text": "Defer any pressure, lid manipulation or tonometry."
+       },
+       {
+        "label": "Record what you left out",
+        "text": "Note which tests were omitted or limited."
+       }
+      ]
+     }
+    }
+   ],
+   "after": [
+    "That's choosing tests in general.",
+    "Now let's see what it looks like in Ophthalmology."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of choosing tests.",
+    "This time, we'll look only at what's specific to Ophthalmology.",
+    "You can watch the basics again whenever you like."
+   ]
+  },
+  {
+   "briefing": 6,
+   "part": "Ophthalmology",
+   "slides": [
+    {
+     "title": "Decide how urgent it is",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Urgency and destination.** With your findings, state how urgently the patient needs specialist evaluation and where.",
+        "**A gradual complaint can turn urgent.** New central distortion needs prompt eye assessment. Sudden loss, a curtain, new neurologic symptoms or severe pain move it to an emergency pathway.",
+        "**Unexplained or progressive loss.** Arrange a comprehensive eye examination.",
+        "**Uncomplicated only after assessment.** Call a red eye an uncomplicated surface problem only once you've assessed it."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "In the eye, your working diagnosis comes with a decision about urgency: how soon the patient needs a specialist, and which one.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "A slow change can still hide something urgent.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "New distortion in the centre needs a prompt eye assessment, and sudden loss, a curtain, new neurologic symptoms or severe pain turn it into an emergency.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Vision loss you can't explain, or that keeps getting worse, needs a full eye examination.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "And only call a red eye a simple surface problem once you've assessed it properly.",
+       "hl": [
+        3
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "alert",
+      "items": [
+       {
+        "label": "Urgency and destination",
+        "text": "With your findings, state how urgently the patient needs specialist evaluation and where."
+       },
+       {
+        "label": "A gradual complaint can turn urgent",
+        "text": "New central distortion needs prompt eye assessment."
+       },
+       {
+        "label": "Unexplained or progressive loss",
+        "text": "Arrange a comprehensive eye examination."
+       },
+       {
+        "label": "Uncomplicated only after assessment",
+        "text": "Call a red eye an uncomplicated surface problem only once you've assessed it."
+       }
+      ],
+      "head": "Decide how urgent it is"
+     }
+    }
+   ],
+   "after": [
+    "That's reaching a working diagnosis in general.",
+    "Now let's see what it looks like in Ophthalmology."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of reaching a working diagnosis.",
+    "This time, we'll look only at what's specific to Ophthalmology.",
+    "You can watch the basics again whenever you like."
+   ],
+   "documentation": {
+    "title": "Documentation: Working and final diagnosis",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       "**Urgency and communication.** Document suspected retinal tear or detachment, the urgency and when and with whom the referral was discussed."
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "text": "Here the chart is about urgency and who you spoke to.",
+      "hl": []
+     },
+     {
+      "text": "Document a suspected retinal tear or detachment and how urgent it is.",
+      "hl": [
+       0
+      ]
+     },
+     {
+      "text": "Then record when you discussed the referral, and with whom.",
+      "hl": [
+       0
+      ]
+     }
+    ],
+    "scene": {
+     "lines": 1,
+     "kind": "chart",
+     "head": "Patient chart",
+     "items": [
+      {
+       "label": "Urgency and communication",
+       "text": "Document suspected retinal tear or detachment, the urgency and when and with whom the referral was discussed."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "briefing": 7,
+   "part": "Ophthalmology",
+   "slides": [
+    {
+     "title": "Refer at the right speed",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Emergency.** Sudden painless loss in one eye, suspected giant cell arteritis with visual symptoms, and severe pain with halos, headache, nausea or an abnormal pupil.",
+        "**Same day.** New flashes or floaters with a curtain or field loss, and a red eye with reduced vision, significant pain or photophobia, or a corneal opacity or defect.",
+        "**Prompt.** New central distortion.",
+        "**Arranged.** A comprehensive eye examination for unexplained or progressive loss."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Managing an eye patient is mostly about referring at the right speed.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Sudden painless loss in one eye, suspected giant cell arteritis affecting vision, and severe pain with halos, headache, nausea or an odd pupil are emergencies.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "New flashes or floaters with a curtain or a gap in the field, and a red eye with reduced vision, real pain, light sensitivity or a corneal defect, are seen the same day.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "New distortion in the centre needs a prompt assessment.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "And unexplained or worsening loss needs a full eye examination booked.",
+       "hl": [
+        3
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "alert",
+      "items": [
+       {
+        "label": "Emergency",
+        "text": "Sudden painless loss in one eye, suspected giant cell arteritis with visual symptoms, and severe pain with…"
+       },
+       {
+        "label": "Same day",
+        "text": "New flashes or floaters with a curtain or field loss, and a red eye with reduced vision, significant pain or…"
+       },
+       {
+        "label": "Prompt",
+        "text": "New central distortion."
+       },
+       {
+        "label": "Arranged",
+        "text": "A comprehensive eye examination for unexplained or progressive loss."
+       }
+      ]
+     }
+    },
+    {
+     "title": "Function, safety and handover",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**What has stopped.** Ask what the patient has stopped doing because of the change.",
+        "**Driving and mobility.** Discuss practical safety if driving or mobility is affected.",
+        "**After an injury.** Record the mechanism, time, acuity if obtained, first aid and receiving service.",
+        "**The chemical.** Bring the chemical name or container details to the handover when available."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Ask what the patient has stopped doing since their vision changed.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "If it affects driving or getting around, talk about how to stay safe.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "After an injury, record how it happened, when, the acuity if you got it, the first aid given and who's taking over.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "And after a splash, bring the name of the chemical, or the container, to the handover if you can.",
+       "hl": [
+        3
+       ]
+      },
+      {
+       "text": "Document it the way we covered in the basics.",
+       "hl": []
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "columns",
+      "items": [
+       {
+        "label": "What has stopped",
+        "text": "Ask what the patient has stopped doing because of the change."
+       },
+       {
+        "label": "Driving and mobility",
+        "text": "Discuss practical safety if driving or mobility is affected."
+       },
+       {
+        "label": "After an injury",
+        "text": "Record the mechanism, time, acuity if obtained, first aid and receiving service."
+       },
+       {
+        "label": "The chemical",
+        "text": "Bring the chemical name or container details to the handover when available."
+       }
+      ]
+     }
+    }
+   ],
+   "after": [
+    "That's managing the patient in general.",
+    "Now let's see what it looks like in Ophthalmology.",
+    "You'll refer at the right speed.",
+    "And you'll hand over what the next team needs."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of managing the patient.",
+    "This time, we'll look only at what's specific to Ophthalmology.",
+    "You'll refer at the right speed.",
+    "And you'll hand over what the next team needs.",
+    "You can watch the basics again whenever you like."
+   ]
+  },
+  {
+   "briefing": 8,
+   "part": "Ophthalmology",
+   "slides": [
+    {
+     "title": "Before the patient leaves",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Document it.** Acuity by side, testing conditions, contact lens history, key findings, functional impact and follow-up arrangements.",
+        "**Return advice.** Return urgently if pain, photophobia or vision change develops or worsens.",
+        "**Hand hygiene.** Discuss it if infection is plausible.",
+        "**What changes the plan.** Sudden loss, a curtain, new neurologic symptoms or severe pain need an emergency pathway."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Before the patient goes, the note should have the acuity for each eye and how you tested it, any contact lens use, the key findings, how it affects their day and the follow-up you've arranged.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Tell them to come back urgently if pain, light sensitivity or a change in vision starts or gets worse.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "If an infection is possible, talk about hand washing.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "And make sure they know that sudden loss, a curtain, new neurologic symptoms or severe pain mean emergency care.",
+       "hl": [
+        3
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "steps",
+      "head": "Before the patient leaves",
+      "items": [
+       {
+        "label": "Document it",
+        "text": "Acuity by side, testing conditions, contact lens history, key findings, functional impact and follow-up…"
+       },
+       {
+        "label": "Return advice",
+        "text": "Return urgently if pain, photophobia or vision change develops or worsens."
+       },
+       {
+        "label": "Hand hygiene",
+        "text": "Discuss it if infection is plausible."
+       },
+       {
+        "label": "What changes the plan",
+        "text": "Sudden loss, a curtain, new neurologic symptoms or severe pain need an emergency pathway."
+       }
+      ]
+     }
+    }
+   ],
+   "after": [
+    "That's discharge and follow-up in general.",
+    "Now let's see what it looks like in Ophthalmology."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of discharge and follow-up.",
+    "This time, we'll look only at what's specific to Ophthalmology.",
+    "You can watch the basics again whenever you like."
+   ],
+   "documentation": {
+    "title": "Documentation: Discharge, follow-up and the discharge summary",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       "**Disposition.** Record the receiving service, appointment or transfer instructions and advice for worsening symptoms. After repair, record specific postoperative restrictions as applicable."
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "text": "At disposition, the chart should tell the patient's next stop exactly.",
+      "hl": []
+     },
+     {
+      "text": "Record the receiving service, the appointment or transfer instructions, and the advice if symptoms get worse.",
+      "hl": [
+       0
+      ]
+     },
+     {
+      "text": "After a repair, write down the specific postoperative restrictions as applicable.",
+      "hl": [
+       0
+      ]
+     }
+    ],
+    "scene": {
+     "lines": 1,
+     "kind": "chart",
+     "head": "Patient chart",
+     "items": [
+      {
+       "label": "Disposition",
+       "text": "Record the receiving service, appointment or transfer instructions and advice for worsening symptoms."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "briefing": 9,
+   "part": "Ophthalmology",
+   "slides": [
+    {
+     "title": "First aid",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Chemical splash.** Start copious irrigation at once with available saline or clean water.",
+        "**Suspected open globe.** Leave any embedded object in place and protect the eye with a rigid shield that makes no contact with the globe or object.",
+        "**Contact lenses.** With pain, photophobia or reduced vision, remove the lenses if safely possible."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "For an eye, treatment often starts as first aid.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "After a chemical splash, rinse with lots of saline or clean water straight away.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "If the eye may be open, leave anything stuck in it where it is, and cover it with a rigid shield that touches neither the eye nor the object.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "A contact lens wearer with pain, light sensitivity or blurred vision takes the lenses out if they safely can.",
+       "hl": [
+        2
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "alert",
+      "items": [
+       {
+        "label": "Chemical splash",
+        "text": "Start copious irrigation at once with available saline or clean water."
+       },
+       {
+        "label": "Suspected open globe",
+        "text": "Leave any embedded object in place and protect the eye with a rigid shield that makes no contact with the…"
+       },
+       {
+        "label": "Contact lenses",
+        "text": "With pain, photophobia or reduced vision, remove the lenses if safely possible."
+       }
+      ],
+      "head": "First aid"
+     }
+    },
+    {
+     "title": "Medicines for the eye",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Comfort measures.** For an uncomplicated surface presentation after assessment, propose artificial tears or a cool compress.",
+        "**Antibiotics.** Reserve them for appropriate indications.",
+        "**Topical steroids.** These require specialist guidance."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "For a simple surface problem, once you've assessed it, offer comfort measures like artificial tears or a cool compress.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Keep antibiotics for when there's a real reason for them.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "And don't start steroid drops without a specialist's guidance.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Document it the way we covered in the basics.",
+       "hl": []
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "steps",
+      "head": "Medicines for the eye",
+      "items": [
+       {
+        "label": "Comfort measures",
+        "text": "For an uncomplicated surface presentation after assessment, propose artificial tears or a cool compress."
+       },
+       {
+        "label": "Antibiotics",
+        "text": "Reserve them for appropriate indications."
+       },
+       {
+        "label": "Topical steroids",
+        "text": "These require specialist guidance."
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

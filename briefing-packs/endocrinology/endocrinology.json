@@ -1,0 +1,1040 @@
+{
+ "name": "Endocrinology, briefings 3 to 9 and documentation (draft, 3 Dec)",
+ "parts": [
+  {
+   "briefing": 1,
+   "part": "Endocrinology",
+   "documentation": {
+    "title": "Documentation: History taking",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       "**Presentation and precipitant.** Record diabetes type, insulin regimen, time insulin delivery was interrupted, last dose if known, symptoms and precipitant assessment."
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "text": "The diabetes history comes first in the chart.",
+      "hl": []
+     },
+     {
+      "text": "Record the diabetes type, the insulin regimen, when insulin delivery stopped, and the last dose if known.",
+      "hl": [
+       0
+      ]
+     },
+     {
+      "text": "Then note the symptoms and what you think may have triggered this, and how you assessed that.",
+      "hl": [
+       0
+      ]
+     }
+    ],
+    "scene": {
+     "lines": 1,
+     "kind": "chart",
+     "head": "Patient chart",
+     "items": [
+      {
+       "label": "Presentation and precipitant",
+       "text": "Record diabetes type, insulin regimen, time insulin delivery was interrupted, last dose if known, symptoms…"
+      }
+     ]
+    }
+   },
+   "scenes": {
+    "The symptoms": {
+     "lines": 1,
+     "kind": "steps",
+     "head": "The symptoms",
+     "items": [
+      {
+       "label": "Metabolic symptoms",
+       "text": "Ask about weight and appetite change, thirst, polyuria, fatigue and heat or cold intolerance."
+      },
+      {
+       "label": "Thyroid symptoms",
+       "text": "Ask about palpitations, tremor, bowel changes, neck swelling and compressive symptoms."
+      },
+      {
+       "label": "Adrenal and pituitary clues",
+       "text": "Ask about postural dizziness, steroid exposure, headache, visual change and menstrual or sexual dysfunction."
+      }
+     ]
+    },
+    "The context": {
+     "lines": 1,
+     "kind": "steps",
+     "head": "The context",
+     "items": [
+      {
+       "label": "Diabetes context",
+       "text": "Ask about medications, missed doses, hypoglycemia, intercurrent illness and glucose patterns."
+      },
+      {
+       "label": "Background",
+       "text": "Review family history, surgery, radiation, supplements and medications that affect hormone testing."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "briefing": 2,
+   "part": "Endocrinology",
+   "scenes": {
+    "Vital signs and the thyroid": {
+     "lines": 1,
+     "kind": "columns",
+     "items": [
+      {
+       "label": "General and vital signs",
+       "text": "Measure pulse, blood pressure, weight and volume status."
+      },
+      {
+       "label": "Thyroid",
+       "text": "Inspect and palpate the neck for enlargement or nodules."
+      }
+     ]
+    },
+    "Signs elsewhere": {
+     "lines": 1,
+     "kind": "columns",
+     "items": [
+      {
+       "label": "Skin and muscle",
+       "text": "Check for pigmentation, bruising, broad striae or proximal weakness when indicated."
+      },
+      {
+       "label": "Diabetes complications",
+       "text": "Inspect feet for skin breakdown, check pulses and assess protective sensation."
+      },
+      {
+       "label": "Pituitary clues",
+       "text": "Check visual fields and assess relevant features of hormone excess or deficiency."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "briefing": 3,
+   "part": "Endocrinology",
+   "slides": [
+    {
+     "title": "Clinical decision making",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Escalate when unstable.** Shock, altered consciousness or severe electrolyte disturbance requires higher-acuity review."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Know when this patient needs more than you.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "If you see shock, altered consciousness or a severe electrolyte disturbance, get a higher-acuity review.",
+       "hl": [
+        0
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "alert",
+      "items": [
+       {
+        "label": "Escalate when unstable",
+        "text": "Shock, altered consciousness or severe electrolyte disturbance requires higher-acuity review."
+       }
+      ]
+     }
+    },
+    {
+     "title": "Initial management",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Restore circulation and check potassium.** Start IV fluids as appropriate and assess electrolytes and renal function. Replace potassium according to protocol and defer insulin if potassium is too low."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Your first jobs are the circulation and the potassium.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Start IV fluids as appropriate, and check the electrolytes and kidney function.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Replace potassium by protocol, and hold the insulin if the potassium is too low.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Document it the way we covered in the basics.",
+       "hl": []
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "focus",
+      "items": [
+       {
+        "label": "Restore circulation and check potassium",
+        "text": "Start IV fluids as appropriate and assess electrolytes and renal function."
+       }
+      ]
+     }
+    }
+   ],
+   "after": [
+    "That's checking whether the patient is stable in general.",
+    "Now let's see what it looks like in Endocrinology."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of checking whether the patient is stable.",
+    "This time, we'll look only at what's specific to Endocrinology.",
+    "You can watch the basics again whenever you like."
+   ]
+  },
+  {
+   "briefing": 4,
+   "part": "Endocrinology",
+   "slides": [
+    {
+     "title": "Clinical reasoning",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "For example, a 22-year-old with type 1 diabetes has vomiting and deep, rapid breathing after interrupted insulin delivery."
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**Leading diagnosis.** Glucose 22 mmol/L, blood ketones 5 mmol/L and venous pH 7.20 support diabetic ketoacidosis (DKA).",
+        "**Competing diagnoses.** Hyperosmolar hyperglycemic state is dominated by hyperosmolality and can overlap with DKA. Consider infection or another concurrent cause of acidosis."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Let's take an example.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Imagine a 22-year-old with type 1 diabetes, vomiting and breathing deep and fast, after their insulin delivery was interrupted.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Then look at the numbers.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Say the glucose is 22 mmol/L, blood ketones are 5 mmol/L and the venous pH is 7.20; together those would support diabetic ketoacidosis, or DKA.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Then consider the alternatives.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "In hyperosmolar hyperglycemic state the main problem is hyperosmolality, very concentrated blood, and it can overlap with DKA.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Also look for infection, or another cause of acidosis happening at the same time.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Document it the way we covered in the basics.",
+       "hl": []
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "steps",
+      "head": "Clinical reasoning",
+      "items": [
+       {
+        "label": "Leading diagnosis",
+        "text": "Glucose 22 mmol/L, blood ketones 5 mmol/L and venous pH 7.20 support diabetic ketoacidosis (DKA)."
+       },
+       {
+        "label": "Competing diagnoses",
+        "text": "Hyperosmolar hyperglycemic state is dominated by hyperosmolality and can overlap with DKA."
+       }
+      ]
+     }
+    }
+   ],
+   "after": [
+    "That's clinical reasoning in general.",
+    "Now let's see what it looks like in Endocrinology.",
+    "You'll name the leading diagnosis and the findings behind it.",
+    "And you'll know what else could be going on, instead of it or alongside it."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of clinical reasoning.",
+    "This time, we'll look only at what's specific to Endocrinology.",
+    "You'll name the leading diagnosis and the findings behind it.",
+    "And you'll know what else could be going on, instead of it or alongside it.",
+    "You can watch the basics again whenever you like."
+   ]
+  },
+  {
+   "briefing": 5,
+   "part": "Endocrinology",
+   "slides": [
+    {
+     "title": "Clinical reasoning",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Discriminating findings.** Assess perfusion and mental status. Check potassium, renal function and the trigger. Glucose alone does not show whether ketoacidosis has resolved."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Here's what to look for.",
+       "hl": []
+      },
+      {
+       "text": "Check your patient's perfusion and mental status.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Check the potassium and kidney function, and look for what triggered this.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Keep in mind that the glucose alone won't tell you when the ketoacidosis has resolved.",
+       "hl": [
+        0
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "focus",
+      "items": [
+       {
+        "label": "Discriminating findings",
+        "text": "Assess perfusion and mental status."
+       }
+      ]
+     }
+    }
+   ],
+   "after": [
+    "That's choosing tests in general.",
+    "Now let's see what it looks like in Endocrinology."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of choosing tests.",
+    "This time, we'll look only at what's specific to Endocrinology.",
+    "You can watch the basics again whenever you like."
+   ],
+   "documentation": {
+    "title": "Documentation: Laboratory tests",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       "**Baseline and serial data.** Chart glucose, ketones, pH or bicarbonate, potassium, renal function, volume status and mental status. Record when repeat results were drawn."
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "text": "With these labs, the chart should show a starting point and a trend.",
+      "hl": []
+     },
+     {
+      "text": "Record glucose, ketones, pH or bicarbonate, potassium, renal function, volume status and mental status.",
+      "hl": [
+       0
+      ]
+     },
+     {
+      "text": "For each repeat, note when it was drawn, so anyone can follow the changes over time.",
+      "hl": [
+       0
+      ]
+     }
+    ],
+    "scene": {
+     "lines": 1,
+     "kind": "chart",
+     "head": "Patient chart",
+     "items": [
+      {
+       "label": "Baseline and serial data",
+       "text": "Chart glucose, ketones, pH or bicarbonate, potassium, renal function, volume status and mental status."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "briefing": 6,
+   "part": "Endocrinology",
+   "slides": [
+    {
+     "title": "Clinical decision making",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Start monitored DKA care.** Use the local pathway for IV fluids, insulin and electrolyte replacement. Check potassium before insulin and defer insulin if potassium is below the protocol threshold.",
+        "**Adjust as the response evolves.** Follow glucose, ketones, acid–base status and electrolytes. Add dextrose per protocol when needed so insulin can continue until ketoacidosis resolves."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Start DKA care with monitoring.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Follow your local pathway for IV fluids, insulin and electrolyte replacement.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Check the potassium before insulin, and hold the insulin if the potassium is below the protocol threshold.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Then adjust as your patient responds.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Follow the glucose, ketones, acid-base status and electrolytes.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "When needed, add dextrose by protocol, so the insulin can keep going until the ketoacidosis resolves.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Document it the way we covered in the basics.",
+       "hl": []
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "columns",
+      "items": [
+       {
+        "label": "Start monitored DKA care",
+        "text": "Use the local pathway for IV fluids, insulin and electrolyte replacement."
+       },
+       {
+        "label": "Adjust as the response evolves",
+        "text": "Follow glucose, ketones, acid–base status and electrolytes."
+       }
+      ]
+     }
+    }
+   ],
+   "after": [
+    "That's reaching a working diagnosis in general.",
+    "Now let's see what it looks like in Endocrinology."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of reaching a working diagnosis.",
+    "This time, we'll look only at what's specific to Endocrinology.",
+    "You can watch the basics again whenever you like."
+   ]
+  },
+  {
+   "briefing": 7,
+   "part": "Endocrinology",
+   "slides": [
+    {
+     "title": "Initial management",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "For example, an adult with type 1 diabetes develops ketoacidosis after interrupted insulin delivery."
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**Clear the ketoacidosis.** Start insulin under a monitored DKA pathway. Add dextrose as glucose falls so insulin can continue while ketosis and acidosis resolve.",
+        "**Treat the precipitant.** Check the insulin delivery system and assess for infection or other triggers. Escalate for shock, altered consciousness or severe electrolyte disturbance."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Here's an example to work through.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Suppose an adult with type 1 diabetes develops ketoacidosis after their insulin delivery was interrupted.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "To clear the ketoacidosis, start insulin on a monitored DKA pathway.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "As the glucose falls, add dextrose, so you can keep giving insulin while the ketosis and acidosis resolve.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "At the same time, treat the precipitant.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Check the insulin delivery system and look for infection or other triggers.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Escalate if you see shock, altered consciousness or a severe electrolyte disturbance.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Document it the way we covered in the basics.",
+       "hl": []
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "columns",
+      "items": [
+       {
+        "label": "Clear the ketoacidosis",
+        "text": "Start insulin under a monitored DKA pathway."
+       },
+       {
+        "label": "Treat the precipitant",
+        "text": "Check the insulin delivery system and assess for infection or other triggers."
+       }
+      ]
+     }
+    }
+   ],
+   "after": [
+    "That's managing the patient in general.",
+    "Now let's see what it looks like in Endocrinology.",
+    "You'll clear the ketoacidosis safely.",
+    "And you'll find and treat what set it off."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of managing the patient.",
+    "This time, we'll look only at what's specific to Endocrinology.",
+    "You'll clear the ketoacidosis safely.",
+    "And you'll find and treat what set it off.",
+    "You can watch the basics again whenever you like."
+   ]
+  },
+  {
+   "briefing": 8,
+   "part": "Endocrinology",
+   "slides": [
+    {
+     "title": "Clinical decision making",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Prevent recurrence.** Resolve the insulin delivery problem, plan the transition to subcutaneous insulin and review sick-day guidance."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Your main decision now is how to prevent this happening again.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Fix the insulin delivery problem, plan the move to subcutaneous insulin, and go over sick-day guidance.",
+       "hl": [
+        0
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "focus",
+      "items": [
+       {
+        "label": "Prevent recurrence",
+        "text": "Resolve the insulin delivery problem, plan the transition to subcutaneous insulin and review sick-day…"
+       }
+      ]
+     }
+    },
+    {
+     "title": "Follow-up and prevention",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Transition safely.** Once DKA resolves, overlap subcutaneous basal insulin with IV insulin per protocol. Confirm a dependable insulin delivery method before discharge.",
+        "**Prevent recurrence.** Review sick-day rules, home glucose and ketone testing, and a backup plan for pump interruption. Check access to insulin and supplies.",
+        "**Arrange diabetes follow-up.** Review the precipitant, glucose patterns, dosing and barriers to self-management."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "The switch off IV insulin needs care.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Once the DKA resolves, overlap the subcutaneous basal insulin with the IV insulin by protocol, and confirm a dependable way to deliver insulin before your patient goes home.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Then work on preventing recurrence.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Go over sick-day rules, glucose and ketone testing at home, and a backup plan if the pump is interrupted.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Check that your patient can get insulin and supplies.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Finally, arrange diabetes follow-up to look at the precipitant, glucose patterns, dosing and anything getting in the way of self-management.",
+       "hl": [
+        2
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "steps",
+      "head": "Follow-up and prevention",
+      "items": [
+       {
+        "label": "Transition safely",
+        "text": "Once DKA resolves, overlap subcutaneous basal insulin with IV insulin per protocol."
+       },
+       {
+        "label": "Prevent recurrence",
+        "text": "Review sick-day rules, home glucose and ketone testing, and a backup plan for pump interruption."
+       },
+       {
+        "label": "Arrange diabetes follow-up",
+        "text": "Review the precipitant, glucose patterns, dosing and barriers to self-management."
+       }
+      ]
+     }
+    },
+    {
+     "title": "References",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "Reference: [ADA Standards of Care on hospital diabetes management](https://doi.org/10.2337/dc26-s016)"
+      }
+     ],
+     "lines": [
+      {
+       "text": "This part comes from the ADA Standards of Care on hospital diabetes management.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Have a look if you'd like to read further.",
+       "hl": [
+        0
+       ]
+      }
+     ]
+    }
+   ],
+   "after": [
+    "That's discharge and follow-up in general.",
+    "Now let's see what it looks like in Endocrinology.",
+    "You'll take steps to stop this happening again.",
+    "You'll move your patient safely to their usual insulin.",
+    "You'll build a plan that protects against recurrence at home.",
+    "And you'll set up the right diabetes follow-up."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of discharge and follow-up.",
+    "This time, we'll look only at what's specific to Endocrinology.",
+    "You'll take steps to stop this happening again.",
+    "You'll move your patient safely to their usual insulin.",
+    "You'll build a plan that protects against recurrence at home.",
+    "And you'll set up the right diabetes follow-up.",
+    "You can watch the basics again whenever you like."
+   ],
+   "documentation": {
+    "title": "Documentation: Discharge, follow-up and the discharge summary",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       "**Discharge readiness.** Record the device or injection plan, backup supplies, demonstrated sick-day skills and who will review early follow-up."
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "text": "Before discharge, the chart should show the patient is ready.",
+      "hl": []
+     },
+     {
+      "text": "Record the plan for the device or injections and the backup supplies.",
+      "hl": [
+       0
+      ]
+     },
+     {
+      "text": "Note the sick-day skills the patient actually demonstrated, and who will review the early follow-up.",
+      "hl": [
+       0
+      ]
+     }
+    ],
+    "scene": {
+     "lines": 1,
+     "kind": "chart",
+     "head": "Patient chart",
+     "items": [
+      {
+       "label": "Discharge readiness",
+       "text": "Record the device or injection plan, backup supplies, demonstrated sick-day skills and who will review early…"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "briefing": 9,
+   "part": "Endocrinology",
+   "slides": [
+    {
+     "title": "First-line and urgent treatment",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "For example, an adult with type 1 diabetes develops diabetic ketoacidosis (DKA) after interrupted insulin delivery."
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**Replace fluid and potassium.** Start isotonic IV fluid, tailoring the rate to volume status and cardiac or renal disease. If potassium is too low, replace it before starting insulin.",
+        "**Stop ketone production.** Use IV regular insulin under a monitored protocol for this significant episode. Add dextrose as glucose falls so insulin can continue while ketoacidosis clears.",
+        "**Use alternatives selectively.** A monitored subcutaneous rapid-acting insulin protocol is an option for selected uncomplicated mild or moderate DKA. Reserve bicarbonate for exceptional severe acidosis per protocol."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Let's work through an example.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Say an adult with type 1 diabetes has had their insulin delivery interrupted, and the diagnosis is diabetic ketoacidosis, or DKA.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Start with fluid and potassium.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Give isotonic IV fluid, and set the rate by their volume status and any heart or kidney disease.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "If potassium is too low, correct it before insulin goes in.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Next, switch off ketone production.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "For a significant episode, run IV regular insulin on a monitored protocol.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "As glucose comes down, add dextrose so the insulin can keep going until the ketoacidosis clears.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "There are alternatives, but use them carefully.",
+       "hl": [
+        3
+       ]
+      },
+      {
+       "text": "Selected uncomplicated mild or moderate DKA can be managed with a monitored subcutaneous rapid-acting insulin protocol.",
+       "hl": [
+        3
+       ]
+      },
+      {
+       "text": "Save bicarbonate for exceptionally severe acidosis, and follow the protocol.",
+       "hl": [
+        3
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "alert",
+      "items": [
+       {
+        "label": "Replace fluid and potassium",
+        "text": "Start isotonic IV fluid, tailoring the rate to volume status and cardiac or renal disease."
+       },
+       {
+        "label": "Stop ketone production",
+        "text": "Use IV regular insulin under a monitored protocol for this significant episode."
+       },
+       {
+        "label": "Use alternatives selectively",
+        "text": "A monitored subcutaneous rapid-acting insulin protocol is an option for selected uncomplicated mild or…"
+       }
+      ],
+      "head": "First-line and urgent treatment"
+     }
+    },
+    {
+     "title": "Treatment selection and monitoring",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Confirm resolution before the transition.** Use ketones and acid–base recovery to judge resolution. Glucose can normalize earlier.",
+        "**Prevent an insulin gap.** Give scheduled subcutaneous basal insulin before stopping the IV infusion, with overlap per protocol. Review meal coverage and correction dosing.",
+        "**Restore a reliable regimen.** Restart pump therapy only when the device and insulin delivery are reliable, or use a basal–bolus injection plan. Confirm access to insulin and backup supplies."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Before switching off the drip, make sure the DKA has truly resolved.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Judge that by ketones and acid-base recovery, because glucose can normalize earlier.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Then avoid any gap in insulin.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Give scheduled basal insulin under the skin before the IV infusion stops, with an overlap per protocol.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Also sort out mealtime coverage and correction doses.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Finally, get them back on a plan they can rely on.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Restart the pump only once the device and insulin delivery are dependable, or use basal-bolus injections instead.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Check they can get insulin and have backup supplies.",
+       "hl": [
+        2
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "steps",
+      "head": "Treatment selection and monitoring",
+      "items": [
+       {
+        "label": "Confirm resolution before the transition",
+        "text": "Use ketones and acid–base recovery to judge resolution."
+       },
+       {
+        "label": "Prevent an insulin gap",
+        "text": "Give scheduled subcutaneous basal insulin before stopping the IV infusion, with overlap per protocol."
+       },
+       {
+        "label": "Restore a reliable regimen",
+        "text": "Restart pump therapy only when the device and insulin delivery are reliable, or use a basal–bolus injection…"
+       }
+      ]
+     }
+    },
+    {
+     "title": "References",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "Reference: [ADA Standards of Care on hospital diabetes management](https://doi.org/10.2337/dc26-s016)"
+      }
+     ],
+     "lines": [
+      {
+       "text": "These are the references behind this part, if you want to read further.",
+       "hl": "all"
+      }
+     ]
+    }
+   ],
+   "documentation": {
+    "title": "Documentation: Treatment",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       "**Treatment and transitions.** Document actual IV fluids, insulin, electrolytes and dextrose with times and dose or rate changes. Explain delays or holds and record resolution criteria and basal insulin overlap when applicable."
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "text": "Treatment notes here need times and numbers that match what was given.",
+      "hl": []
+     },
+     {
+      "text": "Document the actual IV fluids, insulin, electrolytes and dextrose, with times and every dose or rate change.",
+      "hl": [
+       0
+      ]
+     },
+     {
+      "text": "If anything was delayed or held, explain why.",
+      "hl": [
+       0
+      ]
+     },
+     {
+      "text": "Record the resolution criteria, and the basal insulin overlap when it applies.",
+      "hl": [
+       0
+      ]
+     }
+    ],
+    "scene": {
+     "lines": 1,
+     "kind": "chart",
+     "head": "Patient chart",
+     "items": [
+      {
+       "label": "Treatment and transitions",
+       "text": "Document actual IV fluids, insulin, electrolytes and dextrose with times and dose or rate changes."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

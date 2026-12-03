@@ -1,0 +1,1008 @@
+{
+ "name": "Musculoskeletal, briefings 3 to 9 and documentation (draft, 3 Dec)",
+ "parts": [
+  {
+   "briefing": 1,
+   "part": "Musculoskeletal",
+   "documentation": {
+    "title": "Documentation: History taking",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       "**Symptoms and function.** Record affected joints, duration, morning stiffness, swelling pattern and interference with grip, mobility or work."
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "text": "The joint history in the chart covers symptoms and function.",
+      "hl": []
+     },
+     {
+      "text": "Write which joints are affected, for how long, how long morning stiffness lasts, and the pattern of swelling.",
+      "hl": [
+       0
+      ]
+     },
+     {
+      "text": "Then record how it gets in the way of grip, mobility or work.",
+      "hl": [
+       0
+      ]
+     }
+    ],
+    "scene": {
+     "lines": 1,
+     "kind": "chart",
+     "head": "Patient chart",
+     "items": [
+      {
+       "label": "Symptoms and function",
+       "text": "Record affected joints, duration, morning stiffness, swelling pattern and interference with grip, mobility or…"
+      }
+     ]
+    }
+   },
+   "scenes": {
+    "The pain and its pattern": {
+     "lines": 1,
+     "kind": "columns",
+     "items": [
+      {
+       "label": "Pain and onset",
+       "text": "Ask about location, radiation, trauma, repetitive loading and onset."
+      },
+      {
+       "label": "Pattern",
+       "text": "Ask about morning stiffness, swelling, night pain and response to movement or rest."
+      },
+      {
+       "label": "Mechanical symptoms",
+       "text": "Ask about locking, giving way and loss of movement."
+      }
+     ]
+    },
+    "Function and context": {
+     "lines": 1,
+     "kind": "steps",
+     "head": "Function and context",
+     "items": [
+      {
+       "label": "Function",
+       "text": "Ask about gait, weight bearing, work, exercise, sleep and daily activities."
+      },
+      {
+       "label": "Context",
+       "text": "Review fever, weight loss, psoriasis, eye or bowel symptoms, osteoporosis risks and steroid use."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "briefing": 2,
+   "part": "Musculoskeletal",
+   "documentation": {
+    "title": "Documentation: Physical examination",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       "**Examination.** Specify joints and sides with objective synovitis, tenderness and movement restriction. Include relevant skin, nail or systemic findings when assessed."
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "text": "For the exam note, be specific.",
+      "hl": []
+     },
+     {
+      "text": "Name each joint and side where you found objective synovitis, tenderness or reduced movement.",
+      "hl": [
+       0
+      ]
+     },
+     {
+      "text": "If you looked at the skin, nails or broader systemic signs, include those findings too.",
+      "hl": [
+       0
+      ]
+     }
+    ],
+    "scene": {
+     "lines": 1,
+     "kind": "chart",
+     "head": "Patient chart",
+     "items": [
+      {
+       "label": "Examination",
+       "text": "Specify joints and sides with objective synovitis, tenderness and movement restriction."
+      }
+     ]
+    }
+   },
+   "scenes": {
+    "Look, feel, move": {
+     "lines": 1,
+     "kind": "steps",
+     "head": "Look, feel, move",
+     "items": [
+      {
+       "label": "Look",
+       "text": "Compare sides for swelling, deformity, redness, muscle wasting and gait changes."
+      },
+      {
+       "label": "Feel",
+       "text": "Check temperature, bony tenderness, joint-line tenderness and effusion."
+      },
+      {
+       "label": "Move",
+       "text": "Compare active and passive range, then assess strength and pain with resisted movement when appropriate."
+      }
+     ]
+    },
+    "Function, nerves and blood supply": {
+     "lines": 1,
+     "kind": "columns",
+     "items": [
+      {
+       "label": "Function and special tests",
+       "text": "Select maneuvers that test the suspected structure, then assess relevant adjacent joints."
+      },
+      {
+       "label": "Neurovascular assessment",
+       "text": "Check distal pulses, sensation and motor function, particularly after injury."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "briefing": 3,
+   "part": "Musculoskeletal",
+   "slides": [
+    {
+     "title": "Initial management",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Address urgent changes.** If a joint becomes acutely hot and very painful or systemic illness develops, assess urgently for septic arthritis before using glucocorticoids."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Before anything else, watch for a sudden change.",
+       "hl": []
+      },
+      {
+       "text": "If a joint turns acutely hot and very painful, or your patient becomes systemically unwell, assess urgently for septic arthritis.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Do that before you reach for glucocorticoids.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Document it the way we covered in the basics.",
+       "hl": []
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "alert",
+      "items": [
+       {
+        "label": "Address urgent changes",
+        "text": "If a joint becomes acutely hot and very painful or systemic illness develops, assess urgently for septic…"
+       }
+      ]
+     }
+    }
+   ],
+   "after": [
+    "That's checking whether the patient is stable in general.",
+    "Now let's see what it looks like in Musculoskeletal."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of checking whether the patient is stable.",
+    "This time, we'll look only at what's specific to Musculoskeletal.",
+    "You can watch the basics again whenever you like."
+   ]
+  },
+  {
+   "briefing": 4,
+   "part": "Musculoskeletal",
+   "slides": [
+    {
+     "title": "Clinical reasoning",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "For example, a 49-year-old has two months of symmetric hand swelling and 90 minutes of morning stiffness. Examination confirms metacarpophalangeal synovitis."
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**Leading diagnosis.** Small-joint synovitis and prolonged morning stiffness support inflammatory arthritis, including rheumatoid arthritis.",
+        "**Competing diagnoses.** Psoriasis, nail changes or dactylitis suggest psoriatic arthritis. Load-related pain with brief stiffness suggests a mechanical pattern."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Let's take an example.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Imagine a 49-year-old with two months of swelling in both hands, the same on each side, and 90 minutes of stiffness every morning.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Say that on examination, you can confirm synovitis, inflamed joint lining, at the metacarpophalangeal joints, the knuckles.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Start with what fits best.",
+       "hl": []
+      },
+      {
+       "text": "Inflamed small joints and long morning stiffness point you toward an inflammatory arthritis, and rheumatoid arthritis is one of them.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Then look for what would change your mind.",
+       "hl": []
+      },
+      {
+       "text": "Psoriasis, nail changes or dactylitis make you think of psoriatic arthritis.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Pain that comes with load, with stiffness that settles quickly, suggests a mechanical problem instead.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Document it the way we covered in the basics.",
+       "hl": []
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "steps",
+      "head": "Clinical reasoning",
+      "items": [
+       {
+        "label": "Leading diagnosis",
+        "text": "Small-joint synovitis and prolonged morning stiffness support inflammatory arthritis, including rheumatoid…"
+       },
+       {
+        "label": "Competing diagnoses",
+        "text": "Psoriasis, nail changes or dactylitis suggest psoriatic arthritis."
+       }
+      ]
+     }
+    }
+   ],
+   "after": [
+    "That's clinical reasoning in general.",
+    "Now let's see what it looks like in Musculoskeletal.",
+    "You'll name the leading diagnosis and say which findings support it.",
+    "Then you'll weigh the competing diagnoses and what would point you toward each one."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of clinical reasoning.",
+    "This time, we'll look only at what's specific to Musculoskeletal.",
+    "You'll name the leading diagnosis and say which findings support it.",
+    "Then you'll weigh the competing diagnoses and what would point you toward each one.",
+    "You can watch the basics again whenever you like."
+   ]
+  },
+  {
+   "briefing": 5,
+   "part": "Musculoskeletal",
+   "slides": [
+    {
+     "title": "Clinical reasoning",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Discriminating findings.** Confirm objective swelling, map affected joints and ask about systemic features. Rheumatoid factor and anti-CCP can support the diagnosis."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Here you're looking for the findings that separate one diagnosis from another.",
+       "hl": []
+      },
+      {
+       "text": "First confirm the swelling is real on examination, then map which joints are involved.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Ask about systemic features too.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Rheumatoid factor and anti-CCP can then support the diagnosis.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Document it the way we covered in the basics.",
+       "hl": []
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "focus",
+      "items": [
+       {
+        "label": "Discriminating findings",
+        "text": "Confirm objective swelling, map affected joints and ask about systemic features."
+       }
+      ]
+     }
+    }
+   ],
+   "after": [
+    "That's choosing tests in general.",
+    "Now let's see what it looks like in Musculoskeletal."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of choosing tests.",
+    "This time, we'll look only at what's specific to Musculoskeletal.",
+    "You can watch the basics again whenever you like."
+   ]
+  },
+  {
+   "briefing": 6,
+   "part": "Musculoskeletal",
+   "slides": [
+    {
+     "title": "Clinical decision making",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Refer early.** Persistent small-joint synovitis warrants expedited rheumatology assessment even with normal inflammatory markers or negative serology.",
+        "**Switch to emergency assessment if the pattern changes.** A new acutely hot, painful joint, particularly with systemic illness, warrants urgent assessment for septic arthritis and possible aspiration.",
+        "**Support function while awaiting review.** Discuss safe symptom relief and document the impact on grip, work and daily activities."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Your first decision is to refer early.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "If small-joint synovitis persists, your patient needs an expedited rheumatology review, even when the inflammatory markers are normal or the serology is negative.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Stay alert for a change in the pattern.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "A new acutely hot, painful joint, especially in a patient who is systemically unwell, means urgent assessment for septic arthritis and possibly aspirating the joint.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "While your patient waits, help them cope.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Talk through safe symptom relief, and write down how this affects their grip, their work and their daily life.",
+       "hl": [
+        2
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "alert",
+      "items": [
+       {
+        "label": "Refer early",
+        "text": "Persistent small-joint synovitis warrants expedited rheumatology assessment even with normal inflammatory…"
+       },
+       {
+        "label": "Switch to emergency assessment if the pattern changes",
+        "text": "A new acutely hot, painful joint, particularly with systemic illness, warrants urgent assessment for septic…"
+       },
+       {
+        "label": "Support function while awaiting review",
+        "text": "Discuss safe symptom relief and document the impact on grip, work and daily activities."
+       }
+      ]
+     }
+    }
+   ],
+   "after": [
+    "That's reaching a working diagnosis in general.",
+    "Now let's see what it looks like in Musculoskeletal."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of reaching a working diagnosis.",
+    "This time, we'll look only at what's specific to Musculoskeletal.",
+    "You can watch the basics again whenever you like."
+   ],
+   "documentation": {
+    "title": "Documentation: Working and final diagnosis",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       "**Reasoning and actions.** Distinguish suspected inflammatory arthritis from a confirmed diagnosis. Record tests ordered, symptom relief discussed and referral urgency."
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "text": "Your assessment note should make your reasoning plain.",
+      "hl": []
+     },
+     {
+      "text": "Say whether inflammatory arthritis is suspected or confirmed.",
+      "hl": [
+       0
+      ]
+     },
+     {
+      "text": "Then record the tests you ordered, the symptom relief you discussed, and how urgent the referral is.",
+      "hl": [
+       0
+      ]
+     }
+    ],
+    "scene": {
+     "lines": 1,
+     "kind": "chart",
+     "head": "Patient chart",
+     "items": [
+      {
+       "label": "Reasoning and actions",
+       "text": "Distinguish suspected inflammatory arthritis from a confirmed diagnosis."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "briefing": 7,
+   "part": "Musculoskeletal",
+   "slides": [
+    {
+     "title": "Initial management",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "For example, an adult has persistent symmetric hand synovitis and prolonged morning stiffness."
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**Refer early.** Arrange expedited rheumatology assessment for suspected rheumatoid arthritis. Investigations can proceed in parallel with referral.",
+        "**Bridge symptoms safely.** Discuss short-term analgesia, joint protection and hand function. Review gastrointestinal, renal and cardiovascular risks before NSAIDs."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Here's an example to work through.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Say an adult has ongoing synovitis in both hands and long morning stiffness.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "If you suspect rheumatoid arthritis, arrange an expedited rheumatology review.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "You don't need to wait for the investigations, since they can run alongside the referral.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "In the meantime, bridge the symptoms safely.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Talk about short-term pain relief, protecting the joints and keeping the hands working.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Before you offer NSAIDs, check the gut, kidney and heart risks.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Document it the way we covered in the basics.",
+       "hl": []
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "columns",
+      "items": [
+       {
+        "label": "Refer early",
+        "text": "Arrange expedited rheumatology assessment for suspected rheumatoid arthritis."
+       },
+       {
+        "label": "Bridge symptoms safely",
+        "text": "Discuss short-term analgesia, joint protection and hand function."
+       }
+      ]
+     }
+    }
+   ],
+   "after": [
+    "That's managing the patient in general.",
+    "Now let's see what it looks like in Musculoskeletal.",
+    "You'll know how to refer early.",
+    "And you'll be able to bridge the symptoms safely while your patient waits for that review."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of managing the patient.",
+    "This time, we'll look only at what's specific to Musculoskeletal.",
+    "You'll know how to refer early.",
+    "And you'll be able to bridge the symptoms safely while your patient waits for that review.",
+    "You can watch the basics again whenever you like."
+   ]
+  },
+  {
+   "briefing": 8,
+   "part": "Musculoskeletal",
+   "slides": [
+    {
+     "title": "Clinical decision making",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Follow through.** Ensure referral is received and reassess earlier if swelling progresses or a new red flag appears."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Follow through on what you set up.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Check that the referral was received, and see your patient sooner if the swelling progresses or a new red flag appears.",
+       "hl": [
+        0
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "focus",
+      "items": [
+       {
+        "label": "Follow through",
+        "text": "Ensure referral is received and reassess earlier if swelling progresses or a new red flag appears."
+       }
+      ]
+     }
+    },
+    {
+     "title": "Follow-up and prevention",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Start disease-modifying therapy.** If rheumatoid arthritis is confirmed, coordinate early conventional DMARD treatment with rheumatology. Methotrexate is one option when appropriate.",
+        "**Treat to target.** Track disease activity and function. Adjust therapy toward remission or low disease activity and monitor blood counts, liver and kidney function as appropriate to the drug.",
+        "**Support long-term function.** Address exercise, hand therapy, work adaptations, vaccination and cardiovascular and bone health as indicated."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Once rheumatoid arthritis is confirmed, work with rheumatology to start a conventional DMARD, a disease-modifying drug, early.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Methotrexate is one option when it's appropriate.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Then treat to a target.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Track disease activity and function, and adjust treatment toward remission or low disease activity.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Monitor blood counts, liver and kidney function as the drug requires.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Finally, think about long-term function.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "That means exercise, hand therapy, changes at work, vaccination, and heart and bone health where they apply.",
+       "hl": [
+        2
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "steps",
+      "head": "Follow-up and prevention",
+      "items": [
+       {
+        "label": "Start disease-modifying therapy",
+        "text": "If rheumatoid arthritis is confirmed, coordinate early conventional DMARD treatment with rheumatology."
+       },
+       {
+        "label": "Treat to target",
+        "text": "Track disease activity and function."
+       },
+       {
+        "label": "Support long-term function",
+        "text": "Address exercise, hand therapy, work adaptations, vaccination and cardiovascular and bone health as indicated."
+       }
+      ]
+     }
+    },
+    {
+     "title": "References",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "Reference: [NICE rheumatoid arthritis guideline](https://www.nice.org.uk/guidance/ng100/chapter/Recommendations)"
+      }
+     ],
+     "lines": [
+      {
+       "text": "This is the source behind this part.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "It's the NICE guideline on rheumatoid arthritis, if you'd like to read further.",
+       "hl": [
+        0
+       ]
+      }
+     ]
+    }
+   ],
+   "after": [
+    "That's discharge and follow-up in general.",
+    "Now let's see what it looks like in Musculoskeletal.",
+    "You'll make sure the plan you started actually happens.",
+    "You'll know how disease-modifying therapy gets started.",
+    "You'll be able to treat toward a clear target.",
+    "And you'll support your patient's function over the long term."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of discharge and follow-up.",
+    "This time, we'll look only at what's specific to Musculoskeletal.",
+    "You'll make sure the plan you started actually happens.",
+    "You'll know how disease-modifying therapy gets started.",
+    "You'll be able to treat toward a clear target.",
+    "And you'll support your patient's function over the long term.",
+    "You can watch the basics again whenever you like."
+   ],
+   "documentation": {
+    "title": "Documentation: Discharge, follow-up and the discharge summary",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       "**Follow-up and escalation.** Assign responsibility for test and referral tracking. Record advice to seek urgent assessment for a suddenly hot, painful joint or systemic illness."
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "text": "Close the note with who follows up and when to come back sooner.",
+      "hl": []
+     },
+     {
+      "text": "Name who is responsible for tracking the tests and the referral.",
+      "hl": [
+       0
+      ]
+     },
+     {
+      "text": "Record that you advised urgent assessment for a joint that suddenly becomes hot and painful, or for feeling systemically unwell.",
+      "hl": [
+       0
+      ]
+     }
+    ],
+    "scene": {
+     "lines": 1,
+     "kind": "chart",
+     "head": "Patient chart",
+     "items": [
+      {
+       "label": "Follow-up and escalation",
+       "text": "Assign responsibility for test and referral tracking."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "briefing": 9,
+   "part": "Musculoskeletal",
+   "slides": [
+    {
+     "title": "First-line and urgent treatment",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "For example, persistent symmetric small-joint synovitis suggests rheumatoid arthritis."
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**Start disease-modifying therapy early after confirmation.** Select a conventional disease-modifying antirheumatic drug (DMARD) with rheumatology. Methotrexate is a common first option when suitable.",
+        "**If methotrexate is unsuitable.** Leflunomide or sulfasalazine may be alternatives. Hydroxychloroquine can be considered in selected mild disease.",
+        "**Use symptom relief as a bridge.** Consider a short glucocorticoid bridge in selected patients once infection is excluded. An NSAID may help pain when gastrointestinal, renal and cardiovascular risks permit."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Let's work through an example.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Suppose a patient has ongoing, symmetric swelling of the small joints.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "In an example like this, that pattern would point toward rheumatoid arthritis.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Once it's confirmed, don't wait to start disease-modifying treatment.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Choose a conventional disease-modifying antirheumatic drug, or DMARD, together with rheumatology, and methotrexate is often the first pick when it suits.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "If methotrexate isn't right for them, leflunomide or sulfasalazine are possible alternatives.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "For selected mild disease, hydroxychloroquine is worth considering.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "While the DMARD takes effect, you can bridge the symptoms.",
+       "hl": [
+        3
+       ]
+      },
+      {
+       "text": "A short course of glucocorticoids may help selected patients once you've ruled out infection.",
+       "hl": [
+        3
+       ]
+      },
+      {
+       "text": "An NSAID can ease pain if their gut, kidney and heart risks allow it.",
+       "hl": [
+        3
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "alert",
+      "items": [
+       {
+        "label": "Start disease-modifying therapy early after confirmation",
+        "text": "Select a conventional disease-modifying antirheumatic drug (DMARD) with rheumatology."
+       },
+       {
+        "label": "If methotrexate is unsuitable",
+        "text": "Leflunomide or sulfasalazine may be alternatives."
+       },
+       {
+        "label": "Use symptom relief as a bridge",
+        "text": "Consider a short glucocorticoid bridge in selected patients once infection is excluded."
+       }
+      ],
+      "head": "First-line and urgent treatment"
+     }
+    },
+    {
+     "title": "Treatment selection and monitoring",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Prescribe methotrexate safely.** Confirm once-weekly dosing and a folic acid plan. Review pregnancy considerations, interactions and baseline blood counts, liver and kidney function.",
+        "**Adjust to the treatment target.** If remission or low disease activity is not reached despite an adequate trial, rheumatology can optimize or combine conventional therapy or select a biologic or targeted agent.",
+        "**Limit treatment harms.** Match lab monitoring and pre-treatment infection screening to the drug. Review vaccination and minimize prolonged glucocorticoid use."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Methotrexate needs careful prescribing.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Make sure it's given once a week and that folic acid is planned.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Before you start, think about pregnancy, drug interactions, and baseline blood counts plus liver and kidney function.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Then treat toward a target.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "If an adequate trial doesn't get them to remission or low disease activity, rheumatology can adjust or combine conventional drugs, or move to a biologic or targeted agent.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Keep the harms down along the way.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Fit the lab monitoring and infection screening to the specific drug.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Check vaccinations, and avoid keeping them on glucocorticoids longer than needed.",
+       "hl": [
+        2
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "steps",
+      "head": "Treatment selection and monitoring",
+      "items": [
+       {
+        "label": "Prescribe methotrexate safely",
+        "text": "Confirm once-weekly dosing and a folic acid plan."
+       },
+       {
+        "label": "Adjust to the treatment target",
+        "text": "If remission or low disease activity is not reached despite an adequate trial, rheumatology can optimize or…"
+       },
+       {
+        "label": "Limit treatment harms",
+        "text": "Match lab monitoring and pre-treatment infection screening to the drug."
+       }
+      ]
+     }
+    },
+    {
+     "title": "References",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "Reference: [NICE rheumatoid arthritis guideline](https://www.nice.org.uk/guidance/ng100/chapter/Recommendations)"
+      }
+     ],
+     "lines": [
+      {
+       "text": "These are the references behind this part, if you want to read further.",
+       "hl": "all"
+      },
+      {
+       "text": "Document it the way we covered in the basics.",
+       "hl": []
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

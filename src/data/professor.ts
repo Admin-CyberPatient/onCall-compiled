@@ -54,7 +54,7 @@ export interface Feedback<At> {
    Residency. Each point names the activity in plain words (21 §3 rule 3, E5 assumed), never "EPA", never
    "entrustable". The ids below are for production (11 Backend handoff), never shown. */
 export type Activity = 'Taking a history' | 'Examining the patient' | 'Recognising urgency' | 'Building a differential'
-  | 'Choosing and reading tests' | 'Ordering and prescribing' | 'Planning discharge and follow-up' | 'Charting'
+  | 'Choosing and reading tests' | 'Ordering and prescribing' | 'Planning discharge and follow-up' | 'Documentation'
 /** AAMC / AFMC EPA numbers per activity (21 §4 crosswalk). */
 export const EPA_IDS: Record<Activity, { aamc: number | null; afmc: number[] }> = {
   'Taking a history': { aamc: 1, afmc: [1] },
@@ -64,9 +64,9 @@ export const EPA_IDS: Record<Activity, { aamc: number | null; afmc: number[] }> 
   'Choosing and reading tests': { aamc: 3, afmc: [3, 4] },
   'Ordering and prescribing': { aamc: 4, afmc: [5] },
   'Planning discharge and follow-up': { aamc: null, afmc: [12] },
-  'Charting': { aamc: 5, afmc: [6] },
+  'Documentation': { aamc: 5, afmc: [6] },
 }
-/** needs correction: a wrong dose, a missed need for emergent care, anything charted that wasn't done, disrespect
+/** needs correction: a wrong dose, a missed need for emergent care, anything documented that wasn't done, disrespect
  *  (21 §4). Always raised, always first. developing: everything else he raises. */
 export type Level = 'correction' | 'developing'
 /** 21 §3 rule 6 / E2: the trust line can be switched off here. */
@@ -76,7 +76,7 @@ const TRUST_THING: Record<SkillKey, string> = {
 }
 /** The activity a skill's points are about when nothing more specific is known. */
 export const ACTIVITY: Record<SkillKey, Activity> = {
-  hx: 'Taking a history', ex: 'Examining the patient', dm: 'Building a differential', mg: 'Ordering and prescribing', tx: 'Ordering and prescribing', doc: 'Charting',
+  hx: 'Taking a history', ex: 'Examining the patient', dm: 'Building a differential', mg: 'Ordering and prescribing', tx: 'Ordering and prescribing', doc: 'Documentation',
 }
 /** The activity for a Breakdown group (and item), so a point names the right one. */
 export function activityFor(key: SkillKey, group: string, item = ''): Activity {

@@ -34,7 +34,6 @@ export interface CheckInput {
   /** The nurse's tips and tour stops (Show me around). */
   tour?: TourSetup
   /** The Progress AI prompt's wording (AI prompt). */
-  aiPrompt?: string
   /** Faculty-only diagnoses by patient id, when the roster is loaded (A10). Used for rule 18. */
   diagnoses?: Record<PatientId, string>
 }
@@ -252,20 +251,6 @@ export function check(c: CheckInput): Problem[] {
 
   // Every rotation off the site leaves learners nothing (rule 29).
   if (c.rotations.length && c.rotations.every((r) => r.live === false)) add(29, 'Every rotation is unpublished. Learners need at least one.', { field: 'live' })
-
-  // The Progress AI prompt (rule 30, 12 Nov).
-  if (c.aiPrompt != null) {
-    const t = c.aiPrompt, at = { field: 'aiPrompt' }
-    const known = new Set(['training_stage', 'rotations', 'patients_seen', 'visits', 'target', 'scores', 'focus', 'focus_skills', 'data'])
-    if (!t.trim()) add(30, 'The AI prompt is empty. Learners would copy nothing.', at)
-    else {
-      for (const m of t.matchAll(/\{\{\s*([^}]*?)\s*\}\}/g)) if (!known.has(m[1])) add(30, `{{${m[1]}}} isn’t a placeholder the site knows, so learners would see it as written.`, at)
-      if (!/\{\{\s*data\s*\}\}/.test(t)) add(30, 'The prompt has no {{data}}, so the AI won’t get the learner’s visits and mistakes.', at, 'warn')
-      if (!/\{\{\s*scores\s*\}\}/.test(t)) add(30, 'The prompt has no {{scores}}, so the AI won’t see the learner’s skill scores.', at, 'warn')
-      const p = t.lastIndexOf('{{data}}')
-      if (p >= 0 && t.slice(p + 8).trim().length > 0) add(30, 'Keep {{data}} at the end: text after a long JSON block is easy for the AI to miss.', at, 'warn')
-    }
-  }
 
   // Onboarding answers (rule 23). The time answers are the one place learners see time (rule 19 doesn't apply).
   if (c.onboarding) {

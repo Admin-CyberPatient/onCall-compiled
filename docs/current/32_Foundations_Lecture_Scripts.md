@@ -393,8 +393,7 @@ Say: That's the path. But treatment doesn't always wait for the end of it. In an
 By the end of this briefing, you'll be able to:
 - Manage the patient, not just the disease
 - Decide between the clinic and the hospital
-- Build a plan, and check it's working
-Say: Now, what to do for the patient. By the end of this briefing, you'll see why management is much more than prescribing. You'll be able to decide whether someone can be treated in the clinic or needs the hospital. And you'll know how to build a plan and check that it's working.
+Say: Now, what to do for the patient. By the end of this briefing, you'll see why management is much more than prescribing. And you'll be able to decide whether someone can be treated in the clinic or needs the hospital.
 
 ### Manage the patient, not just the disease
 - Set the clinical priorities
@@ -429,23 +428,6 @@ Say: One of your biggest decisions is where the patient is cared for. Consider a
 - **Clinic:** diagnosis, severity and risk, a plan, medicines when needed, lifestyle advice, education, tests, follow-up
 - **Hospital:** a full assessment, stabilizing acute problems, investigations, medicine management and reconciliation, monitoring, preventing hospital-acquired complications, team coordination
 Say: Treating someone in the clinic works when you choose the right patients, give clear instructions and have reliable follow-up. Hypertension that's under control, or uncomplicated asthma or urinary infections, are typical. In hospital, care keeps moving. Think of a heart attack, severe pneumonia, a stroke or sepsis. You reassess regularly and adjust the plan to how the patient responds.
-
-### A plan for this patient
-1. **Medicines:** the right drug, dose and route; interactions; side effects
-2. **Without medicines:** nutrition, activity, stopping smoking, rehabilitation
-3. **Prevention:** vaccines, screening, avoiding complications
-4. **Support:** mental well-being, family, money and social barriers, culture
-5. **Education:** the illness, the treatment, warning signs, when to seek help
-> Effective, safe, acceptable and achievable for this patient.
-Say: A good plan covers all five areas, the immediate problems as well as the underlying disease. And the best treatment is the one this patient can manage.
-
-### Is it working?
-- Symptoms, better or worse
-- Vital signs and examination
-- Lab results
-- Effect and side effects of medicines
-- Function and quality of life
-Say: Starting treatment is only the beginning. Keep checking their symptoms, their vital signs and their exam. Look at the lab results and at what the medicines are doing. And ask how they're managing day to day. If the patient doesn't respond the way you expected, step back. Is the diagnosis right? The treatment, the dose? Are they taking it? Is there a complication? Never just carry on with the same treatment without reassessing.
 
 ### The cycle of management
 Assess → Diagnosis and priorities → Plan → Treat and monitor → Reassess and adjust → Continuity and follow-up
@@ -520,3 +502,29 @@ Say: Prognosis is your judgement of how things are likely to go, from the diseas
 - Teach-back: they explain the plan in their own words
 > What happened, what diagnosis, what treatment, what to expect, what next.
 Say: Before they leave, check they understand the diagnosis, their medicines and the plan. Make sure they know the warning signs that should bring them back. Use plain words, and ask the patient to tell the plan back to you. That's how you know it landed. A good discharge summary answers these five questions. A patient is truly discharged once the next stage of their care is clearly planned and communicated.
+
+## 9. Treatment
+
+### In this briefing
+By the end of this briefing, you'll be able to:
+- Build a treatment plan for this patient
+- Check that the treatment is working
+Say: Now, the treatment itself. By the end of this briefing, you'll be able to build a treatment plan for this patient. And you'll know how to check that it's working.
+
+### A plan for this patient
+1. **Medicines:** the right drug, dose and route; interactions; side effects
+2. **Without medicines:** nutrition, activity, stopping smoking, rehabilitation
+3. **Prevention:** vaccines, screening, avoiding complications
+4. **Support:** mental well-being, family, money and social barriers, culture
+5. **Education:** the illness, the treatment, warning signs, when to seek help
+> Effective, safe, acceptable and achievable for this patient.
+Say: A good plan covers all five areas, the immediate problems as well as the underlying disease. And the best treatment is the one this patient can manage.
+
+### Is it working?
+- Symptoms, better or worse
+- Vital signs and examination
+- Lab results
+- Effect and side effects of medicines
+- Function and quality of life
+Say: Starting treatment is only the beginning. Keep checking their symptoms, their vital signs and their exam. Look at the lab results and at what the medicines are doing. And ask how they're managing day to day. If the patient doesn't respond the way you expected, step back. Is the diagnosis right? The treatment, the dose? Are they taking it? Is there a complication? Never just carry on with the same treatment without reassessing.
+

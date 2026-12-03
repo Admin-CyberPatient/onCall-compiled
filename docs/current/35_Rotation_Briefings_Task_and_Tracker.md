@@ -82,7 +82,7 @@ Legend: **Built** = in doc 33 and the build · **To build** = we have the conten
 **The basics (from doc 30)**
 - Prescribing (drug, dose, route, frequency, duration, allergies, interactions, renal dosing).
 - Writing orders: admission orders, inputs (IV fluids, blood), home orders.
-- Charting during the case: history summary, hypotheses, rationale per decision, supports/rejects per lab, SOAP progress notes.
+- Documentation during the case: history summary, hypotheses, rationale per decision, supports/rejects per lab, SOAP progress notes.
 - The hospital day: choosing the setting, daily review, repeat vs new orders.
 - Consultations; imaging; communication (optional).
 
@@ -99,4 +99,4 @@ Legend: **Built** = in doc 33 and the build · **To build** = we have the conten
 - 2026-12-01: every rotation with the professor's content built (website chat, `oncall/`): briefings 1 and 2 for Cardiology, Respirology, Gastroenterology, Musculoskeletal, Neurology, Dermatology, OB-GYN and Ophthalmology; briefing 2 only for Urology. Same shape as Endocrinology: an objectives slide, then his points word for word on two slides (Ophthalmology: one, it has only the eye points); the scripts say them in plainer words with nothing added. Cardiology's two reference links are on its slides (a `Reference: [title](url)` line, opens in a new tab). Built: 10 rotations, 19 parts, 55 slides. Pediatrics and Surgery stay Missing; briefings 3–8 stay basics only everywhere. Only Endocrinology can be played in the prototype today (Daniel Carter); the others are in `foundations.json` for when their patients have a visit.
 - 2026-12-02: the professor's body-system notes for reasoning, management and documentation (zip, 2 Dec) organised in doc 36 for briefings 3–8, with a review page. Not built: most teach through a named diagnosis that a rotation's patient has, or that none of them has (doc 36 §2, 04).
 - 2026-12-02: draft slides for briefings 3–8 (doc 37): 45 parts across 10 rotations, general points only, in doc 33's format. On the review page; not in the prototype until approved.
-- 2026-12-02 (later): Samyak asked for everything on slides, unfiltered. Doc 37 replaced with all 251 points (156 slides), doc 38 added for charting (36 slides); general-only draft archived.
+- 2026-12-02 (later): Samyak asked for everything on slides, unfiltered. Doc 37 replaced with all 251 points (156 slides), doc 38 added for documentation (36 slides); general-only draft archived.

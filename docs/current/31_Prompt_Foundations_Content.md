@@ -38,7 +38,7 @@ status: Ready for Claude Code. Written in the claude.ai Project chat with Samyak
 - **Q3:** do learners see Foundations again on later cases (for example, reachable from the professor's guide or the Library), or only in the first case?
 
 ## 5. Still missing (to add later; do not invent)
-Prescribing (Treatment) · writing orders, inputs and home orders · charting during the case, including SOAP progress notes · the hospital day (setting, daily review, repeat vs new orders) · consultations · imaging · communication (optional) · kidney (parked). Details in doc 30's last table.
+Prescribing (Treatment) · writing orders, inputs and home orders · documentation during the case, including SOAP progress notes · the hospital day (setting, daily review, repeat vs new orders) · consultations · imaging · communication (optional) · kidney (parked). Details in doc 30's last table.
 
 ## 6. When you build
 - Work in `oncall/` (CLAUDE.md, 30 Nov).

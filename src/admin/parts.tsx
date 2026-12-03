@@ -6,7 +6,7 @@ import { countLevels, type Problem } from './rules'
 import type { Status } from './store'
 import a from './admin.module.css'
 
-const STATUS_LABEL: Record<Status, string> = { draft: 'Draft', review: 'In review', published: 'Published', retired: 'Unpublished' }
+const STATUS_LABEL: Record<Status, string> = { draft: 'Not on the site', review: 'In review', published: 'On the site', retired: 'Unpublished' }
 
 export function StatusTag({ status }: { status: Status }) {
   return <span className={[a.status, a['st_' + status]].join(' ')}>{status === 'published' && <Icon name="check" size={14} />}{STATUS_LABEL[status]}</span>
@@ -83,4 +83,9 @@ export function SkillTags({ value, onChange, label, className }: { value?: strin
       ))}
     </div>
   )
+}
+
+/** Shown on the team section when the viewer isn't an Admin. */
+export function AdminOnly({ what }: { what: string }) {
+  return <div className={a.banner} role="note"><div><strong>Read only.</strong> <span className={a.muted}>Only an Admin can change {what}. Switch “Viewing as” to Admin to try it.</span></div></div>
 }

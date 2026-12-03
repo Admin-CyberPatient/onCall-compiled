@@ -5,6 +5,9 @@
 // Production: per-case lines become an authoring field; typed questions go to an AI that only answers about the
 // interface (11_Backend_Handoff).
 import { PATIENT, type Step } from './data'
+import { PATIENTS, ROTATIONS } from '../data/catalog'
+import { phaseSetup, type Phase as RotationPhase, type PhaseSetup } from '../types'
+import { visitPatient } from './briefingEdits'
 import type { HistoryMode } from './state'
 
 /** The patient by first name. The professor always speaks in the first person and names the patient rather than
@@ -24,6 +27,17 @@ export const PHASES: { id: Phase; label: string }[] = [
 /** Tries per question (01 §7): Baseline 1 · Guided 3 · Supervised 2 · Independent 1. History taking has none.
  *  3 Dec: Baseline has no mistake rule; it plays like Independent (one try, no "have another look"). */
 export const TRIES: Record<Phase, number> = { base: 1, guided: 3, guidedR: 3, sup: 2, ind: 1 }
+/** 3 Dec (Samyak): each rotation sets its phases' tries and debrief (Admin → the rotation → Patients, the four phase
+ *  boxes); TRIES are the defaults. The visit's rotation is its patient's (#visit-<id>); a shift patient, or a visit
+ *  opened outside OnCall, uses the defaults. */
+const ROTATION_PHASE: Record<Phase, RotationPhase> = { base: 'Baseline', guided: 'Guided', guidedR: 'Guided', sup: 'Supervised', ind: 'Independent' }
+export function setupFor(p: Phase): PhaseSetup {
+  const pt = PATIENTS[visitPatient() ?? '']
+  const r = pt?.role === 'rotation' ? ROTATIONS.find((x) => x.id === pt.rotation) : null
+  return r ? phaseSetup(r, ROTATION_PHASE[p]) : { tries: TRIES[p], debrief: true }
+}
+/** Tries at each answer in this visit's phase. */
+export const triesFor = (p: Phase) => setupFor(p).tries
 /** Medical help (Help me think, hints after a miss): the Guided patient, first attempt only. */
 export const medical = (p: Phase) => p === 'guided'
 
@@ -33,12 +47,15 @@ const CHART: HowTo = { q: 'Where is the patient chart?', a: 'On the right. Write
 const BACK: HowTo = { q: 'Can I go back to a page?', a: 'No. Once you submit a page, it’s saved and the visit moves on.' }
 const SUBMIT: HowTo = { q: 'How do I move on?', a: 'Use the button at the bottom of the panel on the left.', show: ['.cp-panel-f .cp-big', '.cp-panel-f'] }
 
+const COUNT = ['', 'One try', 'Two tries', 'Three tries', 'Four tries', 'Five tries']
+/** At the defaults these are the recorded lines word for word (profClips.ts); another count plays in the browser voice. */
 function triesLine(p: Phase): string {
-  if (p === 'ind') return 'One try on each question. I’ll go through everything with you afterwards.'
-  if (p === 'base') return 'One try on each question. This visit shows what you already know, so I’ll go through it all with you afterwards.'
-  if (p === 'sup') return 'Two tries on each question. History taking has none.'
-  if (p === 'guidedR') return 'Three tries on each question. On a replay I don’t give hints.'
-  return 'Three tries on each question. History taking has none.'
+  const { tries, debrief } = setupFor(p)
+  const c = `${COUNT[tries] ?? `${tries} tries`} on each question.`
+  if (p === 'ind') return debrief ? `${c} I’ll go through everything with you afterwards.` : `${c} History taking has none.`
+  if (p === 'base') return debrief ? `${c} This visit shows what you already know, so I’ll go through it all with you afterwards.` : `${c} This visit shows what you already know.`
+  if (p === 'guidedR') return `${c} On a replay I don’t give hints.`
+  return `${c} History taking has none.`
 }
 
 /** The questions offered on a step, most useful first. */

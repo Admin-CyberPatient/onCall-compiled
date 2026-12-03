@@ -1005,3 +1005,8 @@ a.refTitle { text-decoration: underline; text-underline-offset: 3px; }
   .welcomeFoot { flex-direction: column-reverse; align-items: stretch; }
   .welcomeFree { margin-right: 0; text-align: center; }
 }
+/* 3 Dec: a phase with the professor's debrief turned off (Admin) ends on the visit's scores only. */
+.scoresOnly { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 0; }
+.scoresOnly > div { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border: var(--card-border); border-radius: var(--r-inner); background: var(--s2); }
+.scoresOnly dt { font-weight: var(--fw-strong); color: var(--ink); }
+.scoresOnly dd { margin: 0; font-size: var(--fs-h3); font-weight: var(--fw-strong); color: var(--ink); }

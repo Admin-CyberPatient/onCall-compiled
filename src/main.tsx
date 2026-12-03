@@ -1,7 +1,5 @@
 // Must stay first: brings the Admin's latest saves into this address before the catalog reads them (dev only).
 import './dev/adminSync'
-// Dev server only: no sound (see the file).
-import './dev/devMute'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './styles/global.css'
@@ -30,6 +28,12 @@ import { BrandSheet } from './dev/BrandSheet'
 import { CompetencyMap } from './dev/CompetencyMap'
 import { Admin } from './admin/Admin'
 import { demoLearnerFromAdmin } from './admin/people'
+import { FRAME_HASH } from './admin/briefingFrameProtocol'
+import { lazy, Suspense } from 'react'
+
+/** Admin → Briefings opens the learner's briefing player in a frame at this address (3 Dec): only the player. */
+const BRIEFING_FRAME = location.hash === FRAME_HASH
+const BriefingFrame = lazy(() => import('./admin/BriefingFrame'))
 
 function Router() {
   const { route } = useApp()
@@ -77,7 +81,7 @@ const debriefStart = () => {
   const id = m && DEBRIEF_PATIENTS.includes(m[1]) ? m[1] : DEBRIEF_PATIENTS[0]
   return { learner: { ...SCENARIOS.find((s) => s.id === 'paused')!.build(), plan: 'premium' as const }, route: { page: 'debrief', id }, view: quietTips }
 }
-const start = DEBRIEF_ONLY ? debriefStart() : inDeviceFrame || location.hash.startsWith('#admin') ? null : startPlace()
+const start = DEBRIEF_ONLY ? debriefStart() : BRIEFING_FRAME || inDeviceFrame || location.hash.startsWith('#admin') ? null : startPlace()
 // A simulation visit keeps its page in the address (#visit-daniel-carter/history), so a reload lands on the same page.
 if (start && !location.hash.startsWith(toHash(start.route) + '/')) history.replaceState(null, '', toHash(start.route))
 
@@ -101,4 +105,4 @@ function App() {
 }
 
 playInView()
-createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>)
+createRoot(document.getElementById('root')!).render(<StrictMode>{BRIEFING_FRAME ? <Suspense fallback={null}><BriefingFrame /></Suspense> : <App />}</StrictMode>)

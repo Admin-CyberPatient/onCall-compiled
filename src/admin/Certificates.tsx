@@ -1,5 +1,5 @@
 // Certificates (T1 from the showcase backlog): what every rotation certificate says, each rotation's own title,
-// and a preview. Learner-facing content, so edits go through review. Rule 24.
+// and a preview. Learner-facing content; edits go live at once (3 Dec). Rule 24.
 import { useState } from 'react'
 import { Icon, Toggle } from '../components/basics'
 import { Certificate, certId } from '../components/Certificate'
@@ -11,12 +11,11 @@ import { Field, LearnerSees, ProblemList } from './parts'
 import a from './admin.module.css'
 
 export function CertificatesPage() {
-  const { content, problems, setCertificate, sendForReview } = useAdmin()
+  const { content, problems, setCertificate } = useAdmin()
   const k = content.certificate
   const [rot, setRot] = useState(content.rotations[0]?.id ?? '')
   const [signed, setSigned] = useState(true)
   const ps = problems.filter((p) => p.field === 'certificate')
-  const ch = content.changes.find((c) => c.area === 'Certificates')
   const put = (patch: Partial<typeof k>) => setCertificate({ ...structuredClone(k), ...patch })
   const r = content.rotations.find((x) => x.id === rot) ?? content.rotations[0]
   const look = r ? content.looks[r.id] ?? { image: null } : { image: null }
@@ -28,8 +27,6 @@ export function CertificatesPage() {
           <h1 className={a.h1}>Certificates</h1>
           <p className={a.sub}>Learners earn a rotation’s certificate when all six patients are done with every competency at {TARGET}% or more. The certificate puts them on call for that rotation, and carries the on-call stamp.</p>
         </div>
-        {ch && (ch.status === 'draft' || ch.status === 'returned') && <button type="button" className={a.secondary} onClick={() => sendForReview(ch.id)}>Send for review</button>}
-        {ch && ch.status !== 'draft' && ch.status !== 'returned' && <span className={a.edited}>{ch.status === 'review' ? 'In review' : 'Approved, not published'}</span>}
       </div>
 
       <div className={a.split}>

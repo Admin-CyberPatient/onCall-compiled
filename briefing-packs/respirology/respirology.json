@@ -1,0 +1,1069 @@
+{
+ "name": "Respirology, briefings 3 to 9 and documentation (draft, 3 Dec)",
+ "parts": [
+  {
+   "briefing": 1,
+   "part": "Respirology",
+   "documentation": {
+    "title": "Documentation: History taking",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       "**History and baseline.** Record onset, trigger, current inhalers and recent reliever use. Ask about previous admission, intensive care or intubation and note the source of the history if needed."
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "text": "The breathing history in the chart starts with the timeline.",
+      "hl": []
+     },
+     {
+      "text": "Note when it started, what set it off, which inhalers the patient uses now, and how often they've needed the reliever lately.",
+      "hl": [
+       0
+      ]
+     },
+     {
+      "text": "Record any previous admission, intensive care stay or intubation.",
+      "hl": [
+       0
+      ]
+     },
+     {
+      "text": "If someone else gave you the history, say who.",
+      "hl": [
+       0
+      ]
+     }
+    ],
+    "scene": {
+     "lines": 1,
+     "kind": "chart",
+     "head": "Patient chart",
+     "items": [
+      {
+       "label": "History and baseline",
+       "text": "Record onset, trigger, current inhalers and recent reliever use."
+      }
+     ]
+    }
+   },
+   "scenes": {
+    "The symptoms": {
+     "lines": 1,
+     "kind": "columns",
+     "items": [
+      {
+       "label": "Breathlessness",
+       "text": "Ask about onset, exertional limits, symptoms at rest or lying flat and change from baseline."
+      },
+      {
+       "label": "Cough and sputum",
+       "text": "Ask about duration, sputum volume, fever and any hemoptysis."
+      },
+      {
+       "label": "Other symptoms",
+       "text": "Ask about wheeze, pleuritic pain, weight loss and night sweats."
+      }
+     ]
+    },
+    "Exposures and the baseline": {
+     "lines": 1,
+     "kind": "columns",
+     "items": [
+      {
+       "label": "Exposures",
+       "text": "Review smoking, vaping, work exposures, allergens and relevant infection or travel history."
+      },
+      {
+       "label": "Baseline and risks",
+       "text": "Ask about inhalers, exacerbations, hospitalizations, home oxygen and clot risk."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "briefing": 2,
+   "part": "Respirology",
+   "documentation": {
+    "title": "Documentation: Physical examination",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       "**Severity and trends.** Record time-stamped respiratory rate, oxygen saturation and oxygen delivery, speech, work of breathing and air entry. Include peak flow and personal best if available, or why testing could not be done."
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "text": "When you chart the exam, show how severe things are and which way they're heading.",
+      "hl": []
+     },
+     {
+      "text": "Time-stamp the respiratory rate, oxygen saturation and how oxygen is being given, along with speech, work of breathing and air entry.",
+      "hl": [
+       0
+      ]
+     },
+     {
+      "text": "Add peak flow and the patient's personal best if you have them.",
+      "hl": [
+       0
+      ]
+     },
+     {
+      "text": "If the test couldn't be done, write down why.",
+      "hl": [
+       0
+      ]
+     }
+    ],
+    "scene": {
+     "lines": 1,
+     "kind": "chart",
+     "head": "Patient chart",
+     "items": [
+      {
+       "label": "Severity and trends",
+       "text": "Record time-stamped respiratory rate, oxygen saturation and oxygen delivery, speech, work of breathing and…"
+      }
+     ]
+    }
+   },
+   "scenes": {
+    "Vital signs, look and feel": {
+     "lines": 1,
+     "kind": "steps",
+     "head": "Vital signs, look and feel",
+     "items": [
+      {
+       "label": "General and vital signs",
+       "text": "Assess respiratory rate, oxygen saturation, temperature, speech, mental status and accessory muscle use."
+      },
+      {
+       "label": "Inspection and palpation",
+       "text": "Compare expansion, check tracheal position when indicated and look for chest asymmetry."
+      }
+     ]
+    },
+    "Percuss and listen": {
+     "lines": 1,
+     "kind": "steps",
+     "head": "Percuss and listen",
+     "items": [
+      {
+       "label": "Percussion",
+       "text": "Compare sides for dullness or hyperresonance."
+      },
+      {
+       "label": "Auscultation",
+       "text": "Compare anterior and posterior fields for reduced air entry, wheeze, crackles or bronchial breathing."
+      },
+      {
+       "label": "Associated signs",
+       "text": "Check for clubbing, leg edema and unilateral calf swelling when relevant."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "briefing": 3,
+   "part": "Respirology",
+   "slides": [
+    {
+     "title": "Clinical decision making",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Escalate if severe or worsening.** Exhaustion, confusion, a silent chest or poor response require emergency senior review and preparation for respiratory support."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Know when to escalate.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "If the patient is exhausted or confused, has a silent chest, or isn't responding to treatment, get emergency senior review.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "At the same time, prepare for respiratory support.",
+       "hl": [
+        0
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "alert",
+      "items": [
+       {
+        "label": "Escalate if severe or worsening",
+        "text": "Exhaustion, confusion, a silent chest or poor response require emergency senior review and preparation for…"
+       }
+      ]
+     }
+    },
+    {
+     "title": "Initial management",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Escalate.** Arrange emergency transfer for severe symptoms. Exhaustion, drowsiness or a silent chest require immediate critical-care assessment."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "When symptoms are severe, arrange emergency transfer.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Exhaustion, drowsiness or a silent chest mean the patient needs critical-care assessment straight away.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Document it the way we covered in the basics.",
+       "hl": []
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "alert",
+      "items": [
+       {
+        "label": "Escalate",
+        "text": "Arrange emergency transfer for severe symptoms."
+       }
+      ]
+     }
+    }
+   ],
+   "after": [
+    "That's checking whether the patient is stable in general.",
+    "Now let's see what it looks like in Respirology."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of checking whether the patient is stable.",
+    "This time, we'll look only at what's specific to Respirology.",
+    "You can watch the basics again whenever you like."
+   ]
+  },
+  {
+   "briefing": 4,
+   "part": "Respirology",
+   "slides": [
+    {
+     "title": "Clinical reasoning",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "For example, a 28-year-old with episodic wheeze becomes breathless after a viral illness and can speak only in short phrases."
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**Leading diagnosis.** An asthma exacerbation fits the variable symptoms and trigger. Limited speech suggests significant distress.",
+        "**Competing diagnoses.** Fever and focal crackles suggest pneumonia. Abrupt pain or asymmetric air entry raises concern for pneumothorax. Pleuritic pain with clot risk raises concern for pulmonary embolism."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Let's take an example.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Say a 28-year-old who gets episodes of wheeze has become breathless after a viral illness.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "They can only speak in short phrases.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "In an example like this, the leading diagnosis would be an asthma exacerbation, a flare of asthma.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "It fits symptoms that come and go, and a clear trigger.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "If they can only manage short phrases, the distress is significant.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Then weigh the competing diagnoses.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Fever with crackles in one area suggests pneumonia.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Sudden pain, or air entry that differs between the two sides, should make you think of a pneumothorax.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Pain on breathing with a risk of clots raises concern for pulmonary embolism.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Document it the way we covered in the basics.",
+       "hl": []
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "columns",
+      "items": [
+       {
+        "label": "Leading diagnosis",
+        "text": "An asthma exacerbation fits the variable symptoms and trigger."
+       },
+       {
+        "label": "Competing diagnoses",
+        "text": "Fever and focal crackles suggest pneumonia."
+       }
+      ]
+     }
+    }
+   ],
+   "after": [
+    "That's clinical reasoning in general.",
+    "Now let's see what it looks like in Respirology.",
+    "First, you'll name the leading diagnosis, the one that fits best.",
+    "Then you'll weigh the competing diagnoses that could also explain the picture."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of clinical reasoning.",
+    "This time, we'll look only at what's specific to Respirology.",
+    "First, you'll name the leading diagnosis, the one that fits best.",
+    "Then you'll weigh the competing diagnoses that could also explain the picture.",
+    "You can watch the basics again whenever you like."
+   ]
+  },
+  {
+   "briefing": 5,
+   "part": "Respirology",
+   "slides": [
+    {
+     "title": "Clinical reasoning",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Discriminating findings.** Check respiratory rate, oxygen saturation, air entry and mental status. Measure peak flow if feasible without delaying care."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "These findings help you judge the patient and tell the causes apart.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Check the breathing rate, the oxygen saturation, how well air is moving in, and the patient's mental state.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Measure peak flow if you can, but don't let it delay care.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Document it the way we covered in the basics.",
+       "hl": []
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "focus",
+      "items": [
+       {
+        "label": "Discriminating findings",
+        "text": "Check respiratory rate, oxygen saturation, air entry and mental status."
+       }
+      ]
+     }
+    }
+   ],
+   "after": [
+    "That's choosing tests in general.",
+    "Now let's see what it looks like in Respirology."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of choosing tests.",
+    "This time, we'll look only at what's specific to Respirology.",
+    "You can watch the basics again whenever you like."
+   ]
+  },
+  {
+   "briefing": 6,
+   "part": "Respirology",
+   "slides": [
+    {
+     "title": "Clinical decision making",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Treat and reassess now.** Start the acute asthma pathway if the presentation fits. Track speech, work of breathing, oxygenation and airflow after initial treatment.",
+        "**Change direction if clues conflict.** Focal or unilateral findings, pleuritic pain or unexplained hypoxemia warrant targeted evaluation for another cause."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "If the picture fits asthma, start the acute asthma pathway now.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "After the first treatment, keep tracking speech, work of breathing, oxygen levels and airflow.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "If the clues don't fit, change direction.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Findings in one area or on one side, pain on breathing, or low oxygen you can't explain all mean you should look specifically for another cause.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Document it the way we covered in the basics.",
+       "hl": []
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "steps",
+      "head": "Clinical decision making",
+      "items": [
+       {
+        "label": "Treat and reassess now",
+        "text": "Start the acute asthma pathway if the presentation fits."
+       },
+       {
+        "label": "Change direction if clues conflict",
+        "text": "Focal or unilateral findings, pleuritic pain or unexplained hypoxemia warrant targeted evaluation for another…"
+       }
+      ]
+     }
+    }
+   ],
+   "after": [
+    "That's reaching a working diagnosis in general.",
+    "Now let's see what it looks like in Respirology."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of reaching a working diagnosis.",
+    "This time, we'll look only at what's specific to Respirology.",
+    "You can watch the basics again whenever you like."
+   ]
+  },
+  {
+   "briefing": 7,
+   "part": "Respirology",
+   "slides": [
+    {
+     "title": "Initial management",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "For example, an adult with asthma speaks only in short phrases after a viral illness."
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**Treat promptly.** Give repeated inhaled short-acting bronchodilator treatment, titrate oxygen if hypoxemic and start systemic corticosteroids early for a significant exacerbation. Add inhaled ipratropium for severe exacerbations under the acute-care protocol.",
+        "**Reassess response.** Follow speech, work of breathing, oxygen saturation and peak flow when feasible. Consider alternative causes if the response is poor or findings are focal."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Here's an example to work through.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Imagine an adult with asthma who, after a viral illness, can only speak in short phrases.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Treat promptly.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Give a short-acting bronchodilator by inhaler, and repeat it.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "If oxygen is low, give oxygen and adjust it to the patient.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "For a significant exacerbation, start systemic corticosteroids early.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "In a severe exacerbation, add inhaled ipratropium under the acute-care protocol.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Then reassess the response.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Follow speech, work of breathing, oxygen saturation, and peak flow when you can measure it.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "If the response is poor or the findings are focal, think again about other causes.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Document it the way we covered in the basics.",
+       "hl": []
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "steps",
+      "head": "Initial management",
+      "items": [
+       {
+        "label": "Treat promptly",
+        "text": "Give repeated inhaled short-acting bronchodilator treatment, titrate oxygen if hypoxemic and start systemic…"
+       },
+       {
+        "label": "Reassess response",
+        "text": "Follow speech, work of breathing, oxygen saturation and peak flow when feasible."
+       }
+      ]
+     }
+    }
+   ],
+   "after": [
+    "That's managing the patient in general.",
+    "Now let's see what it looks like in Respirology.",
+    "You'll treat promptly.",
+    "Then you'll reassess how the patient responds, so you know whether the plan is working."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of managing the patient.",
+    "This time, we'll look only at what's specific to Respirology.",
+    "You'll treat promptly.",
+    "Then you'll reassess how the patient responds, so you know whether the plan is working.",
+    "You can watch the basics again whenever you like."
+   ]
+  },
+  {
+   "briefing": 8,
+   "part": "Respirology",
+   "slides": [
+    {
+     "title": "Clinical decision making",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Before discharge.** Review controller treatment and inhaler technique, provide an action plan and arrange follow-up."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Before the patient goes home, cover a few things.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Review the controller treatment and check how they use the inhaler.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Give them an action plan, and arrange follow-up.",
+       "hl": [
+        0
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "focus",
+      "items": [
+       {
+        "label": "Before discharge",
+        "text": "Review controller treatment and inhaler technique, provide an action plan and arrange follow-up."
+       }
+      ]
+     }
+    },
+    {
+     "title": "Follow-up and prevention",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Prevent another flare.** Prescribe or optimize an inhaled corticosteroid-containing regimen before discharge. Reconcile the reliever and controller instructions.",
+        "**Teach and check.** Have the patient demonstrate inhaler technique and review adherence, triggers and a written action plan.",
+        "**Arrange early review.** Check symptoms, reliever use and recovery of lung function. Refer after severe or repeated exacerbations or if the diagnosis remains uncertain."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "To prevent another flare, start or improve a regimen that contains an inhaled corticosteroid before discharge.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Make sure the reliever and controller instructions match up.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Then teach and check.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Ask the patient to show you their inhaler technique, and go over adherence, triggers and a written action plan.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Finally, arrange an early review.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Check symptoms, how often the reliever is used, and whether lung function has recovered.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Refer on after severe or repeated exacerbations, or if the diagnosis is still uncertain.",
+       "hl": [
+        2
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "steps",
+      "head": "Follow-up and prevention",
+      "items": [
+       {
+        "label": "Prevent another flare",
+        "text": "Prescribe or optimize an inhaled corticosteroid-containing regimen before discharge."
+       },
+       {
+        "label": "Teach and check",
+        "text": "Have the patient demonstrate inhaler technique and review adherence, triggers and a written action plan."
+       },
+       {
+        "label": "Arrange early review",
+        "text": "Check symptoms, reliever use and recovery of lung function."
+       }
+      ]
+     }
+    },
+    {
+     "title": "References",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "Reference: [GINA 2026 asthma strategy](https://ginasthma.org/2026-gina-strategy-report/)"
+      }
+     ],
+     "lines": [
+      {
+       "text": "This strategy report is the source behind this part.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "It's there if you want to read further.",
+       "hl": [
+        0
+       ]
+      }
+     ]
+    }
+   ],
+   "after": [
+    "That's discharge and follow-up in general.",
+    "Now let's see what it looks like in Respirology.",
+    "You'll know what to sort out before the patient leaves.",
+    "You'll be able to lower the chance of another flare.",
+    "You'll teach the patient and check they've understood.",
+    "And you'll arrange an early review."
+   ],
+   "alone": [
+    "In a previous rotation, we went through the basics of discharge and follow-up.",
+    "This time, we'll look only at what's specific to Respirology.",
+    "You'll know what to sort out before the patient leaves.",
+    "You'll be able to lower the chance of another flare.",
+    "You'll teach the patient and check they've understood.",
+    "And you'll arrange an early review.",
+    "You can watch the basics again whenever you like."
+   ],
+   "documentation": {
+    "title": "Documentation: Discharge, follow-up and the discharge summary",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       "**Disposition and education.** Record transfer or discharge rationale, controller and reliever instructions, action plan, warning signs and follow-up responsibility."
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "text": "Before the patient leaves, the chart should explain where they're going and what they've been taught.",
+      "hl": []
+     },
+     {
+      "text": "Write your reason for transfer or discharge.",
+      "hl": [
+       0
+      ]
+     },
+     {
+      "text": "Then record the controller and reliever instructions, the action plan, the warning signs you covered, and who is responsible for follow-up.",
+      "hl": [
+       0
+      ]
+     }
+    ],
+    "scene": {
+     "lines": 1,
+     "kind": "chart",
+     "head": "Patient chart",
+     "items": [
+      {
+       "label": "Disposition and education",
+       "text": "Record transfer or discharge rationale, controller and reliever instructions, action plan, warning signs and…"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "briefing": 9,
+   "part": "Respirology",
+   "slides": [
+    {
+     "title": "First-line and urgent treatment",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "For example, an adult with asthma is breathless and can speak only in short phrases."
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**Reverse bronchospasm.** Start repeated inhaled salbutamol (albuterol). Use a metered-dose inhaler with spacer when feasible, or nebulized treatment when severity or ability to use the device warrants it.",
+        "**Treat inflammation and hypoxemia.** Give systemic corticosteroids early for a significant flare, add inhaled ipratropium for severe symptoms, and titrate oxygen if hypoxemic.",
+        "**If the response is poor.** In severe exacerbations that respond inadequately to initial therapy, consider IV magnesium sulfate in acute care. Escalate immediately for exhaustion, drowsiness or poor air entry."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Let's work through an example.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Suppose an adult with asthma is short of breath and can only get a few words out at a time.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "That would tell you the flare is serious.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "Your first job is to open the airways, so give inhaled salbutamol, also called albuterol, and keep repeating it.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "A spacer is fine if they can manage it, and a nebulizer is there when they're too unwell to use the device.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Next, go after the inflammation with early systemic steroids.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Add ipratropium if things are severe, and titrate oxygen if they're hypoxemic.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "If they aren't improving, IV magnesium sulfate is an option in acute care.",
+       "hl": [
+        3
+       ]
+      },
+      {
+       "text": "And if they look exhausted or drowsy, or you hear poor air entry, escalate straight away.",
+       "hl": [
+        3
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "alert",
+      "items": [
+       {
+        "label": "Reverse bronchospasm",
+        "text": "Start repeated inhaled salbutamol (albuterol)."
+       },
+       {
+        "label": "Treat inflammation and hypoxemia",
+        "text": "Give systemic corticosteroids early for a significant flare, add inhaled ipratropium for severe symptoms, and…"
+       },
+       {
+        "label": "If the response is poor",
+        "text": "In severe exacerbations that respond inadequately to initial therapy, consider IV magnesium sulfate in acute…"
+       }
+      ],
+      "head": "First-line and urgent treatment"
+     }
+    },
+    {
+     "title": "Treatment selection and monitoring",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**Choose an anti-inflammatory regimen.** For eligible adults, consider inhaled corticosteroid (ICS)–formoterol as reliever and, when indicated, as both maintenance and reliever. Use a formulation approved for the intended role.",
+        "**If that regimen is unsuitable.** Select another ICS-containing regimen with a compatible reliever according to local guidance and access.",
+        "**Before changing the dose.** Check technique, adherence and ongoing exposures. Reinforce the written action plan and review response after the flare."
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "text": "Once the flare settles, think about the longer-term plan.",
+       "hl": []
+      },
+      {
+       "text": "I want the regimen built around treating inflammation.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "For eligible adults, an inhaled corticosteroid combined with formoterol can be the reliever, and sometimes as maintenance too, as long as the product is approved for that role.",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "text": "If that combination doesn't suit the patient, pick another regimen that contains an inhaled corticosteroid.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Pair it with a compatible reliever, based on local guidance and what the patient can get.",
+       "hl": [
+        1
+       ]
+      },
+      {
+       "text": "Before you touch the dose, ask why control slipped.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Watch their inhaler technique, ask honestly about adherence and look for ongoing exposures.",
+       "hl": [
+        2
+       ]
+      },
+      {
+       "text": "Then go over the written action plan with them and check how they responded after the flare.",
+       "hl": [
+        2
+       ]
+      }
+     ],
+     "scene": {
+      "lines": 1,
+      "kind": "steps",
+      "head": "Treatment selection and monitoring",
+      "items": [
+       {
+        "label": "Choose an anti-inflammatory regimen",
+        "text": "For eligible adults, consider inhaled corticosteroid (ICS)–formoterol as reliever and, when indicated, as…"
+       },
+       {
+        "label": "If that regimen is unsuitable",
+        "text": "Select another ICS-containing regimen with a compatible reliever according to local guidance and access."
+       },
+       {
+        "label": "Before changing the dose",
+        "text": "Check technique, adherence and ongoing exposures."
+       }
+      ]
+     }
+    },
+    {
+     "title": "References",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "Reference: [GINA 2026 asthma strategy](https://ginasthma.org/2026-gina-strategy-report/)"
+      }
+     ],
+     "lines": [
+      {
+       "text": "These are the references behind this part, if you want to read further.",
+       "hl": "all"
+      }
+     ]
+    }
+   ],
+   "documentation": {
+    "title": "Documentation: Treatment",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       "**Treatment and reassessment.** Chart actual drug, dose, route and time in the medication record. Document the response and any persistent findings that prompted escalation."
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "text": "Treatment goes in two places in the chart.",
+      "hl": []
+     },
+     {
+      "text": "Put the actual drug, dose, route and time in the medication record.",
+      "hl": [
+       0
+      ]
+     },
+     {
+      "text": "In your note, describe how the patient responded and any findings that persisted and pushed you to escalate.",
+      "hl": [
+       0
+      ]
+     }
+    ],
+    "scene": {
+     "lines": 1,
+     "kind": "chart",
+     "head": "Patient chart",
+     "items": [
+      {
+       "label": "Treatment and reassessment",
+       "text": "Chart actual drug, dose, route and time in the medication record."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

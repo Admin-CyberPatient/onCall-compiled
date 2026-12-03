@@ -1,14 +1,15 @@
 // One JSON file per rotation (Samyak, 9 Nov): everything about a rotation in one place, kept in content/rotations/.
-// Download it from a rotation in the Admin, edit it (or ask Claude to), upload it on Rotations. The upload becomes a
-// draft change like any other edit, so it still goes through Review and Publish. Format: 09 §2a.
+// Download it from a rotation in the Admin, edit it (or ask Claude to), upload it on Rotations. Like any edit, the
+// upload goes live at once (3 Dec: no Review or Publish). Format: 09 §2a.
 // Pure functions, no React: the export script (scripts/export-rotations.mjs) uses them too.
-import type { Material, MaterialKind, Patient, PatientId, Rotation, RotationId } from '../types'
+import type { Material, MaterialKind, Patient, PatientId, Phase, PhaseSetup, Rotation, RotationId } from '../types'
+import { PHASES, PHASE_DEFAULTS, phaseSetup } from '../types'
 import type { RotationLook } from '../data/rotationLook'
 import { genericMaterials, type CertificateSetup, type DebriefContent } from '../data/content'
 
 export const FORMAT = 'oncall-rotation'
 export const FORMAT_VERSION = 1
-const SLOT_NAMES = ['Guided 1', 'Guided 2', 'Supervised 1', 'Supervised 2', 'Independent 1', 'Independent 2']
+const SLOT_NAMES = ['Baseline', 'Guided', 'Supervised 1', 'Supervised 2', 'Independent 1', 'Independent 2']
 const KINDS: MaterialKind[] = ['Guide', 'Reading', 'Video', 'Grading', 'Reference']
 const HEX = /^#[0-9a-f]{6}$/i
 const ID = /^[a-z0-9]+(-[a-z0-9]+)*$/
@@ -46,13 +47,15 @@ export interface RotationFile {
     live?: boolean
     /** Competency target, % (default 80). The certificate needs every skill at it, and puts the learner on call. */
     target?: number
+    /** Each phase's tries at each answer (1–5) and professor's debrief (3 Dec). Missing: the defaults, 1 · 3 · 2 · 1, debrief on. */
+    phases?: Record<Phase, PhaseSetup>
   }
   look: RotationLook
   /** The certificate's title for this rotation; '' = the rotation's name. */
   certificateTitle: string
   /** The reading list as learners see it. Left as the generic titles, it stays generic. */
   reading: Material[]
-  /** Exactly 6, in order (Guided 1 … Independent 2); null = an empty slot. */
+  /** Exactly 6, in order (Baseline, Guided, Supervised 1, Supervised 2, Independent 1, Independent 2); null = an empty slot. */
   patients: (FilePatient | null)[]
   pool: FilePatient[]
 }
@@ -85,8 +88,9 @@ export function toRotationFile(s: Source, id: RotationId, extra: { diagnosisOf: 
   }
   return {
     format: FORMAT, version: FORMAT_VERSION,
-    about: `Everything about the ${r.name} rotation in OnCall. Upload it on Admin → Rotations; it becomes a draft change for Review and Publish. "readOnly" is ignored on upload. Format: docs/current/09_Content_Model_and_Authoring.md §2a.`,
-    rotation: { id: r.id, name: r.name, blurb: r.blurb, objectives: [...r.objectives], live: r.live !== false, target: r.target ?? DEFAULT_TARGET },
+    about: `Everything about the ${r.name} rotation in OnCall. Upload it on Admin → Rotations; it goes live at once. "readOnly" is ignored on upload. Format: docs/current/09_Content_Model_and_Authoring.md §2a.`,
+    rotation: { id: r.id, name: r.name, blurb: r.blurb, objectives: [...r.objectives], live: r.live !== false, target: r.target ?? DEFAULT_TARGET,
+      phases: Object.fromEntries(PHASES.map((ph) => [ph, phaseSetup(r, ph)])) as Record<Phase, PhaseSetup> },
     look: { ...(s.looks[id] ?? { image: null }) },
     certificateTitle: s.certificate.titles[id] ?? '',
     reading: structuredClone(s.materials[id]?.length ? s.materials[id] : genericMaterials(r)),
@@ -128,6 +132,14 @@ export function checkRotationFile(text: string, s: Source): Checked {
   if (r && (!Array.isArray(r.objectives) || !r.objectives.every(isStr))) errors.push('"rotation.objectives" must be a list of text.')
   if (r && r.live != null && typeof r.live !== 'boolean') errors.push('"rotation.live" must be true or false.')
   if (r && r.target != null && (!Number.isInteger(r.target) || r.target < 1 || r.target > 100)) errors.push('"rotation.target" must be a whole number from 1 to 100.')
+  if (r && r.phases != null) {
+    if (typeof r.phases !== 'object') errors.push('"rotation.phases" must be Baseline, Guided, Supervised and Independent, each with "tries" and "debrief".')
+    else for (const [k, v] of Object.entries(r.phases)) {
+      if (!PHASES.includes(k as Phase)) { errors.push(`"rotation.phases.${k}" isn’t a phase. The phases are ${PHASES.join(', ')}.`); continue }
+      if (!v || !Number.isInteger(v.tries) || v.tries < 1 || v.tries > 5) errors.push(`"rotation.phases.${k}.tries" must be a whole number from 1 to 5.`)
+      if (!v || typeof v.debrief !== 'boolean') errors.push(`"rotation.phases.${k}.debrief" must be true or false.`)
+    }
+  }
   const isNew = !!r && !s.rotations.some((x) => x.id === r.id)
   if (isNew) warnings.push(`There’s no rotation “${r.id}” yet, so this creates one.`)
 
@@ -173,7 +185,7 @@ export function checkRotationFile(text: string, s: Source): Checked {
   return { file: errors.length ? null : f, errors, warnings, isNew }
 }
 
-/** Applies a checked file to a copy of the content (the store records it as one draft change). */
+/** Applies a checked file to a copy of the content (it goes live at once). */
 export function applyRotationFile(c: Source & { meta?: { rotations: Record<RotationId, unknown> } }, f: RotationFile) {
   const id = f.rotation.id
   let r = c.rotations.find((x) => x.id === id)
@@ -201,6 +213,14 @@ export function applyRotationFile(c: Source & { meta?: { rotations: Record<Rotat
   else delete r.live
   if (f.rotation.target != null && f.rotation.target !== DEFAULT_TARGET) r.target = f.rotation.target
   else delete r.target
+  // Only phases that differ from the defaults are kept, so the rest follow any change to the defaults.
+  const phases: Partial<Record<Phase, PhaseSetup>> = {}
+  for (const ph of PHASES) {
+    const v = f.rotation.phases?.[ph], d = PHASE_DEFAULTS[ph]
+    if (v && (v.tries !== d.tries || v.debrief !== d.debrief)) phases[ph] = { tries: v.tries, debrief: v.debrief }
+  }
+  if (Object.keys(phases).length) r.phases = phases
+  else delete r.phases
   r.patients = f.patients.map((p) => put(p, 'rotation'))
   r.pool = f.pool.map((p) => put(p, 'pool'))
   r.presentations = r.patients.map((pid) => c.patients[pid]?.presentation ?? '')

@@ -31,9 +31,9 @@ Say what you'll change and which files and jump states it touches before you sta
 3. THE PROFESSOR'S DOCUMENTATION FEEDBACK (data/professor.ts Feedback, per band)
 - Same one format as every skill: His read · What you did well (0–2) · What I'd change (0–3) · For your next patient. Numbered points link to the item groups they're about ("Show in breakdown").
 - Choose and order points by 19 §3: missing reasons first, then reasons that don't point to a finding, then coverage gaps (items 1–3, 10), then anything written that wasn't done (always mentioned), then How it reads only if nothing above matters more.
-- What I'd do is one sentence the learner could have written for Donna, country-neutral. For your next patient is one charting rule that carries over; a stretch line at high bands.
+- What I'd do is one sentence the learner could have written for Donna, country-neutral. For your next patient is one documentation rule that carries over; a stretch line at high bands.
 - Include the "wrong decision, good reasoning" case and the empty-chart case (19 §3) in the band versions where they fit.
-- No quoted chart text in his column; never praise or ask for length; never name a country's charting standard.
+- No quoted chart text in his column; never praise or ask for length; never name a country's documentation standard.
 
 4. PRODUCTION SPEC (docs/current/11_Backend_Handoff.md)
 Add a 16 Nov entry: how production scores Documentation and writes the professor's feedback from the checks. Include: the inputs (chart text per field, the learner's selections, the case key), the per-item judgement rules from 19 §2, and the output shape: for each item {item id, status: met | partly | missing, points, field ids used, evidence (the learner's words it rests on, for the team's audit, not shown in the professor's column), case-key elements found / missing}, plus PDQI-9 results, accuracy deductions with what was written and why it's not in the record, and the Feedback object with each point's item ids. Note that the AI writes the words only after the checks, from them.

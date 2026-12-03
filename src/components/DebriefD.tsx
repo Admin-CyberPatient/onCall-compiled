@@ -305,7 +305,7 @@ function Split(p: Omit<Props, 'sel'> & { sel: 'all' | SkillKey; keys: SkillKey[]
 
   // The points on the right, numbered, and what each names in the Breakdown.
   // 16 Nov (EPAs, 21 §3-4): needs correction always leads his changes: a point about an unsafe row (critique: "a harmful
-  // choice looks the same as a small miss"), or, in Documentation, about something charted that wasn't done. His read
+  // choice looks the same as a small miss"), or, in Documentation, about something documented that wasn't done. His read
   // ends with the trust line (prepareSkill).
   const unsafeTexts = new Set(sel === 'all' || sel === 'doc' ? [] : (p.comps[SKILL_KEYS.indexOf(sel)]?.groups ?? []).flatMap((g) => g.items.filter((i) => i.unsafe).map((i) => i.text)))
   const flagged = new Set((p.doc?.fields ?? []).filter((f) => f.flag).map((f) => 'note:' + f.k))
