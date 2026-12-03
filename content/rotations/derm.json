@@ -43,13 +43,13 @@
       "title": "Examining the skin",
       "note": "Inspect, palpate, percuss, listen.",
       "skills": [
-        "Physical examination"
+        "Physical exam"
       ]
     },
     {
       "kind": "Grading",
       "title": "How this rotation is graded",
-      "note": "The seven skills and the 80% target."
+      "note": "The six skills and the 80% target."
     }
   ],
   "patients": [
@@ -66,7 +66,7 @@
       "caseId": "680a8ce2a37161870999d611",
       "debrief": null,
       "readOnly": {
-        "slot": "Guided 1",
+        "slot": "Baseline",
         "diagnosis": "Impetigo",
         "onFirstShift": false,
         "answerKey": "sample"
@@ -85,7 +85,7 @@
       "caseId": "680a8e34a37161870999d65c",
       "debrief": null,
       "readOnly": {
-        "slot": "Guided 2",
+        "slot": "Guided",
         "diagnosis": "Folliculitis",
         "onFirstShift": false,
         "answerKey": "sample"

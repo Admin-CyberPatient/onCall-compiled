@@ -3,21 +3,22 @@
 // One pattern for all of them: a badge, one headline, one line, then one main button. The second button is always
 // "Read your debrief" (the debrief is right underneath and comes before anything else), except on the certificate.
 // Badge: the rotation's own image in a disc of its colour with a check seal (navy for On call). It replaces the tilted
-// rubber stamp. Phase milestones add a three-step track: Guided, Supervised, Independent.
+// rubber stamp. Phase milestones add a four-step track: Baseline, Guided, Supervised, Independent (3 Dec).
 import { useState } from 'react'
 import { useApp } from '../state/app'
 import { Button, Icon, Modal } from '../components/basics'
 import { RotationIcon } from '../components/RotationIcon'
 import { Certificate, certDate, certId } from '../components/Certificate'
-import { COMPETENCIES, PATIENTS, honorific, lastVisitIn, rotation, rotationScores, targetFor } from '../data/catalog'
+import { COMPETENCIES, PATIENTS, honorific, lastVisitIn, phaseIds, phaseState, rotation, rotationScores, targetFor } from '../data/catalog'
 import { certificateFor } from '../data/content'
+import { PHASES } from '../types'
 import { lookOf, rotationVars } from '../data/rotationLook'
 import m from './milestone.module.css'
 
-const PHASES = ['Guided', 'Supervised', 'Independent'] as const
 const NEXT_LINE: Record<string, string> = {
-  Supervised: 'two tries per step and less help',
-  Independent: 'one try per step, on your own',
+  Guided: 'your professor helps with the medicine, with three tries at each answer',
+  Supervised: 'less help, no hints and two tries at each answer',
+  Independent: 'on your own, with one try at each answer',
 }
 
 function Badge({ rotationId, tone = 'learn', seal = true }: { rotationId: string; tone?: 'learn' | 'perform' | 'quiet'; seal?: boolean }) {
@@ -63,14 +64,14 @@ export function Milestone({ kind, rotationId, onClose }: { kind: string; rotatio
   const [step, setStep] = useState<'name' | 'cert'>('name')
   const [name, setName] = useState(l.nameOnCertificate)
   const [copied, setCopied] = useState(false)
-  const seen = r.patients.filter((x) => l.attempts[x]?.length).length
-  const phasesDone = Math.max(1, Math.floor(seen / 2))
+  // 3 Dec: phases are 1 · 1 · 2 · 2 patients, so count finished phases rather than pairs.
+  const phasesDone = Math.max(1, phaseState(l, r).filter((x) => x.complete).length)
   const read = <Button variant="secondary" className={m.wide} onClick={onClose}>Read your debrief</Button>
 
   if (kind === 'phase' || kind === 'free-guided') {
     const ph = PHASES[phasesDone - 1]
     const nextPh = PHASES[phasesDone]
-    const nextPt = PATIENTS[r.patients[phasesDone * 2]]
+    const nextPt = nextPh ? PATIENTS[phaseIds(r, nextPh)[0]] : PATIENTS[r.patients[0]]
     const free = kind === 'free-guided'
     return (
       <Shell title={`${r.name}: ${ph} finished`} onClose={onClose} actions={free

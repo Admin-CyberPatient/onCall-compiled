@@ -20,7 +20,7 @@ status: Content draft for Claude Code. Built from 29_Professor_Lectures_Source_C
 | 3 | Is the patient stable? | Emergent care | Decision making |
 | 4 | Clinical reasoning and the differential diagnosis | Differential diagnosis | Decision making |
 | 5 | Laboratory tests | Lab tests | Decision making |
-| 6 | Working diagnosis and final diagnosis | Working diagnosis, Final diagnosis | Decision making |
+| 6 | Working and final diagnosis | Working diagnosis, Final diagnosis | Decision making |
 | 7 | Patient management | Management plan, Hospital or office management, Hospital setting | Management |
 | 8 | Discharge, follow-up and the discharge summary | Send home steps, Follow up, Discharge notes | Documentation, Management |
 
@@ -668,7 +668,7 @@ A 58-year-old man.
 
 ---
 
-## 6. Working diagnosis and final diagnosis
+## 6. Working and final diagnosis
 
 **Supports:** Working diagnosis, Final diagnosis
 **Core idea:** You rarely reach a definitive diagnosis on first seeing a patient. Diagnosis is progressive, and your certainty changes as evidence comes in.

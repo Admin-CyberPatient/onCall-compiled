@@ -1,6 +1,7 @@
 ---
 title: Foundations lectures, slides and the professor's scripts (draft for the doctor)
 date: 2026-11-30
+source: the doctor's lectures, `docs/current/29_Professor_Lectures_Source_ChatGPT.md` (7 shared ChatGPT messages, doctor-approved), cleaned up in doc 30. The same lectures are in `Foundation of Clinical Competencies.docx` in `reference/professor-notes/Organ specific notes for clinical EPAs/`.
 status: DRAFT for the doctor's review. Written by Claude Code from doc 30 (the approved content). Each slide shows a short version of doc 30; the script ("Say:") is what Professor Bailey says over it, in his own words, explaining rather than reading. Neither adds a clinical fact that isn't in doc 30, but both shorten and rephrase it, so the doctor checks both before launch. The voice is the browser's for now; ElevenLabs records the approved scripts later.
 ---
 
@@ -24,14 +25,14 @@ By the end of this briefing, you'll be able to:
 - Say why the history comes first
 - Work through a history in order, from the chief complaint to the review of systems
 - Ask the questions that tell one cause from another
-Say: This briefing is about the history, the first thing you do with almost every patient. By the end, you'll know why it carries so much weight. You'll have a clear order to work through. And you'll know how to ask the questions that actually separate one cause from another.
+Say: This briefing is about the history, the first thing you do with almost every patient. By the end, you'll know why it carries so much weight. You'll have a clear order to work through. And you'll know how to ask the questions that separate one cause from another.
 
 ### Why the history comes first
 - Up to 70–80% of diagnostic information can come from the history
 - It finds the patient's main complaints and problems
 - It guides your exam and your tests
 - It builds and ranks your differential
-Say: Before you touch a patient or order a single test, you talk to them. Depending on the setting, as much as 70 to 80 percent of what you need for a diagnosis can come from the history. It finds the patient's main complaints and problems. It tells you what to examine and which tests to order. And it builds and ranks your differential. So treat it as an investigation with a purpose, not a checklist. Every question you ask should be there for a reason.
+Say: Before you touch a patient or order a single test, you talk to them. Depending on the setting, as much as 70 to 80 percent of what you need for a diagnosis can come from the history. It finds the patient's main complaints and problems. It tells you what to examine and which tests to order. And it builds and ranks your differential. So treat it as an investigation with a purpose. Every question you ask should be there for a reason.
 
 ### From symptom to diagnosis
 Main symptom → Clinical clues → Possible causes → Targeted questions → Refined differential → Most likely, and the alternatives
@@ -43,7 +44,7 @@ Say: Here's how the reasoning runs while you talk. You start from the main sympt
 - When did the problem start?
 - What concerns you most about this problem?
 > A symptom is not a diagnosis.
-Say: Start by finding out why the patient came, and write it down in their own words where you can. Then hold on to one idea. A symptom is not a diagnosis. Chest pain can come from the heart, the lungs, the gut, the muscles and bones, or it can be psychological. The complaint tells you where to start looking, not what you'll find.
+Say: Start by finding out why the patient came, and write it down in their own words where you can. But a symptom is not a diagnosis. Chest pain can come from the heart, the lungs, the gut, the muscles and bones, or it can be psychological.
 
 ### The history of present illness: OLD CARTS
 | Component | Ask |
@@ -58,7 +59,7 @@ Say: Start by finding out why the patient came, and write it down in their own w
 | Aggravating factors | What makes it worse? |
 | Relieving factors | What makes it better? |
 | Severity | How bad, 0 to 10? |
-Say: The history of present illness is the heart of it. This is where you take the complaint apart, piece by piece. One common way to remember the pieces is OLD CARTS. Teachers list them a little differently, and that's fine. What matters is that you cover each one, so nothing important slips past.
+Say: The history of present illness matters most. This is where you take the complaint apart, piece by piece. One common way to remember the pieces is OLD CARTS. Teachers list them a little differently, and that's fine. Just cover each one, so nothing important slips past.
 
 ### Questions that tell causes apart
 - Does exertion bring it on?
@@ -74,7 +75,7 @@ Say: The best questions separate one cause from another. Take chest pain. Pain t
 - **Medicines:** prescribed, over the counter, supplements, allergies and reactions
 - **Family:** heart disease, diabetes, cancer, inherited conditions
 - **Social:** smoking and vaping, alcohol and drugs, work and exposures, diet and activity, home and support, sexual history when relevant, travel
-Say: Next comes the background the illness grows in. Past illnesses and the medicines someone takes can change how likely a diagnosis is, a lot. Family history matters too. And the social history isn't optional. A chronic cough in a smoker, in someone who works with dust, or in someone back from travel or exposed to tuberculosis is a different problem. How a person lives can be the cause.
+Say: Next comes the background the illness grows in. Past illnesses and the medicines someone takes can change how likely a diagnosis is, a lot. Family history matters too. And always take the social history. A chronic cough in a smoker, in someone who works with dust, or in someone back from travel or exposed to tuberculosis is a different problem. How a person lives can be the cause.
 
 ### Review of systems
 | System | For example |
@@ -87,7 +88,7 @@ Say: Next comes the background the illness grows in. Past illnesses and the medi
 | Neurological | Headache, weakness, dizziness |
 | Musculoskeletal | Joint pain, stiffness |
 | Endocrine | Heat or cold intolerance, thirst |
-Say: Then run through the other body systems. It catches symptoms the patient didn't think were connected to the main complaint. Keep it focused on what's relevant. It's a safety net, not a substitute for thinking.
+Say: Then run through the other body systems. It catches symptoms the patient didn't think were connected to the main complaint. Keep it focused on what's relevant.
 
 ### Take-home
 - Asking questions without knowing why
@@ -98,7 +99,7 @@ Say: Then run through the other body systems. It catches symptoms the patient di
 - Letting the review of systems replace thinking
 - Missing red flags
 > From symptom, to hypothesis, to targeted questioning.
-Say: These are the traps I see most often, so keep an eye out for them, red flags above all. You don't take a history just to collect information. You take it to understand the patient, find the real problem, and guide what you do next.
+Say: These are the traps I see most often, so keep an eye out for them, red flags above all. You take a history to understand the patient, find the real problem, and guide what you do next.
 
 ## 2. Physical examination
 
@@ -116,7 +117,7 @@ Say: Now the physical exam. By the end of this briefing, you'll know what the ex
 - Find what the patient didn't mention
 - Decide what tests you need
 - Set a baseline to follow progress
-Say: The history tells you what the patient is experiencing. The exam helps you find out what's happening in their body. It's not about examining every organ. It's a systematic search for evidence that confirms, rules against or sharpens what you suspected from the history. It tells you how sick they are, and it picks up what they didn't think to mention. It shows you which tests you need, and it gives you a baseline to judge their progress against.
+Say: The history tells you what the patient is experiencing. The exam helps you find out what's happening in their body. It's a systematic search for evidence that confirms, rules against or sharpens what you suspected from the history. It tells you how sick they are, and it picks up what they didn't think to mention. It shows you which tests you need, and it gives you a baseline to judge their progress against.
 
 ### Let the history guide the exam
 1. Review the chief complaint and the history
@@ -186,7 +187,7 @@ Say: Some signs mean stop. When you see one of these, the patient may be in dang
 - Not writing down what you find
 - Forgetting consent, privacy, comfort and dignity
 > Know what you're looking for, why, and what the findings mean.
-Say: These are the slips to avoid. Write down what you find, the normal findings as well as the abnormal ones. And remember the person in front of you. The exam is your bridge from suspicion to evidence.
+Say: These are the slips to avoid. Write down what you find, the normal findings as well as the abnormal ones. And remember the person in front of you.
 
 ## 3. Is the patient stable?
 
@@ -233,7 +234,7 @@ Say: This briefing is about how you think. By the end, you'll know what clinical
 - Build a differential
 - Choose investigations
 - Decide and plan
-Say: Clinical reasoning is how you get from information to a decision. It isn't only knowing diseases. It's knowing how to use what you've found to work out which disease is most likely, and what to do next. You'll use probability, pattern recognition and critical thinking, often all at once.
+Say: Clinical reasoning is how you get from information to a decision. It's knowing how to use what you've found to work out which disease is most likely, and what to do next. You'll use probability, pattern recognition and critical thinking, often all at once.
 
 ### Two directions of thinking
 Observations → Pattern recognition → Hypothesis
@@ -298,7 +299,7 @@ Say: Now the tests. By the end of this briefing, you'll order a test because it 
 - Follow the disease and the response to treatment
 - Screen selected people
 > Every test should answer a clinical question.
-Say: Tests don't make the diagnosis for you. They give you evidence to confirm, exclude or refine what you suspect. They find what the exam can't, show how severe the illness is, and pick up complications. They let you follow the disease and how it responds to treatment, and some are for screening selected people. That's why every test should answer a question you're actually asking.
+Say: Tests don't make the diagnosis for you. They give you evidence to confirm, exclude or refine what you suspect. They find what the exam can't, show how severe the illness is, and pick up complications. They let you follow the disease and how it responds to treatment, and some are for screening selected people. That's why every test should answer a question you're asking.
 
 ### Start from a hypothesis
 Clinical presentation → Hypotheses → The right tests → Results, and a refined diagnosis
@@ -322,14 +323,14 @@ Say: These are the main families. Each has its purpose, its limits and its right
 - About 5% of healthy people fall outside them
 - Abnormal doesn't always mean disease
 - Normal doesn't always rule it out
-Say: So read every result against the patient. A low hemoglobin may suggest anemia, but what it means depends on age, sex, pregnancy, the person's usual level and the situation. Never read a result in isolation.
+Say: So read every result against the patient. A low hemoglobin may suggest anemia, but what it means depends on age, sex, pregnancy, the person's usual level and the situation.
 
 ### Sensitivity and specificity
 | | Means | So… |
 |---|---|---|
 | Sensitivity | Picks up people who have the disease (few false negatives) | A negative result can help rule it out (SnNout) |
 | Specificity | Clears people who don't (few false positives) | A positive result can help rule it in (SpPin) |
-Say: These two words come up all the time. The mnemonics help, in the right setting. They don't replace thinking about likelihood ratios and pretest probability, which we met in the reasoning briefing. Before you order, estimate how likely the disease is; the result then updates it. A positive troponin, for example, shows heart muscle injury, but on its own it doesn't prove a heart attack. Results change the probability. They don't hand you the diagnosis.
+Say: These two words come up all the time. The mnemonics help, in the right setting. They don't replace thinking about likelihood ratios and pretest probability, which we met in the reasoning briefing. Before you order, estimate how likely the disease is; the result then updates it. A positive troponin, for example, shows heart muscle injury, but on its own it doesn't prove a heart attack.
 
 ### Choose the right test
 1. What diagnosis am I investigating?
@@ -350,7 +351,7 @@ Say: Ask these five questions before every order. Unnecessary tests bring false 
 | High CRP | Inflammation, infection, other causes |
 Say: Notice how many of these say "or other causes". Read every result next to the symptoms, the exam, earlier results, the medicines, other conditions and how things are changing. An abnormal result is a finding that needs explaining, not necessarily a diagnosis.
 
-## 6. Working diagnosis and final diagnosis
+## 6. Working and final diagnosis
 
 ### In this briefing
 By the end of this briefing, you'll be able to:
@@ -384,7 +385,7 @@ Say: Go back to the patient with pneumonia: the presentation gave you a working 
 ### From presentation to plan
 Presentation → History and exam → Differential → Working diagnosis → Investigations → Final diagnosis → Treatment and plan
 > Now? Else? Best supported? And how sure am I?
-Say: That's the path. But treatment doesn't always wait for the end of it. In an emergency, you act on a worrying working diagnosis. Keep asking: what do I think it is now, what else could it be, and what does the evidence best support? Be ready to change your mind when new evidence disagrees. That's good reasoning, not weakness. And always write down how sure you are.
+Say: That's the path. But treatment doesn't always wait for the end of it. In an emergency, you act on a worrying working diagnosis. Keep asking: what do I think it is now, what else could it be, and what does the evidence best support? Be ready to change your mind when new evidence disagrees. And always write down how sure you are.
 
 ## 7. Patient management
 
@@ -403,7 +404,7 @@ Say: Now, what to do for the patient. By the end of this briefing, you'll see wh
 - Educate and counsel
 - Monitor how treatment is working
 - Coordinate with the team, and keep care continuous
-Say: Once you have a diagnosis, the question becomes what to do for this patient. You start by setting the clinical priorities. Management is much more than prescribing. You also prevent complications, and you explain and counsel. The goal isn't only to treat a disease. It's the patient's health, function, quality of life and safety. Then you watch how the treatment is working, and you keep the team and the next doctor in the loop.
+Say: Once you have a diagnosis, the question becomes what to do for this patient. You start by setting the clinical priorities. Management is much more than prescribing. You also prevent complications, and you explain and counsel. You're looking after the patient's health, function, quality of life and safety, as well as the disease. Then you watch how the treatment is working, and you keep the team and the next doctor in the loop.
 
 ### Six principles
 - **Patient-centred:** their needs, values, concerns and preferences
@@ -436,7 +437,7 @@ Say: Treating someone in the clinic works when you choose the right patients, gi
 4. **Support:** mental well-being, family, money and social barriers, culture
 5. **Education:** the illness, the treatment, warning signs, when to seek help
 > Effective, safe, acceptable and achievable for this patient.
-Say: A good plan covers all five areas, the immediate problems as well as the underlying disease. And the best treatment isn't the most complicated one. It's the one this patient can actually do.
+Say: A good plan covers all five areas, the immediate problems as well as the underlying disease. And the best treatment is the one this patient can manage.
 
 ### Is it working?
 - Symptoms, better or worse
@@ -468,7 +469,7 @@ Say: The last part of the visit is sending the patient on. By the end of this br
 - Education for the patient and family
 - Warning signs that need urgent help
 - Communication with the family doctor and others
-Say: Discharge isn't the end of treatment. It's a transition of care, and it needs planning from early in the stay, not only on the day the patient leaves.
+Say: Discharge is a transition of care, and it needs planning from early in the stay, not only on the day the patient leaves.
 
 ### Why the summary matters
 - The formal record of the stay and the plan after it
@@ -518,4 +519,4 @@ Say: Prognosis is your judgement of how things are likely to go, from the diseas
 - They know the warning signs: new or worse chest pain, more breathlessness, fever that persists or returns, confusion or fainting, severe bleeding, not keeping fluids down
 - Teach-back: they explain the plan in their own words
 > What happened, what diagnosis, what treatment, what to expect, what next.
-Say: Before they leave, check they understand the diagnosis, their medicines and the plan. Make sure they know the warning signs that should bring them back. Use plain words, and ask the patient to tell the plan back to you. That's how you know it landed. A good discharge summary answers these five questions. A patient isn't truly discharged when they leave the hospital. It happens when the next stage of their care is clearly planned and communicated.
+Say: Before they leave, check they understand the diagnosis, their medicines and the plan. Make sure they know the warning signs that should bring them back. Use plain words, and ask the patient to tell the plan back to you. That's how you know it landed. A good discharge summary answers these five questions. A patient is truly discharged once the next stage of their care is clearly planned and communicated.

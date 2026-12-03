@@ -1,6 +1,7 @@
 // Patient cards (Home top card, rotation tiles, shift cards) and the phase path.
 import type { ReactNode } from 'react'
 import { Icon, Portrait } from './basics'
+import { InfoTip } from './InfoTip'
 import p from './patient.module.css'
 
 export interface CardPatient { name: string; age: number | string; sex: string; complaint: string; portrait: string | null; setting?: string | null }
@@ -68,20 +69,27 @@ export function ShiftCard({ pt, action, badge, done }: { pt: CardPatient; action
   )
 }
 
-export interface PhaseStep { label: string; state: 'done' | 'now' | 'next'; filled: number; locked?: boolean }
+export interface PhaseStep { label: string; state: 'done' | 'now' | 'next'; filled: number; locked?: boolean; total?: number; base?: boolean; /** 3 Dec: what the phase means, in an "i" after its label. */ info?: { name: string; text: string } }
 /** `arrive` (12 Nov): each filled segment draws in left to right, in step with the tile under it. */
 /** `slim` (12 Nov): on phones, bars only; the labels stay for screen readers, and the caller shows the count. */
+/** 3 Dec: phases have different sizes (Baseline 1 · Guided 1 · Supervised 2 · Independent 2), so each step is as wide as
+ *  its patients (`total`, default 2) and every segment is the same width. `base` marks the Baseline step: its segment is
+ *  hatched rather than solid, so it never reads as a first Guided patient. */
 export function PhasePath({ steps, summary, arrive, slim }: { steps: PhaseStep[]; summary: string; arrive?: boolean; slim?: boolean }) {
+  let seg = 0
   return (
-    <ol className={[p.path, arrive ? p.pathArrive : '', slim ? p.pathSlim : ''].join(' ')} aria-label={summary} data-tour="path">
-      {steps.map((st, si) => (
-        <li key={st.label} data-tour-group={`phase-${si}`} aria-current={st.state === 'now' ? 'step' : undefined} className={[p.step, st.state === 'now' ? p.stepNow : st.state === 'next' ? p.stepNext : p.stepDone].join(' ')}>
-          <span className={p.segs} aria-hidden="true">
-            {[0, 1].map((i) => <span key={i} className={[p.seg, i < st.filled ? p.segOn : st.state === 'now' ? p.segNow : ''].join(' ')} style={arrive ? { ['--i' as string]: si * 2 + i } : undefined} />)}
-          </span>
-          <span className={p.stepLabel}>{st.label.endsWith(' · now') ? <>{st.label.slice(0, -6)}<span className={p.nowWord}> · now</span></> : st.label}{st.locked && <Icon name="lock" size={12} />}</span>
-        </li>
-      ))}
+    <ol className={[p.path, arrive ? p.pathArrive : '', slim ? p.pathSlim : ''].join(' ')} aria-label={summary} data-tour="path" style={{ gridTemplateColumns: steps.map((st) => `minmax(0, ${st.total ?? 2}fr)`).join(' ') }}>
+      {steps.map((st, si) => {
+        const n = st.total ?? 2
+        return (
+          <li key={st.label} data-tour-group={`phase-${si}`} aria-current={st.state === 'now' ? 'step' : undefined} className={[p.step, st.state === 'now' ? p.stepNow : st.state === 'next' ? p.stepNext : p.stepDone, st.base ? p.stepBase : ''].join(' ')}>
+            <span className={p.segs} aria-hidden="true" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }}>
+              {Array.from({ length: n }, (_, i) => <span key={i} className={[p.seg, i < st.filled ? p.segOn : st.state === 'now' ? p.segNow : ''].join(' ')} style={arrive ? { ['--i' as string]: seg++ } : undefined} />)}
+            </span>
+            <span className={p.stepLabel}>{st.label.endsWith(' · now') ? <>{st.label.slice(0, -6)}<span className={p.nowWord}> · now</span></> : st.label}{st.locked && <Icon name="lock" size={12} />}{st.info && <InfoTip label={st.info.name}>{st.info.text}</InfoTip>}</span>
+          </li>
+        )
+      })}
     </ol>
   )
 }

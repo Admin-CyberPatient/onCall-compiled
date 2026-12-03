@@ -144,7 +144,7 @@ export function Portfolio() {
 
             {rotRows.length > 0 && (
               <section className={ep.sec} aria-labelledby="ep-rots">
-                <div className={ep.secHead}><h2 id="ep-rots" className={ep.secTitle}>Rotations</h2><span className={u.cap}>Six patients each, from guided to independent</span></div>
+                <div className={ep.secHead}><h2 id="ep-rots" className={ep.secTitle}>Rotations</h2><span className={u.cap}>Six patients each, from baseline to independent</span></div>
                 <ul className={ep.rots}>
                   {rotRows.map((r) => {
                     const rs = rotationScores(l, r)

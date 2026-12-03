@@ -47,13 +47,13 @@
       "title": "Visual acuity and fundoscopy",
       "note": "Inspect, palpate, percuss, listen.",
       "skills": [
-        "Physical examination"
+        "Physical exam"
       ]
     },
     {
       "kind": "Grading",
       "title": "How this rotation is graded",
-      "note": "The seven skills and the 80% target."
+      "note": "The six skills and the 80% target."
     }
   ],
   "patients": [
@@ -70,7 +70,7 @@
       "caseId": "684b69c1d3430f59f419c88c",
       "debrief": null,
       "readOnly": {
-        "slot": "Guided 1",
+        "slot": "Baseline",
         "diagnosis": "Viral Conjunctivitis",
         "onFirstShift": false,
         "answerKey": "sample"
@@ -89,7 +89,7 @@
       "caseId": "687807ec0485375660921182",
       "debrief": null,
       "readOnly": {
-        "slot": "Guided 2",
+        "slot": "Guided",
         "diagnosis": "Left Eye Corneal Foreign Body with Superficial Abrasion",
         "onFirstShift": false,
         "answerKey": "sample"

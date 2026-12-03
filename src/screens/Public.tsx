@@ -254,12 +254,15 @@ function PlanThinking({ lines, onDone }: { lines: string[]; onDone: () => void }
 }
 
 /** What each step of a rotation means, for the Your plan path (10 Nov). Tries per step follow 01 §7. */
+/** 3 Dec: 1 Baseline · 1 Guided · 2 Supervised · 2 Independent. `from` is the phase's first patient, `n` its patients
+ *  (0 = the certificate or shifts, drawn as an icon). */
 const PHASE_STEPS = [
-  { name: 'Guided', pips: 2, about: 'Your professor helps you as you go, and you get three tries at each step.' },
-  { name: 'Supervised', pips: 2, about: 'Less help now. You get two tries at each step.' },
-  { name: 'Independent', pips: 2, about: 'On your own, one try at each step, like the real thing.' },
-  { name: 'Certificate', pips: 1, about: 'Every skill at the target across your six patients. It puts you on call for this rotation.' },
-  { name: 'Shifts', pips: 1, about: 'Mixed patients from the rotations you’ve finished. You choose who to see first.' },
+  { name: 'Baseline', from: 0, n: 1, about: 'Shows what you already know. Your professor helps with how OnCall works, not the medicine, and you get one try at each answer.' },
+  { name: 'Guided', from: 1, n: 1, about: 'Your professor helps with the medicine as you go, and you get three tries at each answer.' },
+  { name: 'Supervised', from: 2, n: 2, about: 'Less help now, and no hints. You get two tries at each answer.' },
+  { name: 'Independent', from: 4, n: 2, about: 'On your own, one try at each answer, like a real shift.' },
+  { name: 'Certificate', from: 5, n: 0, about: 'Every skill at the target across your six patients. It puts you on call for this rotation.' },
+  { name: 'Shifts', from: 6, n: 0, about: 'Mixed patients from the rotations you’ve finished. You choose who to see first.' },
 ]
 
 // "Your answers" (10 Nov) was removed 11 Nov: the done steps at the top go back to each question instead.
@@ -381,7 +384,7 @@ export function YourPlan() {
             </div>
             : <>
               {/* 10 Nov, Samyak's comment: "show the first patient they would meet to have more visual hierarchy". */}
-              <HeroPatient pt={p} title={`${p.name}, ${p.age}`} meta={<>Your first patient · {p.sex} · Guided</>} actions={null} />
+              <HeroPatient pt={p} title={`${p.name}, ${p.age}`} meta={<>Your first patient · {p.sex} · Baseline</>} actions={null} />
               {/* 10 Nov, Samyak's comments: each phase's two patients under its name; hover, focus or tap a phase name to
                   hear what it means. The first portrait is the patient above. */}
               <div className={fl.planPath}>
@@ -390,20 +393,20 @@ export function YourPlan() {
                   <span className={fl.planWeeks}><Icon name="calendar" size={16} />About {weeks} {weeks === 1 ? 'week' : 'weeks'}<span className="sr-only"> at {perWeek} {perWeek === 1 ? 'visit' : 'visits'} a week</span></span>
                 </div>
                 <ol className={[sc.ypPath, fl.railWide].join(' ')} aria-label={`${r.name}, step by step: about ${weeks} ${weeks === 1 ? 'week' : 'weeks'} at ${perWeek} ${perWeek === 1 ? 'visit' : 'visits'} a week`}>
-                  {PHASE_STEPS.map((ph, g) => (
-                    <li key={ph.name} className={[sc.ypStage, ph.pips === 1 ? sc.ypStageEnd : ''].join(' ')}>
+                  {PHASE_STEPS.map((ph) => (
+                    <li key={ph.name} className={[sc.ypStage, ph.n === 0 ? sc.ypStageEnd : ph.n === 1 ? sc.ypStageOne : '', ph.name === 'Baseline' ? sc.ypStageBase : ''].join(' ')}>
                       <span className={sc.ypStageName}><InfoTip label={ph.name} trigger={ph.name}>{ph.about}</InfoTip></span>
                       <span className={sc.ypPips}>
-                        {ph.pips === 2
-                          ? pts.slice(g * 2, g * 2 + 2).map((pt, k) => (
-                            <span key={pt.name} className={[sc.ypStop, g + k === 0 ? sc.ypStopHere : ''].join(' ')}>
+                        {ph.n
+                          ? pts.slice(ph.from, ph.from + ph.n).map((pt, k) => (
+                            <span key={pt.name} className={[sc.ypStop, ph.from + k === 0 ? sc.ypStopHere : ''].join(' ')}>
                               <span className={sc.ypStopImg}><Portrait src={pt.portrait} name={pt.name} /></span>
-                              <span className="sr-only">{pt.name}{g + k === 0 ? ', your first patient' : ''}</span>
+                              <span className="sr-only">{pt.name}{ph.from + k === 0 ? ', your first patient' : ''}</span>
                             </span>))
-                          : <span className={[sc.ypNode, g === 4 ? sc.ypNodeQuiet : ''].join(' ')} aria-hidden="true"><Icon name={g === 3 ? 'check' : 'OnCall'} size={18} /></span>}
+                          : <span className={[sc.ypNode, ph.name === 'Shifts' ? sc.ypNodeQuiet : ''].join(' ')} aria-hidden="true"><Icon name={ph.name === 'Certificate' ? 'check' : 'OnCall'} size={18} /></span>}
                       </span>
                       {/* The weeks, under the stops: 6 visits at {perWeek} a week. The certificate comes with the last visit; shifts after, so no week. */}
-                      {g < 4 && <span className={sc.ypWkRow} aria-hidden="true">{ph.pips === 2 ? [wkCell(g * 2), wkCell(g * 2 + 1, true)] : wkCell(5, true)}</span>}
+                      {ph.name !== 'Shifts' && <span className={sc.ypWkRow} aria-hidden="true">{ph.n ? Array.from({ length: ph.n }, (_, k) => wkCell(ph.from + k, k === ph.n - 1)) : wkCell(5, true)}</span>}
                     </li>
                   ))}
                 </ol>
@@ -412,8 +415,8 @@ export function YourPlan() {
                     weeks, what it means (the tip text, shown, since there's no hover on a phone), and its patients. */}
                 <ol className={fl.rail} aria-label={`${r.name}, step by step: about ${weeks} ${weeks === 1 ? 'week' : 'weeks'} at ${perWeek} ${perWeek === 1 ? 'visit' : 'visits'} a week`}>
                   {PHASE_STEPS.map((ph, g) => {
-                    const a = weekOf(g * 2), b = weekOf(g * 2 + 1)
-                    const when = g < 3 ? (a === b ? `Week ${a}` : `Weeks ${a}–${b}`) : g === 3 ? `Week ${weekOf(5)}` : 'After the certificate'
+                    const a = weekOf(ph.from), b = weekOf(ph.from + Math.max(1, ph.n) - 1)
+                    const when = ph.n ? (a === b ? `Week ${a}` : `Weeks ${a}–${b}`) : ph.name === 'Certificate' ? `Week ${weekOf(5)}` : 'After the certificate'
                     return (
                       <li key={ph.name} className={[fl.railStep, g === 0 ? fl.railHere : ''].join(' ')}>
                         <span className={fl.railDot} aria-hidden="true" />
@@ -422,13 +425,13 @@ export function YourPlan() {
                           <p className={fl.railAbout}>{ph.about}</p>
                         </div>
                         <span className={fl.railPics}>
-                          {ph.pips === 2
-                            ? pts.slice(g * 2, g * 2 + 2).map((pt, k) => (
-                              <span key={pt.name} className={[fl.railPic, g + k === 0 ? fl.railPicHere : ''].join(' ')}>
+                          {ph.n
+                            ? pts.slice(ph.from, ph.from + ph.n).map((pt, k) => (
+                              <span key={pt.name} className={[fl.railPic, ph.from + k === 0 ? fl.railPicHere : ''].join(' ')}>
                                 <Portrait src={pt.portrait} name={pt.name} />
-                                <span className="sr-only">{pt.name}{g + k === 0 ? ', your first patient' : ''}</span>
+                                <span className="sr-only">{pt.name}{ph.from + k === 0 ? ', your first patient' : ''}</span>
                               </span>))
-                            : <span className={[fl.railIcon, g === 4 ? fl.railIconQuiet : ''].join(' ')} aria-hidden="true"><Icon name={g === 3 ? 'check' : 'OnCall'} size={18} /></span>}
+                            : <span className={[fl.railIcon, ph.name === 'Shifts' ? fl.railIconQuiet : ''].join(' ')} aria-hidden="true"><Icon name={ph.name === 'Certificate' ? 'check' : 'OnCall'} size={18} /></span>}
                         </span>
                       </li>
                     )
@@ -614,7 +617,7 @@ export function SignUp({ mode }: { mode: 'signup' | 'signin' }) {
 }
 
 const FEATURES: [string, boolean, boolean][] = [
-  ['Guided patients in every rotation', true, true],
+  ['Baseline and Guided patients in every rotation', true, true],
   // 16 Nov (Samyak): "keep breakdown as free and professors feedback as a premium feature".
   ['A debrief and its Breakdown for every visit', true, true],
   ['Your competency map and My patients', true, true],
@@ -660,7 +663,7 @@ export function Plans() {
               <div className={[st.planBox, free ? st.planOn : ''].join(' ')}>
                 <div className={st.planHead}><span className={st.planName}>Free</span>{free && <Tag tone="neutral">Your plan</Tag>}</div>
                 <p className={st.planPrice}>{PRICE.free}</p>
-                <p className={st.hint}>The Guided patients and their debriefs, in every rotation.</p>
+                <p className={st.hint}>The Baseline and Guided patients and their debriefs, in every rotation.</p>
               </div>
               <div className={[st.planBox, prem ? st.planOn : ''].join(' ')}>
                 <div className={st.planHead}><span className={st.planName}>Premium</span>{prem ? <Tag tone="learn">{l.plan === 'trial' ? `Trial · ends ${l.trialEnds}` : 'Your plan'}</Tag> : null}</div>

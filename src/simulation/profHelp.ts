@@ -1,6 +1,6 @@
 // What the professor says when asked (25 Nov, 16 §9). Two kinds of help, one person:
 // - How do I…: how the simulation works. Every patient, every phase, every replay. Never about the patient.
-// - Help me think: how to think about this step, never the answer. Guided patient 2, first attempt only.
+// - Help me think: how to think about this step, never the answer. The Guided patient (patient 2), first attempt only.
 // Lines are generic per step, written once for every case (16 §4): they never name a diagnosis, test or drug.
 // Production: per-case lines become an authoring field; typed questions go to an AI that only answers about the
 // interface (11_Backend_Handoff).
@@ -11,18 +11,21 @@ import type { HistoryMode } from './state'
  *  saying "he" or "she", so a line can never read as him talking about himself (Samyak, 25 Nov). */
 const P = PATIENT.name.split(' ')[0]
 
-export type Phase = 'g1' | 'g2' | 'g2r' | 'sup' | 'ind'
+/** 3 Dec (Samyak): a rotation is 1 Baseline · 1 Guided · 2 Supervised · 2 Independent (was 2 Guided · 2 · 2; the old
+ *  Guided 1 is now Baseline, the old Guided 2 is now the one Guided patient). Ids were g1 · g2 · g2r. */
+export type Phase = 'base' | 'guided' | 'guidedR' | 'sup' | 'ind'
 export const PHASES: { id: Phase; label: string }[] = [
-  { id: 'g1', label: 'Guided 1 · technical help' },
-  { id: 'g2', label: 'Guided 2 · technical + medical' },
-  { id: 'g2r', label: 'Guided 2 · replay' },
+  { id: 'base', label: 'Baseline · interface help only' },
+  { id: 'guided', label: 'Guided · interface + medical' },
+  { id: 'guidedR', label: 'Guided · replay' },
   { id: 'sup', label: 'Supervised' },
   { id: 'ind', label: 'Independent' },
 ]
-/** Tries per question (01 §7): Guided 3 · Supervised 2 · Independent 1. History taking has none. */
-export const TRIES: Record<Phase, number> = { g1: 3, g2: 3, g2r: 3, sup: 2, ind: 1 }
-/** Medical help (Help me think, hints after a miss): Guided patient 2, first attempt only. */
-export const medical = (p: Phase) => p === 'g2'
+/** Tries per question (01 §7): Baseline 1 · Guided 3 · Supervised 2 · Independent 1. History taking has none.
+ *  3 Dec: Baseline has no mistake rule; it plays like Independent (one try, no "have another look"). */
+export const TRIES: Record<Phase, number> = { base: 1, guided: 3, guidedR: 3, sup: 2, ind: 1 }
+/** Medical help (Help me think, hints after a miss): the Guided patient, first attempt only. */
+export const medical = (p: Phase) => p === 'guided'
 
 export type HowTo = { q: string; a: string; show?: string[] }
 
@@ -32,8 +35,9 @@ const SUBMIT: HowTo = { q: 'How do I move on?', a: 'Use the button at the bottom
 
 function triesLine(p: Phase): string {
   if (p === 'ind') return 'One try on each question. I’ll go through everything with you afterwards.'
+  if (p === 'base') return 'One try on each question. This visit shows what you already know, so I’ll go through it all with you afterwards.'
   if (p === 'sup') return 'Two tries on each question. History taking has none.'
-  if (p === 'g2r') return 'Three tries on each question. On a replay I don’t give hints.'
+  if (p === 'guidedR') return 'Three tries on each question. On a replay I don’t give hints.'
   return 'Three tries on each question. History taking has none.'
 }
 
@@ -43,7 +47,9 @@ export function howTos(step: Step, mode: HistoryMode, phase: Phase): HowTo[] {
   switch (step.kind) {
     case 'history':
       return mode === 'ai'
-        ? [{ q: `How do I talk to ${P}?`, a: `Choose Talk or Type, then ask. ${P} answers like a person would.`, show: ['.oc-ask'] },
+        ? // 3 Dec (Samyak: it didn't highlight anything): before you start, there's no .oc-ask, only the Talk button row
+          // (.oc-ask-idle); and there's no Talk | Type switch since 1 Dec, so the line names the button and the keyboard.
+          [{ q: `How do I talk to ${P}?`, a: `Press Talk to ${P} and ask out loud, or use the keyboard beside it to type. ${P} answers like a person would.`, show: ['.oc-ask-idle', '.oc-ask-call', '.oc-ask'] },
           { q: 'How do I finish?', a: 'When you’ve asked enough, use Finish patient history at the bottom of the panel.', show: ['.oc-ai-foot .cp-big', '.cp-panel-f'] }, CHART, BACK]
         : [{ q: 'How do I ask a question?', a: `Pick a topic, then a question. ${P}’s answer shows on the picture.`, show: ['.cp-cats', '.cp-tabs2', '.cp-panel-b'] },
           { q: 'How do I finish?', a: 'When you’ve asked enough, use the button at the bottom of the panel.', show: ['.cp-panel-f'] }, CHART, BACK]
@@ -95,7 +101,7 @@ const THINK_KIND: Partial<Record<Step['kind'], string>> = {
 const dayId = (id: string) => id.replace(/^pod([3-9]|\d\d)-/, 'pod2-')
 export const thinkLine = (step: Step) => THINK[dayId(step.id)] ?? THINK_KIND[step.kind] ?? 'Go back over what you’ve found so far. What matters most?'
 
-/** What he says as each step opens, in Guided patient 2: what this step is for, medically. Never the answer. */
+/** What he says as each step opens, in the Guided patient: what this step is for, medically. Never the answer. */
 const INTRO: Record<string, string> = {
   history: `First, find out what brought ${P} in. Let ${P} tell it in their own words, then fill in the gaps.`,
   'pod2-history': `New day. Find out how ${P} has been since yesterday.`,
@@ -135,7 +141,7 @@ const DEEPER: Record<string, string> = {
 }
 export const deeperLine = (step: Step) => DEEPER[dayId(step.id)] ?? 'Read the question again, then check your chart for what you’ve found.'
 
-/** The hint after a miss (Guided patient 2 only): the step's question first, then the kind of mistake. */
+/** The hint after a miss (the Guided patient only): the step's question first, then the kind of mistake. */
 export function missHint(step: Step, miss: number): string {
   if (miss <= 1) return thinkLine(step)
   return step.kind === 'check' || step.kind === 'orders' || step.kind === 'tags' ? 'At least one of your choices isn’t right.' : 'Put the history and the exam together. What fits all of it?'

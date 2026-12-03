@@ -1,8 +1,8 @@
 // Foundations (Samyak, 30 Nov): the doctor-approved basics of working as a clinician, eight sections, one for each
 // kind of step in the visit (docs/current/30_Foundations_Content_Student.md, handoff in 31). They're how the professor
-// teaches in Guided patient 2: on a step that has a section, his guide is that section in place of his own notes, and
-// he reads its core idea aloud; the rest is there to read and come back to. From then on (Guided 2 replay, Supervised,
-// Independent) the same sections open from Guide, never by themselves. Guided patient 1 stays the baseline: no guide.
+// teaches in the Guided patient: on a step that has a section, his guide is that section in place of his own notes, and
+// he reads its core idea aloud; the rest is there to read and come back to. From then on (Guided replay, Supervised,
+// Independent) the same sections open from Guide, never by themselves. the Baseline patient stays the baseline: no guide.
 // 1 Dec: every page belongs to one of the eight; see "Which page shows which briefing" below.
 //
 // The words are the doctor's: they come from doc 30 through `npm run foundations:build` (scripts/build-foundations.mjs)
@@ -99,5 +99,5 @@ export function stepLabel(step: Step): string {
   return d ? `${t}, hospital day ${d[1]}` : t
 }
 
-/** Guided patient 1 is the baseline (01 §7): no guide of any kind. */
-export const foundationsOn = (phase: Phase) => phase !== 'g1'
+/** the Baseline patient is the baseline (01 §7): no guide of any kind. */
+export const foundationsOn = (phase: Phase) => phase !== 'base'

@@ -1,4 +1,4 @@
-// The professor's notes for each step (Guided patient 2). v53 (25 Nov) spoke a few short lines; v54 (25 Nov, Samyak:
+// The professor's notes for each step (the Guided patient, patient 2). v53 (25 Nov) spoke a few short lines; v54 (25 Nov, Samyak:
 // "what it was a notes situation where the professor opens up a huge block of text, but formatted properly… almost
 // like a notes on how to conduct proper history taking… you can't go back and look at what he said before… the amount
 // of information here is very small… after they're done talking, they can look at it more"): each step has a page of

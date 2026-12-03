@@ -95,7 +95,7 @@ export const fillAiPrompt = (t: string, fill: Record<string, string>) => t.repla
 export const DEFAULT_AI_PROMPT = `I'm a medical learner practising on OnCall by CyberPatient, a virtual hospital where I see simulated patients. Every visit scores me from 0 to 100% on six clinical competencies. The target is {{target}}%. Please be my study coach.
 
 How OnCall works
-- Each rotation has six patients: two Guided, two Supervised, two Independent.
+- Each rotation has six patients: one Baseline (no medical help, to see what the learner already knows), one Guided, two Supervised, two Independent.
 - I can see a patient again, and only my best visit with each patient counts.
 - After every visit I get a debrief: what I missed and how to score higher.
 

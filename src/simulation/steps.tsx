@@ -217,7 +217,7 @@ export function AiHistoryStep({ step, done }: { step: Kind<'history'>; done: Don
   }, [chat])
   const end = useRef<HTMLDivElement>(null)
   useEffect(() => { end.current?.scrollIntoView({ block: 'end' }) }, [chat.length, typing, pending])
-  // The professor reads each question and its answer (Guided patient 2, OnCall look): histCoach.ts.
+  // The professor reads each question and its answer (the Guided patient, OnCall look): histCoach.ts.
   const catOf = (q: string) => step.categories.find((c) => c.questions.some((x) => x.q === q))?.name ?? null
   const coach = (q: string, r: { text: string; matched: { q: string } | null }, before: string[]) => {
     if (!oc) return

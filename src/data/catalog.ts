@@ -1,6 +1,7 @@
 // Read-only case data and derived helpers. Swap this file for the real API later.
 import raw from './cases.json'
 import type { Attempt, Learner, Material, Patient, PatientId, PatientStatus, Phase, Rotation, RotationId, Scores } from '../types'
+import { PHASES, PHASE_SLOTS } from '../types'
 import type { RotationLook } from './rotationLook'
 import type { CertificateSetup, DebriefContent, Onboarding, TourSetup } from './content'
 
@@ -95,7 +96,12 @@ export const targetFor = (rid: RotationId) => ROTATIONS.find((r) => r.id === rid
 /** The target a patient is measured against: its rotation's own (set in Admin), else TARGET (shift patients). 16 Nov. */
 export const targetOfPatient = (id: string) => (PATIENTS[id]?.role === 'rotation' ? targetFor(PATIENTS[id].rotation) : TARGET)
 
-export const phaseOf = (index: number): Phase => (['Guided', 'Supervised', 'Independent'] as Phase[])[Math.floor(index / 2)]
+/** The phase of a rotation patient by its place (0–5): Baseline · Guided · Supervised ×2 · Independent ×2 (3 Dec). */
+export const phaseOf = (index: number): Phase => PHASES.find((ph) => index >= PHASE_SLOTS[ph][0] && index < PHASE_SLOTS[ph][1]) ?? 'Independent'
+/** The phase before this one (null for Baseline). */
+export const phaseBefore = (ph: Phase): Phase | null => PHASES[PHASES.indexOf(ph) - 1] ?? null
+/** The patients of one phase of a rotation, in order. */
+export const phaseIds = (r: Rotation, ph: Phase) => r.patients.slice(...PHASE_SLOTS[ph])
 export const rotationIndex = (p: Patient) => rotation(p.rotation).patients.indexOf(p.id)
 
 export const overall = (s: Scores) => {
@@ -121,8 +127,9 @@ export function statusOf(l: Learner, id: PatientId): PatientStatus {
   if (p.role !== 'rotation') return 'new'
   const r = rotation(p.rotation)
   const i = r.patients.indexOf(id)
-  const phaseStart = Math.floor(i / 2) * 2
-  if (phaseStart > 0 && !isPremiumPlan(l)) return 'premium'
+  const phaseStart = PHASE_SLOTS[phaseOf(i)][0]
+  // Free covers Baseline and Guided (the first two patients, as before 3 Dec); Supervised onwards is Premium.
+  if (phaseStart >= PHASE_SLOTS.Supervised[0] && !isPremiumPlan(l)) return 'premium'
   const earlierDone = r.patients.slice(0, phaseStart).every((x) => l.attempts[x]?.length)
   return earlierDone ? 'new' : 'locked'
 }
@@ -130,10 +137,10 @@ export function statusOf(l: Learner, id: PatientId): PatientStatus {
 export const doneCount = (l: Learner, r: Rotation) => r.patients.filter((x) => l.attempts[x]?.length).length
 
 export function phaseState(l: Learner, r: Rotation) {
-  return (['Guided', 'Supervised', 'Independent'] as Phase[]).map((ph, pi) => {
-    const ids = r.patients.slice(pi * 2, pi * 2 + 2)
+  return PHASES.map((ph) => {
+    const ids = phaseIds(r, ph)
     const done = ids.filter((x) => l.attempts[x]?.length).length
-    return { phase: ph, ids, done }
+    return { phase: ph, ids, done, total: ids.length, complete: done === ids.length }
   })
 }
 
@@ -144,7 +151,7 @@ export function rotationScores(l: Learner, r: Rotation) {
     return { score: vals.length ? Math.round(vals.reduce((a, b) => a + b, 0) / vals.length) : null, n: vals.length }
   })
 }
-/** Baseline: the first attempt at Guided patient 1. */
+/** Where you started: the first attempt at the Baseline patient (patient 1). */
 export function startScores(l: Learner, r: Rotation): Scores | null {
   return l.attempts[r.patients[0]]?.[0]?.scores ?? null
 }

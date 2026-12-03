@@ -43,13 +43,13 @@
       "title": "Examining the thyroid",
       "note": "Inspect, palpate, percuss, listen.",
       "skills": [
-        "Physical examination"
+        "Physical exam"
       ]
     },
     {
       "kind": "Grading",
       "title": "How this rotation is graded",
-      "note": "The seven skills and the 80% target."
+      "note": "The six skills and the 80% target."
     }
   ],
   "patients": [
@@ -66,7 +66,7 @@
       "caseId": "6a3ac398db8a5a85fe745fc7",
       "debrief": null,
       "readOnly": {
-        "slot": "Guided 1",
+        "slot": "Baseline",
         "diagnosis": "Primary Hypothyroidism due to Hashimoto's thyroiditis",
         "onFirstShift": false,
         "answerKey": "sample"
@@ -85,7 +85,7 @@
       "caseId": "6a2c5d26db8a5a85fe7420eb",
       "debrief": null,
       "readOnly": {
-        "slot": "Guided 2",
+        "slot": "Guided",
         "diagnosis": "Diffuse Non-toxic Goiter (Euthyroid Simple Goiter)",
         "onFirstShift": false,
         "answerKey": "sample"

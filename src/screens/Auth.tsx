@@ -123,7 +123,7 @@ function Showcase({ rot }: { rot: Rotation }) {
         <div className={au.card}>
           <div className={au.chatHead}>
             <span className={au.chatImg}><Portrait src={pt.portrait} name={pt.name} /></span>
-            <span><strong>{pt.name}, {pt.age}</strong><span className={au.muted}>{rot.name} · Guided</span></span>
+            <span><strong>{pt.name}, {pt.age}</strong><span className={au.muted}>{rot.name} · Baseline</span></span>
           </div>
           <p className={[au.bubble, au.them].join(' ')}>{pt.complaint}</p>
           <p className={[au.bubble, au.you].join(' ')}>When did it start?</p>

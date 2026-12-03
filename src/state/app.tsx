@@ -2,7 +2,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import type { Attempt, Learner, PatientId, Route, Scores } from '../types'
 import { bandScores, type Band } from '../data/bands'
-import { COMPETENCIES, PATIENTS, best, overall, rotation, rotationScores, statusOf, targetFor } from '../data/catalog'
+import { COMPETENCIES, PATIENTS, best, overall, phaseIds, phaseOf, rotation, rotationScores, statusOf, targetFor } from '../data/catalog'
 import { DEBRIEF_ONLY, DEBRIEF_PATIENTS } from './prototypeFlags'
 
 export type View = Record<string, unknown>
@@ -134,8 +134,8 @@ export function AppProvider({ initial, children }: { initial: { learner: Learner
     if (p.role === 'rotation') {
       const r = rotation(p.rotation)
       const i = r.patients.indexOf(id)
-      const phaseIds = r.patients.slice(Math.floor(i / 2) * 2, Math.floor(i / 2) * 2 + 2)
-      const phaseDone = phaseIds.every((x) => next.attempts[x]?.length)
+      const ph = phaseOf(i)
+      const phaseDone = phaseIds(r, ph).every((x) => next.attempts[x]?.length)
       const allDone = r.patients.every((x) => next.attempts[x]?.length)
       const below = rotationScores(next, r).some((c) => c.score != null && c.score < targetFor(r.id))
       if (allDone && !below && !l.certificates.includes(r.id)) {
@@ -147,7 +147,8 @@ export function AppProvider({ initial, children }: { initial: { learner: Learner
       } else if (!prev.length) {
         // Phase and "below target" milestones only on a patient's first visit.
         if (allDone) milestone = below ? 'below' : null
-        else if (phaseDone) milestone = i < 2 && l.plan === 'free' ? 'free-guided' : 'phase'
+        // 3 Dec: free covers Baseline and Guided, so the Premium ask comes when Guided (patient 2) is finished.
+        else if (phaseDone) milestone = ph === 'Guided' && l.plan === 'free' ? 'free-guided' : 'phase'
       }
     }
     setL(next)

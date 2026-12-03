@@ -164,7 +164,7 @@ export function BillingCard({ embedded }: { embedded?: boolean } = {}) {
       {mode === 'trial-ending' && <p className={u.soft}><strong className={u.strong}>Your trial ends on {l.trialEnds}.</strong> Keep Premium, or go back to free. Everything you’ve done stays either way.</p>}
       {l.plan === 'free' ? (
         <>
-          <p className={u.small}>You’re on the free plan. It includes the Guided patients in every rotation, your debriefs, the nurse and your map.</p>
+          <p className={u.small}>You’re on the free plan. It includes the Baseline and Guided patients in every rotation, your debriefs, the nurse and your map.</p>
           <div className={u.actions}><Button variant="learn" onClick={() => go('plans')}>See plans</Button></div>
           {mode === 'back-free' && <p className={u.sub}>You’re back on free. All your progress and certificates are kept. Supervised and Independent patients are locked again{paused && paused.role === 'rotation' ? `, and ${honorific(paused)} stays paused until you return` : ''}.</p>}
         </>

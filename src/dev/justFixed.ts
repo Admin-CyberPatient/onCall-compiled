@@ -30,6 +30,7 @@ export interface Fix {
 }
 
 export const FIXES: Fix[] = [
+  { key: '03-12-RT11-baseline', state: 'RT11', title: 'Rotations: 1 Baseline · 1 Guided · 2 Supervised · 2 Independent', date: '3 Dec' },
   { key: '01-12-first-rotation-q', state: 'OB4', title: 'Onboarding: everyone picks their first rotation; Grace speaks on the plan and account pages', date: '1 Dec' },
   { key: '01-12-welcome-hello-back', state: 'TR1', title: 'Welcome: Grace introduces herself again', date: '1 Dec' },
   { key: '01-12-grace-recorded', state: 'OB0', title: 'Grace speaks in her recorded voice (onboarding, welcome, tours)', date: '1 Dec' },

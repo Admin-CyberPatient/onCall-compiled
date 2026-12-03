@@ -35,7 +35,7 @@ export function Progress() {
   const seenRots = ROTATIONS.filter((r) => r.patients.some((x) => l.attempts[x]?.length))
   const totalSeen = Object.keys(l.attempts).length
 
-  // "Where you started": every rotation's Guided 1 first attempt, averaged. "A date": illustrative month-ago shape.
+  // "Where you started": every rotation's Baseline (patient 1) first attempt, averaged. "A date": illustrative month-ago shape.
   const startShape = (() => {
     const firsts = seenRots.map((r) => l.attempts[r.patients[0]]?.[0]?.scores).filter(Boolean) as (number | null)[][]
     if (!firsts.length) return null

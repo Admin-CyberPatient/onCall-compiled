@@ -29,6 +29,24 @@ simulation prototype were combined into this repository. Read this first._
 
 Every doc, what it's for and how fresh it is: [`docs/README.md`](docs/README.md).
 
+**Latest changes (3 Dec 2026), in one place:**
+- **Rotation structure:** 1 Baseline · 1 Guided · 2 Supervised · 2 Independent. Baseline is always patient 1 and
+  measures what the learner already knows: help with how OnCall works only, no medical help, one try at each answer.
+  Types and helpers: `Phase`, `PHASES`, `PHASE_SLOTS`, `phaseSize` (`src/types/index.ts`), `phaseOf`, `phaseBefore`,
+  `phaseIds`, `phaseState` (`src/data/catalog.ts`). Simulation phase ids: `base · guided · guidedR · sup · ind`
+  (`src/simulation/profHelp.ts`, `TRIES`). Rotation JSON `slot` values: `Baseline`, `Guided`, `Supervised 1`…
+  (09 §2a). Rules: `docs/current/01_Current_Rules.md` §7.
+- **Baseline looks different from Guided:** a hatched bar on the phase path (dashed while waiting). No phase icons
+  (tried and dropped).
+- **Phase "i" tips** on Rotations → Your path: `PHASE_ABOUT` (`src/data/content.ts`), the same words as the patient
+  page's rules. All learner copy (Grace, the professor, every page) describes the phases the same way.
+- **Professor:** the Guided hello says he helps with the medicine; "Yes, take me through it" opens the briefing on
+  every try (`lecture.openForVisit`); briefings have no mini player (a click outside, Esc or X closes; it reopens where
+  you stopped); his menu has **Show me around** (`prof.showAround`); "How do I talk to Daniel?" highlights the Talk
+  button row.
+- **Admin not updated yet** for the four phases (`13_Sync_Log.md` lists what's left).
+- The story behind each change: `docs/current/06_Design_Process_Log.md`, 3 Dec entries.
+
 **Porting the UI with Codex:** add the skill in `codex-skills/oncall-ui/` to Codex (copy the folder into your Codex
 skills folder). It carries:
 - the tokens
@@ -243,7 +261,7 @@ The **charge nurse** (`screens/Nurse.tsx`) sits on every page outside the visit.
 around" tours. Shared pop-ups (competency panel, certificate, rotation switch) are in `screens/Overlays.tsx`.
 
 ### The core loop
-1. A rotation has **6 patients in 3 phases**: 2 Guided, 2 Supervised, 2 Independent. Phases unlock in order.
+1. A rotation has **6 patients in 4 phases**: 1 Baseline, 1 Guided, 2 Supervised, 2 Independent (3 Dec). Phases unlock in order.
 2. The learner opens a **patient page** and starts the **visit** (the simulation). They can **Pause visit, finish later**. Only
    one paused patient is kept per learner.
 3. Finishing a visit opens the **debrief**:
@@ -336,11 +354,14 @@ It is forward only: there's no going back, and the stepper never shows what's ah
 
 **Professor Bailey** is inside the visit:
 - **His help depends on the phase:**
-  - Guided 1: how each page works
-  - Guided 2: the medical side
-  - Supervised and Independent: none
-- **Tries per question:** Guided 3, Supervised 2, Independent 1.
-- **Chart gates:** in Guided, he holds the visit until that part of the chart is filled.
+  - Baseline: how each page works (his page tours), no medical help
+  - Guided: the medical side (hints after a miss, and his briefings)
+  - Supervised and Independent: no medical help
+  - Every phase: his menu (How do I… questions, **Show me around** to replay the page tour, Pause visit)
+- **Tries per question:** Baseline 1 · Guided 3 · Supervised 2 · Independent 1. A wrong answer on the last try shows
+  "Let's keep going · That's not the one. We'll go through it together in your debrief." with Continue, and the visit
+  moves to the next section. History taking has no tries.
+- **Chart gates:** in Guided (and its replay), he holds the visit until that part of the chart is filled. Not in Baseline.
 - **His briefings:** eight short slide briefings (the doctor's basics plus a part for the learner's rotation from the
   professor). Which one plays where and when, the first rotation vs a later one, the help-or-confident question, and
   the pointer lines are all in **[`docs/simulation/12-briefings.md`](docs/simulation/12-briefings.md)**. Read it before
@@ -603,7 +624,7 @@ See `docs/simulation/04-professor.md` and `docs/current/01_Current_Rules.md` §4
   back a pass.
 
 **What do Free learners get?**
-- **Free:** the Guided phase of each rotation, plus the debrief summary.
+- **Free:** the Baseline and Guided patients of each rotation, plus the debrief summary.
 - **Premium adds:**
   - Supervised and Independent
   - certificates and shifts

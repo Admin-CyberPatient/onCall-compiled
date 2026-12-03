@@ -34,13 +34,16 @@ export function Home() {
   // in. That overlay should be used to welcome to the platform and show them around"). Every new account, any plan.
   useEffect(() => { if (l.firstVisit && !view.modal) setView({ modal: 'welcome' }) }, [l.firstVisit]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  const nowIdx = phases.findIndex((p) => p.done < 2)
+  const nowIdx = phases.findIndex((p) => !p.complete)
+  // 3 Dec: four phases (Baseline · Guided · Supervised · Independent); free covers Baseline and Guided (i < 2).
   const steps = phases.map((p, i) => ({
     // Free plan (11 Nov): a locked phase isn't "now"; the lock says why.
-    label: p.done === 2 ? `${p.phase} ✓` : i === nowIdx && !(l.plan === 'free' && i > 0) ? `${p.phase} · now` : p.phase,
-    state: (p.done === 2 ? 'done' : i === nowIdx ? 'now' : 'next') as 'done' | 'now' | 'next',
+    label: p.complete ? `${p.phase} ✓` : i === nowIdx && !(l.plan === 'free' && i >= 2) ? `${p.phase} · now` : p.phase,
+    state: (p.complete ? 'done' : i === nowIdx ? 'now' : 'next') as 'done' | 'now' | 'next',
     filled: p.done,
-    locked: l.plan === 'free' && i > 0,
+    total: p.total,
+    base: p.phase === 'Baseline',
+    locked: l.plan === 'free' && i >= 2,
   }))
 
   const title = l.backAfterBreak ? `Welcome back, ${l.name}` : `Good afternoon, ${l.name}`
@@ -62,7 +65,7 @@ export function Home() {
                 <span className={sc.homeCount} aria-hidden="true">{done} of 6</span>
               </div>
               {/* After Not now (11 Nov): the offer stays one quiet line under the path, where the locks are. */}
-              {l.plan === 'free' && <p className={[u.cap, sc.freeLine].join(' ')}>Guided is free. Supervised, Independent and shifts come with Premium. <button type="button" className={u.link} onClick={() => go('plans')}>See Premium</button></p>}
+              {l.plan === 'free' && <p className={[u.cap, sc.freeLine].join(' ')}>Baseline and Guided are free. Supervised, Independent and shifts come with Premium. <button type="button" className={u.link} onClick={() => go('plans')}>See Premium</button></p>}
               {/* Called, not mounted as <TopCard />: it's declared inside Home, so as a component it got a new identity on
                   every render and remounted, replaying the patient's arrival whenever Radar/Bars changed (12 Nov fix). */}
               {TopCard()}
@@ -220,7 +223,7 @@ export function Home() {
     const i = r.patients.indexOf(nx)
     return (
       <HeroPatient arrive flat pt={p} title={done === 0 ? `Meet ${p.name}.` : `Next: ${p.name}`} meta={<>{p.age} · {p.sex}<span className={sc.metaPhase}> · {phaseOf(i)}</span> · <span className={sc.metaN}>Patient {i + 1} of 6</span></>}
-        line={l.backAfterBreak ? 'Pick up with your next patient whenever you’re ready.' : `${NURSE.name} has ${honorific(p)} ready for you.`}
+        line={l.backAfterBreak ? 'Pick up with your next patient whenever you’re ready.' : i === 0 && !l.attempts[p.id]?.length ? `${NURSE.name} has ${honorific(p)} ready for you. This first one is your baseline: no medical help, so we see where you start.` : `${NURSE.name} has ${honorific(p)} ready for you.`}
         actions={<><Button variant="learn" data-tour="meet" onClick={() => go('patient', p.id)}>Meet {p.name}<Icon name="arrow" size={18} /></Button></>} />
     )
   }

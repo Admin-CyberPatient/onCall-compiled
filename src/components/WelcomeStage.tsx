@@ -70,7 +70,7 @@ export const FEATURES = [
   // spot… remind them that this rotation was set because they selected this in the onboarding"): what she says never
   // names the rotation, so one recorded clip fits every learner and every rotation added later. The name is on screen
   // (her words, the badge, the scene); she points at it and says where it came from: their sign-up answers.
-  { id: 'rotation', icon: 'Rotations', title: 'Your rotation', short: 'Rotations', line: 'You’re on {rotation}, from what you told me when you signed up. Six patients, with less help each time.' , talk: 'I’ve put you on the rotation you see here, from your sign-up answers. It has six patients. You get a lot of help with the first two, less with the next two, and the last two you do on your own.' },
+  { id: 'rotation', icon: 'Rotations', title: 'Your rotation', short: 'Rotations', line: 'You’re on {rotation}, from what you told me when you signed up. Six patients: your baseline, then less help each time.' , talk: 'I’ve put you on the rotation you see here, from your sign-up answers. It has six patients. The first is your baseline, to see what you already know. Then you get a lot of help, then less, and the last two you do on your own.' },
   { id: 'certificate', icon: FLAG, title: 'The certificate', short: 'Certificate', line: `Get ${TARGET}% in every skill to earn the certificate. Only your best try with each patient counts. The certificate opens shifts.` , talk: 'To earn the certificate, get {target} percent in all six skills. Only your best try with each patient counts, so seeing someone again can’t lower your score. The certificate goes on your portfolio, and it opens shifts.' },
   { id: 'shifts', icon: 'OnCall', title: 'Shifts', short: 'Shifts', line: 'Shifts are where you perform. Once you have the certificate, I send you a few patients at once, and each rotation you finish adds more.' , talk: 'Shifts are where you perform. Once you have the certificate, I’ll start putting you on shifts. On a shift I send you a few patients at once, and each rotation you finish adds more.' },
   { id: 'progress', icon: 'Progress', title: 'Progress and portfolio', short: 'Progress', line: 'Your scores over time, and a page of your certificates you can share.' , talk: 'Your scores go on your Progress page, with your certificates beside them. You can share your certificates with anyone.' },
@@ -83,7 +83,7 @@ const STEPS = 7
 const STOPS = [...FEATURES.slice(0, STEPS).map((x) => x.short), 'And more']
 const stopOf = (k: number) => Math.min(k, STEPS)
 
-/** How the phases differ, as 01 has it now: tries per step (Guided 3 · Supervised 2 · Independent 1) and how much the
+/** How the phases differ, as 01 has it now: tries per step (Baseline 1 · Guided 3 · Supervised 2 · Independent 1) and how much the
  *  professor helps (Guided: he shows you round, then guides you through the visit; after that, help with how the
  *  controls work only, which every phase has). 1 Dec (Samyak: "what do you mean start over is crossed out… instead of
  *  hints… we changed how medical guidance works… I think you're allowed to retry the same case as many times as you
@@ -91,11 +91,17 @@ const stopOf = (k: number) => Math.min(k, STEPS)
  *  can be seen again any time, in every phase, so it isn't a difference between phases. `help` 2 · 1 · 0 is how much. */
 // 1 Dec, later (Samyak: "watches… just sounds creepy… remove the face and just say professor guides you, professor
 // observes… the face itself is too small"): words only, no face.
+// 3 Dec (Samyak): 1 Baseline · 1 Guided · 2 Supervised · 2 Independent. Baseline shows you around OnCall but gives no
+// medical help and one try, so its help reads 'Shows you around' on a dashed outline (`help` 'base'), never a tint.
 const PHASES = [
-  { name: 'Guided', tries: 3, help: 2, helpText: 'Professor guides you' },
-  { name: 'Supervised', tries: 2, help: 1, helpText: 'Professor observes' },
-  { name: 'Independent', tries: 1, help: 0, helpText: 'On your own' },
+  { name: 'Baseline', from: 0, n: 1, tries: 1, help: 'base', helpText: 'Shows you around' },
+  { name: 'Guided', from: 1, n: 1, tries: 3, help: 2, helpText: 'Professor guides you' },
+  { name: 'Supervised', from: 2, n: 2, tries: 2, help: 1, helpText: 'Professor observes' },
+  { name: 'Independent', from: 4, n: 2, tries: 1, help: 0, helpText: 'On your own' },
 ]
+const patientsOf = (ph: (typeof PHASES)[number]) => (ph.n === 1 ? `Patient ${ph.from + 1}` : `Patients ${ph.from + 1}–${ph.from + ph.n}`)
+/** Where each phase's station sits on the welcome map's top line (x in the 480-wide map), and its half-width. */
+const STATION_X = [146, 196, 263, 341]
 const triesText = (n: number) => `${n} ${n === 1 ? 'try' : 'tries'}`
 
 /** The visit, start to finish, named as the six skills the debrief scores. */
@@ -260,7 +266,7 @@ function Scene({ id, patient: p, learnerName, learnerFullName, rotationId, rotat
   // visit, one step every 1.5s, named as the six skills you're scored on. Only the talking has real words; the rest is
   // what you do there (examine, order, plan, prescribe, write), with filler where the content would be.
   // 27 Nov (Samyak: "just with a look, people can understand what they're supposed to do… goals and flags"): the whole
-  // loop as one circuit. Out along the top: your rotation, its six patients in their three phases. Round the bend to the
+  // loop as one circuit. Out along the top: your rotation, its six patients in their four phases (3 Dec). Round the bend to the
   // flag, the certificate. Back along the foot: shifts, which open there. Then the dotted way home to the start, your
   // next rotation. The line runs the circuit once; each patient comes into colour as it reaches them, the flag is
   // planted, shifts unlock, and the way back lights up. No scores and no ticks: on a first visit nothing here is done yet.
@@ -322,12 +328,12 @@ function Scene({ id, patient: p, learnerName, learnerFullName, rotationId, rotat
           {/* A narrow map (phone) has no room for three names under three stations: one line names them in order. */}
           <span className={[w.mapAt, w.mapPhases].join(' ')} style={{ ...pos(255, 96), ...at(when(150)) }}>{PHASES.map((ph) => ph.name).join(' · ')}</span>
           {PHASES.map((ph, g) => {
-            const cx = 173 + g * 83
-            const t = when(cx - 35 - 100)
+            const cx = STATION_X[g]
+            const t = when(cx - (ph.n === 1 ? 18 : 35) - 100)
             return (
               <Fragment key={ph.name}>
-                <span className={[w.mapAt, w.mapPod].join(' ')} style={{ ...pos(cx, 58), ...at(t) }}>
-                  {rotationPatients.slice(g * 2, g * 2 + 2).map((x, k) => (
+                <span className={[w.mapAt, w.mapPod, ph.help === 'base' ? w.mapPodBase : ''].join(' ')} style={{ ...pos(cx, 58), ...at(t) }}>
+                  {rotationPatients.slice(ph.from, ph.from + ph.n).map((x, k) => (
                     <span key={x.id} className={[w.mapFace, g === 0 && k === 0 ? w.mapFirst : ''].join(' ')} style={at(t + 0.15 + k * 0.16)}><Portrait src={x.portrait} name={x.name} /></span>
                   ))}
                 </span>
@@ -398,21 +404,21 @@ function Scene({ id, patient: p, learnerName, learnerFullName, rotationId, rotat
   if (id === 'debrief') return <DebriefScene patient={p} />
   // 20 Nov, take 2 (Samyak: "not using the full space… the progression system is not clear and the type of help we give
   // them is also not clear… make a lot of those things visual"). A track you can read left to right: the six patients
-  // in three phases, a line filling through them to the certificate, then Shifts. Under each phase, the same three kinds
+  // in four phases (3 Dec), a line filling through them to the certificate, then Shifts. Under each phase, the same three kinds
   // of help, each one switching off as you go (tries per step 3 · 2 · 1, hints, start over), so the help stepping back
   // is something you see, not read. The certificate column says what it takes and what it opens.
   if (id === 'rotation') return (
     <div className={[w.card, w.rotCard].join(' ')}>
       <div className={w.head}><RotationIcon src={rotationIcon} name={rotationName} size={34} /><strong>{rotationName}</strong></div>
       <div className={w.ladder}>
-        {PHASES.map((ph, g) => <span key={ph.name} className={w.phaseName}>{ph.name}<em>Patients {g * 2 + 1}–{g * 2 + 2}</em></span>)}
+        {PHASES.map((ph) => <span key={ph.name} className={w.phaseName}>{ph.name}<em>{patientsOf(ph)}</em></span>)}
 
         <div className={w.track}>
           <span className={w.trackLine}><i /></span>
-          {PHASES.map((ph, g) => (
+          {PHASES.map((ph) => (
             <span key={ph.name} className={w.pair}>
-              {rotationPatients.slice(g * 2, g * 2 + 2).map((x, k) => (
-                <span key={x.id} className={w.step} style={at(0.5 + (g * 2 + k) * 0.45)}>
+              {rotationPatients.slice(ph.from, ph.from + ph.n).map((x, k) => (
+                <span key={x.id} className={[w.step, ph.help === 'base' ? w.stepBase : ''].join(' ')} style={at(0.5 + (ph.from + k) * 0.45)}>
                   <span className={w.stepFace}><Portrait src={x.portrait} name={x.name} /></span>
                   <span className={w.tick}><Icon name="check" size={12} stroke={3} /></span>
                 </span>
@@ -431,7 +437,7 @@ function Scene({ id, patient: p, learnerName, learnerFullName, rotationId, rotat
         {PHASES.map((ph, g) => (
           <span key={'tries' + g} className={[w.help, w.helpTries, w.in].join(' ')} style={at(0.7 + g * 0.9)}>
             <span className={w.pips}>{[0, 1, 2].map((n) => <i key={n} className={n < ph.tries ? w.pipOn : undefined} />)}</span>
-            <span>{triesText(ph.tries)}<span className={w.aStep}> a step</span></span>
+            <span>{triesText(ph.tries)}<span className={w.aStep}> per answer</span></span>
           </span>
         ))}
       </div>
@@ -440,7 +446,7 @@ function Scene({ id, patient: p, learnerName, learnerFullName, rotationId, rotat
       <ol className={w.phaseList}>
         {PHASES.map((ph, g) => (
           <li key={ph.name} className={[w.phaseRow, w['help' + ph.help], w.in].join(' ')} style={at(0.4 + g * 0.6)}>
-            <span className={w.rowFaces}>{rotationPatients.slice(g * 2, g * 2 + 2).map((x) => <span key={x.id} className={w.stepFace}><Portrait src={x.portrait} name={x.name} /></span>)}</span>
+            <span className={w.rowFaces}>{rotationPatients.slice(ph.from, ph.from + ph.n).map((x) => <span key={x.id} className={w.stepFace}><Portrait src={x.portrait} name={x.name} /></span>)}</span>
             <span className={w.rowText}><strong>{ph.name}</strong><span>{ph.helpText}</span></span>
             <span className={w.rowTries}><span className={w.pips}>{[0, 1, 2].map((n) => <i key={n} className={n < ph.tries ? w.pipOn : undefined} />)}</span>{triesText(ph.tries)}</span>
           </li>

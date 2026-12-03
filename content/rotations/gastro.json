@@ -37,7 +37,7 @@
     {
       "kind": "Reading",
       "title": "Common gastroenterology presentations",
-      "note": "Constipation, Diarrhea and fatigue, Chronic abdominal pain.",
+      "note": "Constipation, Black stools, Chronic abdominal pain.",
       "skills": [
         "Decision making"
       ]
@@ -47,13 +47,13 @@
       "title": "Examining the abdomen",
       "note": "Inspect, palpate, percuss, listen.",
       "skills": [
-        "Physical examination"
+        "Physical exam"
       ]
     },
     {
       "kind": "Grading",
       "title": "How this rotation is graded",
-      "note": "The seven skills and the 80% target."
+      "note": "The six skills and the 80% target."
     },
     {
       "kind": "Reference",
@@ -89,7 +89,7 @@
       "portrait": "patients/shadi-maha.png",
       "caseId": "65f0cb31fde2ab416b50ac4c",
       "debrief": {
-        "happened": "Shadi Maha's constipation came from a medicine she had started recently, a codeine-based painkiller. There were no red-flag features.",
+        "happened": "Shadi Maha’s constipation came from a medicine she had started two weeks before, diltiazem for her blood pressure. There were no red-flag features.",
         "worked": [
           "You asked about stool frequency, straining and how long it had been going on.",
           "You asked about red flags: blood in the stool, weight loss and a change in bowel habit at her age."
@@ -126,71 +126,71 @@
           "A clear cause and no red flags: treat the cause before booking tests.",
           "",
           "Remove the cause first; a laxative alone leaves it running.",
-          "Give her the red flags that should bring her back."
+          "Give her the red flags that should bring her back.",
+          "List her medicines in the note."
         ]
       },
       "readOnly": {
-        "slot": "Guided 1",
+        "slot": "Baseline",
         "diagnosis": "Medication-Related Constipation",
         "onFirstShift": false,
         "answerKey": "sample"
       }
     },
     {
-      "id": "nino-akobia",
-      "name": "Nino Akobia",
-      "age": 24,
+      "id": "mary-washington",
+      "name": "Mary Washington",
+      "age": 66,
       "sex": "Female",
-      "presentation": "Diarrhea and fatigue",
-      "complaint": "I've had worsening diarrhea and low energy for three days.",
-      "setting": "Clinic room 2",
-      "inpatient": false,
-      "portrait": "patients/nino-akobia.png",
-      "caseId": "665f6d79e2a0c89479eebab2",
+      "presentation": "Black stools",
+      "complaint": "I noticed that my poo is black.",
+      "setting": "Emergency, Bay 5",
+      "inpatient": true,
+      "portrait": "patients/mary-washington.png",
+      "caseId": "65fcad082d113415920fed49",
       "debrief": {
-        "happened": "Nino Akobia has coeliac disease. Her tTG-IgA was strongly positive and a duodenal biopsy confirmed it. She was also iron deficient.",
+        "happened": "Mary Washington had an upper gastrointestinal bleed: black, tarry stools from a bleeding peptic ulcer, found and treated at endoscopy.",
         "worked": [
-          "You asked about bloating, weight loss and a family history of coeliac disease.",
-          "You requested tTG-IgA with total IgA."
+          "You asked about NSAIDs, anticoagulants and alcohol.",
+          "You checked her pulse and blood pressure early."
         ],
         "didnt": [
           {
-            "chose": "You told her to stop eating gluten before the tests.",
-            "why": "Removing gluten before serology and biopsy can give a false negative.",
-            "should": "Keep eating gluten until testing is complete, then refer for duodenal biopsy if serology is positive."
+            "chose": "You didn’t calculate a risk score.",
+            "why": "A pre-endoscopy score decides who can go home and who needs urgent endoscopy.",
+            "should": "Use the Glasgow-Blatchford score (urea, haemoglobin, systolic pressure, pulse, melaena, syncope, liver and heart disease)."
           },
           {
-            "chose": "You didn't check for anaemia.",
-            "why": "Malabsorption commonly causes iron, folate or B12 deficiency.",
-            "should": "Check FBC, ferritin, folate and B12, and treat any deficiency."
+            "chose": "You transfused to a haemoglobin of 100 g/L.",
+            "why": "A restrictive threshold is safer for most patients without heart disease.",
+            "should": "Transfuse below about 70 g/L (aim 70 to 90), higher in active cardiovascular disease, and arrange endoscopy within 24 hours."
           }
         ],
         "better": [
-          "Think about what a treatment does to your tests before you start it.",
-          "Practise next: first-line investigations for diarrhea."
+          "Resuscitate first, then score, then scope.",
+          "Practise next: medicines to stop or reverse in a bleed."
         ],
         "reading": [
           {
-            "title": "Coeliac disease: testing and diet",
-            "note": "Serology, biopsy and dietitian referral.",
+            "title": "Acute upper gastrointestinal bleeding in over 16s: management (CG141)",
+            "note": "NICE, 2012. Risk scores, transfusion and the timing of endoscopy.",
             "skills": [
-              "Decision making",
-              "Management"
+              "Management",
+              "Treatment"
             ]
           },
           {
-            "title": "Coeliac disease: recognition, assessment and management (NG20)",
-            "note": "NICE, 2015. Keep eating gluten until testing is complete.",
+            "title": "A risk score to predict need for treatment for upper-gastrointestinal haemorrhage",
+            "note": "Blatchford O et al. Lancet, 2000. The original Glasgow-Blatchford score paper.",
             "skills": [
-              "Decision making",
               "Management"
             ]
           }
         ]
       },
       "readOnly": {
-        "slot": "Guided 2",
-        "diagnosis": "Celiac disease",
+        "slot": "Guided",
+        "diagnosis": "Upper GI Bleeding",
         "onFirstShift": false,
         "answerKey": "sample"
       }
@@ -261,7 +261,8 @@
           "Inflammatory markers and calprotectin come before any imaging.",
           "",
           "",
-          "Ask yourself who should see her next, and when, in person."
+          "Ask yourself who should see her next, and when, in person.",
+          "Write down what you looked for and didn’t find as well as what you found."
         ]
       },
       "readOnly": {
@@ -283,9 +284,9 @@
       "portrait": "patients/donna-williams.png",
       "caseId": "65fc71ec2e4a66c49ee05180",
       "debrief": {
-        "happened": "Donna Williams has cirrhosis from hepatitis C. Three days of belly pain, fever with chills and a swelling belly were spontaneous bacterial peritonitis: an infection of the fluid in her abdomen. A diagnostic tap of the fluid confirmed it, and she was admitted for IV antibiotics.",
+        "happened": "Donna Williams has cirrhosis from hepatitis C. Three days of abdominal pain, fever with chills and increasing abdominal distension were spontaneous bacterial peritonitis: an infection of the fluid in her abdomen. A diagnostic tap of the fluid confirmed it, and she was admitted for IV antibiotics.",
         "worked": [
-          "You opened well: you introduced yourself, asked permission and let her tell her story (questions 1 to 3).",
+          "You opened well. You introduced yourself, asked permission and let her tell her story (questions 1 to 3).",
           "You got the pain, the fever and the swelling in detail, then checked them back with her (question 29).",
           "You found out she has cirrhosis, the fact that makes this an emergency (question 18).",
           "You tapped the fluid with ultrasound guidance and started cefotaxime, the right treatment."
@@ -342,14 +343,15 @@
           "A tap of the fluid comes first; the cell count decides.",
           "",
           "",
-          "Plan prophylaxis and follow-up with the liver team."
+          "Plan prophylaxis and follow-up with the liver team.",
+          "Write down what you looked for and didn’t find."
         ]
       },
       "readOnly": {
         "slot": "Supervised 2",
         "diagnosis": "Spontaneous Bacterial Peritonitis (SBP)",
         "onFirstShift": false,
-        "answerKey": "sample"
+        "answerKey": "from the case"
       }
     },
     {
@@ -404,51 +406,52 @@
       }
     },
     {
-      "id": "mary-washington",
-      "name": "Mary Washington",
-      "age": 66,
+      "id": "nino-akobia",
+      "name": "Nino Akobia",
+      "age": 24,
       "sex": "Female",
-      "presentation": "Black stools",
-      "complaint": "I noticed that my poo is black.",
-      "setting": "Emergency, Bay 5",
-      "inpatient": true,
-      "portrait": "patients/mary-washington.png",
-      "caseId": "65fcad082d113415920fed49",
+      "presentation": "Diarrhea and fatigue",
+      "complaint": "I've had worsening diarrhea and low energy for three days.",
+      "setting": "Clinic room 2",
+      "inpatient": false,
+      "portrait": "patients/nino-akobia.png",
+      "caseId": "665f6d79e2a0c89479eebab2",
       "debrief": {
-        "happened": "Mary Washington had an upper gastrointestinal bleed: black, tarry stools from a bleeding peptic ulcer, found and treated at endoscopy.",
+        "happened": "Nino Akobia has coeliac disease. Her tTG-IgA was strongly positive and a duodenal biopsy confirmed it. She was also iron deficient.",
         "worked": [
-          "You asked about NSAIDs, anticoagulants and alcohol.",
-          "You checked her pulse and blood pressure early."
+          "You asked about bloating, weight loss and a family history of coeliac disease.",
+          "You requested tTG-IgA with total IgA."
         ],
         "didnt": [
           {
-            "chose": "You didn’t calculate a risk score.",
-            "why": "A pre-endoscopy score decides who can go home and who needs urgent endoscopy.",
-            "should": "Use the Glasgow-Blatchford score (urea, haemoglobin, systolic pressure, pulse, melaena, syncope, liver and heart disease)."
+            "chose": "You told her to stop eating gluten before the tests.",
+            "why": "Removing gluten before serology and biopsy can give a false negative.",
+            "should": "Keep eating gluten until testing is complete, then refer for duodenal biopsy if serology is positive."
           },
           {
-            "chose": "You transfused to a haemoglobin of 100 g/L.",
-            "why": "A restrictive threshold is safer for most patients without heart disease.",
-            "should": "Transfuse below about 70 g/L (aim 70 to 90), higher in active cardiovascular disease, and arrange endoscopy within 24 hours."
+            "chose": "You didn't check for anaemia.",
+            "why": "Malabsorption commonly causes iron, folate or B12 deficiency.",
+            "should": "Check FBC, ferritin, folate and B12, and treat any deficiency."
           }
         ],
         "better": [
-          "Resuscitate first, then score, then scope.",
-          "Practise next: medicines to stop or reverse in a bleed."
+          "Think about what a treatment does to your tests before you start it.",
+          "Practise next: first-line investigations for diarrhea."
         ],
         "reading": [
           {
-            "title": "Acute upper gastrointestinal bleeding in over 16s: management (CG141)",
-            "note": "NICE, 2012. Risk scores, transfusion and the timing of endoscopy.",
+            "title": "Coeliac disease: testing and diet",
+            "note": "Serology, biopsy and dietitian referral.",
             "skills": [
-              "Management",
-              "Treatment"
+              "Decision making",
+              "Management"
             ]
           },
           {
-            "title": "A risk score to predict need for treatment for upper-gastrointestinal haemorrhage",
-            "note": "Blatchford O et al. Lancet, 2000. The original Glasgow-Blatchford score paper.",
+            "title": "Coeliac disease: recognition, assessment and management (NG20)",
+            "note": "NICE, 2015. Keep eating gluten until testing is complete.",
             "skills": [
+              "Decision making",
               "Management"
             ]
           }
@@ -456,7 +459,7 @@
       },
       "readOnly": {
         "slot": "Independent 2",
-        "diagnosis": "Upper GI Bleeding",
+        "diagnosis": "Celiac disease",
         "onFirstShift": false,
         "answerKey": "sample"
       }

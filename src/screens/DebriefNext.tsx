@@ -7,7 +7,7 @@
 import { useEffect, useState } from 'react'
 import { useApp } from '../state/app'
 import { Button, Icon, Portrait } from '../components/basics'
-import { PATIENTS, best, doneCount, honorific, nextPatient, overall, phaseOf, phaseState, rotation, statusOf } from '../data/catalog'
+import { PATIENTS, best, doneCount, honorific, nextPatient, overall, phaseBefore, phaseOf, phaseState, rotation, statusOf } from '../data/catalog'
 import type { PatientId } from '../types'
 import s from './debriefNext.module.css'
 
@@ -39,7 +39,7 @@ export function RotationNext({ id, shown }: { id: PatientId; weekLine?: string; 
     const line = b ? `best ${bestPct(pid)}%`
       : state === 'next' ? 'next'
       : st === 'premium' ? 'Premium'
-      : state === 'locked' ? `opens after ${phaseOf(r.patients.indexOf(pid) - 2)}`
+      : state === 'locked' ? `opens after ${phaseBefore(phaseOf(r.patients.indexOf(pid))) ?? 'Baseline'}`
       : 'open'
     return (
       <li key={pid} className={[s.dot, s[state]].join(' ')} title={`${q.name}: ${line}`}>

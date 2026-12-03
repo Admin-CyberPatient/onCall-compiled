@@ -116,7 +116,9 @@ export const SCENARIOS: Scenario[] = [
   // badge shows the full name, so two new learners with long ones.
   { id: 'new-long', label: 'New learner, long name (Oluwaseun Adebayo-Okonkwo)', build: () => ({ ...fresh(baseLearner()), firstVisit: true, name: 'Oluwaseun', fullName: 'Oluwaseun Adebayo-Okonkwo', initial: 'O' }) },
   { id: 'new-longer', label: 'New learner, long surname (María Fernanda González de la Cruz)', build: () => ({ ...fresh(baseLearner()), firstVisit: true, name: 'María', fullName: 'María Fernanda González de la Cruz', initial: 'M' }) },
-  { id: 'week1', label: 'Week 1, first patient seen', build: () => ({ ...fresh(baseLearner()), attempts: { [gIds[0]]: [G.shadi[0]] }, weekVisits: 1, days: ['', '', '', '', '', 'today-visit', ''] }) },
+  // 3 Dec: the Baseline patient up next, welcome already seen (Home, Rotations and the patient page show Baseline).
+  { id: 'baseline', label: 'New learner, Baseline next', build: () => ({ ...fresh(baseLearner()), checklistDismissed: true }) },
+  { id: 'week1', label: 'Week 1, Baseline seen, Guided next', build: () => ({ ...fresh(baseLearner()), attempts: { [gIds[0]]: [G.shadi[0]] }, weekVisits: 1, days: ['', '', '', '', '', 'today-visit', ''] }) },
   { id: 'locked', label: 'Week 3, shifts locked', build: () => ({ ...fresh(baseLearner()), week: 3, checklistDismissed: true, attempts: gastroUpTo(2), weekVisits: 1, days: ['', 'visit', '', '', '', 'today', ''] }) },
   { id: 'paused', label: 'Week 6, patient paused (default)', build: () => baseLearner() },
   // 11 Nov: one patient seen ten times, for the visit history.

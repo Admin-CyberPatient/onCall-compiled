@@ -57,13 +57,13 @@ export function nurseLine(page: string, l: Learner, oncallMode: boolean, id?: st
       const left = Math.max(0, l.goal - l.weekVisits)
       return `${l.weekVisits} of ${l.goal} visits this week.` + (left ? ` ${left === 1 ? 'One' : left} more and you’ve met your goal.` : ' Goal met. Anything more is extra practice.')
     }
-    case 'rotations': return `Six patients in ${r.name}: two Guided, two Supervised, two Independent. I count your best visit with each.`
+    case 'rotations': return `Six patients in ${r.name}: your baseline, then one Guided, two Supervised and two Independent. I count your best visit with each.`
     case 'debrief': return 'Your professor’s notes on this visit. Ask them about any mistake, right under it.'
     case 'progress': return 'Your scores are here. Click a skill and I’ll tell you who to see again.'
     case 'portfolio': return 'Your whole account: certificates, totals and every visit. Your e-portfolio is private until you make it public.'
     case 'library': return 'Extra reading and videos from CyberPatient’s teaching library. Nothing here is required.'
     case 'account': return 'Your goal, voices and account. Changes save as you go.'
-    case 'plans': return 'Free covers the Guided patients in every rotation. Premium adds the rest, certificates and shifts.'
+    case 'plans': return 'Free covers the Baseline and Guided patients in every rotation. Premium adds the rest, certificates and shifts.'
     case 'eportfolio': return 'This is what people see when you share your e-portfolio.'
   }
   return 'Not sure who to see or where something is? Ask me.'
@@ -538,9 +538,13 @@ export function NurseLayer({ page, oncallMode = false }: { page: string; oncallM
     if (/stop|halfway|pause|leave/.test(t)) { add({ from: 'nurse', text: 'Stop whenever you need to. I’ll keep your place, and you pick up from the same step. I can only hold one patient for you at a time.' }, 'stop'); return }
     if (/start|happens/.test(t)) { add({ from: 'nurse', text: 'You meet the patient, take a history, examine them, then decide on tests, treatment and follow-up. Your professor’s in there with you and steps in when it helps. After that you get your debrief.' }, 'start'); return }
     if (/phase/.test(t)) {
-      const ph = phaseState(learner, r).find((x) => x.done < 2)
-      add({ from: 'nurse', text: ph ? `You’re in ${ph.phase} in ${r.name}, with ${ph.done} of 2 patients seen.` : `You’ve seen all six of your ${r.name} patients.`, action: { label: `Open ${r.name}`, run: () => go('rotations') },
-        source: 'Each rotation goes Guided, Supervised, then Independent, two patients each. A phase opens when the one before it is done.' }, 'rotation'); return
+      const ph = phaseState(learner, r).find((x) => !x.complete)
+      const where = !ph ? `You’ve seen all six of your ${r.name} patients.`
+        : ph.phase === 'Baseline' ? `You’re on your baseline in ${r.name}: one patient, with help finding your way around but none with the medicine, so we see where you start.`
+        : ph.total === 1 ? `You’re on the ${ph.phase} patient in ${r.name}.`
+        : `You’re in ${ph.phase} in ${r.name}, with ${ph.done} of ${ph.total} patients seen.`
+      add({ from: 'nurse', text: where, action: { label: `Open ${r.name}`, run: () => go('rotations') },
+        source: 'Each rotation goes Baseline, Guided, Supervised, then Independent: one, one, two and two patients. A phase opens when the one before it is done.' }, 'rotation'); return
     }
     if (/skill|work on|weak|improve|see again/.test(t)) {
       const sc = rotationScores(learner, r).map((x, i) => ({ ...x, i })).filter((x) => x.score != null).sort((a, b) => a.score! - b.score!)

@@ -2,7 +2,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useApp } from '../state/app'
 import { Button, Icon, Portrait, Tag } from '../components/basics'
-import { COMPETENCIES, PATIENTS, best, honorific, overall, phaseOf, pronoun, rotation, statusOf, targetFor } from '../data/catalog'
+import { COMPETENCIES, PATIENTS, best, honorific, overall, phaseBefore, phaseOf, pronoun, rotation, statusOf, targetFor } from '../data/catalog'
+import { phaseSize } from '../types'
 import { Radar } from '../components/Radar'
 import { Frame, useBackCrumb } from './Frame'
 import { WithInfo } from '../components/InfoTip'
@@ -57,7 +58,10 @@ export function PatientPage({ id }: { id: string }) {
     : { icon: 'close', on: false, title: 'One try at each answer', sub: 'Your first answer is the one that counts.' }
   const rules: Rule[] | null =
     isShift ? [{ icon: 'close', on: false, title: 'No help from your professor', sub: 'You find your own way and make every decision.' }, again(1), { icon: 'close', on: false, title: 'No replays', sub: 'Shift patients are seen once.' }]
-    : phase === 'Guided' ? [wayOn, idx === 0 ? noHints('This first patient is your baseline, so your professor wants to see what you already know.') : { icon: 'check', on: true, title: 'Hints about what to ask, examine or prescribe', sub: 'Your professor steps in when you need one.' }, again(3)]
+    // 3 Dec: Baseline is its own phase (patient 1). Help with how OnCall works only; no medical help and no retries, so the
+    // score shows what the learner already knows about this rotation.
+    : phase === 'Baseline' ? [{ icon: 'check', on: true, title: 'Your professor shows you how OnCall works', sub: 'Where things are and what to click, the first time you see each kind of page.' }, noHints(`This is your baseline: your professor wants to see what you already know about ${r.name}.`), { icon: 'close', on: false, title: 'One try at each answer', sub: 'No retries here, so your score shows where you start.' }]
+    : phase === 'Guided' ? [wayOn, { icon: 'check', on: true, title: 'Hints about what to ask, examine or prescribe', sub: 'Your professor steps in when you need one.' }, again(3)]
     : phase === 'Supervised' ? [wayOn, noHints('From here the decisions are yours.'), again(2)]
     : phase === 'Independent' ? [{ icon: 'close', on: false, title: 'No help from your professor', sub: 'You find your own way and make every decision.' }, again(1)]
     : null
@@ -129,7 +133,7 @@ export function PatientPage({ id }: { id: string }) {
       {st === 'locked' && (
         <section className={[u.card, pp.visit].join(' ')} aria-label="Locked">
           <div className={pp.visitHead}>
-            <h2 className={u.h3}>Opens after both {phase === 'Independent' ? 'Supervised' : 'Guided'} patients</h2>
+            <h2 className={u.h3}>{(() => { const before = phase ? phaseBefore(phase) : null; return before && phaseSize(before) > 1 ? `Opens after both ${before} patients` : `Opens after the ${before ?? 'Baseline'} patient` })()}</h2>
             <Tag tone="neutral"><Icon name="lock" size={12} />Locked</Tag>
           </div>
           <div className={u.actions}><Button variant="secondary" onClick={() => go('rotations')}>Back to {r.name}</Button></div>

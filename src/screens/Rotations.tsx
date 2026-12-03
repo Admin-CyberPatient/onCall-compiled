@@ -4,13 +4,13 @@ import { useApp, useView } from '../state/app'
 import { Button, Icon, Segmented, Tabs, Tag } from '../components/basics'
 import { PatientTile, PhasePath, type TileState } from '../components/Patient'
 import { CompBars, Radar } from '../components/Radar'
-import { PATIENTS, ROTATIONS, TARGET, best, doneCount, isOpen, overall, phaseState, rotation, rotationScores, statusOf, targetFor } from '../data/catalog'
-import { MATERIAL_ICONS, materialsFor, splitMaterials } from '../data/content'
+import { PATIENTS, ROTATIONS, TARGET, best, doneCount, isOpen, overall, phaseBefore, phaseOf, phaseState, rotation, rotationScores, statusOf, targetFor } from '../data/catalog'
+import { MATERIAL_ICONS, PHASE_ABOUT, materialsFor, splitMaterials } from '../data/content'
 import { lookOf, rotationVars } from '../data/rotationLook'
 import { RotationIcon } from '../components/RotationIcon'
 import { Frame } from './Frame'
 import { MapInfo } from '../components/MapInfo'
-import { WithInfo } from '../components/InfoTip'
+import { InfoTip, WithInfo } from '../components/InfoTip'
 import u from '../components/ui.module.css'
 import sc from './screens.module.css'
 import rt from './rotations.module.css'
@@ -23,12 +23,12 @@ export function Rotations() {
   const r = rotation(l.current)
   const done = doneCount(l, r)
   const phases = phaseState(l, r)
-  const nowIdx = phases.findIndex((p) => p.done < 2)
+  const nowIdx = phases.findIndex((p) => !p.complete)
 
   const statusText = (id: string, st: TileState) => {
     if (st === 'paused') return `Paused at ${l.paused?.where}`
     if (st === 'seen') { const b = best(l.attempts[id]); return `Best ${b ? overall(b.scores) : 0}% · ${l.attempts[id].length} ${l.attempts[id].length === 1 ? 'visit' : 'visits'}` }
-    if (st === 'locked') return `Opens after ${PATIENTS[id] && r.patients.indexOf(id) >= 4 ? 'Supervised' : 'Guided'}`
+    if (st === 'locked') return `Opens after ${phaseBefore(phaseOf(r.patients.indexOf(id))) ?? 'Baseline'}`
     if (st === 'premium') return 'Part of Premium'
     return 'Not met yet'
   }
@@ -57,15 +57,15 @@ export function Rotations() {
               </div>
               <button type="button" className={u.link} onClick={() => { go('progress'); setTimeout(() => setView({ pgTab: 'patients', pgFilter: r.id }), 30) }}>All visits in {r.name}</button>
             </div>
-            <div className={rt.path}><PhasePath arrive summary={`${done} of 6 patients done`} steps={phases.map((p, i) => ({ label: p.done === 2 ? `${p.phase} · done` : i === nowIdx ? `${p.phase} · now · ${p.done} of 2` : `${p.phase} · ${p.done} of 2`, state: p.done === 2 ? 'done' : i === nowIdx ? 'now' : 'next', filled: p.done, locked: l.plan === 'free' && i > 0 }))} /></div>
-            <div className={sc.phaseRow} data-tour="patients">
+            <div className={rt.path}><PhasePath arrive summary={`${done} of 6 patients done`} steps={phases.map((p, i) => ({ label: p.complete ? `${p.phase} · done` : p.total === 1 ? (i === nowIdx ? `${p.phase} · now` : p.phase) : i === nowIdx ? `${p.phase} · now · ${p.done} of ${p.total}` : `${p.phase} · ${p.done} of ${p.total}`, state: p.complete ? 'done' : i === nowIdx ? 'now' : 'next', filled: p.done, total: p.total, base: p.phase === 'Baseline', locked: l.plan === 'free' && i >= 2, info: { name: p.phase, text: PHASE_ABOUT[p.phase] } }))} /></div>
+            <div className={[sc.phaseRow, sc.phaseRow4].join(' ')} data-tour="patients">
               {phases.map((ph, pi) => (
-                <div key={ph.phase} className={u.stackSm} data-tour-group={`phase-${pi}`}>
-                  <h3 className={rt.phaseHead}>{ph.phase} · {ph.done === 2 ? 'done' : `${ph.done} of 2`}</h3>
-                  <ul className={sc.pair}>
-                    {ph.ids.map((id, j) => {
+                <div key={ph.phase} className={[u.stackSm, ph.total > 1 ? sc.phaseWide : ''].join(' ')} data-tour-group={`phase-${pi}`}>
+                  <h3 className={rt.phaseHead}>{ph.phase} · {ph.complete ? 'done' : `${ph.done} of ${ph.total}`}<InfoTip label={ph.phase}>{PHASE_ABOUT[ph.phase]}</InfoTip></h3>
+                  <ul className={[sc.pair, ph.total === 1 ? sc.pairOne : ''].join(' ')}>
+                    {ph.ids.map((id) => {
                       const st = statusOf(l, id) as TileState
-                      return <PatientTile key={id} pt={PATIENTS[id]} state={st} statusText={statusText(id, st)} onOpen={() => go('patient', id)} compact index={pi * 2 + j} />
+                      return <PatientTile key={id} pt={PATIENTS[id]} state={st} statusText={statusText(id, st)} onOpen={() => go('patient', id)} compact index={r.patients.indexOf(id)} />
                     })}
                   </ul>
                 </div>
@@ -132,7 +132,7 @@ export function Rotations() {
         </>
       ) : (
         <>
-          {l.plan === 'free' && <p className={u.soft}>On the free plan, the two Guided patients in every rotation are open. Supervised and Independent are part of Premium. <Button variant="link" onClick={() => go('plans')}>See plans</Button></p>}
+          {l.plan === 'free' && <p className={u.soft}>On the free plan, the Baseline and Guided patients in every rotation are open. Supervised and Independent are part of Premium. <Button variant="link" onClick={() => go('plans')}>See plans</Button></p>}
           <ul className={sc.grid3}>
             {/* Order (11 Nov, Samyak): the current rotation; then ones started and not finished (most recent visit first);
                 then completed ones (most recent first); then the rest A to Z. */}

@@ -47,13 +47,13 @@
       "title": "The neurological examination",
       "note": "Inspect, palpate, percuss, listen.",
       "skills": [
-        "Physical examination"
+        "Physical exam"
       ]
     },
     {
       "kind": "Grading",
       "title": "How this rotation is graded",
-      "note": "The seven skills and the 80% target."
+      "note": "The six skills and the 80% target."
     }
   ],
   "patients": [
@@ -70,7 +70,7 @@
       "caseId": "65c380315b6e88f7ac02a175",
       "debrief": null,
       "readOnly": {
-        "slot": "Guided 1",
+        "slot": "Baseline",
         "diagnosis": "Migraine Headache",
         "onFirstShift": false,
         "answerKey": "sample"
@@ -89,7 +89,7 @@
       "caseId": "65b979f9aa98d1b8e35215b2",
       "debrief": null,
       "readOnly": {
-        "slot": "Guided 2",
+        "slot": "Guided",
         "diagnosis": "BPPV (Benign paroxysmal positional vertigo)",
         "onFirstShift": false,
         "answerKey": "sample"

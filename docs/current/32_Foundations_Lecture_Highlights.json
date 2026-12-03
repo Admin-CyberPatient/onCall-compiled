@@ -1,79 +1,567 @@
 {
-  "_about": "What Prof. Bailey points at on each slide while he talks (doc 32). One list per slide, one entry per sentence of its Say: script, in order. 0: nothing lit. n: the slide's nth point (a list item, a table row, a step, a line), counted from 1. [a, b]: several points at once. \"*\": he runs through all the points one after another. Read by npm run foundations:build; if a slide's script changes and the count no longer matches, the build warns and guesses until this file is updated.",
-  "1": {
-    "In this briefing": [0, 2, 3, 4],
-    "Why the history comes first": [0, 1, 2, 3, 4, 0, 0],
-    "From symptom to diagnosis": [0, [1, 2], [3, 4], [5, 6], 0],
-    "The chief complaint": [[1, 2, 3, 4], 0, 5, 5, 5],
-    "The history of present illness: OLD CARTS": [0, 0, "*", 0, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]],
-    "Questions that tell causes apart": [0, 0, 1, 2, [3, 4], [5, 6], [1, 2, 3, 4, 5, 6], 0],
-    "The background": [0, [1, 2], 3, 4, 4, 4],
-    "Review of systems": ["*", 0, 0, 0],
-    "Take-home": ["*", 8, 8]
-  },
-  "2": {
-    "In this briefing": [0, 2, 3, 4],
-    "Why examine": [0, 1, 0, 2, [3, 4], [5, 6]],
-    "Let the history guide the exam": [1, [2, 3], [4, 5], 2, 3, 6],
-    "Look first, then the vital signs": [0, 0, 0, 0, "*", 0],
-    "Four techniques": ["*", 0, 4],
-    "Systematic, but focused": ["*", 0, 0],
-    "Examine with a question in mind": [0, "*", 0, 0, 0],
-    "Red flags": [0, "*", 7, 7],
-    "Take-home": ["*", 7, 8, 9]
-  },
-  "3": {
-    "In this briefing": [0, 2, 3],
-    "Stable, or act now?": [0, 0, 1, 2, 3],
-    "ABCDE": ["*", 0],
-    "The one rule": [0, 1, 1]
-  },
-  "4": {
-    "In this briefing": [0, 2, 3, 4],
-    "What clinical reasoning is": [[2, 7], 0, [3, 4, 5], "*"],
-    "Two directions of thinking": [0, [1, 2, 3], [1, 2, 3], [4, 5, 6, 7], [4, 5], 5, 6, 3, 6, 0],
-    "Good information first": [[1, 2, 3], [1, 2, 3], 4],
-    "Build the differential": [0, 0, "*", 0],
-    "Most likely, or most dangerous?": [[1, 2], [3, 4, 5], [1, 2], 2],
-    "Test it, and update it": [[1, 2], 3, 4, 4, 4, 0],
-    "Traps in your own thinking": [[1, 2, 3], 4, 4]
-  },
-  "5": {
-    "In this briefing": [0, 2, 3, 4],
-    "Why order a test": [0, 1, [2, 3], [4, 5], 6],
-    "Start from a hypothesis": [[1, 2, 3], [1, 2], 3, 3, 4],
-    "The main kinds of test": ["*", 0, 0, 0],
-    "Normal isn't always normal": [[3, 4], [1, 2], 0],
-    "Sensitivity and specificity": [[1, 2], [1, 2], 0, 0, 0, 0, 0],
-    "Choose the right test": ["*", 4, 0],
-    "Read it in context": ["*", 0, 0]
-  },
-  "6": {
-    "In this briefing": [0, 2, 3],
-    "Your working diagnosis": [0, 3, 1, 2, 4],
-    "Differential or working?": [0, [1, 3], [2, 4], 4],
-    "The final diagnosis": [[1, 2, 3], 4, 4, 0, 0],
-    "From presentation to plan": ["*", 7, [4, 7], 8, 8, 0, 8]
-  },
-  "7": {
-    "In this briefing": [0, 2, 3, 4],
-    "Manage the patient, not just the disease": [0, 1, 2, [3, 5], 4, 0, [6, 7]],
-    "Six principles": [1, 2, 3, 3, 4, [5, 6]],
-    "Clinic or hospital?": [0, [1, 2], [3, 4, 5], 0, [1, 3]],
-    "In the clinic, in hospital": [1, 1, 2, 2, 2],
-    "A plan for this patient": ["*", 6, 6],
-    "Is it working?": [0, [1, 2], [3, 4], 5, 1, 0, 4, 4, 0, 0],
-    "The cycle of management": ["*", 7]
-  },
-  "8": {
-    "In this briefing": [0, 2, 3, 4],
-    "Discharge is a hand-over": [0, "*"],
-    "Why the summary matters": [1, 2, 3, 4],
-    "What goes in it": ["*", 0],
-    "Tell the story of the stay": [1, 1, 1],
-    "Diagnosis and condition at discharge": [[1, 2], 3],
-    "Medication reconciliation": [0, 3, 4, 0, [1, 2, 3]],
-    "Prognosis, and follow-up": [1, 1, 3, 2],
-    "Before they go": [1, 2, 3, 3, 4, 0, 0]
-  }
+ "_about": "What Prof. Bailey points at on each slide while he talks (doc 32). One list per slide, one entry per sentence of its Say: script, in order. 0: nothing lit. n: the slide's nth point (a list item, a table row, a step, a line), counted from 1. [a, b]: several points at once. \"*\": he runs through all the points one after another. Read by npm run foundations:build; if a slide's script changes and the count no longer matches, the build warns and guesses until this file is updated.",
+ "1": {
+  "In this briefing": [
+   0,
+   2,
+   3,
+   4
+  ],
+  "Why the history comes first": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   0,
+   0
+  ],
+  "From symptom to diagnosis": [
+   0,
+   [
+    1,
+    2
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    5,
+    6
+   ],
+   0
+  ],
+  "The chief complaint": [
+   [
+    1,
+    2,
+    3,
+    4
+   ],
+   5,
+   5
+  ],
+  "The history of present illness: OLD CARTS": [
+   0,
+   0,
+   "*",
+   0,
+   [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  ],
+  "Questions that tell causes apart": [
+   0,
+   0,
+   1,
+   2,
+   [
+    3,
+    4
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   0
+  ],
+  "The background": [
+   0,
+   [
+    1,
+    2
+   ],
+   3,
+   4,
+   4,
+   4
+  ],
+  "Review of systems": [
+   "*",
+   0,
+   0
+  ],
+  "Take-home": [
+   "*",
+   8
+  ]
+ },
+ "2": {
+  "In this briefing": [
+   0,
+   2,
+   3,
+   4
+  ],
+  "Why examine": [
+   0,
+   1,
+   2,
+   [
+    3,
+    4
+   ],
+   [
+    5,
+    6
+   ]
+  ],
+  "Let the history guide the exam": [
+   1,
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   2,
+   3,
+   6
+  ],
+  "Look first, then the vital signs": [
+   0,
+   0,
+   0,
+   0,
+   "*",
+   0
+  ],
+  "Four techniques": [
+   "*",
+   0,
+   4
+  ],
+  "Systematic, but focused": [
+   "*",
+   0,
+   0
+  ],
+  "Examine with a question in mind": [
+   0,
+   "*",
+   0,
+   0,
+   0
+  ],
+  "Red flags": [
+   0,
+   "*",
+   7,
+   7
+  ],
+  "Take-home": [
+   "*",
+   7,
+   8
+  ]
+ },
+ "3": {
+  "In this briefing": [
+   0,
+   2,
+   3
+  ],
+  "Stable, or act now?": [
+   0,
+   0,
+   1,
+   2,
+   3
+  ],
+  "ABCDE": [
+   "*",
+   0
+  ],
+  "The one rule": [
+   0,
+   1,
+   1
+  ]
+ },
+ "4": {
+  "In this briefing": [
+   0,
+   2,
+   3,
+   4
+  ],
+  "What clinical reasoning is": [
+   [
+    2,
+    7
+   ],
+   [
+    3,
+    4,
+    5
+   ],
+   "*"
+  ],
+  "Two directions of thinking": [
+   0,
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    4,
+    5,
+    6,
+    7
+   ],
+   [
+    4,
+    5
+   ],
+   5,
+   6,
+   3,
+   6,
+   0
+  ],
+  "Good information first": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    1,
+    2,
+    3
+   ],
+   4
+  ],
+  "Build the differential": [
+   0,
+   0,
+   "*",
+   0
+  ],
+  "Most likely, or most dangerous?": [
+   [
+    1,
+    2
+   ],
+   [
+    3,
+    4,
+    5
+   ],
+   [
+    1,
+    2
+   ],
+   2
+  ],
+  "Test it, and update it": [
+   [
+    1,
+    2
+   ],
+   3,
+   4,
+   4,
+   4,
+   0
+  ],
+  "Traps in your own thinking": [
+   [
+    1,
+    2,
+    3
+   ],
+   4,
+   4
+  ]
+ },
+ "5": {
+  "In this briefing": [
+   0,
+   2,
+   3,
+   4
+  ],
+  "Why order a test": [
+   0,
+   1,
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   6
+  ],
+  "Start from a hypothesis": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    1,
+    2
+   ],
+   3,
+   3,
+   4
+  ],
+  "The main kinds of test": [
+   "*",
+   0,
+   0,
+   0
+  ],
+  "Normal isn't always normal": [
+   [
+    3,
+    4
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "Sensitivity and specificity": [
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    2
+   ],
+   0,
+   0,
+   0
+  ],
+  "Choose the right test": [
+   "*",
+   4,
+   0
+  ],
+  "Read it in context": [
+   "*",
+   0,
+   0
+  ]
+ },
+ "6": {
+  "In this briefing": [
+   0,
+   2,
+   3
+  ],
+  "Your working diagnosis": [
+   0,
+   3,
+   1,
+   2,
+   4
+  ],
+  "Differential or working?": [
+   0,
+   [
+    1,
+    3
+   ],
+   [
+    2,
+    4
+   ],
+   4
+  ],
+  "The final diagnosis": [
+   [
+    1,
+    2,
+    3
+   ],
+   4,
+   4,
+   0,
+   0
+  ],
+  "From presentation to plan": [
+   "*",
+   7,
+   [
+    4,
+    7
+   ],
+   8,
+   8,
+   8
+  ]
+ },
+ "7": {
+  "In this briefing": [
+   0,
+   2,
+   3,
+   4
+  ],
+  "Manage the patient, not just the disease": [
+   0,
+   1,
+   2,
+   [
+    3,
+    5
+   ],
+   4,
+   [
+    6,
+    7
+   ]
+  ],
+  "Six principles": [
+   1,
+   2,
+   3,
+   3,
+   4,
+   [
+    5,
+    6
+   ]
+  ],
+  "Clinic or hospital?": [
+   0,
+   [
+    1,
+    2
+   ],
+   [
+    3,
+    4,
+    5
+   ],
+   0,
+   [
+    1,
+    3
+   ]
+  ],
+  "In the clinic, in hospital": [
+   1,
+   1,
+   2,
+   2,
+   2
+  ],
+  "A plan for this patient": [
+   "*",
+   6
+  ],
+  "Is it working?": [
+   0,
+   [
+    1,
+    2
+   ],
+   [
+    3,
+    4
+   ],
+   5,
+   1,
+   0,
+   4,
+   4,
+   0,
+   0
+  ],
+  "The cycle of management": [
+   "*",
+   7
+  ]
+ },
+ "8": {
+  "In this briefing": [
+   0,
+   2,
+   3,
+   4
+  ],
+  "Discharge is a hand-over": [
+   "*"
+  ],
+  "Why the summary matters": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "What goes in it": [
+   "*",
+   0
+  ],
+  "Tell the story of the stay": [
+   1,
+   1,
+   1
+  ],
+  "Diagnosis and condition at discharge": [
+   [
+    1,
+    2
+   ],
+   3
+  ],
+  "Medication reconciliation": [
+   0,
+   3,
+   4,
+   0,
+   [
+    1,
+    2,
+    3
+   ]
+  ],
+  "Prognosis, and follow-up": [
+   1,
+   1,
+   3,
+   2
+  ],
+  "Before they go": [
+   1,
+   2,
+   3,
+   3,
+   4,
+   0
+  ]
+ }
 }

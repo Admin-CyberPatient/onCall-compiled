@@ -2,6 +2,8 @@ import { useId } from 'react'
 import { EXAM_ICONS } from './examIcons'
 // Simple line icons in the simulation's style. They are stand-ins, not copies of CyberPatient's icon set.
 const P: Record<string, string[]> = {
+  // 3 Dec: the professor's Show me around (his menu), as the nurse's.
+  compass: ['M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z', 'M15.5 8.5l-2 5-5 2 2-5z'],
   grip: ['M9 6h.01', 'M15 6h.01', 'M9 12h.01', 'M15 12h.01', 'M9 18h.01', 'M15 18h.01'],
   home: ['M4 11l8-7 8 7', 'M6 10v9h12v-9', 'M10 19v-5h4v5'],
   list: ['M9 6h11', 'M9 12h11', 'M9 18h11', 'M4.5 6h.01', 'M4.5 12h.01', 'M4.5 18h.01'],

@@ -43,14 +43,14 @@ Matched by the **step title** as the case names it, never by a patient's step id
 
 | Phase | Briefings |
 |---|---|
-| Guided patient 1 (`g1`) | None at all. It's the baseline (01 §7). No Briefing button and no pointer lines. |
-| **Guided patient 2 (`g2`)** | Open **by themselves** on their own page (rules below), unless the learner said "I'm confident". |
-| Replay (`g2r`), Supervised (`sup`), Independent (`ind`) | Never open by themselves. Always available from the Briefing button. Pointer lines still show. |
+| Baseline patient (`base`) | None at all. It's the baseline (01 §7). No Briefing button and no pointer lines. |
+| **Guided patient (`guided`)** | Open **by themselves** on their own page (rules below), unless the learner said "I'm confident". |
+| Replay (`guidedR`), Supervised (`sup`), Independent (`ind`) | Never open by themselves. Always available from the Briefing button. Pointer lines still show. |
 
 ## 4. The rules for opening by itself (Guided patient 2 only)
 
-The learner's **first** Guided patient 2 with the professor teaching (`lecture.firstTime()`) opens with his hello, `INTRO.g2first`. He asks: "At each new part of the visit, I can open my screen first and take you through a short briefing… Would that help, or do you feel confident on your own?"
-- **Yes, take me through it** (`walk = true`): each briefing opens by itself on its own page.
+The learner's **first** Guided patient 2 with the professor teaching (`lecture.firstTime()`) opens with his hello, `INTRO.g2first`. He asks: "I’m here to help you with the medicine: what to ask, what to examine and what to prescribe. Before each part of the visit, I can also walk you through how I’d approach it. Would that help, or do you feel confident on your own?"
+- **Yes, take me through it** (`walk = true`): each briefing opens by itself on its own page. It does so in **every visit** where the learner says Yes, even a second try of the same Guided patient (3 Dec fix: before, a briefing opened once per rotation, so a repeat try's Yes opened nothing). `lecture.openForVisit` remembers what it opened this visit (cleared by `prof.start()`), and a repeat shows the deck the way it first opened in this rotation (`modeAt` in `oc-briefings`: the full deck, or the rotation's part alone). It opens after his reply line ("Great. Close it whenever…") finishes.
 - **I'm confident** (`walk = false`): none opens by itself. On its own page he offers it once, in one line ("I have a short briefing for this page. Want to watch it?").
 - **Unanswered** (`walk = null`, after a reload or a jump into the visit): treated as yes.
 
@@ -76,7 +76,7 @@ It opens 450 ms after the page settles. **It opens once per section per rotation
 
 The basics count as seen the moment a briefing **opens** by itself, not when it's finished. `lecture.modeFor(n)` gives the same choice when the learner opens it from Briefing.
 
-The hello in the first Guided patient 2 **of a later rotation** (`lecture.newRotation()`) is `INTRO.g2later`: "…I can take you through what's specific to {rotation}". Once every briefing has come up in this rotation (`allMet`), the hello is the plain `INTRO.g2` with nothing to choose.
+The hello in the first Guided patient **of a later rotation** (`lecture.newRotation()`) is `INTRO.g2later`: "…I can take you through what's specific to {rotation}". Once every briefing has come up in this rotation (`allMet`), the hello is the plain `INTRO.g2` with nothing to choose.
 
 ## 5. Moving between the two parts (the player)
 
@@ -101,7 +101,7 @@ These show in every phase but Guided patient 1: on his stage or coach card in Gu
 - Where they stopped (slide + sentence) is saved per **section, way of watching (`full`/`rot`) and rotation** (`deckId`), as it plays. Reopening returns to that slide and sentence.
 - Reopening from Briefing is **quiet** (paused) unless the briefing has never been heard (`started`).
 - Finishing deletes the saved place, so the next open starts from the beginning (from the rotation's part in `'rot'`).
-- Minimise (Esc, or a click outside) keeps it playing in a mini player at the bottom left. Close stops it.
+- No mini player (3 Dec, Samyak: "either you're watching the slides or you're doing something"). Close, Esc or a click outside closes it; it reopens where you stopped, under Briefing.
 
 Prototype: all of this lives in `localStorage` `oc-briefings`, format `{ v: 2, seen, basics, done, started, pos, where }`. Places saved before v2 are dropped on load. **Production:** keep it on the learner's record so it follows them across devices and rotations (11_Backend_Handoff, "Briefings").
 

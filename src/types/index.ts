@@ -8,7 +8,7 @@ export interface Rotation {
   name: string
   blurb: string
   objectives: string[]
-  /** Six patients in order: Guided 1, Guided 2, Supervised 1, Supervised 2, Independent 1, Independent 2. */
+  /** Six patients in order (3 Dec): Baseline, Guided, Supervised 1, Supervised 2, Independent 1, Independent 2. */
   patients: PatientId[]
   /** Patients that join the learner's shifts once the rotation's certificate is earned. (13 Nov: no sign-off patient.) */
   pool: PatientId[]
@@ -36,8 +36,14 @@ export interface Patient {
   inpatient: boolean
 }
 
-export type Phase = 'Guided' | 'Supervised' | 'Independent'
-export const PHASES: Phase[] = ['Guided', 'Supervised', 'Independent']
+/** 3 Dec (Samyak): a rotation is 1 Baseline · 1 Guided · 2 Supervised · 2 Independent (was 2 · 2 · 2). Baseline is
+ *  always the first patient: interface help only, no medical help, no tries rule (it plays like Independent). */
+export type Phase = 'Baseline' | 'Guided' | 'Supervised' | 'Independent'
+export const PHASES: Phase[] = ['Baseline', 'Guided', 'Supervised', 'Independent']
+/** Where each phase sits in a rotation's six patients: [first index, one past the last]. */
+export const PHASE_SLOTS: Record<Phase, [number, number]> = { Baseline: [0, 1], Guided: [1, 2], Supervised: [2, 4], Independent: [4, 6] }
+/** How many patients each phase has. */
+export const phaseSize = (ph: Phase) => PHASE_SLOTS[ph][1] - PHASE_SLOTS[ph][0]
 
 /** Six competency scores, 0–100, in this order. null = not tested by this patient. */
 export type Scores = (number | null)[]

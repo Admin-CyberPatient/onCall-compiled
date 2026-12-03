@@ -37,7 +37,7 @@
     {
       "kind": "Reading",
       "title": "Common cardiology presentations",
-      "note": "Chest pain on exertion, Palpitations, Irregular heartbeat.",
+      "note": "Chest pain on exertion, Crushing chest pain, Irregular heartbeat.",
       "skills": [
         "Decision making"
       ]
@@ -47,13 +47,13 @@
       "title": "Examining the cardiovascular system",
       "note": "Inspect, palpate, percuss, listen.",
       "skills": [
-        "Physical examination"
+        "Physical exam"
       ]
     },
     {
       "kind": "Grading",
       "title": "How this rotation is graded",
-      "note": "The seven skills and the 80% target."
+      "note": "The six skills and the 80% target."
     }
   ],
   "patients": [
@@ -70,27 +70,27 @@
       "caseId": "65ef6a3b91a934d42516b50f",
       "debrief": null,
       "readOnly": {
-        "slot": "Guided 1",
+        "slot": "Baseline",
         "diagnosis": "Stable angina",
         "onFirstShift": false,
         "answerKey": "sample"
       }
     },
     {
-      "id": "david-jones",
-      "name": "David Jones",
-      "age": 27,
+      "id": "eric-thompson",
+      "name": "Eric Thompson",
+      "age": 60,
       "sex": "Male",
-      "presentation": "Palpitations",
-      "complaint": "My heart has been racing for the past two days.",
-      "setting": "Emergency, Minors 3",
-      "inpatient": false,
-      "portrait": "patients/david-jones.png",
-      "caseId": "65b9873aaa98d1b8e35220cf",
+      "presentation": "Crushing chest pain",
+      "complaint": "I have a really uncomfortable chest pain.",
+      "setting": "Emergency, Resus 1",
+      "inpatient": true,
+      "portrait": "patients/eric-thompson.png",
+      "caseId": "65ef3e1f91a934d4251632b4",
       "debrief": null,
       "readOnly": {
-        "slot": "Guided 2",
-        "diagnosis": "Sinus Tachycardia",
+        "slot": "Guided",
+        "diagnosis": "Acute Myocardial Infarction",
         "onFirstShift": false,
         "answerKey": "sample"
       }
@@ -153,20 +153,20 @@
       }
     },
     {
-      "id": "eric-thompson",
-      "name": "Eric Thompson",
-      "age": 60,
+      "id": "david-jones",
+      "name": "David Jones",
+      "age": 27,
       "sex": "Male",
-      "presentation": "Crushing chest pain",
-      "complaint": "I have a really uncomfortable chest pain.",
-      "setting": "Emergency, Resus 1",
-      "inpatient": true,
-      "portrait": "patients/eric-thompson.png",
-      "caseId": "65ef3e1f91a934d4251632b4",
+      "presentation": "Palpitations",
+      "complaint": "My heart has been racing for the past two days.",
+      "setting": "Emergency, Minors 3",
+      "inpatient": false,
+      "portrait": "patients/david-jones.png",
+      "caseId": "65b9873aaa98d1b8e35220cf",
       "debrief": null,
       "readOnly": {
         "slot": "Independent 2",
-        "diagnosis": "Acute Myocardial Infarction",
+        "diagnosis": "Sinus Tachycardia",
         "onFirstShift": false,
         "answerKey": "sample"
       }

@@ -52,6 +52,9 @@ tell Samyak and add it to [`DEVELOPER_DECISIONS.md`](DEVELOPER_DECISIONS.md).
 | [`current/19_Documentation_and_Learning_Habits_Plan.md`](current/19_Documentation_and_Learning_Habits_Plan.md) | **The Documentation criteria** (the 10 items, how they're scored) and professor feedback on Documentation | Use |
 | [`current/21_EPA_Feedback_and_AI_Scoring_Criteria.md`](current/21_EPA_Feedback_and_AI_Scoring_Criteria.md) | How each competency is scored and how the AI writes feedback | Use |
 | [`current/23_Gold_Standard_Donna_Williams_DRAFT.md`](current/23_Gold_Standard_Donna_Williams_DRAFT.md) | A worked Documentation gold standard (draft; `npm run gold:check`) | Use |
+| [`current/40_Pages_and_Briefings_Map.md`](current/40_Pages_and_Briefings_Map.md) | Which page plays which briefing, and what the professor says on every page (2 Dec) | Use |
+| [`current/36_Rotation_Guides_Briefings_3_to_8.md`](current/36_Rotation_Guides_Briefings_3_to_8.md), [`current/37_Rotation_Briefings_3_to_8_Draft.md`](current/37_Rotation_Briefings_3_to_8_Draft.md) | Rotation parts of briefings 3–8, from the professor's body-system notes (drafts for review, 2 Dec) | Use |
+| [`current/38_Charting_Slides_by_Body_System_Draft.md`](current/38_Charting_Slides_by_Body_System_Draft.md), [`current/39_Treatment_Slides_by_Body_System_Draft.md`](current/39_Treatment_Slides_by_Body_System_Draft.md) | Charting and treatment slides by body system, from the professor's notes (drafts, 2 Dec) | Use |
 | [`current/24_Simulation_Design_Critique.md`](current/24_Simulation_Design_Critique.md) | The critique that started the simulation redesign | Why |
 | [`current/12_Showcase_Feedback_Backlog.md`](current/12_Showcase_Feedback_Backlog.md) | What the team asked for after the 9 Nov showcase | Why |
 | [`current/06_Design_Process_Log.md`](current/06_Design_Process_Log.md) | Why each OnCall decision was made, newest at the end (large) | Why |

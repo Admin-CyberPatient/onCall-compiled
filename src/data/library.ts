@@ -7,6 +7,9 @@
 // minutes anywhere (visits are the only measure; never mention time): an article says Video or Reading and how many
 // videos or sections it has.
 import raw from './library.json'
+// 2 Dec: CyberPatient's specialty articles for OnCall (eyes, skin, ear, nose and throat), from a Word document, written
+// by scripts/library-docx.py. The export had none on these. They come tagged with a rotation and skills.
+import specialty from './librarySpecialty.json'
 import type { RotationId } from '../types'
 
 export interface LibCollection {
@@ -22,12 +25,15 @@ export type LibBlock =
   /** src '': the image was lost on the old site, or is stored where the prototype can't reach. */
   | { t: 'img'; src: string; alt?: string; cap?: string }
 export interface LibSection { id: string; title: string; blocks?: LibBlock[]; cut?: boolean }
-export interface LibArticle { slug: string; title: string; cats: string[]; videos: number; images: number; about: string; sections: LibSection[]; /** Its first clean picture, when it has one (public/library/thumbs/). */ thumb?: string }
+export interface LibArticle { slug: string; title: string; cats: string[]; videos: number; images: number; about: string; sections: LibSection[]; /** Its first clean picture, when it has one (public/library/thumbs/). */ thumb?: string
+  /** The skills it helps with (specialty articles only; the export has no tags). */ skills?: string[] }
 export type LibKind = 'Video' | 'Reading'
 
-const data = raw as unknown as { collections: LibCollection[]; articles: LibArticle[] }
-export const COLLECTIONS = data.collections
-export const ARTICLES = data.articles
+type LibData = { collections: LibCollection[]; articles: LibArticle[] }
+const data = raw as unknown as LibData
+const extra = specialty as unknown as LibData
+export const COLLECTIONS = [...extra.collections, ...data.collections]
+export const ARTICLES = [...extra.articles, ...data.articles]
 
 const byOrder = (a: LibCollection, b: LibCollection) => a.order - b.order
 export const collection = (slug: string) => COLLECTIONS.find((c) => c.slug === slug)
@@ -91,8 +97,16 @@ const EXAM: Partial<Record<string, string[]>> = {
   peds: ['taking-a-temperature', 'examination-of-the-thorax-and-lungs'],
 }
 const EXAM_DEFAULT = ['taking-a-temperature', 'how-to-take-blood-pressure-reading']
+/** Specialty articles (2 Dec): the rotation's own exam article, then the presentations its patients come with,
+ *  in place of the general exam picks. Titles name a presentation, never a diagnosis. */
+const SPECIALTY: Partial<Record<string, { exam: string; seen: string[] }>> = {
+  eyes: { exam: 'focused-eye-examination', seen: ['red-eye', 'sudden-vision-loss'] },
+  derm: { exam: 'examining-the-skin-and-describing-a-rash', seen: ['painful-red-or-swollen-skin', 'new-blisters'] },
+}
 export function picksFor(rotationId: RotationId): LibPick[] {
   const pick = (slug: string, skill: string): LibPick[] => { const a = article(slug); return a ? [{ article: a, skill }] : [] }
+  const sp = SPECIALTY[rotationId]
+  if (sp) return [...HISTORY.slice(0, 1).flatMap((s) => pick(s, 'History taking')), ...pick(sp.exam, 'Physical exam'), ...sp.seen.flatMap((s) => pick(s, 'Decision making'))]
   return [...HISTORY.flatMap((s) => pick(s, 'History taking')), ...(EXAM[rotationId] ?? EXAM_DEFAULT).flatMap((s) => pick(s, 'Physical exam'))]
 }
 

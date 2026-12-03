@@ -28,7 +28,7 @@ status: Ready for Claude Code. Written in the claude.ai Project chat with Samyak
 | 3 | Is the patient stable? | Emergent care |
 | 4 | Clinical reasoning and the differential diagnosis | Differential diagnosis |
 | 5 | Laboratory tests | Lab tests |
-| 6 | Working diagnosis and final diagnosis | Working diagnosis, Final diagnosis |
+| 6 | Working and final diagnosis | Working diagnosis, Final diagnosis |
 | 7 | Patient management | Management plan, Hospital or office management, Hospital setting |
 | 8 | Discharge, follow-up and the discharge summary | Send home steps, Follow up, Discharge notes |
 

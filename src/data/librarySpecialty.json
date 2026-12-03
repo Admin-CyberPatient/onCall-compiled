@@ -1,0 +1,929 @@
+{
+ "source": "OnCall Library - Ophthalmology Dermatology and ENT.docx",
+ "collections": [
+  {
+   "slug": "oncall-specialty-articles",
+   "name": "Specialty articles",
+   "parent": null,
+   "order": -1,
+   "group": "main",
+   "count": 12
+  },
+  {
+   "slug": "specialty-eyes",
+   "name": "Ophthalmology",
+   "parent": "oncall-specialty-articles",
+   "order": 0,
+   "group": "main",
+   "count": 5
+  },
+  {
+   "slug": "specialty-skin",
+   "name": "Dermatology",
+   "parent": "oncall-specialty-articles",
+   "order": 1,
+   "group": "main",
+   "count": 4
+  },
+  {
+   "slug": "specialty-ent",
+   "name": "Ear, nose and throat",
+   "parent": "oncall-specialty-articles",
+   "order": 2,
+   "group": "main",
+   "count": 3
+  }
+ ],
+ "articles": [
+  {
+   "slug": "sudden-vision-loss",
+   "title": "Sudden vision loss",
+   "cats": [
+    "specialty-eyes"
+   ],
+   "videos": 0,
+   "images": 0,
+   "about": "Sudden loss of vision can arise in the eye, optic nerve or brain. Establish the time course and check each eye",
+   "sections": [
+    {
+     "id": "s0",
+     "title": "Description",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p>Sudden loss of vision can arise in the eye, optic nerve or brain. Establish the time course and check each eye separately. A brief episode that has resolved may still require an emergency assessment.</p>"
+      }
+     ]
+    },
+    {
+     "id": "s1",
+     "title": "Learning objectives",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p>Distinguish monocular from binocular symptoms, identify findings that require immediate escalation, and communicate a focused history and examination.</p>"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "title": "Establish the pattern",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p>Ask when the patient last saw normally, how quickly the change developed, and whether it is persistent or came and went. Ask whether the loss affects the centre, the periphery, or a particular side of the visual field. If symptoms are still present, have the patient cover each eye in turn without pressing on it. Ask about pain, redness, flashes, new floaters, a curtain-like shadow, and focal neurologic symptoms. Review trauma, recent eye procedures and vascular risks. In patients aged 50 or older, ask about new headache, scalp tenderness and jaw fatigue or pain with chewing.</p>"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "title": "Examine and escalate",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p>If safe and without delaying referral, record visual acuity in each eye, confrontation fields and pupil responses. A relative afferent pupillary defect can support asymmetric optic nerve or significant retinal dysfunction. Sudden painless monocular loss warrants immediate assessment. If retinal ischemia is suspected, even after a transient episode, activate the local emergency stroke pathway. New flashes or floaters with a curtain or field loss require urgent same-day ophthalmic assessment. Suspected giant cell arteritis with visual symptoms requires immediate escalation for clinician-directed assessment and treatment. Focal neurologic deficits or a new binocular field defect suggesting stroke also require immediate escalation. During handover, give the onset or last-known-normal time, side, acuity, associated findings and referral destination.</p>"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "title": "References",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p><a href=\"https://www.aao.org/education/preferred-practice-pattern/retinal-ophthalmic-artery-occlusions-ppp\" target=\"_blank\" rel=\"noopener\">AAO retinal and ophthalmic artery occlusion guideline</a></p><p><a href=\"https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/retinal-detachment\" target=\"_blank\" rel=\"noopener\">National Eye Institute retinal detachment guidance</a></p>"
+      }
+     ]
+    }
+   ],
+   "skills": [
+    "History taking",
+    "Physical exam",
+    "Decision making",
+    "Management",
+    "Documentation"
+   ]
+  },
+  {
+   "slug": "gradual-vision-change",
+   "title": "Gradual vision change",
+   "cats": [
+    "specialty-eyes"
+   ],
+   "videos": 0,
+   "images": 0,
+   "about": "Gradual visual change can affect reading, driving, work and mobility. Use the symptom pattern, an acuity check",
+   "sections": [
+    {
+     "id": "s0",
+     "title": "Description",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p>Gradual visual change can affect reading, driving, work and mobility. Use the symptom pattern, an acuity check and a focused examination to guide the timing and type of referral.</p>"
+      }
+     ]
+    },
+    {
+     "id": "s1",
+     "title": "Learning objectives",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p>Characterize the visual difficulty, use pinhole findings appropriately, and recognize when a gradual complaint contains a time-sensitive change.</p>"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "title": "Clarify the patient's visual difficulty",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p>Ask when the change began, whether it has progressed steadily, and whether one eye is affected more than the other. Ask about near versus distance tasks, glare, night driving, and whether print is blurry, distorted or missing in the centre. Difficulty with glare and night driving can suggest a lens problem. Wavy lines or missing central detail can point to macular disease. Slowly narrowing peripheral vision raises concern for a field disorder. Review current correction, previous eye problems, surgery, diabetes, steroid exposure and relevant family history. Ask what the patient has stopped doing because of the change.</p>"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "title": "Interpret the examination and plan review",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p>Measure acuity in each eye with the patient's usual correction and use a pinhole when acuity is reduced and testing is safe. Improvement suggests an optical contribution. Persistent reduction warrants further evaluation for a refractive, lens, retinal or optic nerve problem. Check pupils and confrontation fields where appropriate. Arrange a comprehensive eye examination for unexplained or progressive loss and discuss practical safety if driving or mobility is affected. New central distortion needs prompt eye assessment. Sudden loss, a curtain, new neurologic symptoms or severe pain changes the urgency to an emergency pathway. Record acuity by side, testing conditions, functional impact and follow-up arrangements.</p>"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "title": "References",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p><a href=\"https://aao.org/education/preferred-practice-pattern/comprehensive-adult-medical-eye-evaluation-ppp\" target=\"_blank\" rel=\"noopener\">AAO comprehensive adult eye evaluation guideline</a></p><p><a href=\"https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/age-related-macular-degeneration\" target=\"_blank\" rel=\"noopener\">National Eye Institute macular symptom guidance</a></p><p><a href=\"https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/cataracts\" target=\"_blank\" rel=\"noopener\">National Eye Institute cataract symptom guidance</a></p>"
+      }
+     ]
+    }
+   ],
+   "skills": [
+    "History taking",
+    "Physical exam",
+    "Decision making",
+    "Management",
+    "Documentation"
+   ]
+  },
+  {
+   "slug": "red-eye",
+   "title": "Red eye",
+   "cats": [
+    "specialty-eyes"
+   ],
+   "videos": 0,
+   "images": 0,
+   "about": "Redness can reflect a mild surface problem or an intraocular or corneal emergency. Pain, photophobia, vision c",
+   "sections": [
+    {
+     "id": "s0",
+     "title": "Description",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p>Redness can reflect a mild surface problem or an intraocular or corneal emergency. Pain, photophobia, vision change and contact lens use help determine urgency.</p>"
+      }
+     ]
+    },
+    {
+     "id": "s1",
+     "title": "Learning objectives",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p>Use symptoms and examination findings to identify higher-risk red eyes, choose an appropriate referral and counsel on supportive care when safe.</p>"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "title": "Ask about pain, vision and exposure",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p>Clarify onset and laterality. Ask whether the discomfort feels itchy or gritty or is deep or severe. Ask about photophobia, discharge, blurred vision, trauma or chemical exposure, recent eye surgery and contact lens wear. Bilateral itch with preserved acuity can fit allergy. Irritation and watery or mucopurulent discharge may suggest conjunctivitis, but discharge alone cannot establish the cause. Pain or photophobia in a contact lens wearer should raise concern for corneal infection.</p>"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "title": "Examine, triage and counsel",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p>Check visual acuity unless urgent first aid takes priority. Inspect the lids, conjunctiva, cornea and pupils. With training and when safe, fluorescein can identify corneal staining. Reduced vision, significant pain or photophobia, and a corneal opacity or defect are reasons for urgent same-day ophthalmic assessment. Severe pain with halos, headache, nausea or an abnormal pupil requires emergency evaluation. Escalate new pain or reduced vision after eye surgery immediately. Contact lens wearers with pain, photophobia or reduced vision should remove lenses if safely possible and receive urgent assessment.</p><p>For an uncomplicated surface presentation after assessment, propose comfort measures such as artificial tears or a cool compress. Discuss hand hygiene if infection is plausible. Antibiotics are reserved for appropriate indications. Topical steroids require specialist guidance. Document acuity, contact lens history, key findings and the plan. Give explicit advice to return urgently if pain, photophobia or vision change develops or worsens.</p>"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "title": "References",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p><a href=\"https://aao.org/education/preferred-practice-pattern/conjunctivitis-ppp-2023\" target=\"_blank\" rel=\"noopener\">AAO conjunctivitis guideline</a></p><p><a href=\"https://aao.org/eye-health/diseases/contact-lens-related-eye-infections\" target=\"_blank\" rel=\"noopener\">AAO contact lens-related eye infections</a></p><p><a href=\"https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/glaucoma\" target=\"_blank\" rel=\"noopener\">National Eye Institute glaucoma symptom guidance</a></p>"
+      }
+     ]
+    }
+   ],
+   "skills": [
+    "History taking",
+    "Physical exam",
+    "Decision making",
+    "Management",
+    "Treatment",
+    "Documentation"
+   ]
+  },
+  {
+   "slug": "eye-injury-and-first-aid",
+   "title": "Eye injury and first aid",
+   "cats": [
+    "specialty-eyes"
+   ],
+   "videos": 0,
+   "images": 0,
+   "about": "Mechanism determines the first action after an eye injury. A chemical splash calls for immediate irrigation in",
+   "sections": [
+    {
+     "id": "s0",
+     "title": "Description",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p>Mechanism determines the first action after an eye injury. A chemical splash calls for immediate irrigation in most cases. A suspected penetrating injury calls for protection and immediate specialist assessment.</p>"
+      }
+     ]
+    },
+    {
+     "id": "s1",
+     "title": "Learning objectives",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p>Recognize when to start irrigation, when to shield the eye, and when a bedside examination could worsen injury or delay care.</p>"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "title": "Identify the mechanism",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p>Ask what happened, when, and whether a chemical, sharp object, high-velocity particle or blunt impact was involved. Ask about eye protection, contact lenses, vision change, pain and double vision. High-velocity grinding or hammering can drive a foreign body into the eye even when the external injury looks small. Ask about prior irrigation and bring the chemical name or container details to the handover when available.</p>"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "title": "Take the immediate protective action",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p>For an isolated chemical splash, start copious irrigation with available saline or clean water immediately. Carry out the history during irrigation. A trained team can check ocular surface pH and continue irrigation until physiologic pH remains stable after a pause. If there is clear evidence or strong suspicion of an open globe, including a penetrating mechanism with a visible wound or protruding object, avoid pressure or manipulating the eye. Leave any embedded object in place, protect the eye with a rigid shield that makes no contact with the globe or object, and obtain immediate ophthalmology and emergency support. With combined chemical exposure and suspected penetration, seek immediate specialist guidance and avoid directing irrigation into the injured globe. Defer tonometry and lid manipulation. When safe, check acuity without delaying first aid. Reduced vision, restricted movement, double vision or visible blood in front of the iris after blunt trauma also warrants urgent assessment. Record the mechanism, time, acuity if obtained, first aid and receiving service.</p>"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "title": "References",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p><a href=\"https://www.aao.org/Assets/07759e33-edcb-4ddd-be3a-3a0d812c83da/639125531434400000/ophthalmology-on-call-toolkit-pdf?inline=1\" target=\"_blank\" rel=\"noopener\">AAO ophthalmology on-call eye injury toolkit</a></p><p><a href=\"https://eyewiki.aao.org/Pre-Ophthalmologist_Management_of_Eye_Trauma\" target=\"_blank\" rel=\"noopener\">AAO EyeWiki pre-ophthalmologist management of eye trauma</a></p>"
+      }
+     ]
+    }
+   ],
+   "skills": [
+    "History taking",
+    "Physical exam",
+    "Decision making",
+    "Management",
+    "Treatment",
+    "Documentation"
+   ]
+  },
+  {
+   "slug": "focused-eye-examination",
+   "title": "Focused eye examination",
+   "cats": [
+    "specialty-eyes"
+   ],
+   "videos": 0,
+   "images": 0,
+   "about": "A focused examination documents baseline visual function and helps decide how urgently an eye complaint needs ",
+   "sections": [
+    {
+     "id": "s0",
+     "title": "Description",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p>A focused examination documents baseline visual function and helps decide how urgently an eye complaint needs specialist evaluation. Choose the steps that fit the symptoms, equipment and supervision available.</p>"
+      }
+     ]
+    },
+    {
+     "id": "s1",
+     "title": "Learning objectives",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p>Measure and document visual acuity by eye, perform a focused pupil and external examination, and describe the limits of bedside testing.</p>"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "title": "Begin with vision and pupils",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p>Use a distance chart with habitual correction when possible and test one eye at a time without pressure. Record the result and whether glasses or a pinhole were used. If the patient cannot read the chart, document the best response using your local method, such as counting fingers, hand movements or light perception. Compare pupils for size, shape and light response. Use a swinging flashlight test when appropriate to check for a relative afferent pupillary defect. Check confrontation fields and eye movements when indicated. Ask about double vision and note pain or restricted movement.</p>"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "title": "Inspect the eye and document limits",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p>Look at the lids, conjunctiva, cornea and visible anterior chamber. Under supervision and when safe, use fluorescein and blue light to look for corneal epithelial defects. If trained, assess the fundus, describing the optic disc and the area actually seen. A limited view cannot clear the peripheral retina. A normal-looking external eye can still have a serious cause of visual loss. If an open globe is suspected, defer any pressure, lid manipulation or tonometry and seek emergency assessment. For an isolated chemical splash, irrigation comes before acuity and examination. Document findings by side, record which tests were omitted or limited, and state the urgency and destination of referral.</p>"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "title": "References",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p><a href=\"https://aao.org/education/preferred-practice-pattern/comprehensive-adult-medical-eye-evaluation-ppp\" target=\"_blank\" rel=\"noopener\">AAO comprehensive adult eye evaluation guideline</a></p><p><a href=\"https://aao.org/education/summary-benchmark-detail/cornea-external-disease-summary-benchmarks-2020\" target=\"_blank\" rel=\"noopener\">AAO cornea and external disease summary benchmarks</a></p><p><a href=\"https://eyewiki.aao.org/Visual_Acuity_Testing_in_Adults\" target=\"_blank\" rel=\"noopener\">AAO EyeWiki visual acuity testing in adults</a></p>"
+      }
+     ]
+    }
+   ],
+   "skills": [
+    "Physical exam",
+    "Decision making",
+    "Documentation"
+   ]
+  },
+  {
+   "slug": "examining-the-skin-and-describing-a-rash",
+   "title": "Examining the skin and describing a rash",
+   "cats": [
+    "specialty-skin"
+   ],
+   "videos": 0,
+   "images": 0,
+   "about": "A reproducible skin description helps you explain your differential and gives the next clinician a baseline fo",
+   "sections": [
+    {
+     "id": "s0",
+     "title": "Description",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p>A reproducible skin description helps you explain your differential and gives the next clinician a baseline for comparison. Start with the person’s overall condition, then describe what you can see and feel.</p>"
+      }
+     ]
+    },
+    {
+     "id": "s1",
+     "title": "Learning objectives",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p>Identify the primary lesion, describe its arrangement and distribution, and record the findings that affect urgency.</p>"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "title": "Prepare and examine",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p>Ask where the rash began, how it changed and whether it itches, hurts or comes with fever. Check recent medicines, other exposures and similar symptoms in contacts. Explain the examination, obtain consent and expose one area at a time in good light. With permission, check less obvious sites such as skin folds, the scalp, palms, soles and nails when relevant. Look for eye or mucosal involvement when symptoms or the pattern suggest it.</p>"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "title": "Describe the primary lesion and pattern",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p>Start with a representative area that has had little scratching or crusting. A macule is flat, a papule is a small raised solid lesion, a plaque is a broader raised lesion and a vesicle is a small fluid-filled blister. Describe size, shape, borders, colour and arrangement. Record secondary findings such as scale, crust, erosion or excoriation. Compare with nearby unaffected skin. Inflammation can be subtle on darker skin, so use palpation for warmth, swelling, texture and tenderness as well as visual changes.</p>"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "title": "Document severity and change",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p>State the site and side, distribution, progression and key associated findings. For example, “Grouped 2–4 mm clear vesicles on the left forearm with surrounding tenderness and no lesions on the opposite arm.” Mark or measure the affected area when useful. Escalate rapidly progressive purpura, severe skin pain or blistering with mucosal symptoms, especially in a systemically unwell patient.</p>"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "title": "References",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p><a href=\"https://www.aad.org/member/education/residents/bdc/morphology\" target=\"_blank\" rel=\"noopener\">American Academy of Dermatology, lesion morphology</a></p><p><a href=\"https://www.nice.org.uk/guidance/ng240/chapter/recommendations\" target=\"_blank\" rel=\"noopener\">NICE, meningococcal disease recognition</a></p>"
+      }
+     ]
+    }
+   ],
+   "skills": [
+    "History taking",
+    "Physical exam",
+    "Decision making",
+    "Documentation"
+   ]
+  },
+  {
+   "slug": "a-new-widespread-rash",
+   "title": "A new widespread rash",
+   "cats": [
+    "specialty-skin"
+   ],
+   "videos": 0,
+   "images": 0,
+   "about": "Fever and a widespread rash in a child or adult may reflect a viral illness, a medicine reaction or a serious ",
+   "sections": [
+    {
+     "id": "s0",
+     "title": "Description",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p>Fever and a widespread rash in a child or adult may reflect a viral illness, a medicine reaction or a serious infection. The timeline, patient’s condition and exposure history help determine the safest next step.</p>"
+      }
+     ]
+    },
+    {
+     "id": "s1",
+     "title": "Learning objectives",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p>Gather the history that changes the differential, recognize clues to common viral patterns, and choose when to isolate or escalate.</p>"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "title": "Build a timeline and check severity",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p>Ask whether fever came before the rash, where the rash began, how quickly it spread and whether there is cough, sore throat, itching, skin pain or trouble drinking. Ask about sick contacts, travel, immunizations, recent medicines and immune suppression. Assess vital signs, alertness, hydration and breathing. Examine the distribution, including palms, soles and mouth when relevant. Fever with rapidly spreading non-blanching lesions, poor perfusion or altered alertness warrants emergency assessment. Painful skin with mucosal erosions after a new medicine also requires urgent review.</p>"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "title": "Use the pattern to guide precautions",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p>Fever, cough, coryza and conjunctivitis followed by a rash spreading from the face should raise concern for measles. Itchy lesions appearing in crops at different stages suggest varicella. Oral sores with lesions on palms or soles can suggest hand, foot and mouth disease. A medication eruption can resemble a viral rash, so compare onset with the medication timeline. If measles or varicella is plausible, promptly separate the patient from shared waiting areas, alert the supervising team and follow local airborne precautions. Varicella also requires contact precautions in healthcare settings. Coordinate testing and any reporting with infection control or public health.</p>"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "title": "Plan reassessment",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p>For a stable patient, document the leading possibilities, exposure and medication history, precautions and follow-up. Give clear return advice for worsening fever, breathing difficulty, increasing sleepiness, poor intake or a rapidly changing rash.</p>"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "title": "References",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p><a href=\"https://www.cdc.gov/measles/hcp/clinical-overview/index.html\" target=\"_blank\" rel=\"noopener\">CDC, clinical overview of measles</a></p><p><a href=\"https://www.cdc.gov/chickenpox/hcp/communication-resources/varicella-diagnosis-fact-sheet.html\" target=\"_blank\" rel=\"noopener\">CDC, recognizing varicella</a></p><p><a href=\"https://www.cdc.gov/hand-foot-mouth/signs-symptoms/\" target=\"_blank\" rel=\"noopener\">CDC, hand, foot and mouth disease symptoms</a></p><p><a href=\"https://www.nice.org.uk/guidance/ng240/chapter/recommendations\" target=\"_blank\" rel=\"noopener\">NICE, meningococcal disease recognition</a></p>"
+      }
+     ]
+    }
+   ],
+   "skills": [
+    "History taking",
+    "Physical exam",
+    "Decision making",
+    "Management",
+    "Documentation"
+   ]
+  },
+  {
+   "slug": "painful-red-or-swollen-skin",
+   "title": "Painful red or swollen skin",
+   "cats": [
+    "specialty-skin"
+   ],
+   "videos": 0,
+   "images": 0,
+   "about": "Warm, painful swelling can reflect a skin infection or a mimic. Use the history and examination to decide whet",
+   "sections": [
+    {
+     "id": "s0",
+     "title": "Description",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p>Warm, painful swelling can reflect a skin infection or a mimic. Use the history and examination to decide whether there is a drainable collection, a deeper process or a reason for urgent escalation.</p>"
+      }
+     ]
+    },
+    {
+     "id": "s1",
+     "title": "Learning objectives",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p>Distinguish diffuse inflammation from a focal collection, recognize signs of deeper infection, and propose a safe treatment and reassessment plan.</p>"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "title": "Examine for a source and alternatives",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p>Ask how quickly the area changed and about injury, broken skin, bites, water exposure, prior infections and diabetes or immune suppression. Check temperature, pulse, perfusion and overall appearance. Map tenderness, warmth, swelling and skin changes. Spreading diffuse warmth and tenderness can suggest cellulitis. Focal fluctuance or drainage suggests an abscess, for which bedside ultrasound can help when examination is uncertain. Superficial sores with golden crust can suggest impetigo. Consider dermatitis, venous disease or deep vein thrombosis when the history or distribution fits. Examine nearby joint movement if there is joint pain.</p>"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "title": "Escalate and choose initial care",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p>Severe pain beyond the visible changes, rapid progression, haemorrhagic blisters, crepitus or systemic toxicity can signal a deep infection. Seek urgent senior and surgical assessment when suspected. For uncomplicated cellulitis, discuss antibiotics using local guidance, allergy history, exposures and severity. If a drainable abscess is present, discuss drainage and whether to culture pus or use adjunctive antibiotics. Reassess early if symptoms spread or worsen and seek review if improvement has not begun within two to three days. Document extent, severity, treatment and follow-up ownership. Address recurrence risks such as skin breaks or chronic oedema after the acute episode.</p>"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "title": "References",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p><a href=\"https://www.nice.org.uk/guidance/ng141/chapter/Recommendations\" target=\"_blank\" rel=\"noopener\">NICE, cellulitis and erysipelas antimicrobial prescribing</a></p><p><a href=\"https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/\" target=\"_blank\" rel=\"noopener\">Infectious Diseases Society of America, skin and soft tissue infections</a></p>"
+      }
+     ]
+    }
+   ],
+   "skills": [
+    "History taking",
+    "Physical exam",
+    "Decision making",
+    "Management",
+    "Treatment",
+    "Documentation"
+   ]
+  },
+  {
+   "slug": "new-blisters",
+   "title": "New blisters",
+   "cats": [
+    "specialty-skin"
+   ],
+   "videos": 0,
+   "images": 0,
+   "about": "Blisters arise from friction, burns, infection, inflammation or medicine reactions. Their location, accompanyi",
+   "sections": [
+    {
+     "id": "s0",
+     "title": "Description",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p>Blisters arise from friction, burns, infection, inflammation or medicine reactions. Their location, accompanying pain and involvement of the eyes or mucosa can change urgency.</p>"
+      }
+     ]
+    },
+    {
+     "id": "s1",
+     "title": "Learning objectives",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p>Describe blister morphology and distribution, distinguish a local injury pattern from a widespread eruption, and recognize when to escalate.</p>"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "title": "Characterize the eruption",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p>Ask what appeared first, where it began and whether there was friction, heat, a new topical product, a recent medicine or an illness. Check for fever, pain, itching, eye symptoms and difficulty eating or urinating. Record whether lesions are small vesicles or larger bullae, tense or flaccid, grouped or widespread, and the presence of erosions or crusts. Note their distribution and whether skin or mucosal surfaces are involved. Painful grouped blisters in a unilateral band can suggest shingles. A single blister at a clear pressure point supports friction, while multiple unexplained or recurrent blisters warrant broader assessment.</p>"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "title": "Recognize high-risk patterns",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p>Escalate widespread painful blistering, skin detachment or sores in the mouth, eyes or genitals, especially after a new medicine or with systemic illness. A rash on the forehead or around the eye with eye pain, redness or visual symptoms needs urgent eye assessment. Widespread vesicles in an immunocompromised patient call for prompt review and appropriate infection-control precautions.</p>"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "title": "Protect skin and plan follow-up",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p>For an uncomplicated friction blister, protect it with a dressing, reduce friction and leave intact skin in place. For unexplained, infected or extensive blisters, discuss what sampling or specialist review is needed and follow local pathways. Document the size and distribution, relevant medicine dates, the escalation plan, and return precautions for spreading redness, fever or worsening pain.</p>"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "title": "References",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p><a href=\"https://academic.oup.com/bjd/article/174/6/1194/6617016\" target=\"_blank\" rel=\"noopener\">British Association of Dermatologists, severe blistering medicine reactions in adults</a></p><p><a href=\"https://www.cdc.gov/shingles/hcp/clinical-signs/\" target=\"_blank\" rel=\"noopener\">CDC, clinical features of shingles</a></p><p><a href=\"https://www.nhs.uk/conditions/blisters/\" target=\"_blank\" rel=\"noopener\">NHS, protecting and caring for blisters</a></p>"
+      }
+     ]
+    }
+   ],
+   "skills": [
+    "History taking",
+    "Physical exam",
+    "Decision making",
+    "Management",
+    "Treatment",
+    "Documentation"
+   ]
+  },
+  {
+   "slug": "focused-ear-nose-and-throat-examination",
+   "title": "Focused ear, nose and throat examination",
+   "cats": [
+    "specialty-ent"
+   ],
+   "videos": 0,
+   "images": 0,
+   "about": "A focused ear, nose and throat examination tests the findings that matter for the presenting symptom. Start by",
+   "sections": [
+    {
+     "id": "s0",
+     "title": "Description",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p>A focused ear, nose and throat examination tests the findings that matter for the presenting symptom. Start by identifying any airway or circulation concern, then examine the relevant structures and report what you could see.</p>"
+      }
+     ]
+    },
+    {
+     "id": "s1",
+     "title": "Learning objectives",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p>Select an examination based on the symptom and side. Describe normal and abnormal findings by location. Recognize findings that require immediate escalation.</p>"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "title": "Start with history and observation",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p>Confirm the main symptom, onset, side, and progression. Ask about ear pain, discharge or hearing change, nasal blockage or drainage, and swallowing difficulty or voice change as relevant. Explain the examination and obtain consent. Observe breathing effort, voice and handling of secretions before using any instrument. Stridor, respiratory distress or drooling with inability to swallow secretions requires emergency assessment. Stop the routine examination, call your supervising clinician, and defer throat instrumentation while the team assesses the airway.</p>"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "title": "Examine the relevant structures",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p>Inspect the external ear and mastoid area. For otoscopy, choose a comfortable speculum, brace the hand holding the otoscope against the patient’s head and insert gently under direct vision. Compare both sides when feasible. Describe canal swelling or discharge and the visible eardrum’s integrity, position and landmarks. For nasal symptoms, inspect the anterior nose for swelling, discharge, crusting or a visible lesion. In a stable patient with throat symptoms, use a light to inspect the oral mucosa, teeth, floor of mouth, palate, tonsils and uvula. Note symmetry and inspect or palpate the neck for swelling and nodes as indicated.</p>"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "title": "Record what you found",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p>Record laterality, visible structures, key findings and examination limits. If wax obscures the eardrum, record that it was obscured. Escalate new sudden unexplained hearing loss promptly, even when otoscopy looks unremarkable. Record whom you contacted and the next assessment planned.</p>"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "title": "References",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p><a href=\"https://iowaprotocols.medicine.uiowa.edu/protocols/physical-examination-head-and-neck\" target=\"_blank\" rel=\"noopener\">University of Iowa Head and Neck Protocols, physical examination</a></p><p><a href=\"https://www.nice.org.uk/guidance/ng98/chapter/recommendations\" target=\"_blank\" rel=\"noopener\">NICE, hearing loss in adults</a></p><p><a href=\"https://www.rch.org.au/clinicalguide/guideline_index/acute_upper_airway_obstruction/\" target=\"_blank\" rel=\"noopener\">Royal Children’s Hospital Melbourne, acute upper airway obstruction</a></p>"
+      }
+     ]
+    }
+   ],
+   "skills": [
+    "History taking",
+    "Physical exam",
+    "Decision making",
+    "Documentation"
+   ]
+  },
+  {
+   "slug": "sore-throat",
+   "title": "Sore throat",
+   "cats": [
+    "specialty-ent"
+   ],
+   "videos": 0,
+   "images": 0,
+   "about": "Sore throat ranges from a self-limited illness to a problem that needs urgent airway or hospital assessment. E",
+   "sections": [
+    {
+     "id": "s0",
+     "title": "Description",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p>Sore throat ranges from a self-limited illness to a problem that needs urgent airway or hospital assessment. Evaluate breathing, swallowing and hydration before choosing a testing or treatment pathway.</p>"
+      }
+     ]
+    },
+    {
+     "id": "s1",
+     "title": "Learning objectives",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p>Recognize airway and deep-neck warning signs. Use the history and examination to guide testing. Explain supportive care, follow-up and when to seek emergency help.</p>"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "title": "Assess urgency and collect focused findings",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p>Ask about timing, fever, cough, nasal symptoms, pain on swallowing, oral intake and urine output. Ask about unilateral pain, inability to open the mouth, voice change and neck swelling. Check vital signs and hydration. Stridor, respiratory distress or inability to handle secretions requires emergency escalation and an airway assessment before routine throat examination. Severe unilateral symptoms with trismus, muffled voice, tonsillar asymmetry or uvula deviation, and severe systemic illness also warrant urgent hospital assessment. When stable, inspect the pharynx and tonsils for inflammation, exudate and asymmetry, and assess cervical nodes.</p>"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "title": "Select testing and treatment with your supervisor",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p>A cough and runny nose support a viral cause. Tonsillar exudate alone gives insufficient information to establish group A streptococcal infection. Use the local age-appropriate pathway for a clinical score and rapid test or throat culture when indicated. Where a rapid antigen test pathway is used, a negative result in a symptomatic child aged three or older may require a backup throat culture, depending on local guidance. Review antibiotic indication and allergy history with your supervisor. For a stable uncomplicated presentation, discuss fluids and suitable analgesia, and explain that symptoms often improve within about a week.</p>"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "title": "Document and safety-net",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p>Record airway and hydration findings, the reasoning for a test or prescription, who will act on pending results and how the patient will be contacted. Give emergency precautions for breathing difficulty or inability to swallow secretions. Arrange reassessment for rapid worsening, poor fluid intake, new neck swelling or a lack of improvement after about a week.</p>"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "title": "References",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p><a href=\"https://www.nice.org.uk/guidance/ng84/chapter/Recommendations\" target=\"_blank\" rel=\"noopener\">NICE, sore throat assessment and antimicrobial prescribing</a></p><p><a href=\"https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/strep-throat.html\" target=\"_blank\" rel=\"noopener\">CDC, group A streptococcal pharyngitis testing guidance</a></p><p><a href=\"https://www.rch.org.au/clinicalguide/guideline_index/Sore_Throat/\" target=\"_blank\" rel=\"noopener\">Royal Children’s Hospital Melbourne, sore throat and red flags</a></p>"
+      }
+     ]
+    }
+   ],
+   "skills": [
+    "History taking",
+    "Physical exam",
+    "Decision making",
+    "Management",
+    "Treatment",
+    "Documentation"
+   ]
+  },
+  {
+   "slug": "sinus-symptoms",
+   "title": "Sinus symptoms",
+   "cats": [
+    "specialty-ent"
+   ],
+   "videos": 0,
+   "images": 0,
+   "about": "Nasal blockage, discharge and facial pressure commonly occur together. The duration and pattern of symptoms he",
+   "sections": [
+    {
+     "id": "s0",
+     "title": "Description",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p>Nasal blockage, discharge and facial pressure commonly occur together. The duration and pattern of symptoms help decide whether observation is reasonable or more urgent assessment is needed.</p>"
+      }
+     ]
+    },
+    {
+     "id": "s1",
+     "title": "Learning objectives",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p>Identify a course that increases concern for bacterial infection. Recognize eye and neurologic complications. Propose a follow-up plan and explain what would change it.</p>"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "title": "Take the history and look for complications",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p>Ask how long symptoms have been present, whether they improved before worsening, and whether there is fever, localized facial or dental pain, altered smell or recurrent episodes. Ask about immune suppression and recent dental problems when relevant. Check general appearance, vital signs and the anterior nose when feasible. Examine the eyes if there is eyelid swelling, visual change or pain with eye movement. New double vision, reduced vision, protrusion of the eye or restricted eye movement with sinus symptoms raises concern for orbital spread. Severe frontal headache, neck stiffness, confusion or focal neurologic signs can indicate an intracranial complication. Arrange urgent emergency assessment for these findings.</p>"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "title": "Choose initial care with your supervisor",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p>Persistent symptoms for about ten days without improvement, or worsening after initial improvement, increase concern for a bacterial cause. Use the whole pattern because discharge colour alone is insufficient. Imaging is usually reserved for suspected complications or an alternative diagnosis. Most uncomplicated episodes can be managed initially with observation and suitable analgesia. Discuss nasal saline or an intranasal corticosteroid where appropriate. When considering observation, confirm that follow-up is available. Review the indication for antibiotics with your supervisor using local guidance, severity, allergy history and risk of complications.</p>"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "title": "Record the course and follow-up plan",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p>Document onset, improvement or worsening, severity, eye or neurologic findings assessed, the treatment decision and the expected review interval. Advise urgent care for new eye or neurologic symptoms and reassessment for significant worsening, systemic illness or lack of improvement after about three weeks.</p>"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "title": "References",
+     "blocks": [
+      {
+       "t": "html",
+       "html": "<p><a href=\"https://www.entnet.org/quality-practice/quality-products/clinical-practice-guidelines/cpg-adult-sinusitis/\" target=\"_blank\" rel=\"noopener\">AAO-HNSF, adult sinusitis clinical practice guideline</a></p><p><a href=\"https://www.nice.org.uk/guidance/ng79/chapter/Recommendations\" target=\"_blank\" rel=\"noopener\">NICE, acute sinusitis assessment and antimicrobial prescribing</a></p>"
+      }
+     ]
+    }
+   ],
+   "skills": [
+    "History taking",
+    "Physical exam",
+    "Decision making",
+    "Management",
+    "Treatment",
+    "Documentation"
+   ]
+  }
+ ]
+}

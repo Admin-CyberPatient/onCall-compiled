@@ -93,7 +93,7 @@ export function Overlays() {
       const he = p.sex === 'Male' ? 'he' : p.sex === 'Female' ? 'she' : 'they'
       const patientStops = [
         { target: 'ppheader', text: `I spoke to ${p.name} when ${he} came in, and this is what ${he} told me. You can talk to ${pronoun(p)} to find out what’s going on.`, say: 'I spoke to your patient when they came in, and this is what they told me. You can talk to them to find out what’s going on.' },
-        { target: 'ppstart', text: 'Your professor will guide you through every visit. This first one is your baseline, so you’ll be shown where to go next, but you won’t get any hints.' },
+        { target: 'ppstart', text: 'This first one is your baseline. Your professor shows you how OnCall works, but gives no hints, so we see what you already know.' },
         { target: 'ppgo', text: 'Click this button to start whenever you’re ready. You can take a break during the visit and come back to it later.' },
       ]
       setView({ modal: null, tipsSeen: { ...seen, home: true, patient: true }, tour: 0, tourStops: [
@@ -148,7 +148,7 @@ export function Overlays() {
           </ol>
         </section>
         {/* On phones the price and the two buttons stay at the bottom of the sheet (12 Nov), and this note sits above them. */}
-        <p className={[u.cap, sc.trialNote].join(' ')}>Free keeps the Guided patients and their debriefs in every rotation. You can try Premium any time from Home.</p>
+        <p className={[u.cap, sc.trialNote].join(' ')}>Free keeps the Baseline and Guided patients and their debriefs in every rotation. You can try Premium any time from Home.</p>
         <div className={sc.trialFoot}>
           <p className={sc.upPrice}><strong>Free for 7 days</strong>, then {PRICE.year} a year or {PRICE.month} a month.</p>
           <div className={u.actions}>
@@ -253,15 +253,17 @@ export function Overlays() {
           <div className={sc.upPath}>
             {(() => {
               const phs = phaseState(l, cr)
-              const nowIdx = phs.findIndex((p) => p.done < 2)
+              const nowIdx = phs.findIndex((p) => !p.complete)
               return <PhasePath summary={`${cr.name}: ${done} of 6 patients done`} steps={phs.map((p, i) => ({
-                label: p.done === 2 ? `${p.phase} ✓` : i === nowIdx ? `${p.phase} · next` : p.phase,
-                state: (p.done === 2 ? 'done' : i === nowIdx ? 'now' : 'next') as 'done' | 'now' | 'next',
+                label: p.complete ? `${p.phase} ✓` : i === nowIdx ? `${p.phase} · next` : p.phase,
+                state: (p.complete ? 'done' : i === nowIdx ? 'now' : 'next') as 'done' | 'now' | 'next',
                 filled: p.done,
-                locked: l.plan !== 'premium' && i > 0,
+                total: p.total,
+                base: p.phase === 'Baseline',
+                locked: l.plan !== 'premium' && i >= 2,
               }))} />
             })()}
-            <span className={u.cap}>{cr.name} · {done} of 6 done. Guided is open; {kind === 'oncall' ? 'Supervised, Independent and shifts are Premium' : 'Supervised and Independent are Premium'}.</span>
+            <span className={u.cap}>{cr.name} · {done} of 6 done. Baseline and Guided are open; {kind === 'oncall' ? 'Supervised, Independent and shifts are Premium' : 'Supervised and Independent are Premium'}.</span>
           </div>
         )}
         <ul className={u.stackSm}>{k.points.slice(0, 3).map((x) => <li key={x} className={u.row} style={{ flexWrap: 'nowrap', gap: 10 }}><Icon name="check" size={18} stroke={2.25} /><span className={u.small}>{x}</span></li>)}</ul>

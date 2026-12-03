@@ -3,7 +3,7 @@
 // One briefing per Foundations section (foundations.ts): the basics (doc 32), then a part for the learner's rotation
 // (doc 33).
 //
-// The rule: the first time a learner reaches a step of a section in a rotation's Guided case (Guided patient 2), that
+// The rule: the first time a learner reaches a step of a section in a rotation's Guided case (the Guided patient, patient 2), that
 // section's briefing opens by itself, once per rotation. The very first time, it's the basics and then the rotation's
 // part ('full'); in any later rotation the basics have been seen, so it's the rotation's part first ('rot'), stopping
 // there, with the basics after it as a refresher. A later rotation with no part written yet opens nothing. After that, it's
@@ -19,7 +19,7 @@ import { CASE } from './data'
 import { FOUNDATIONS, rotationPart, type DeckMode } from './foundations'
 
 export type Pos = { s: number; k: number } // slide, sentence
-type Saved = { v?: number; seen: string[]; basics: number[]; done: string[]; started: string[]; pos: Record<string, Pos>; where: Record<string, string> }
+type Saved = { v?: number; seen: string[]; basics: number[]; done: string[]; started: string[]; pos: Record<string, Pos>; where: Record<string, string>; /** 3 Dec: the way it first opened here, so a repeat try shows the same deck. */ modeAt?: Record<string, DeckMode> }
 const KEY = 'oc-briefings'
 const empty = (): Saved => ({ v: 2, seen: [], basics: [], done: [], started: [], pos: {}, where: {} })
 const load = (): Saved => {
@@ -64,6 +64,9 @@ export function useLecture() {
 /** Where a briefing's place is kept: by section, way of watching, and rotation. */
 export const deckId = (n: number, mode: DeckMode) => `${n}|${mode}|${ROTATION}`
 
+/** Briefings already opened in this visit (3 Dec). */
+const visitShown = new Set<number>()
+
 export const lecture = {
   /** Open a briefing, expanded, and play it from where the learner stopped (from the start once it was finished). */
   open(n: number, play = true, mode: DeckMode = lecture.modeFor(n)) {
@@ -83,12 +86,27 @@ export const lecture = {
     if (!basics) saved.basics.push(n)
     save()
     if (basics && !has(n)) return false
+    saved.modeAt = { ...saved.modeAt, [key]: basics ? 'rot' : 'full' }; save()
     lecture.open(n, true, basics ? 'rot' : 'full'); st.auto = true; emit()
     return true
   },
+  /** 3 Dec (Samyak: "when I click on Yes, take me through it, the slide deck should open up by itself"): after Yes, the
+   *  briefing on each briefing page opens by itself in this visit, even when it already opened in an earlier try of this
+   *  rotation (autoOpen alone opens it once per rotation, so a second try opened nothing). Once per page per visit. */
+  openForVisit(n: number, where = '') {
+    if (visitShown.has(n)) return
+    visitShown.add(n)
+    if (lecture.autoOpen(n, where)) return
+    if (saved.basics.includes(n) && !has(n)) return // a later rotation with no part of its own here
+    lecture.open(n, true, saved.modeAt?.[`${n}|${ROTATION}`] ?? lecture.modeFor(n)); st.auto = true; emit()
+  },
+  shownThisVisit: (n: number) => visitShown.has(n),
+  /** A visit starts (Start on the patient page): every briefing may open again after Yes. */
+  newVisit() { visitShown.clear() },
   /** Put away. Where they were is already saved (setPos), so it reopens on that slide and sentence. */
   close() { st.open = 0; st.min = false; st.playing = false; window.speechSynthesis?.cancel(); emit() },
-  minimise(m: boolean) { st.min = m; emit() },
+  /** 3 Dec: there's no mini player any more; minimising closes (the place is kept). */
+  minimise(m: boolean) { if (m) { lecture.close(); return } st.min = false; emit() },
   setPlaying(p: boolean) { if (st.playing !== p) { st.playing = p; emit() } },
   /** From Guide. Minimised: bring it back as it was. Otherwise open it where they stopped, quiet (Samyak, 30 Nov: "don't
    *  immediately start talking when I open back the guide"); only a briefing never heard yet starts by itself. */

@@ -14,11 +14,11 @@
    ],
    "patients": [
     "shadi-maha",
-    "nino-akobia",
+    "mary-washington",
     "adha-hunt",
     "donna-williams",
     "larry-simpson",
-    "mary-washington"
+    "nino-akobia"
    ],
    "pool": [
     "adrian-coleman",
@@ -34,11 +34,11 @@
    ],
    "presentations": [
     "Constipation",
-    "Diarrhea and fatigue",
+    "Black stools",
     "Chronic abdominal pain",
     "Abdominal pain and fever",
     "Acute epigastric pain",
-    "Black stools"
+    "Diarrhea and fatigue"
    ]
   },
   {
@@ -54,8 +54,8 @@
     "Plan inhaler technique review, smoking cessation and follow-up for chronic airway disease."
    ],
    "patients": [
-    "mark-warleggan",
     "tom-simpson",
+    "mark-warleggan",
     "anthony-baker",
     "adam-beach",
     "hadi-derakhshani",
@@ -77,8 +77,8 @@
     "emiliano-paris"
    ],
    "presentations": [
-    "Cough for over a month",
     "Breathlessness over months",
+    "Cough for over a month",
     "Cough and fever",
     "Cough for several weeks",
     "Sudden chest pain and breathlessness",
@@ -99,11 +99,11 @@
    ],
    "patients": [
     "steven-lampard",
-    "david-jones",
+    "eric-thompson",
     "simon-robbins",
     "john-ray",
     "roger-shepherd",
-    "eric-thompson"
+    "david-jones"
    ],
    "pool": [
     "adam-dobrev",
@@ -118,11 +118,11 @@
    ],
    "presentations": [
     "Chest pain on exertion",
-    "Palpitations",
+    "Crushing chest pain",
     "Irregular heartbeat",
     "Breathlessness",
     "Sharp chest pain",
-    "Crushing chest pain"
+    "Palpitations"
    ]
   },
   {
@@ -395,8 +395,8 @@
    ],
    "patients": [
     "maggan-spencer",
-    "alberto-douglas",
     "brandon-green",
+    "alberto-douglas",
     "andrew-parker",
     "edwin-johnson",
     "sue-chenju"
@@ -408,8 +408,8 @@
    ],
    "presentations": [
     "Burning when passing urine",
-    "Dark urine and flank pain",
     "Passing urine more often",
+    "Dark urine and flank pain",
     "Discharge from the penis",
     "Pelvic pain and fever",
     "Fever and back pain"
@@ -429,10 +429,10 @@
    ],
    "patients": [
     "anya-simmons",
-    "akiyama-kyoumi",
+    "eva-hollander",
     "melisent-mccraw",
     "emalia-dahill",
-    "eva-hollander",
+    "akiyama-kyoumi",
     "daniela-alcon"
    ],
    "pool": [
@@ -440,10 +440,10 @@
    ],
    "presentations": [
     "Period pain and irritability",
-    "Irregular periods",
+    "Severe abdominal pain",
     "Chronic pelvic pain",
     "Lower abdominal pain",
-    "Severe abdominal pain",
+    "Irregular periods",
     "Bleeding at 32 weeks"
    ]
   }

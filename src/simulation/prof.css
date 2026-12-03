@@ -50,6 +50,11 @@
 .oc-prof-show { display: inline-flex; align-items: center; gap: 6px; height: 32px; margin: 10px 12px 12px; padding: 0 12px; border: 1px solid var(--learn); border-radius: 999px; background: var(--o-surface); color: var(--learn-ink); font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: background 140ms ease-out; }
 .oc-prof-show:hover { background: var(--learn-soft); }
 .oc-prof-on .oc-prof-a > p:last-child { padding-bottom: 12px; }
+.oc-prof-around { padding: 0 12px 6px; }
+/* 3 Dec: Show me around, his page tour again, as the nurse's. */
+.oc-prof-around-b { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 42px; padding: 0 14px; border: 1px solid var(--learn); border-radius: 10px; background: var(--learn-soft); color: var(--learn-ink); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; transition: background 140ms ease-out; }
+.oc-prof-around-b:hover { background: color-mix(in srgb, var(--learn) 16%, var(--o-surface)); }
+.oc-prof-around-b:focus-visible { outline: 2px solid var(--learn); outline-offset: 2px; }
 .oc-prof-mf { padding: 10px 12px 12px; border-top: 1px solid var(--o-hair); }
 .oc-prof-stop { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 42px; padding: 0 14px; border: var(--o-border); border-radius: 10px; background: var(--o-surface); font: inherit; font-size: 15px; font-weight: 600; color: var(--o-ink); cursor: pointer; transition: background 140ms ease-out, border-color 140ms ease-out; }
 .oc-prof-stop:hover { background: var(--o-s2); border-color: var(--o-muted); }

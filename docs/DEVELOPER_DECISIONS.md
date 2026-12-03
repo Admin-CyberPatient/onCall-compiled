@@ -130,7 +130,9 @@ From `docs/current/01_Current_Rules.md`, the rules most often broken while porti
 - Never show a diagnosis outside the debrief. Shifts never show the rotation or body system.
 - 6 competencies by name, scored 0–100, always with words, never colour alone.
 - Visits are the only weekly measure; never mention time to learners; no timers, anywhere in the visit either.
-- Rotations: 2 Guided · 2 Supervised · 2 Independent. The best attempt counts. The certificate (every skill at the
+- Rotations: 1 Baseline · 1 Guided · 2 Supervised · 2 Independent (3 Dec; Baseline: interface help only, no medical
+  help, one try at each answer). Tries: Baseline 1 · Guided 3 · Supervised 2 · Independent 1 (Samyak confirmed
+  3 Dec); a wrong last try says so and moves on. The best attempt counts. The certificate (every skill at the
   rotation's target, default 80) is the gate to shifts. There is no sign-off patient.
 - One paused patient per learner.
 - The debrief is the **Focused** version only (1 Dec). Current and Coached are not to be built.

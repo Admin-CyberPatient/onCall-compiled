@@ -188,7 +188,7 @@
 /* Rotations: a track through three phases to the certificate; under each phase, how much the professor helps and the
    tries per step, both getting less. */
 .rotCard { gap: 14px; }
-.ladder { flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 10px; row-gap: 8px; align-content: start; }
+.ladder { flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 10px; row-gap: 8px; align-content: start; }
 .phaseName { display: flex; flex-direction: column; align-items: center; gap: 1px; font-size: 13px; font-weight: var(--fw-strong); color: var(--ink); text-align: center; }
 .phaseName em { font-style: normal; font-weight: 400; font-size: 11px; color: var(--muted); }
 .track { grid-column: 1 / -1; position: relative; display: grid; grid-template-columns: subgrid; align-items: center; padding: 4px 0 6px; }
@@ -209,6 +209,10 @@
 .help1 { background: var(--learn-soft); }
 .help0 { background: transparent; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--learn) 30%, var(--hair)); }
 .helpTries { background: transparent; box-shadow: inset 0 0 0 1px var(--hair); }
+/* 3 Dec: Baseline, its own thing: help with OnCall only, on a dashed outline; its patient ringed dashed too. */
+.helpbase { background: transparent; box-shadow: none; outline: 1.5px dashed color-mix(in srgb, var(--learn) 55%, var(--hair)); outline-offset: -1.5px; }
+.stepBase .stepFace { box-shadow: 0 0 0 3px var(--surface); outline: 2px dashed var(--learn); outline-offset: 1px; }
+.mapPodBase { box-shadow: 0 2px 8px rgba(10, 20, 35, 0.1); outline: 1.5px dashed var(--learn); outline-offset: 0; }
 .ladder { flex: none; }
 /* The rotation's library shelf under the phases (shown, not spoken). */
 .rotLib { margin-top: auto; display: flex; flex-direction: column; gap: 8px; padding-top: 12px; border-top: 1px solid var(--hair); }
@@ -500,7 +504,7 @@
   .callVideo { height: 52px; }
   .graceText span { display: none; }
   .gracePanel { width: 100%; }
-  .ladder { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 6px; }
+  .ladder { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 6px; }
   .pair { gap: 2px; }
   .stepFace { width: 30px; height: 30px; }
   .tick { width: 15px; height: 15px; right: -3px; }
@@ -525,6 +529,15 @@
   .phaseList { gap: 4px; }
   .phaseRow { padding-top: 5px; padding-bottom: 5px; }
   .rotLibItem { padding: 7px 8px; }
+  /* 3 Dec: four phase rows now (Baseline is its own), so each row is a little tighter to keep the library shelf in view. */
+  .phaseRow { padding-top: 3px; padding-bottom: 3px; }
+  .rowFaces .stepFace { width: 24px; height: 24px; }
+  .rowText { line-height: 1.2; }
+  .phaseList { gap: 3px; }
+  .rotCard { gap: 6px; }
+  .rowTries { flex-direction: row; align-items: center; gap: 6px; }
+  .rotLib { padding-top: 6px; gap: 4px; }
+  .rotLibItem { padding: 5px 8px; }
   .rotLibTitle { display: none; }
   .rotLibKind { font-size: 11.5px; font-weight: var(--fw-strong); color: var(--ink); }
   .certCard { gap: 10px; }

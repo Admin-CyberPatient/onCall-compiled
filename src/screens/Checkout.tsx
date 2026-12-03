@@ -7,7 +7,7 @@
 import { useApp, useView } from '../state/app'
 import { Button, Icon, Portrait, Tag } from '../components/basics'
 import { Bare } from '../components/Shell'
-import { PATIENTS, ROTATIONS, nextPatient } from '../data/catalog'
+import { PATIENTS, ROTATIONS, nextPatient, phaseOf } from '../data/catalog'
 import { usePrice } from '../data/pricing'
 import u from '../components/ui.module.css'
 import co from './checkout.module.css'
@@ -16,7 +16,6 @@ import co from './checkout.module.css'
 // three days before the end, which is when OnCall emails the reminder.
 const TRIAL_END = '15 Nov'
 const REMIND = '12 Nov'
-const PHASES = ['Guided', 'Guided', 'Supervised', 'Supervised', 'Independent', 'Independent']
 
 /** Tax by region, for the prototype only. Production: Stripe Tax works it out from the card's country and postal code. */
 function taxOf(regionId: string) {
@@ -44,7 +43,7 @@ export function Checkout() {
   const nx = nextPatient({ ...l, plan: 'premium' })
   const np = nx ? PATIENTS[nx] : null
   const nr = nx ? ROTATIONS.find((r) => r.patients.includes(nx)) : undefined
-  const phase = nx && nr ? PHASES[nr.patients.indexOf(nx)] : ''
+  const phase = nx && nr ? phaseOf(nr.patients.indexOf(nx)) : ''
   const back = (view.coBack as string) ?? (trial ? 'home' : 'plans')
 
   const submit = () => setView({ coStep: 'confirm', coTrial: trial })

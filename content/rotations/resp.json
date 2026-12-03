@@ -37,7 +37,7 @@
     {
       "kind": "Reading",
       "title": "Common respirology presentations",
-      "note": "Cough for over a month, Breathlessness over months, Cough and fever.",
+      "note": "Breathlessness over months, Cough for over a month, Cough and fever.",
       "skills": [
         "Decision making"
       ]
@@ -47,35 +47,16 @@
       "title": "Examining the chest",
       "note": "Inspect, palpate, percuss, listen.",
       "skills": [
-        "Physical examination"
+        "Physical exam"
       ]
     },
     {
       "kind": "Grading",
       "title": "How this rotation is graded",
-      "note": "The seven skills and the 80% target."
+      "note": "The six skills and the 80% target."
     }
   ],
   "patients": [
-    {
-      "id": "mark-warleggan",
-      "name": "Mark Warleggan",
-      "age": 21,
-      "sex": "Male",
-      "presentation": "Cough for over a month",
-      "complaint": "I have been coughing for more than a month now.",
-      "setting": "Clinic room 4",
-      "inpatient": false,
-      "portrait": "patients/mark-warleggan.png",
-      "caseId": "65c3dd09a0dfa56faf547160",
-      "debrief": null,
-      "readOnly": {
-        "slot": "Guided 1",
-        "diagnosis": "Asthma Exacerbation",
-        "onFirstShift": false,
-        "answerKey": "sample"
-      }
-    },
     {
       "id": "tom-simpson",
       "name": "Tom Simpson",
@@ -89,8 +70,27 @@
       "caseId": "65bae04b0ee11689d9d0a39b",
       "debrief": null,
       "readOnly": {
-        "slot": "Guided 2",
+        "slot": "Baseline",
         "diagnosis": "Chronic Obstructive Pulmonary Disease",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "mark-warleggan",
+      "name": "Mark Warleggan",
+      "age": 21,
+      "sex": "Male",
+      "presentation": "Cough for over a month",
+      "complaint": "I have been coughing for more than a month now.",
+      "setting": "Clinic room 4",
+      "inpatient": false,
+      "portrait": "patients/mark-warleggan.png",
+      "caseId": "65c3dd09a0dfa56faf547160",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Guided",
+        "diagnosis": "Asthma Exacerbation",
         "onFirstShift": false,
         "answerKey": "sample"
       }
@@ -463,6 +463,44 @@
       "readOnly": {
         "slot": "Shift pool",
         "diagnosis": "Parapneumonic Effusion",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "muhanad-kattan",
+      "name": "Muhanad Kattan",
+      "age": 20,
+      "sex": "Male",
+      "presentation": null,
+      "complaint": "I have a bad sore throat and fever.",
+      "setting": "Clinic room 3",
+      "inpatient": false,
+      "portrait": "patients/muhanad-kattan.png",
+      "caseId": null,
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": null,
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "emiliano-paris",
+      "name": "Emiliano Paris",
+      "age": 30,
+      "sex": "Male",
+      "presentation": null,
+      "complaint": "I have a cough and a stuffy nose.",
+      "setting": "Clinic room 5",
+      "inpatient": false,
+      "portrait": "patients/emiliano-paris.png",
+      "caseId": null,
+      "debrief": null,
+      "readOnly": {
+        "slot": "Shift pool",
+        "diagnosis": null,
         "onFirstShift": false,
         "answerKey": "sample"
       }

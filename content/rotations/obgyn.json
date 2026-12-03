@@ -37,7 +37,7 @@
     {
       "kind": "Reading",
       "title": "Common OB-GYN presentations",
-      "note": "Period pain and irritability, Irregular periods, Chronic pelvic pain.",
+      "note": "Period pain and irritability, Severe abdominal pain, Chronic pelvic pain.",
       "skills": [
         "Decision making"
       ]
@@ -47,13 +47,13 @@
       "title": "Abdominal examination in pregnancy",
       "note": "Inspect, palpate, percuss, listen.",
       "skills": [
-        "Physical examination"
+        "Physical exam"
       ]
     },
     {
       "kind": "Grading",
       "title": "How this rotation is graded",
-      "note": "The seven skills and the 80% target."
+      "note": "The six skills and the 80% target."
     }
   ],
   "patients": [
@@ -70,27 +70,27 @@
       "caseId": "65f35ab3df0b337cc34edc4a",
       "debrief": null,
       "readOnly": {
-        "slot": "Guided 1",
+        "slot": "Baseline",
         "diagnosis": "Premenstrual syndrome (PMS)",
         "onFirstShift": false,
         "answerKey": "sample"
       }
     },
     {
-      "id": "akiyama-kyoumi",
-      "name": "Akiyama Kyoumi",
+      "id": "eva-hollander",
+      "name": "Eva Hollander",
       "age": 28,
       "sex": "Female",
-      "presentation": "Irregular periods",
-      "complaint": "My periods have been very irregular, and I've also noticed increased hair growth recently which might be related!",
-      "setting": "Clinic room 2",
+      "presentation": "Severe abdominal pain",
+      "complaint": "I am experiencing severe stomach pain.",
+      "setting": "Emergency, Bay 4",
       "inpatient": false,
-      "portrait": "patients/akiyama-kyoumi.png",
-      "caseId": "65f3558cdf0b337cc34ec90a",
+      "portrait": "patients/eva-hollander.png",
+      "caseId": "65bad0600ee11689d9d06c94",
       "debrief": null,
       "readOnly": {
-        "slot": "Guided 2",
-        "diagnosis": "Polycystic Ovarian Syndrome (PCOS)",
+        "slot": "Guided",
+        "diagnosis": "Ectopic Pregnancy",
         "onFirstShift": false,
         "answerKey": "sample"
       }
@@ -134,20 +134,20 @@
       }
     },
     {
-      "id": "eva-hollander",
-      "name": "Eva Hollander",
+      "id": "akiyama-kyoumi",
+      "name": "Akiyama Kyoumi",
       "age": 28,
       "sex": "Female",
-      "presentation": "Severe abdominal pain",
-      "complaint": "I am experiencing severe stomach pain.",
-      "setting": "Emergency, Bay 4",
+      "presentation": "Irregular periods",
+      "complaint": "My periods have been very irregular, and I've also noticed increased hair growth recently which might be related!",
+      "setting": "Clinic room 2",
       "inpatient": false,
-      "portrait": "patients/eva-hollander.png",
-      "caseId": "65bad0600ee11689d9d06c94",
+      "portrait": "patients/akiyama-kyoumi.png",
+      "caseId": "65f3558cdf0b337cc34ec90a",
       "debrief": null,
       "readOnly": {
         "slot": "Independent 1",
-        "diagnosis": "Ectopic Pregnancy",
+        "diagnosis": "Polycystic Ovarian Syndrome (PCOS)",
         "onFirstShift": false,
         "answerKey": "sample"
       }

@@ -26,29 +26,29 @@ Professor Bailey is the teacher inside the simulation. One person, four kinds of
 
 ## His menu (`ProfMenu`)
 
-"Ask Professor Bailey · How things work on this page": three or four questions about the page you're on
+"Ask Professor Bailey · How things work on this page", then **Show me around** (3 Dec, in every phase: `prof.showAround` replays this page's whole tour, the same highlighted stops as the first-visit tours: what the page is, each part the questions below point at, then the patient, the chart and him; for anyone who missed it or ended it early), then three or four questions about the page you're on
 (`howTos(step, mode, phase)` in profHelp.ts), each opening in place, some with **Show me** (highlights the part of the
 page it's about). At the foot, **Pause visit, finish later**, which asks first: "Pause visit, finish later? I'll keep your place. Next
 time, you'll pick up Daniel's visit right where you left off." (Keep going / Pause visit, finish later).
 
-## 1. His intro pop-up (`ProfTalk`, Guided 1 and Guided 2)
+## 1. His intro pop-up (`ProfTalk`, Baseline and Guided)
 
 When a visit is started from the patient page (not on a reload or a jump to a page), the first page opens with his
 pop-up, like a short chat:
-- **Guided 1:** "Hi, I'm Professor Bailey. I'll be with you for Daniel's visit. Want me to show you around each page
+- **Baseline:** "Hi, I'm Professor Bailey. I'll be with you for Daniel's visit. Want me to show you around each page
   first?" → yes starts his tour; no: "No problem. If you get lost, just click me at the top."
-- **Guided 2:** he introduces himself and offers to talk you through the medical side of each step ("Would that help,
+- **Guided:** he introduces himself and offers to talk you through the medical side of each step ("Would that help,
   or do you feel confident on your own?") → "Yes, talk me through it" opens his notes; no: "Sounds good. I'll be here
   if you get stuck."
 - Other phases: no pop-up; one line in his bubble ("I'm Professor Bailey, and I'll be keeping an eye on things…").
 
-## 2. Tours (`ProfTour`, Guided 1)
+## 2. Tours (`ProfTour`, Baseline)
 
 The tour plays by itself (no Next, Next, Next): he points at the patient, the chart, and himself, then says what this
 page is for. Each new **kind** of page gets its own short tour the first time it opens. It can be paused or muted,
 not skipped. A highlight ring and a small bubble beside the target; on a phone, a small bubble beside its target.
 
-## 3. His notes (Guided 2, `profBrief.ts`)
+## 3. His notes (Guided, `profBrief.ts`)
 
 Each step has a page of notes: a title, a lead, and numbered sections of points (how to take a history, what to
 examine first, what to weigh for a diagnosis…), written for this patient where the case is known. Before you start a
@@ -89,12 +89,12 @@ itself. Controls: back, play/pause, next, a dot per slide, captions, mute, Slide
 or a click outside; a mini player bottom left keeps playing) and Close. Position (slide, sentence) is saved as it plays
 and restored on reopen. `Lecture` auto-opens a section once ever (`lecture.autoOpen`), the first time its step comes up
 in Guided patient 2 after the hello, with no gate, wrong-answer pop-up or tour up; those pop-ups pause it. When no
-lecture has been seen yet, the Guided 2 hello is `INTRO.g2first` (one button). The stuck check-in waits while a
+lecture has been seen yet, the Guided hello is `INTRO.g2first` (one button). The stuck check-in waits while a
 lecture is open. Prototype bar: Reset lectures.
 
-Briefings (30 Nov): the learner-facing name is "briefing". The deck is `deckOf(f, ROTATION, mode)`: `'full'` is the basics (doc 32, an objective slide first) then the rotation's part (doc 33) opened with its `after` lines; `'rot'` is the rotation's part alone, opened with its `alone` lines. `lecture.autoOpen` opens `'full'` the first time a section comes up in any rotation and `'rot'` in a later rotation (nothing if that rotation has no part); `lecture.modeFor` picks the same for Guide. Watch the basics (`lecture.basics()`) reopens as `'full'`. Saved in `oc-briefings` (`seen` as `section|rotation`, `basics`, positions by `deckId`). The hello in a later rotation's first Guided 2 is `INTRO.g2later`. Prototype bar: Reset briefings, As a later rotation.
+Briefings (30 Nov): the learner-facing name is "briefing". The deck is `deckOf(f, ROTATION, mode)`: `'full'` is the basics (doc 32, an objective slide first) then the rotation's part (doc 33) opened with its `after` lines; `'rot'` is the rotation's part alone, opened with its `alone` lines. `lecture.autoOpen` opens `'full'` the first time a section comes up in any rotation and `'rot'` in a later rotation (nothing if that rotation has no part); `lecture.modeFor` picks the same for Guide. Watch the basics (`lecture.basics()`) reopens as `'full'`. Saved in `oc-briefings` (`seen` as `section|rotation`, `basics`, positions by `deckId`). The hello in a later rotation's first Guided is `INTRO.g2later`. Prototype bar: Reset briefings, As a later rotation.
 
-Which page shows which briefing (1 Dec, replaces the morning's guide card and step notes): `foundationFor(step)` and `playsHere(step)` in `foundations.ts`, by step title. On its own page a briefing opens by itself (`lecture.autoOpen`, Guided patient 2 only). On every other page `enterStep` sets his `pointerLine` once per kind of page per visit: "We covered this in the X briefing. Want to go over it again?" with `brief: { n, go }`, whose button (`Watch it again` / `Watch it`) calls `lecture.open(n)`; shown in `ProfStage`, `ProfCoach` or, after Guided patient 2, his corner (`Said`). His Briefing button (`ProfStage` / `ProfCoach`) is `lecture.toggle(f.n)`. `ProfSide` (his notes panel) is no longer rendered. His hello in the first Guided patient 2 (`INTRO.g2first`, `g2later`) asks Yes, take me through it / I'm confident, saved as `st.walk`; `walk === false` stops `lecture.autoOpen` (lecture.tsx) and `pointerLine` offers the briefing on its own page instead. A jump or reload leaves `walk` null (unanswered: briefings open by themselves). Player (1 Dec): `.oc-lec[data-part='rot']` fades the rotation's colour (`--rot-c`, default `var(--learn)`) over the navy basics (`--lec-c`); `.oc-lec-part` labels each slide; `lecture.basics()` sets `fromBasics`, which shows Skip to {rotation} on the basics. Prototype-only `data-sample` (Look "briefings in a sample colour") sets Cardiology's red for a rotation with no colour.
+Which page shows which briefing (1 Dec, replaces the morning's guide card and step notes): `foundationFor(step)` and `playsHere(step)` in `foundations.ts`, by step title. On its own page a briefing opens by itself (`lecture.autoOpen`, Guided patient 2 only). On every other page `enterStep` sets his `pointerLine` once per kind of page per visit: "We covered this in the X briefing. Want to go over it again?" with `brief: { n, go }`, whose button (`Watch it again` / `Watch it`) calls `lecture.open(n)`; shown in `ProfStage`, `ProfCoach` or, after Guided patient 2, his corner (`Said`). His Briefing button (`ProfStage` / `ProfCoach`) is `lecture.toggle(f.n)`. `ProfSide` (his notes panel) is no longer rendered. His hello in the first Guided patient (`INTRO.g2first`, `g2later`) asks Yes, take me through it / I'm confident, saved as `st.walk`; `walk === false` stops `lecture.autoOpen` (lecture.tsx) and `pointerLine` offers the briefing on its own page instead. A jump or reload leaves `walk` null (unanswered: briefings open by themselves). Player (1 Dec): `.oc-lec[data-part='rot']` fades the rotation's colour (`--rot-c`, default `var(--learn)`) over the navy basics (`--lec-c`); `.oc-lec-part` labels each slide; `lecture.basics()` sets `fromBasics`, which shows Skip to {rotation} on the basics. Prototype-only `data-sample` (Look "briefings in a sample colour") sets Cardiology's red for a rotation with no colour.
 
 v2 (30 Nov): a screen-share layout (slide left, his vertical portrait and speech bubble right, progress segments and
 

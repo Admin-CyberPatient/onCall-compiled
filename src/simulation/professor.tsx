@@ -1,16 +1,16 @@
 // The professor inside the simulation (25 Nov, Samyak; plan in 16 §9). One person, four kinds of help:
-//   1. The first patient's tour (Guided patient 1): it plays by itself (Samyak, 25 Nov: "You don't need to click next,
+//   1. The first patient's tour (the Baseline patient): it plays by itself (Samyak, 25 Nov: "You don't need to click next,
 //      next, next. The professor will take you to different things and talk about what you do there"), then goes away.
 //      Each new kind of page gets its own short tour the first time it opens. It can be paused, not skipped.
 // He always speaks in the first person and names the patient; never "he" or "she" (Samyak, 25 Nov).
-//   2. Medical help (Guided patient 2, first attempt): he's with you for the whole visit, in a slim strip beside the step
+//   2. Medical help (the Guided patient, first attempt): he's with you for the whole visit, in a slim strip beside the step
 //      names (ProfCoach). He says what each step is for, helps you think when you ask, and checks in when you've been
 //      still a while. Never the answer. (A movable call like the debrief's was tried on 25 Nov and dropped: too big.)
 //   3. Technical help, always: How OnCall works, in his menu.
 //   4. The tries rule, always: "Not quite" with the tries left; out of tries, he says you got it wrong, you'll talk
 //      about it in your feedback, and the visit moves on.
 // Narrative (Samyak: "He's watching you from the sidelines most of the time, but sometimes he's there with you"):
-// he always sits small in the top bar's corner; in Guided patient 2 he's also beside the step you're on.
+// he always sits small in the top bar's corner; in the Guided patient he's also beside the step you're on.
 // The line between the two kinds of help (Samyak: "the line is very blurry"): medical help is only ever in the strip;
 // technical help is only ever under his name in the top bar, headed How OnCall works.
 // Faces: one tentative portrait (the debrief's, app-v2); the five state images come later (01 §2).
@@ -44,7 +44,7 @@ export type Line = { n: number; text: string; pre?: string; hint?: string; kind:
   /** 1 Dec: the briefing this page is covered in, with its button (pointerLine). */
   brief?: { n: number; go: string } }
 
-const savedPhase = (): Phase => { try { const v = localStorage.getItem('sim-phase') as Phase; return PHASES.some((p) => p.id === v) ? v : 'g2' } catch { return 'g2' } }
+const savedPhase = (): Phase => { try { const v = localStorage.getItem('sim-phase') as Phase; return PHASES.some((p) => p.id === v) ? v : 'guided' } catch { return 'guided' } }
 const st = {
   phase: savedPhase(),
   quiet: false,
@@ -60,9 +60,9 @@ const st = {
   tourShow: false,
   missed: new Set<Section>(),
   scored: new Set<Section>(),
-  /** AI history taking, Guided patient 2: what he's seen so far (histCoach.ts). */
+  /** AI history taking, the Guided patient: what he's seen so far (histCoach.ts). */
   hist: freshHist(),
-  /** His briefing for the step you're on (Guided patient 2): a few lines said one at a time before you start
+  /** His briefing for the step you're on (the Guided patient, patient 2): a few lines said one at a time before you start
    *  (profBrief.ts). briefAt is the line he's on; past the end, the briefing is over. */
   brief: [] as string[],
   /** Which section of his notes each line is about (-1 the lead, -2 none: hello, a line carried over). */
@@ -72,16 +72,16 @@ const st = {
   briefAt: 0,
   briefStep: '',
   briefN: 0,
-  /** v63: his opening pop-up when you enter the visit (Guided 1 and 2). 'g1' leads into the tour; 'g2' asks whether to
+  /** v63: his opening pop-up when you enter the visit (Baseline and Guided). 'base' leads into the tour; 'guided' asks whether to
    *  walk you through the case. Null once answered. */
-  intro: null as null | 'g1' | 'g2',
-  /** Guided 2: you asked him to walk you through each step (null until you answer). */
+  intro: null as null | 'base' | 'guided',
+  /** Guided: you asked him to walk you through each step (null until you answer). */
   walk: null as boolean | null,
-  /** Guided 1: you skipped his tour from the opening pop-up; no page tours after that. */
+  /** Baseline: you skipped his tour from the opening pop-up; no page tours after that. */
   tourOff: false,
   /** The step you were on when the pop-up opened (so a yes can start that step's walk-through). */
   introStep: null as Step | null,
-  /** v63: Finish was pressed with this step's part of the chart still empty (Guided 1 and 2). next() moves on. */
+  /** v63: Finish was pressed with this step's part of the chart still empty (Baseline and Guided). next() moves on. */
   /** hidden: the pop-up was closed (Fill in my chart); the step's Finish or Submit works again and checks again. */
   gate: null as null | { stepId: string; tab: string; next: () => void; hidden?: boolean; day?: number },
   /** v82: his pop-up after a Submit that wasn't right (Samyak, 26 Nov: "it should be a pop when you press submit, and
@@ -101,13 +101,13 @@ export function useProf() {
   useSyncExternalStore((f) => { subs.add(f); return () => { subs.delete(f) } }, () => version)
   return st
 }
-/** Guided patient 2, first attempt: he's beside each step with you (the strip). */
-export const withYou = (p: Phase) => p === 'g2'
+/** the Guided patient, first attempt: he's beside each step with you (the strip). */
+export const withYou = (p: Phase) => p === 'guided'
 
 /** His guide on a step: the briefing that covers it (every step has one, foundations.ts). 1 Dec (Samyak): no step notes
  *  any more ("that is not useful at all… what if in the future we decide to change this from this patient to a
  *  different patient as a guided? Then this guide would not work anymore"); notes stays in the type for ProfSide, which
- *  isn't shown. Every phase but Guided patient 1 (the baseline). */
+ *  isn't shown. Every phase but the Baseline patient (the baseline). */
 export type Guide = { title: string; f: Foundation; notes?: Notes }
 export function guideOf(step: Step, phase: Phase): Guide | null {
   if (!foundationsOn(phase)) return null
@@ -165,19 +165,19 @@ export const prof = {
     // page tours only come when a visit is started from the patient's start page; a reload or a jump to a page opens
     // straight onto the page, with him quiet in his corner (still there to click).
     if (!st.greeted && !fromStart) { st.greeted = true; st.tourOff = true; st.walk = null }
-    // 30 Nov: after Guided patient 2 his guide (Foundations) is still there to open on each step, shut to start with.
+    // 30 Nov: after the Guided patient his guide (Foundations) is still there to open on each step, shut to start with.
     if (!withYou(st.phase)) { st.brief = []; st.briefAt = 0; st.briefStep = step.id; st.notes = false }
     if (withYou(st.phase)) {
       if (step.kind === 'history') st.hist = freshHist()
       // v63: the first step opens with his pop-up, which asks whether to walk you through the case.
-      if (!st.greeted) { st.greeted = true; st.intro = 'g2'; st.introStep = step; st.briefStep = step.id; st.brief = []; st.briefAt = 0; st.notes = false; emit(); return }
+      if (!st.greeted) { st.greeted = true; st.intro = 'guided'; st.introStep = step; st.briefStep = step.id; st.brief = []; st.briefAt = 0; st.notes = false; emit(); return }
       // Walking you through: his notes for this step, talked through part by part (v53–55). A line carried over from
       // the step before (the tries rule) comes first. Not walking: the line stays on his card, and Notes opens them.
       // 1 Dec: no step notes to walk through any more; his briefings teach (lecture.tsx).
       st.brief = []; st.briefAt = 0; st.briefStep = step.id; st.notes = false
-    } else if (st.phase === 'g1') {
+    } else if (st.phase === 'base') {
       // v63: the first step opens with his pop-up; then each new kind of page gets its own short tour (unless skipped).
-      if (!st.greeted) { st.greeted = true; st.intro = 'g1'; st.introStep = step }
+      if (!st.greeted) { st.greeted = true; st.intro = 'base'; st.introStep = step }
       if (!st.tourOff && !st.seen.has(step.kind)) {
         st.seen.add(step.kind)
         const stops = [panelStop(step, mode, !st.toured), ...pageStops(step, mode, st.phase), ...(st.toured ? [] : TOUR)]
@@ -192,7 +192,7 @@ export const prof = {
     if (!st.line && !st.quiet) { const l = pointerLine(step); if (l) st.line = l }
     emit()
   },
-  /** AI history taking (Guided patient 2): after an answer, one short nudge if something slipped (histCoach.ts). */
+  /** AI history taking (the Guided patient, patient 2): after an answer, one short nudge if something slipped (histCoach.ts). */
   historyTurn(step: Step, t: Turn) {
     /* v87 (Samyak, 26 Nov): off. The prototype judged questions with word patterns, not AI, so the nudges ("Tell Daniel
        who you are first.") felt random. Bring back only when the scoring AI tags each question (11_Backend_Handoff). */
@@ -210,12 +210,12 @@ export const prof = {
   briefEnd() { st.briefAt = st.brief.length; st.notes = false; emit() },
   /** Hear the tips again: the briefing from its first line for this step. */
   briefAgain(step: Step) { startBrief(step, []); st.line = null; emit() },
-  /** His opening pop-up is answered. Guided 2: walk (yes) or not; Guided 1: tour (yes) or skip it. */
+  /** His opening pop-up is answered. Guided: walk (yes) or not; Baseline: tour (yes) or skip it. */
   introDone(yes: boolean) {
     const step = st.introStep
-    if (st.intro === 'g2') { st.walk = yes; if (step && !st.line) { const l = pointerLine(step); if (l) st.line = l } }
+    if (st.intro === 'guided') { st.walk = yes; if (step && !st.line) { const l = pointerLine(step); if (l) st.line = l } }
     // Skip the tour skips this page's; each new kind of page still gets its own short one (End stops it).
-    if (st.intro === 'g1' && !yes) { st.tour = null; if (afterTour) { st.line = { ...afterTour, n: Date.now() }; afterTour = null } }
+    if (st.intro === 'base' && !yes) { st.tour = null; if (afterTour) { st.line = { ...afterTour, n: Date.now() }; afterTour = null } }
     st.intro = null; st.introStep = null; emit()
   },
   /** Finish pressed with this step's part of the chart empty: he asks you to fill it in first. */
@@ -226,6 +226,13 @@ export const prof = {
   /** Open or close his notes to read (no talking). Closing them during the briefing ends it. */
   setNotes(o: boolean) { st.notes = o; if (!o && st.briefAt < st.brief.length) st.briefAt = st.brief.length; emit() },
   tourDone() { st.tour = null; st.tourShow = false; if (afterTour) { st.line = { ...afterTour, n: Date.now() }; afterTour = null } emit() },
+  /** 3 Dec (Samyak: "just like a button that says show me around… so that if people miss this or end it too early, they
+   *  can click on it again"): his menu's Show me around replays this page's tour, in full, in any phase: what the page
+   *  is, every part his How-to answers point at, then the patient, the chart and him. Technical help only. */
+  showAround(step: Step, mode: HistoryMode) {
+    const parts = howTos(step, mode, st.phase).filter((h) => h.show && !/^Where is the patient chart/.test(h.q)).map((h) => ({ sel: h.show!, text: h.a }))
+    st.open = false; st.line = null; st.tour = [panelStop(step, mode, true), ...parts, ...TOUR]; st.tourShow = false; st.tourN++; emit()
+  },
   /** Show me: close his menu, dim the page around the control and say what it does there. */
   showMe(sel: string[], text: string) { st.open = false; st.line = null; st.tour = [{ sel, text }]; st.tourShow = true; st.tourN++; emit() },
   /** Leaving a section: "Clean section." when every scored question in it was right first time (P1). */
@@ -233,7 +240,7 @@ export const prof = {
     if (st.scored.has(sec) && !st.missed.has(sec)) prof.say({ text: 'Nice. No slips in that section.', kind: 'own', carry: true })
   },
   /** The learner pressed Start on the patient's page: a fresh visit, with his hello and tours. */
-  start() { prof.reset(); fromStart = true },
+  start() { prof.reset(); lecture.newVisit(); fromStart = true },
   reset() { pending = null; afterTour = null; st.missed.clear(); st.scored.clear(); st.seen.clear(); st.greeted = false; st.toured = false; st.entered = ''; st.tour = null; st.line = null; st.open = false; st.hist = freshHist(); st.brief = []; st.briefSec = []; st.notes = false; st.briefAt = 0; st.briefStep = ''; st.intro = null; st.walk = null; st.tourOff = false; st.introStep = null; st.gate = null; st.oops = null; pointed.clear(); emit() },
 }
 
@@ -434,6 +441,13 @@ function ProfMenu({ step, headId, onStop }: { step?: Step; headId: string; onSto
         <p>How things work on this page</p>
       </header>
       {step && (
+        <div className="oc-prof-around">
+          <button type="button" className="oc-prof-around-b" onClick={() => prof.showAround(step, modeFor(step, historyMode))}>
+            <Icon name="compass" size={16} stroke={2} />Show me around
+          </button>
+        </div>
+      )}
+      {step && (
         <ul className="oc-prof-qs">
           {list.map((h, i) => {
             const on = openQ === i
@@ -493,7 +507,7 @@ export function StopConfirm({ onKeep, onStop }: { onKeep: () => void; onStop: ()
   )
 }
 
-/* ---------- 2. With you: a small card of his own, floating over the page (Guided patient 2) ----------
+/* ---------- 2. With you: a small card of his own, floating over the page (the Guided patient, patient 2) ----------
    Samyak, 25 Nov: "the professor needs to be its own thing… it doesn't need to be as huge… my biggest concern is that it
    gets in the way of everything else." So it floats (the page never changes height when he says more), you can drag it
    anywhere and it stays there, and the – folds him down to his face.
@@ -616,7 +630,7 @@ const sideSubs = new Set<() => void>()
 const setSideTalk = (v: boolean) => { if (v === sideTalk) return; sideTalk = v; sideSubs.forEach((f) => f()) }
 const useSideTalk = () => useSyncExternalStore((f) => { sideSubs.add(f); return () => sideSubs.delete(f) }, () => sideTalk)
 
-/* ---------- v72: his tile opens and closes his notes (Guided patient 2) ----------
+/* ---------- v72: his tile opens and closes his notes (the Guided patient, patient 2) ----------
    Samyak, 26 Nov: "the professor becomes the opener and closer of the tab… it's about the notes now… custom help is not
    something we are providing them. We're providing them with general help… you can use the professor to open or close
    the notes or provide some other helps as well." The old card (resting line, Help me think hints, fold down, drag) is
@@ -643,7 +657,7 @@ export function ProfCoach({ step }: { step: Step }) {
   const [arriving, setArriving] = useState(false)
   const [talking, setTalking] = useState(false)
   const [shut, setShut] = useState(0) // the line you closed, or that went by itself
-  // After Guided patient 2 his lines stay in his corner (ProfDock); this card is only his guide's opener.
+  // After the Guided patient his lines stay in his corner (ProfDock); this card is only his guide's opener.
   const line = withYou(p.phase) && p.line && p.line.kind !== 'tip' && (!p.line.step || p.line.step === step.id) ? p.line : null
   const live = line && shut !== line.n ? line : null
   const text = live ? (live.hint ? `${live.text} ${live.hint}` : live.text) : ''
@@ -753,7 +767,7 @@ export function ProfCoach({ step }: { step: Step }) {
 /* ---------- v82: Guide and Patient chart, on the patient's stage ----------
    Samyak, 26 Nov: the guide and the chart buttons were "very much hidden inside the layout… maybe on top of the canvas
    where the patient sits", and every box is a rounded rectangle, so they are too (not pills). They sit in the top-right
-   corner of the stage, where your eyes already are and where the panel opens from. Guide (Guided patient 2) carries a
+   corner of the stage, where your eyes already are and where the panel opens from. Guide (the Guided patient, patient 2) carries a
    small picture of him that moves when he talks; Patient chart (under 1200 px, where the chart is a drawer) says how many
    fields are empty. His own short lines (a check-in, a nudge, "Nice recovery") come as a note under the buttons. This
    replaces his floating card (ProfCoach, v72–v81, kept below but no longer shown). */
@@ -830,11 +844,11 @@ export function ProfStage({ step }: { step: Step }) {
   )
 }
 
-/* ---------- 1. The first patient's tour (Guided patient 1): it plays by itself ---------- */
+/* ---------- 1. The first patient's tour (the Baseline patient): it plays by itself ---------- */
 export type TourStop = { sel: string[]; text: string }
 const PANEL = ['.cp-grid > .cp-panel:first-child']
 /* 26 Nov (Samyak): the first stop on each new kind of page says what that page is and how it works, instead of the
-   same "each step's task goes here" every time. Guided patient 1 is technical help only: how the page works, never
+   same "each step's task goes here" every time. the Baseline patient is technical help only: how the page works, never
    what to ask, look for or choose. */
 function panelLine(step: Step, mode: HistoryMode): string {
   // 26 Nov (Samyak): one or two short sentences. The first version was "a wall of text".
@@ -969,7 +983,7 @@ export function ProfTour({ stops, onDone, show }: { stops: TourStop[]; onDone: (
   )
 }
 
-/* ---------- v64: his conversation (Guided patients 1 and 2) ----------
+/* ---------- v64: his conversation (the Baseline and Guided patients) ----------
    Samyak, 26 Nov: "when the overlay shows up, the professor is talking and has a much more of a bigger presence… like a
    conversation… one-way… a monologue… the professor would ideally look like the ones we have in the debrief… a chat box
    kind of thing… coming from a text message bubble… the professor opens up the notes and then goes through all of that,
@@ -977,34 +991,38 @@ export function ProfTour({ stops, onDone, show }: { stops: TourStop[]; onDone: (
    one bubble at a time, after a moment of typing, and he says it aloud; your answers are your own bubbles. Walking you
    through a step, his notes sit beside the chat with the part he's on lit. */
 const INTRO = {
-  g1: {
+  base: {
     // Technical help: how the pages work, never what to do medically.
-    lines: [`Hi, I’m ${PROF_NAME}.`, `I’ll be with you for ${FIRST}’s visit.`, 'Want me to show you around each page first? I’ll point out where things are and what to click.'],
+    // 3 Dec (Samyak): Baseline. He says up front that this visit is a baseline: help with OnCall, none with the medicine.
+    lines: [`Hi, I’m ${PROF_NAME}.`, `${FIRST}’s visit is your baseline. I won’t help with the medicine; I want to see what you already know.`, 'Want me to show you around each page first? I’ll point out where things are and what to click.'],
     yes: 'Show me around', no: 'I know my way around',
     afterYes: 'Great. Let’s start with this one.', afterNo: 'No problem. If you get lost, just click me at the top.',
   },
-  g2: {
+  guided: {
     // Medical help: what to do on each step for this patient, from his notes.
-    // 1 Dec: his briefings for this rotation were already shown (another Guided patient 2 in it). Nothing to choose.
-    lines: [`Hi, I’m ${PROF_NAME}.`, `I’ll be with you for ${FIRST}’s visit.`, 'Each page has a short briefing under Briefing, whenever you want it.'],
+    // 1 Dec: his briefings for this rotation were already shown (another the Guided patient in it). Nothing to choose.
+    lines: [`Hi, I’m ${PROF_NAME}.`, `I’ll be with you for ${FIRST}’s visit.`, 'I’m here to help you with the medicine: what to ask, what to examine and what to prescribe.', 'Each page has a short briefing under Briefing, whenever you want it.'],
     yes: 'Sounds good', no: '',
     afterYes: 'Great. Let’s start.', afterNo: '',
   },
   /* 30 Nov (Samyak): "the very first case that they do, we open this for the students". The learner's first Guided
      patient 2 (no briefing seen yet). 1 Dec (Samyak: "Before we had the line about them being confident or if they need
      help, I think I would like that back"): he asks again. Yes: each briefing opens by itself on its page. I'm
-     confident: none opens by itself; on its page he offers it in one line instead (pointerLine). */
+     confident: none opens by itself; on its page he offers it in one line instead (pointerLine).
+     3 Dec (Samyak): the hello now says he helps with the medicine (Baseline before it was interface help only), then
+     offers the briefing. Was: "At each new part of the visit, I can open my screen first and take you through a short
+     briefing on how to approach it." */
   g2first: {
-    lines: [`Hi, I’m ${PROF_NAME}.`, `I’ll be with you for ${FIRST}’s visit.`, 'At each new part of the visit, I can open my screen first and take you through a short briefing on how to approach it.', 'Would that help, or do you feel confident on your own?'],
+    lines: [`Hi, I’m ${PROF_NAME}.`, `I’ll be with you for ${FIRST}’s visit.`, 'I’m here to help you with the medicine: what to ask, what to examine and what to prescribe. Before each part of the visit, I can also walk you through how I’d approach it.', 'Would that help, or do you feel confident on your own?'],
     yes: 'Yes, take me through it', no: 'I’m confident',
-    afterYes: 'Great. Minimise it whenever you want to get on with the patient. It waits for you under Briefing.', afterNo: 'Sounds good. If you want one, it’s under Briefing on every page.',
+    afterYes: 'Great. Close it whenever you want to get on with the patient. It picks up where you stopped, under Briefing.', afterNo: 'Sounds good. If you want one, it’s under Briefing on every page.',
   },
-  /* 30 Nov (Samyak): the first Guided patient 2 of a later rotation. The basics were in an earlier rotation, so his
+  /* 30 Nov (Samyak): the first the Guided patient of a later rotation. The basics were in an earlier rotation, so his
      briefings here are this rotation's part only. */
   g2later: {
-    lines: [`Hi, I’m ${PROF_NAME}.`, `I’ll be with you for ${FIRST}’s visit.`, `At each new part of the visit, I can take you through what’s specific to ${ROTATION}.`, 'Would that help, or do you feel confident on your own?'],
+    lines: [`Hi, I’m ${PROF_NAME}.`, `I’ll be with you for ${FIRST}’s visit.`, 'I’m here to help you with the medicine.', `Before each part of the visit, I can also walk you through what’s specific to ${ROTATION}.`, 'Would that help, or do you feel confident on your own?'],
     yes: 'Yes, take me through it', no: 'I’m confident',
-    afterYes: 'Great. Minimise it whenever you want to get on with the patient. It waits for you under Briefing.', afterNo: 'Sounds good. If you want one, it’s under Briefing on every page.',
+    afterYes: 'Great. Close it whenever you want to get on with the patient. It picks up where you stopped, under Briefing.', afterNo: 'Sounds good. If you want one, it’s under Briefing on every page.',
   },
 }
 type Msg = { key: string; who: 'prof' | 'you'; text: string; quick?: boolean }
@@ -1038,7 +1056,7 @@ export function ProfTalk({ step }: { step: Step }) {
   const resetN = useLecture().resetN // the prototype bar's resets change which hello he gives
   const later = useMemo(() => lecture.newRotation(), [step.id, resetN]) // eslint-disable-line react-hooks/exhaustive-deps
   const all = useMemo(() => lecture.allMet(), [step.id, resetN]) // eslint-disable-line react-hooks/exhaustive-deps
-  const base = kind === 'g2' ? (all ? INTRO.g2 : later ? INTRO.g2later : INTRO.g2first) : kind ? INTRO[kind] : null
+  const base = kind === 'guided' ? (all ? INTRO.guided : later ? INTRO.g2later : INTRO.g2first) : kind ? INTRO[kind] : null
   // 1 Dec, prototype choice: briefings offered in his guide instead of opening by themselves; his hello says so.
   const script = base
   // v67: the walk-through moved to the side panel (ProfSide); this conversation is his hello and question only.
@@ -1212,7 +1230,7 @@ export function ProfTalk({ step }: { step: Step }) {
   )
 }
 
-/* ---------- v67: his notes on the side, and he talks them through (Guided patient 2) ----------
+/* ---------- v67: his notes on the side, and he talks them through (the Guided patient, patient 2) ----------
    Samyak, 26 Nov: "the whole idea is that he's alongside you, not taking over the screen… it can open up on the side
    like we had before with the notes, and the professor can just talk… whenever you're stuck or if you want help… a
    preset of information for them for every step… something on the side that they can open and close and have agency
@@ -1320,7 +1338,7 @@ export function ProfSide({ step }: { step: Step }) {
   )
 }
 
-/* ---------- v63: Finish held until this step's part of the chart is filled (Guided patients 1 and 2) ----------
+/* ---------- v63: Finish held until this step's part of the chart is filled (the Guided patient; not Baseline since 3 Dec) ----------
    v82 (Samyak, 26 Nov): a pop-up like the others, with one button. Fill in my chart opens the chart on the first empty
    field; once it's filled you press Finish again (no second move-on button). */
 const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine']

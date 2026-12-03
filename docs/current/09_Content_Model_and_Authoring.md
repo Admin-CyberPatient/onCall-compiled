@@ -49,7 +49,7 @@ interface Rotation {
   name: string          // learner-facing: 'Gastroenterology'
   blurb: string         // one sentence, learner-facing
   objectives: string[]  // learning objectives, written for faculty to approve (6 each today)
-  patients: string[]    // exactly 6 patient ids, in order: Guided 1, Guided 2, Supervised 1, Supervised 2, Independent 1, Independent 2
+  patients: string[]    // exactly 6 patient ids, in order: Baseline, Guided, Supervised 1, Supervised 2, Independent 1, Independent 2 (3 Dec)
   pool: string[]        // 0 or more patient ids; join OnCall shifts once the learner is signed off
   presentations: string[] // 6 strings, one per entry in `patients`, same order; equals each patient's `presentation`
   live?: boolean        // 12 Nov: false = unpublished (nobody new can start it; learners already in it finish it). Missing = on the site
@@ -197,8 +197,8 @@ The authoring tool should check every one of these (rules 1–20) before content
 
 **Rotations**
 1. `id` is unique, lowercase letters only (or with hyphens), and **never changes once learners have used it**. Rename with `name`, not `id`.
-2. Exactly **6** rotation patients, in phase order: positions 1–2 Guided, 3–4 Supervised, 5–6 Independent. Phase is worked out from position (`phaseOf(index)` = position ÷ 2), so reordering moves patients between phases.
-3. Order within the 6 goes from common, foundational presentations to acute or must-not-miss ones. Guided 1 is the learner's baseline (Progress compares against their first visit with it).
+2. Exactly **6** rotation patients, in phase order (3 Dec): position 1 Baseline, 2 Guided, 3–4 Supervised, 5–6 Independent. Phase is worked out from position (`phaseOf(index)` with `PHASE_SLOTS` in `src/types/index.ts`: Baseline [0,1), Guided [1,2), Supervised [2,4), Independent [4,6)), so reordering moves patients between phases. (Until 3 Dec: 1–2 Guided, `phaseOf` = position ÷ 2.)
+3. Order within the 6 goes from common, foundational presentations to acute or must-not-miss ones. Position 1 is the Baseline patient (Progress compares against the learner's first visit with it); it gets no medical help, so any patient of the rotation can sit there.
 4. *Retired 13 Nov:* there is no sign-off patient. (Older files with `signoff` still load: that patient joins the pool, with a warning.)
 5. The pool may be empty, but a rotation with an empty pool gives a signed-off learner nothing new on shifts (OB-GYN today). Warn, don't block.
 6. `presentations` has 6 entries matching the 6 patients' `presentation`, same order. (It's duplicated today; the authoring tool should write both from the patient, or the learner site should stop using `presentations`. See question A7.)
@@ -259,10 +259,10 @@ All reads go through `app/src/data/catalog.ts`. Screens never read `cases.json` 
 |---|---|
 | `ROTATIONS`, `PATIENTS`, `FIRST_SHIFT` | The loaded content. |
 | `rotation(id)`, `patient(id)` | Look-ups. `rotation()` falls back to the first rotation for an unknown id; `patient()` returns undefined. |
-| `phaseOf(index)` | Position in `patients` → Guided, Supervised or Independent. |
-| `statusOf(learner, id)` | new, paused, seen, locked (an earlier phase isn't finished) or premium (Free plan, past Guided). |
-| `doneCount`, `phaseState` | Patients finished per rotation and per phase. |
-| `rotationScores`, `startScores`, `combinedScores` | Competency scores from each patient's best visit; the baseline is the first visit with Guided 1. |
+| `phaseOf(index)` | Position in `patients` → Baseline, Guided, Supervised or Independent (`PHASE_SLOTS`). `phaseIds(r, phase)`, `phaseBefore(phase)` are new (3 Dec). |
+| `statusOf(learner, id)` | new, paused, seen, locked (an earlier phase isn't finished) or premium (Free plan, Supervised onwards: Baseline and Guided are free). |
+| `doneCount`, `phaseState` | Patients finished per rotation and per phase (`phaseState` now also returns `total` and `complete`, since phases are 1 · 1 · 2 · 2). |
+| `rotationScores`, `startScores`, `combinedScores` | Competency scores from each patient's best visit; the baseline is the first visit with the Baseline patient (position 1). |
 | `whoToSeeAgain`, `nextPatient` | Suggestions, from the rotation's patients in order. |
 | `OnCallBoard` pool | Pool patients of every signed-off rotation, minus ones already seen or on the current shift. "Assign me more patients" adds 3. |
 | `materialsFor(rotation)` | Rotation materials: the list written in the Admin (`Material[]`, type in `app/src/types/index.ts`), else `genericMaterials()`, built from `EXAM[rotation.id]` and the first 3 `presentations`. |
@@ -324,7 +324,7 @@ Samyak's words: "assign cases, assign rotations, make rotations, add cases, remo
 
 **Cases in a rotation**
 - Pick cases from the roster (search by name, category, diagnosis; faculty can see the diagnosis here).
-- Place 6 cases in the Guided, Supervised and Independent slots; drag to reorder.
+- Place 6 cases in the Baseline, Guided, Supervised and Independent slots (1 · 1 · 2 · 2, 3 Dec); drag to reorder.
 - Add and remove pool cases.
 - Write or edit each patient's learner-facing fields: presentation, complaint, setting, portrait. **First content job (Samyak, 9 Nov):** give the 58 pool patients without a `setting` one, so their shift cards stop showing an empty location line. Left for the authoring tool on purpose, not fixed in the learner site.
 - Show which cases are unassigned, and which are used where.
@@ -475,3 +475,6 @@ Newest at the bottom. One line per change: date · what changed · who must act.
 - **2026-12-01** · Tour places `phase-0`, `phase-1`, `phase-2` added on Rotations (a phase's pips and its two patients); the default Rotations tour's three phase stops use them instead of `path`.
 - 2026-12-01 (later) · Which page shows which briefing (oncall/): replaces the morning's entry. Eight briefings only (doc 34's 9 and 10 dropped, its parser off). `src/simulation/foundations.ts`: `HOME` (step title → the briefing that plays there), `playsHere(step)`, `foundationFor(step)` (Send Home → 8; hospital day: Inquiry 1, Physical Exam 2, Laboratory Tests 5, else 7; otherwise `HOME`, Final Diagnosis 6, else 7). By step title as the case names it, never a step id. No per-step professor notes are shown any more. The authoring tool needs only: which page title each briefing plays on, and which briefing every other page title points to (per first visit, hospital day and Send home).
 - 2026-12-01 · Rotation briefings (oncall/): doc 33 now holds briefings 1 and 2 for 10 rotations, only from the professor's points (doc 34); a rotation may have parts for some briefings and not others (Urology: 2 only). New in the format: a slide line `Reference: [title](url)` is a link (Cardiology's references), shown underlined and opening in a new tab; `inline()` reads `[text](https://…)` anywhere in slide text. The authoring tool's briefing editor will need a link field.
+- 2026-12-02 · Slot order (oncall/): in 5 rotations the patient with the professor's worked-example diagnosis moved to Guided patient 2, swapping with its occupant (cardio, resp, gastro, obgyn, uro; list in 06). No field changed. `content/rotations/` re-exported. · Learner site: nothing to change.
+- 2026-12-02 · Library specialty articles (oncall/): new read-only content file `src/data/librarySpecialty.json` (same shape as `library.json`: `collections`, `articles`), written by `scripts/library-docx.py` from a Word document. `LibArticle.skills?: string[]` (new, optional): the competencies an article helps with, by name. New collection slugs: `oncall-specialty-articles`, `specialty-eyes`, `specialty-skin`, `specialty-ent`. Not authored in the Admin. · Learner site: done.
+- **2026-12-03** · Rotation structure (oncall/, Samyak): 6 patients are now **1 Baseline · 1 Guided · 2 Supervised · 2 Independent** (was 2 · 2 · 2). No field added or removed and no patient moved: position 1 (was Guided 1) is now Baseline, position 2 (was Guided 2) is Guided. `Phase` gains `'Baseline'`; `PHASES`, `PHASE_SLOTS`, `phaseSize` (types) and `phaseIds`, `phaseBefore` (catalog) are new; `phaseOf` and `phaseState` read the slots. Rotation files: `readOnly.slot` reads "Baseline" and "Guided" for positions 1 and 2 (edited by hand in `content/rotations/`; the Admin's `SLOT_NAMES` in `src/admin/rotationFile.ts` still says Guided 1 / Guided 2, so `npm run rotations:export` would put the old names back until the Admin is redone; `slot` is read-only and ignored on upload). Tour places: `phase-0` … `phase-3` (Baseline, Guided, Supervised, Independent; `phase-3` new, `phase-0` now Baseline). Simulation phase ids: `base` · `guided` · `guidedR` · `sup` · `ind` (were `g1` · `g2` · `g2r`). · Admin: not changed (Samyak will redo it); its Rotations tab still draws three phases.

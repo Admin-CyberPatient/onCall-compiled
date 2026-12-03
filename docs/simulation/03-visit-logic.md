@@ -37,7 +37,7 @@ In order:
 3. **Day note gate (every phase).** If this is the last page of a hospital day and that day's progress note has an
    empty S, O, A or P, the professor's gate pop-up opens ("Write your Day 2 note… Subjective is still empty… Then
    press the same button again") and the visit waits. Pressing the button again checks again.
-4. **Chart gate (Guided 1, Guided 2, Guided 2 replay).** If the next step writes to a different chart tab and this
+4. **Chart gate (Guided and Guided replay; not Baseline since 3 Dec).** If the next step writes to a different chart tab and this
    tab still has empty fields (`emptyFields`), the gate pop-up opens ("Fill in your chart first. Part of History
    taking is still empty… Then press Continue"). It offers to take you to the chart's first empty field.
 5. Show the toast: "Submitted." In the OnCall look a scored question never says right or wrong here (the professor
@@ -56,7 +56,7 @@ no tries.
 
 - Tries per question: **Guided 3 · Supervised 2 · Independent 1** (`TRIES`).
 - Wrong, tries left: the professor's pop-up "Not quite" / "Still not it" with the tries used ("1 of 3"), a hint
-  (Guided 2 only: a thinking hint, never the answer; otherwise "Have another look…" / "Think back to what Daniel told
+  (Guided only: a thinking hint, never the answer; otherwise "Have another look…" / "Think back to what Daniel told
   you…"), button **Try again**. The page stays.
 - Wrong, no tries left: "Let's keep going. That's not the one. We'll go through it together in your debrief." The
   answer is locked and the visit moves on.
@@ -113,14 +113,14 @@ autoNote.ts. Production should get the flag from the lab data.
 The phase comes from the prototype bar (`sim-phase`). Production: from the learner's rotation (which patient of six)
 and whether this is a first attempt or a replay. What changes by phase:
 
-| | Guided 1 | Guided 2 | Guided 2 replay | Supervised | Independent |
+| | Baseline | Guided | Guided replay | Supervised | Independent |
 |---|---|---|---|---|---|
-| Tries | 3 | 3 | 3 | 2 | 1 |
+| Tries (wrong on the last one: "Let's keep going", Continue, next section) | 1 | 3 | 3 | 2 | 1 |
 | Professor's intro pop-up | yes, leads to his tour | yes, offers to walk you through | no | no | no |
 | Page tours | yes | no | no | no | no |
 | His notes and medical help | no | yes | no | no | no |
 | Hints after a miss | no | yes | no | no | no |
-| Chart gate between chart parts | yes | yes | yes | no | no |
+| Chart gate between chart parts | no (3 Dec) | yes | yes | no | no |
 | Day note gate | yes | yes | yes | yes | yes |
 | How do I… (technical help) | yes | yes | yes | yes | yes |
 

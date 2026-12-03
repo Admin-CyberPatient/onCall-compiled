@@ -37,7 +37,7 @@
     {
       "kind": "Reading",
       "title": "Common urology presentations",
-      "note": "Burning when passing urine, Dark urine and flank pain, Passing urine more often.",
+      "note": "Burning when passing urine, Passing urine more often, Dark urine and flank pain.",
       "skills": [
         "Decision making"
       ]
@@ -47,13 +47,13 @@
       "title": "Examining the abdomen and genitalia",
       "note": "Inspect, palpate, percuss, listen.",
       "skills": [
-        "Physical examination"
+        "Physical exam"
       ]
     },
     {
       "kind": "Grading",
       "title": "How this rotation is graded",
-      "note": "The seven skills and the 80% target."
+      "note": "The six skills and the 80% target."
     }
   ],
   "patients": [
@@ -70,27 +70,8 @@
       "caseId": "65c0feb20ee11689d9d3844d",
       "debrief": null,
       "readOnly": {
-        "slot": "Guided 1",
+        "slot": "Baseline",
         "diagnosis": "Acute Cystitis",
-        "onFirstShift": false,
-        "answerKey": "sample"
-      }
-    },
-    {
-      "id": "alberto-douglas",
-      "name": "Alberto Douglas",
-      "age": 38,
-      "sex": "Male",
-      "presentation": "Dark urine and flank pain",
-      "complaint": "I've noticed that my urine has a darker color, and I've been experiencing pain on the left side of my back.",
-      "setting": "Emergency, Bay 1",
-      "inpatient": false,
-      "portrait": "patients/alberto-douglas.png",
-      "caseId": "65c3e18fa0dfa56faf54768a",
-      "debrief": null,
-      "readOnly": {
-        "slot": "Guided 2",
-        "diagnosis": "Renal Stone",
         "onFirstShift": false,
         "answerKey": "sample"
       }
@@ -108,8 +89,27 @@
       "caseId": "65a59c190ef155c1c3b49d1e",
       "debrief": null,
       "readOnly": {
-        "slot": "Supervised 1",
+        "slot": "Guided",
         "diagnosis": "Benign Prostatic Hyperplasia",
+        "onFirstShift": false,
+        "answerKey": "sample"
+      }
+    },
+    {
+      "id": "alberto-douglas",
+      "name": "Alberto Douglas",
+      "age": 38,
+      "sex": "Male",
+      "presentation": "Dark urine and flank pain",
+      "complaint": "I've noticed that my urine has a darker color, and I've been experiencing pain on the left side of my back.",
+      "setting": "Emergency, Bay 1",
+      "inpatient": false,
+      "portrait": "patients/alberto-douglas.png",
+      "caseId": "65c3e18fa0dfa56faf54768a",
+      "debrief": null,
+      "readOnly": {
+        "slot": "Supervised 1",
+        "diagnosis": "Renal Stone",
         "onFirstShift": false,
         "answerKey": "sample"
       }

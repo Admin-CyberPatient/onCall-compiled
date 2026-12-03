@@ -16,7 +16,7 @@ To get a rotation's current file from the Admin (with any edits made there), ope
   - A new rotation `id` adds a rotation.
   - A new patient `id` adds a patient.
   - A patient left out of the file is removed from the rotation.
-- `patients` always has 6 entries in order: Guided 1, Guided 2, Supervised 1, Supervised 2, Independent 1, Independent 2. Use `null` for an empty slot.
+- `patients` always has 6 entries in order: Baseline, Guided, Supervised 1, Supervised 2, Independent 1, Independent 2 (3 Dec: was Guided 1, Guided 2). Use `null` for an empty slot. The Baseline patient is always the first.
 - `setting` is a place in the OnCall hospital: "Emergency, Bay 4", "Ward 3B, Bed 12", "Clinic room 2".
 - `presentation` never names the diagnosis. Learners see it before the visit.
 - `debrief: null` uses the generic debrief.

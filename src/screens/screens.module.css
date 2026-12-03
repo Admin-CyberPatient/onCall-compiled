@@ -179,6 +179,11 @@
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 /* Responsiveness pass (12 Nov): on the page column, so six tiles never squeeze into one row beside the sidebar. */
 @container page (max-width: 760px) { .phaseRow { grid-template-columns: 1fr; gap: 12px; } }
+/* 3 Dec: four phases, 1 · 1 · 2 · 2 patients; each tile the same width. Narrow: Baseline and Guided share a row, then
+   Supervised and Independent each take a full row. */
+.phaseRow.phaseRow4 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2fr) minmax(0, 2fr); }
+.pair.pairOne { grid-template-columns: minmax(0, 1fr); }
+@container page (max-width: 760px) { .phaseRow.phaseRow4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .phaseWide { grid-column: 1 / -1; } }
 
 /* Debrief: what's next (rotation path + small patient cards) */
 .next { gap: 14px; }
@@ -320,6 +325,7 @@ li.certMeta { gap: 6px; }
 .asPhone .grid, .asPhone .grid3 { grid-template-columns: 1fr; }
 .asPhone .grid4 { grid-template-columns: 1fr; }
 .asPhone .phaseRow { grid-template-columns: 1fr; gap: 12px; }
+.asPhone .phaseRow.phaseRow4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .asPhone .phaseWide { grid-column: 1 / -1; }
 
 .asPhone .dbGrid { grid-template-columns: 1fr; }
 
@@ -620,6 +626,10 @@ a.refTitle { text-decoration: underline; text-underline-offset: 3px; }
 .ypPath { display: flex; flex-wrap: nowrap; align-items: flex-start; gap: 0; padding: 0; position: relative; }
 .ypPath .ypStage { flex: 2 1 0; padding-right: 0; gap: 8px; min-width: 0; }
 .ypPath .ypStageEnd { flex: 1 1 0; }
+/* 3 Dec: one-patient phases (Baseline, Guided) are half as wide; Baseline's name carries a hatched underline so it
+   never reads as a first Guided patient. */
+.ypPath .ypStageOne { flex: 1 1 0; }
+.ypStageBase .ypStageName { text-decoration: underline 2px; text-decoration-style: dashed; text-underline-offset: 4px; text-decoration-color: var(--theme-learn); }
 .ypPath .ypStage::after { display: none; }
 .ypPips { display: flex; gap: 8px; align-items: center; padding-right: 10px; position: relative; }
 .ypPips::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: var(--hair); transform: translateY(-50%); }

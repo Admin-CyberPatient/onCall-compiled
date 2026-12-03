@@ -7,7 +7,7 @@ rotations, progress, debrief) is the OnCall app in this repository's `src/`; **t
 the visit with one patient, from the moment the learner presses Start on OnCall's patient page to the end of the visit
 (30 Nov 2026: the two prototypes were combined; see `docs/SIMULATION_IN_ONCALL.md`).
 
-A learner works through **rotations**. Each rotation has 6 patients: **2 Guided · 2 Supervised · 2 Independent**.
+A learner works through **rotations**. Each rotation has 6 patients: **1 Baseline · 1 Guided · 2 Supervised · 2 Independent** (3 Dec; Baseline is the first: interface help only, no medical help, one try).
 The phase decides how much help the professor gives and how many tries a question allows. After the visit, a debrief
 (not in this repo) scores six competencies from what the learner did and wrote.
 
@@ -17,12 +17,12 @@ The phase decides how much help the professor gives and how many tries a questio
 |---|---|
 | Patient | One case. Never "case" in learner copy. |
 | Visit | One attempt at a patient, start to finish. |
-| Phase | Guided 1, Guided 2, Supervised, Independent. In the prototype: `g1`, `g2`, `g2r` (Guided 2 replay), `sup`, `ind` (`src/simulation/profHelp.ts`). |
+| Phase | Baseline, Guided, Supervised, Independent. In the prototype: `base`, `guided`, `guidedR` (Guided replay), `sup`, `ind` (`src/simulation/profHelp.ts`; were `g1`, `g2`, `g2r` until 3 Dec). |
 | Section | A part of the visit: Initial assessment, Ancillary, Decisions, Day 1 … Day n (code: `POD1` … `PODn`), Send home. |
 | Step / page | One screen inside a section, with one task (History taking, Physical exam, Working diagnosis…). |
 | Chart | The patient chart the learner writes in, on the right of every page. Part of the score. |
 | Professor | Professor Bailey, the teacher inside the simulation. Outside the simulation it's the charge nurse (Grace); she never appears here. |
-| Tries | How many attempts a scored question allows: Guided 3, Supervised 2, Independent 1. History taking has none. |
+| Tries | How many attempts a scored question allows: Baseline 1, Guided 3, Supervised 2, Independent 1. History taking has none. |
 | Hospital day | `POD1` … `POD10`. Each day has its own pages and a SOAP progress note. |
 
 ## A visit, start to finish
@@ -51,7 +51,7 @@ The phase decides how much help the professor gives and how many tries a questio
    - Send home: Home orders → Recommendations → Consultations → Medication → Follow up
 6. **Submitting a page** saves it and moves on; there is no going back. A scored question uses the **tries rule**
    (professor pop-up "Not quite", tries left; out of tries, the visit moves on and it's discussed in the debrief).
-7. **Chart gates.** In Guided phases you can't leave a part of the chart empty when the next page moves to another
+7. **Chart gates.** In the Guided phase (not Baseline, 3 Dec) you can't leave a part of the chart empty when the next page moves to another
    part: the professor asks you to fill it in first. In every phase, you can't leave a hospital day without its
    progress note (S, O, A, P).
 8. **End of the visit.** If chart fields are still empty, a check lists them ("Go to the chart" or "Finish anyway").

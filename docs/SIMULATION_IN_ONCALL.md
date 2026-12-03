@@ -68,7 +68,7 @@ type Props = {
 | The paused patient | OnCall's learner state (`learner.paused`), in memory | The visit record (`status: paused`, `currentStepId`) |
 | The score at the end | `visitScore()` → nearest band → the band's illustrative scores per competency | Scored on the server per competency, from the answers, the chart and the history transcript (`docs/current/21_EPA_Feedback_and_AI_Scoring_Criteria.md`, `docs/simulation/reference/scoring-references.md`) |
 | The debrief's content | The band's illustrative Breakdown and professor feedback (modelled on real reports), **not this visit's answers** | Generated from this visit's attempt and the case's answer key (`skills/`, `docs/current/19`–`22`) |
-| The professor's phase | From the prototype bar (`sim-phase`, default Guided 2) | From the learner's rotation: which of the six patients this is, and replay or not |
+| The professor's phase | From the prototype bar (`sim-phase`, default Guided) | From the learner's rotation: which of the six patients this is, and replay or not |
 | History mode, Your English | Prototype bar; AI conversation by default | Chosen on OnCall's voice overlay (not built there yet) and kept on the learner's profile |
 | The doctor's voice | The simulation's first voice; OnCall's overlay choice (`learner.voice`) isn't passed in | Passed in when the visit starts |
 | Time spent | Counted per page in a ref, not sent to OnCall | Active time on the server, shown only as "Time spent" on the debrief |
@@ -118,7 +118,7 @@ The screen size is one setting (`oncall-demo-device` in localStorage). The simul
 | Concept | OnCall (`src/`) | Simulation (`src/simulation/`) |
 |---|---|---|
 | A patient id | `PatientId` string, e.g. `daniel-carter` (`cases.json`) | `CASE.id`: `daniel` / `eric` (`data.ts`) |
-| Phase | Guided · Supervised · Independent (`rotation.phases`), patient 1–6 | `g1` · `g2` · `g2r` (Guided 2 replay) · `sup` · `ind` (`profHelp.ts`) |
+| Phase | Baseline · Guided · Supervised · Independent (`phaseOf`, patient 1–6; 3 Dec) | `base` · `guided` · `guidedR` (Guided replay) · `sup` · `ind` (`profHelp.ts`; were `g1` · `g2` · `g2r`) |
 | Sections | — | `Initial Assessment`, `Ancillary`, `Decisions`, `POD1`…`POD10` (Day 1…10), `Send Home` |
 | Score | 0–100 per competency, `null` if not tested; Overall = average of non-null | `score(step, value)` per page, 0–100 share of key lines found; `null` if unscored |
 | Quality / band | `excellent` · `strong` · `average` · `weak` (`data/bands.ts`) | — |

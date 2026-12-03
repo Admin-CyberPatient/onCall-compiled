@@ -47,13 +47,13 @@
       "title": "Examining the knee, shoulder and back",
       "note": "Inspect, palpate, percuss, listen.",
       "skills": [
-        "Physical examination"
+        "Physical exam"
       ]
     },
     {
       "kind": "Grading",
       "title": "How this rotation is graded",
-      "note": "The seven skills and the 80% target."
+      "note": "The six skills and the 80% target."
     }
   ],
   "patients": [
@@ -70,7 +70,7 @@
       "caseId": "65f1d29a387f2fe51272c7bf",
       "debrief": null,
       "readOnly": {
-        "slot": "Guided 1",
+        "slot": "Baseline",
         "diagnosis": "Ankle Sprain",
         "onFirstShift": false,
         "answerKey": "sample"
@@ -89,7 +89,7 @@
       "caseId": "65bade4a0ee11689d9d0a042",
       "debrief": null,
       "readOnly": {
-        "slot": "Guided 2",
+        "slot": "Guided",
         "diagnosis": "Lumbar Disc Herniation",
         "onFirstShift": false,
         "answerKey": "sample"

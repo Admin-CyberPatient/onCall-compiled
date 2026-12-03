@@ -49,7 +49,7 @@ Recorded but no longer said (kept, harmless): plan-02, welcome-hello, account-01
 | welcome-path | Welcome | Rotations are where you learn, and shifts are where you perform. You start on one rotation and see its patients one at a time. Score well across them and you get that rotation’s certificate. Once you have it, I’ll start putting you on shifts, and you move on to the next rotation. |
 | welcome-patients | Welcome | I’ll book your patients in. With each one, you take a history, examine them, order the tests you need, treat them, and write up a note. |
 | welcome-debrief | Welcome | After each patient, one of our professors goes over the visit with you. They score your six skills and tell you what to work on. |
-| welcome-rotation | Welcome | I’ve put you on the rotation you see here, from your sign-up answers. It has six patients. You get a lot of help with the first two, less with the next two, and the last two you do on your own. |
+| welcome-rotation | Welcome | I’ve put you on the rotation you see here, from your sign-up answers. It has six patients. The first is your baseline, to see what you already know. Then you get a lot of help, then less, and the last two you do on your own. | **3 Dec: re-record** (1 Baseline · 1 Guided · 2 · 2)
 | welcome-certificate | Welcome | To earn the certificate, get 80 percent in all six skills. Only your best try with each patient counts, so seeing someone again can’t lower your score. The certificate goes on your portfolio, and it opens shifts. |
 | welcome-shifts | Welcome | Shifts are where you perform. Once you have the certificate, I’ll start putting you on shifts. On a shift I send you a few patients at once, and each rotation you finish adds more. |
 | welcome-progress | Welcome | Your scores go on your Progress page, with your certificates beside them. You can share your certificates with anyone. |
@@ -58,15 +58,16 @@ Recorded but no longer said (kept, harmless): plan-02, welcome-hello, account-01
 | start-01 | Show me where to start | This is where you’ll see your current patient. Here’s the first one on your list today. |
 | start-02 | Show me where to start | Click this button to meet them. |
 | start-03 | Show me where to start | I spoke to your patient when they came in, and this is what they told me. You can talk to them to find out what’s going on. |
-| start-04 | Show me where to start | Your professor will guide you through every visit. This first one is your baseline, so you’ll be shown where to go next, but you won’t get any hints. |
+| start-04 | Show me where to start | **Re-record (3 Dec), now:** This first one is your baseline. Your professor shows you how OnCall works, but gives no hints, so we see what you already know. |
 | start-05 | Show me where to start | Click this button to start whenever you’re ready. You can take a break during the visit and come back to it later. |
 | tour-home-01 | Show me around: home | This is who’s next. I always put your next patient at the top. |
-| tour-home-02 | Show me around: home | Six patients a rotation, two at a time. Guided first, then Supervised, then Independent, and your professor steps back a bit each time. |
+| tour-home-02 | Show me around: home | Six patients a rotation. Your baseline first, then Guided, Supervised and Independent, and your professor steps back a bit each time. | **3 Dec: re-record**
 | tour-home-03 | Show me around: home | I keep an eye on your skills here. See the grey ring? That’s 80%, and that’s what you’re aiming for. |
 | tour-home-04 | Show me around: home | Your weekly goal, set from the time you gave me. Each patient you finish fills in that day. Shift patients count too. |
 | tour-home-05 | Show me around: home | And this is me. If you’re not sure who to see or where something is, just ask. |
 | tour-home-06 | Show me around: home | Have a look at Rotations when you’re done here. I’ll show you who I’ve lined up. |
-| tour-rotations-01 | Show me around: rotations | Two Guided patients first. Your professor shows you around on the first, then talks you through the second, with hints. Three tries at each answer. |
+| tour-rotations-01 | Show me around: rotations | First, your baseline. One patient, so we see what you already know. Your professor shows you how things work, but there’s no medical help, and one try at each answer. | **3 Dec: re-record**
+| tour-rotations-01b | Show me around: rotations | Then one Guided patient. Your professor talks you through it, with hints, and you get three tries at each answer. | **3 Dec: new, record**
 | tour-rotations-02 | Show me around: rotations | Then two Supervised. Your professor still shows you where to go next, but the hints stop, and you’re down to two tries. |
 | tour-rotations-03 | Show me around: rotations | The last two are Independent. No help and one try at each answer, the same as a real shift. I’ll open each phase once you’ve finished the one before. |
 | tour-rotations-04 | Show me around: rotations | These are your six patients. Click one to open their page. |

@@ -19,7 +19,7 @@ in `docs/simulation/history/backend-handoff-notes.md`.
 ## Suggested data model
 
 ```text
-Visit            id, learnerId, caseId, rotationId, phase (g1 | g2 | sup | ind), replay: bool,
+Visit            id, learnerId, caseId, rotationId, phase (base | guided | sup | ind), replay: bool,
                  historyMode (ai | click), doctorVoice, lang, status (active | paused | finished),
                  currentStepId, startedAt, pausedAt, finishedAt, professor: { introAnswered, walkThrough, toursSeen[] }
 StepAnswer       visitId, stepId, value (JSON, shapes in 03), submittedAt, tries, settled (right | out), timeOnStep
@@ -67,7 +67,7 @@ decision: `docs/DEVELOPER_DECISIONS.md`. The mapping is in `docs/SIMULATION_IN_O
 | **Briefings** | `localStorage` `oc-briefings` (`lectureStore.ts`): basics seen, opened-by-itself per section and rotation, saved place; content in `foundations.json` built from docs 32 and 33 | On the learner's record, so the first-rotation vs later-rotation rule and the saved place follow them across devices; basics and rotation parts served from authoring with a doctor's or professor's sign-off and a version | `BriefingRecord` + `BriefingInRot` above; all rules in [12-briefings.md](12-briefings.md) |
 | **Answer keys and scoring** | Keys in the bundle; `score()` = share of key lines found | Server-side keys and the platform's real scoring | Submit endpoint returns only right/wrong and tries |
 | **Tries rule** | In the browser (`useTries`), phase from the prototype bar | Phase and first-attempt flag from the learner's rotation; every try stored | Log each try with step id and the kind of mistake |
-| **Phase** | `sim-phase` in localStorage | Which of the rotation's six patients this is (Guided 1–2, Supervised 1–2, Independent 1–2) and replay or not | On the visit record |
+| **Phase** | `sim-phase` in localStorage | Which of the rotation's six patients this is (Baseline, Guided, Supervised 1–2, Independent 1–2) and replay or not | On the visit record |
 | **AI patient** | Key-word match to the case's question list (`aiPatient.ts`) | A language model playing the patient from the case file, answering only what the case supports | Keep the classifier (question → case question ids) separate from the reply; store the transcript |
 | **History scoring** | Required questions asked | Required / Relevant / Irrelevant from matched ids, plus the communication checks, scored by AI from the transcript (`docs/simulation/reference/scoring-references.md`, 21 §5) | — |
 | **Speech to text** | Web Speech API (or the artifact's dictation) | Stays in the browser: `react-speech-recognition`. Port `turnWait`, the draft, `GRACE_MS`; tap-to-talk on Chrome Android | 05 |

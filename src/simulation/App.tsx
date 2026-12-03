@@ -195,7 +195,7 @@ export function App({ base, onStop, onExit, onFinish }: Props) {
     let next = STEPS.indexOf(step) + 1
     const opt = OPTIONAL_AFTER[step.id]
     if (opt && value === opt.choice && STEPS[next]?.id === opt.skip) next += 1
-    // v63, Guided 1 and 2: you can't leave a part of the chart (History Taking, Physical Exam…) with it still empty.
+    // v63, Baseline and Guided: you can't leave a part of the chart (History Taking, Physical Exam…) with it still empty.
     if (gate?.stepId === step.id) prof.setGate(null)
     // 26 Nov (Samyak): the last page of a hospital day waits for that day's progress note (S, O, A, P), in every phase.
     const day = look === 'oncall' ? podOf(step.section) : 0
@@ -204,7 +204,9 @@ export function App({ base, onStop, onExit, onFinish }: Props) {
       prof.setGate({ stepId: step.id, tab: 'Progress Notes', day, next: () => { prof.setGate(null); if (to) go(to.id); else finish() } })
       return
     }
-    const guided = look === 'oncall' && (phase === 'g1' || phase === 'g2' || phase === 'g2r')
+    // 3 Dec: not on Baseline, which plays like Independent (only the end-of-visit check), so its score shows what the
+    // learner does unprompted. Flagged in 04.
+    const guided = look === 'oncall' && (phase === 'guided' || phase === 'guidedR')
     if (guided && STEPS[next] && STEPS[next].chartTab !== step.chartTab) {
       const a2 = { ...answers, [step.id]: value }
       if (emptyFields(chart, a2, step.chartTab, step.section).some((f) => f.tab === step.chartTab)) {
@@ -268,9 +270,9 @@ export function App({ base, onStop, onExit, onFinish }: Props) {
     <SimCtx.Provider value={sim}>
       {look === 'oncall' ? (
         <OnCallFrame showPatient showStop={!!step} onStop={stop} professor={step && <ProfDock step={step} onStop={stop} />}>
-          {/* The first patient (Guided 1): he shows you round, by himself, then goes away. */}
-          {/* v63: Guided 1 and 2 open with his pop-up; the tour waits for it. */}
-          {step && look === 'oncall' && (phase === 'g1' || withYou(phase)) && <ProfTalk step={step} />}
+          {/* The first patient (Baseline): he shows you round, by himself, then goes away. */}
+          {/* v63: Baseline and Guided open with his pop-up; the tour waits for it. */}
+          {step && look === 'oncall' && (phase === 'base' || withYou(phase)) && <ProfTalk step={step} />}
           {step && tour && !intro && <ProfTour key={tourN} stops={tour} show={tourShow} onDone={prof.tourDone} />}
           {step && gate && gate.stepId === step.id && !gate.hidden && (
             <ProfGate key={gate.stepId} tab={CHART_NAME[gate.tab as ChartTab] ?? gate.tab} day={gate.day}
@@ -280,7 +282,7 @@ export function App({ base, onStop, onExit, onFinish }: Props) {
               onChart={() => { if (gate.day) setChartState((c) => ({ ...c, podDay: `Day ${gate.day}` })); setTab(gate.tab as ChartTab); requestAnimationFrame(() => window.dispatchEvent(new CustomEvent(GOTO_EMPTY, { detail: gate.tab }))) }}
               onNext={gate.next} onClose={() => prof.setGate({ ...gate, hidden: true })} />
           )}
-          {/* Guided patient 2: he's with you, in a small card of his own that floats over the page. */}
+          {/* the Guided patient: he's with you, in a small card of his own that floats over the page. */}
           {/* v82: Guide and Patient chart on the patient's stage (his floating card, ProfCoach, is no longer shown). */}
           {step && look === 'oncall' && <ProfStage step={step} />}
           {/* v84: 1200 px and wider (chart on screen), his card beside his guide, as in v81. */}

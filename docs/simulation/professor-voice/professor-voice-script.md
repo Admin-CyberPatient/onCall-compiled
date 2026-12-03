@@ -52,7 +52,7 @@ On the very first page, the line ends with: *"Once you submit a page, you can’
 
 | ID | Page | Line |
 |---|---|---|
-| point-01 | History taking, AI | Choose Talk or Type, then ask. Daniel answers like a person would. |
+| point-01 | History taking, AI | **Re-record (3 Dec), now:** Press Talk to Daniel and ask out loud, or use the keyboard beside it to type. Daniel answers like a person would. (Was: Choose Talk or Type, then ask. Daniel answers like a person would. |
 | point-02 | History taking, click-through | Pick a topic, then a question. Daniel’s answer shows on the picture. |
 | point-03 | Physical exam | Pick a tool, then click where on Daniel to use it. |
 | point-04 | One answer, two options | Pick one, then submit. |

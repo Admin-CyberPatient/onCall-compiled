@@ -49,8 +49,10 @@ export function Lecture({ step }: { step: Step }) {
   // The first time: after his hello, with nothing else asking for the learner's attention.
   useEffect(() => {
     // 1 Dec: only on the briefing's own page (playsHere); other pages point to it (professor.tsx, pointerLine).
-    if (!f || !playsHere(step) || !withYou(p.phase) || p.walk === false || p.intro || p.gate || p.oops || p.tour || lecture.seen(f.n)) return
-    const t = window.setTimeout(() => lecture.autoOpen(f.n, stepLabel(step)), 450)
+    if (!f || !playsHere(step) || !withYou(p.phase) || p.walk === false || p.intro || p.gate || p.oops || p.tour) return
+    // 3 Dec: after Yes (walk true), it opens on each briefing page of this visit, even if an earlier try already saw it.
+    if (p.walk === true ? lecture.shownThisVisit(f.n) : lecture.seen(f.n)) return
+    const t = window.setTimeout(() => (p.walk === true ? lecture.openForVisit(f.n, stepLabel(step)) : lecture.autoOpen(f.n, stepLabel(step))), 450)
     return () => clearTimeout(t)
     // 2 Dec (Samyak: "the reset doesn't work"): lec.resetN re-runs this after the prototype bar's Reset briefings or As a
     // later rotation, so the briefing for the page you're on opens again at once, in its new way (basics first, or the
@@ -378,7 +380,7 @@ function Player({ f, mode }: { f: Foundation; mode: DeckMode }) {
     const key = (e: KeyboardEvent) => {
       const el = e.target instanceof Element ? e.target : document.body
       if (el.closest('input, textarea, select, [contenteditable]')) return
-      if (e.key === 'Escape') { e.preventDefault(); lecture.minimise(true); return }
+      if (e.key === 'Escape') { e.preventDefault(); lecture.close(); return }
       if (tab !== 'talk') return
       if (e.key === 'ArrowRight') { e.preventDefault(); go(s + 1) }
       else if (e.key === 'ArrowLeft') { e.preventDefault(); go(s - 1) }
@@ -416,7 +418,7 @@ function Player({ f, mode }: { f: Foundation; mode: DeckMode }) {
   }
 
   return createPortal(
-    <div className="oc-lec-ov" onPointerDown={(e) => { if (e.target === e.currentTarget) lecture.minimise(true) }}>
+    <div className="oc-lec-ov" onPointerDown={(e) => { if (e.target === e.currentTarget) lecture.close() }}>
       <section ref={dlg} tabIndex={-1} className={`oc-lec oc-lec-${tab}`} data-part={tab === 'talk' && slide.rot ? 'rot' : undefined} data-sample={SAMPLE() || undefined} role="dialog" aria-modal="true" aria-labelledby="oc-lec-title">
         <header className="oc-lec-head">
           <h2 id="oc-lec-title">{title}</h2>
@@ -432,8 +434,9 @@ function Player({ f, mode }: { f: Foundation; mode: DeckMode }) {
             </div>
           )}
           <div className="oc-lec-win">
-            <button type="button" onClick={() => lecture.minimise(true)} aria-label="Minimise: carry on with the patient" title="Minimise (Esc)"><Icon name="minimise" size={18} /></button>
-            <button type="button" onClick={() => lecture.close()} aria-label="Close the briefing" title="Close"><Icon name="x" size={18} /></button>
+            {/* 3 Dec (Samyak: "either you're watching the slides or you're doing something"): no minimise or mini player.
+                Close, Esc or a click outside closes it; it reopens where you stopped, under Briefing. */}
+            <button type="button" onClick={() => lecture.close()} aria-label="Close the briefing" title="Close (Esc)"><Icon name="x" size={18} /></button>
           </div>
         </header>
 
@@ -497,7 +500,7 @@ function Player({ f, mode }: { f: Foundation; mode: DeckMode }) {
                   <p className="oc-lec-say" key={`${s}-${k}-${ended}-${resumed.current}`} aria-live="off">{saying}</p>
                 )}
                 {lec.auto && !ended && (
-                  <p className="oc-lec-tip">Minimise any time to carry on with the patient. I’ll wait where we stopped, under Briefing.</p>
+                  <p className="oc-lec-tip">Close it any time to carry on with the patient. It picks up where we stopped, under Briefing.</p>
                 )}
               </aside>
             </div>
