@@ -718,3 +718,7 @@ The page now plays the real Player in a frame (`src/admin/BriefingFrame.tsx`, ro
 
 ### 3 Dec 2026 (latest) · oncall pushed; developers' briefings guide · Info
 `oncall/docs/BRIEFINGS_FOR_DEVELOPERS.md` is the developers' guide to briefings; its §8 lists the professor's assets CyberPatient still has to add. Everything in oncall/ (Admin included) pushed to Admin-CyberPatient/onCall-compiled. Admin chat: pull before editing.
+
+### 3 Dec 2026 (latest) · Admin → Briefings: basics or one rotation; drafts live by group · Info
+The page plays the basics alone or one rotation's part alone (`adminDeck`, `briefingFrameProtocol.ts`; `lecture.tsx` handles a one-part deck). Drafts go live by group (the basics, or a rotation). Learner behaviour unchanged. Admin chat: nothing to do.
+

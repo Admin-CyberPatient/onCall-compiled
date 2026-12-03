@@ -6,9 +6,8 @@
 // learner's saved place. Prototype and production alike: the Admin should reuse the learner's player, never a copy.
 import { useEffect, useLayoutEffect, useMemo, useState } from 'react'
 import { Player, type LecCtl } from '../simulation/lecture'
-import { deckOf } from '../simulation/foundations'
 import { mountSimStyles } from '../simulation/simStyles'
-import type { FrameLoad, FromFrame, ToFrame } from './briefingFrameProtocol'
+import { adminDeck, type FrameLoad, type FromFrame, type ToFrame } from './briefingFrameProtocol'
 
 const FRAME_CSS = `
 html, body { background: transparent !important; margin: 0; overflow: hidden; }
@@ -39,7 +38,7 @@ export default function BriefingFrame() {
     tell({ type: 'oc-brief-ready' })
     return () => { window.removeEventListener('message', on); window.speechSynthesis?.cancel() }
   }, [])
-  const deck = useMemo(() => load ? deckOf(load.load.f, load.load.rotation, 'full', load.load.rotation ? load.load.part : null) : [], [load])
+  const deck = useMemo(() => load ? adminDeck(load.load.f, load.load.rotation, load.load.part) : [], [load])
   if (!load || !deck.length) return null
   const start = Math.min(Math.max(0, load.load.start), deck.length - 1)
   const ctl: LecCtl = {

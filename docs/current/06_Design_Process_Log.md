@@ -3612,3 +3612,16 @@ Samyak, on the first version: "the briefing page is very confusing… the previe
 ### 3 Dec 2026 · Briefings guide for developers; pushed to GitHub
 
 Samyak: "push everything to GitHub… Make sure that the devs know about how briefings work as well and how to implement it… the only thing that this is missing is the professor's assets, which just let them know that they need to add it there." New `oncall/docs/BRIEFINGS_FOR_DEVELOPERS.md` (content, packs, scenes, the player, Admin → Briefings, production, and §8 the professor's missing assets: final portrait and photos, recordings for everything not yet recorded, licensed slide pictures), linked from DEVELOPERS.md, docs/README.md and docs/simulation/12-briefings.md. The whole oncall/ folder, Admin included, pushed to Admin-CyberPatient/onCall-compiled.
+
+### 3 Dec 2026 · Briefings page: the basics or one rotation, never both; drafts go live by group
+
+Samyak: "whenever we are working on inside a rotation and we're not working on the basics, I only want to see the stuff inside that rotation… what does drafts for briefing one mean?… shouldn't the live version just say… make basics live, make all of gastroenterology live… I don't think [every page] is needed… what is with this three drafts? Why are some things in drafts, some things are not in drafts? Like, I'm extremely confused."
+- **One part at a time.** "Which part": The basics (every rotation), or "Cardiology only". A rotation plays only its own part, opened by its title slide with the lines a later rotation hears (`adminDeck` in `briefingFrameProtocol.ts`; `lecture.tsx` treats a deck with one part as one part). A rotation with nothing for that briefing says so. **Learners are unchanged:** the first time, the basics then the rotation's part; in a later rotation, the rotation's part, the basics a tap away (12-briefings §4).
+- **Names, not numbers.** The Briefing picker says "History taking", not "1. History taking".
+- **Drafts by group.** "Drafts for briefing 1" (three rows: the basics' documentation slide, the basics' scenes, the rotation's part, each from a different pack) is now "Drafts: not live yet", one row per group: The basics, then each rotation, with what it adds, which briefings, Live / Not live / Partly live, and **Make the basics live** / **Make all of {rotation} live** / **Take it off**. Remove is gone from drafts. The intro says what live and drafts are.
+- Checked: type-check, widths, build. Not seen: no browser opened.
+
+
+### 3 Dec 2026 · Briefings page: the player follows the dropdowns
+
+Samyak: "if I change things from the drop down, the viewer doesn't change… I switched from basics to respirology, the viewer still showed me basics." Switching Desktop/Tablet/Phone did update it, because that reloads the frame. Now the frame reloads whenever what it plays changes (briefing, part, drafts, a pack): its key is the screen plus a fingerprint of the content (`Briefings.tsx`, `loadKey`). Jumping to a slide stays a message. Why the message alone didn't update it wasn't found without a browser. Checked: type-check, widths, build.

@@ -212,12 +212,13 @@ export function Player({ f, mode, rotation, deck: given, ctl: own, sample, endLa
   /* 2 Dec (Samyak): the two parts, told apart and easy to move between. A briefing with a rotation part is one deck:
      the basics, then the rotation's part, each opened by a title slide (foundations.ts, deckOf). The switch in the
      header shows which part is playing and goes to the other, back to where they were in it. */
-  const hasRot = deck.some((d) => d.rot)
+  // Two parts only when the deck has both (Admin → Briefings plays a rotation's part on its own, 3 Dec).
+  const hasRot = deck.some((d) => d.rot) && deck.some((d) => !d.rot)
   const rotAt = deck.findIndex((d) => d.rot)
   const basicsAt = hasRot ? deck.findIndex((d) => d.chapter === 'basics') : 0
   /** The two parts in the order they play: the basics first, or (a later rotation) the rotation's part first. */
   const split = hasRot ? Math.max(rotAt, basicsAt) : deck.length
-  const groups = hasRot ? [{ rot: !!deck[0].rot, from: 0, to: split }, { rot: !deck[0].rot, from: split, to: deck.length }] : [{ rot: false, from: 0, to: deck.length }]
+  const groups = hasRot ? [{ rot: !!deck[0].rot, from: 0, to: split }, { rot: !deck[0].rot, from: split, to: deck.length }] : [{ rot: !!deck[0]?.rot, from: 0, to: deck.length }]
   const home = 0 // where it starts, and Watch again goes back to
   // Where they stopped; otherwise the start of the part it opens on.
   const [start] = useState(() => ctl.pos(id) ?? { s: home, k: 0 })

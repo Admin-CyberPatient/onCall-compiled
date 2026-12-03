@@ -71,7 +71,7 @@ A pack is a folder: one `.json` file plus any `.css` files, pictures or clips it
 `briefing-packs/` in this repo holds packs Claude Code has written (documentation slides for every briefing, scenes, and rotation parts for briefings 3–9). They're **drafts**: the new wording needs the doctor's check and a recording.
 
 - `src/admin/draftPacks.ts` reads them at build time (`import.meta.glob`) and splits each into **one draft per part**, id `draft-<folder>/<briefing>/<rotation or basics>`, **not live** (`on: false`).
-- On Admin → Briefings each draft has **Make live** / **Take it off** / **Remove** (`removedDrafts` remembers removed ones).
+- On Admin → Briefings drafts go live **by group**: the basics, or one rotation (**Make the basics live**, **Make all of Cardiology live**, **Take it off**). `removedDrafts` still hides a draft for good, though the page no longer offers it.
 - **Production:** these become packs the content API holds as not live, not files bundled into the app.
 
 ## 4. Scenes (the animation)
@@ -102,12 +102,12 @@ Code: `src/simulation/lectureScenes.tsx` + `.css`, built on the Stage Show kit i
 `src/admin/Briefings.tsx`. Built around the learner's own player so the Admin shows exactly what learners get.
 
 1. **Change a briefing: upload a pack** (top). Drop or choose the pack's files; `readPack` checks them; if accepted, live at once.
-2. **Pick** a briefing and a rotation ("The basics only", or a rotation: basics then its part). "As seen by" appears when a pack is for one patient.
-3. **Showing: Live for learners | With the drafts (N).** The second plays waiting drafts too, in the Admin only.
+2. **Pick** a briefing, then the basics or one rotation. The Admin plays **one part at a time**: the basics alone, or the rotation's part alone (`adminDeck` in `briefingFrameProtocol.ts`). Learners still get both (12-briefings §4). "As seen by" appears when a pack is for one patient.
+3. **Showing: Live for learners | With the drafts.** The second plays the picked group's waiting drafts too, in the Admin only.
 4. **The player in a frame.** An `<iframe>` of this same app at `#briefing-frame`, which renders only `src/admin/BriefingFrame.tsx` (see `main.tsx`). Desktop 1280 / Tablet 820 / Phone 390 wide, scaled to fit. The frame keeps the simulation's global CSS away from the Admin's.
    - Messages (`src/admin/briefingFrameProtocol.ts`, same origin only): page → frame `oc-brief-load` `{ f, rotation, part, start }` and `oc-brief-goto` `{ i }`; frame → page `oc-brief-ready` and `oc-brief-place` `{ s, k, ended, playing }`.
 5. **Slides and script** under the player: click a slide to go there; the script of the current slide with the sentence he's on marked "Now", the points each sentence lights, recording state, **Remake audio** (slide or whole briefing).
-6. **Drafts for this briefing**, one row per part, with Make live.
+6. **Drafts: not live yet**, one row per group (the basics, each rotation), with Make live / Take it off.
 7. **Uploaded packs** at the bottom: Live / Not live, Show, Download (the pack back, CSS written in), Remove.
 
 ## 7. What's prototype only, and what production needs

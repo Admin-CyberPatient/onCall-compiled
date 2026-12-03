@@ -6,9 +6,10 @@
 // 2. The player, in a frame of its own (BriefingFrame.tsx): the simulation's slides, tables, scenes, highlights,
 //    captions and voice, at Desktop, Tablet or Phone width. It starts paused.
 // 3. Under it, the slides of that briefing (click one to go there) and what he says on the slide that's showing, the
-//    sentence he's on marked, with its recording state and Remake audio.
-// 4. Drafts for this briefing: wording from Claude Code that isn't live yet, one per part, each with Make live. "Show:
-//    Live for learners | With the drafts" plays the briefing with them, before anyone makes them live.
+//    sentence he's on marked, with its recording state and Remake audio. The basics play alone, and a rotation's part
+//    plays alone (Samyak, 3 Dec: "When I'm looking at the basics, I only see the basics"); learners still get both.
+// 4. Drafts: not live yet. Claude Code's drafts go live by group, the basics or one rotation (Samyak, 3 Dec: "make basics
+//    live, make all of gastroenterology live"). "Live for learners | With the drafts" plays them first, here only.
 // 5. Upload a briefing pack sits at the top, under the title; the uploaded packs are listed at the bottom.
 // Nothing is edited here (Samyak, 3 Dec: "I don't want to be able to edit it by hand… that would be done through the
 // import export system"): slides, script, highlights, scenes and CSS change only by briefing packs (doc 41).
@@ -18,14 +19,14 @@
 // recorded but makes no sound file (11_Backend_Handoff.md, "Briefing audio").
 import { useEffect, useMemo, useRef, useState, type DragEvent } from 'react'
 import { Icon, Segmented } from '../components/basics'
-import { ORIGINAL, applyBriefingEdits, deckOf, pointsOf, type DeckSlide, type Line, type Slide } from '../simulation/foundations'
+import { ORIGINAL, applyBriefingEdits, pointsOf, type DeckSlide, type Line, type Slide } from '../simulation/foundations'
 import { EXAMPLE_CSS, EXAMPLE_PACK, readPack, type BriefingPack, type PackFiles, type SlideEdit } from '../simulation/briefingEdits'
 import { LECTURE_CLIPS } from '../simulation/lectureClips'
 import { inline } from '../simulation/foundationsView'
 import { useAdmin } from './store'
 import { saveFile } from './saveFile'
 import { allPacks, isDraft } from './draftPacks'
-import { FRAME_HASH, type FromFrame, type ToFrame } from './briefingFrameProtocol'
+import { FRAME_HASH, adminDeck, type FromFrame, type ToFrame } from './briefingFrameProtocol'
 import a from './admin.module.css'
 
 const today = () => new Date().toISOString().slice(0, 10)
@@ -57,9 +58,10 @@ export default function BriefingsPage({ start }: { start?: string }) {
   const [show, setShow] = useState<'live' | 'draft'>('live')
   const rotation = rot || null
 
-  // The drafts for what's picked: this briefing's basics, and its rotation part when a rotation is picked.
-  const drafts = packs.filter((p) => isDraft(p) && p.parts.some((x) => x.n === n && (x.rotation === null || x.rotation === rotation)))
-  const waiting = drafts.filter((p) => !p.on)
+  // Drafts go live by group: the basics, or one rotation (Samyak, 3 Dec: "make basics live, make all of
+  // gastroenterology live"). The player's "With the drafts" plays the picked group's drafts for this briefing.
+  const group = rotation ?? BASICS_GROUP
+  const waiting = packs.filter((p) => isDraft(p) && !p.on && groupOf(p) === group && p.parts[0].n === n)
   const view = show === 'draft' && waiting.length ? 'draft' : 'live'
   const edits = useMemo(() => ({
     ...content.briefings, uploads: undefined,
@@ -68,7 +70,7 @@ export default function BriefingsPage({ start }: { start?: string }) {
   const played = useMemo(() => applyBriefingEdits(ORIGINAL, edits, who || null), [edits, who])
   const f = played.sections.find((x) => x.n === n)!
   const part = rotation ? played.rotations.find((r) => r.name === rotation)?.parts.find((p) => p.n === n) ?? null : null
-  const deck = useMemo(() => deckOf(f, rotation, 'full', part), [f, rotation, part])
+  const deck = useMemo(() => adminDeck(f, rotation, part), [f, rotation, part])
   const patientsWithPacks = [...new Set(packs.flatMap((p) => p.parts.map((x) => x.patient)).filter((x): x is string => !!x))]
 
   // Where the player is (it tells us), and going to a slide from the list.
@@ -92,17 +94,17 @@ export default function BriefingsPage({ start }: { start?: string }) {
     window.setTimeout(() => {
       const next = { ...content.briefings.slides }
       for (const d of targets) next[d.key!] = { ...next[d.key!], audio: { at: today(), by: user, lines: d.lines.map((l) => l.text) } }
-      setBriefings({ ...content.briefings, slides: next }, `Briefing ${n}: audio remade`)
+      setBriefings({ ...content.briefings, slides: next }, `${f.title} briefing: audio remade`)
       setMaking(null)
     }, 1400)
   }
 
-  // Making a draft live, taking it off, removing it.
-  const put = (id: string, fn: (p: BriefingPack) => BriefingPack | null, summary: string) => {
-    const all = packs.map((p) => (p.id === id ? fn(p) : p)).filter((p): p is BriefingPack => !!p)
-    const gone = isDraft({ id } as BriefingPack) && !all.some((p) => p.id === id) ? [...(content.briefings.removedDrafts ?? []), id] : content.briefings.removedDrafts
-    setBriefings({ ...content.briefings, uploads: undefined, packs: all, removedDrafts: gone }, summary)
+  // Making a whole group of drafts live, or taking it off.
+  const setGroup = (g: string, on: boolean) => {
+    const all = packs.map((p) => (isDraft(p) && groupOf(p) === g ? { ...p, on } : p))
+    setBriefings({ ...content.briefings, uploads: undefined, packs: all }, `Briefing drafts ${on ? 'made live' : 'taken off'}: ${g === BASICS_GROUP ? 'the basics' : g}`)
   }
+  const groups = [...new Set(packs.filter(isDraft).map(groupOf))]
   const goTo = (w: Where) => { setN(w.n); setRot(w.rotation ?? BASICS); setWho(w.patient ?? EVERY) }
   useEffect(() => { setShow('live') }, [n, rot])
 
@@ -111,7 +113,7 @@ export default function BriefingsPage({ start }: { start?: string }) {
       <div className={a.head}>
         <div>
           <h1 className={a.h1}>Briefings</h1>
-          <p className={a.sub}>The professor’s briefings, played exactly as learners get them in the Guided patient. Pick a briefing and a rotation, then press play. Nothing is edited here: slides, script and animation change only by briefing packs made in Claude Code.</p>
+          <p className={a.sub}>The professor’s briefings, played exactly as learners get them in the Guided patient. Pick a briefing, then the basics or one rotation, and press play. Nothing is edited here: slides, script and animation change only by briefing packs made in Claude Code.</p>
         </div>
       </div>
 
@@ -122,15 +124,15 @@ export default function BriefingsPage({ start }: { start?: string }) {
         <div className={a.briefPick3}>
           <label className={a.field}><span className={a.label}>Briefing</span>
             <select className={a.input} value={n} onChange={(e) => setN(Number(e.target.value))}>
-              {played.sections.map((x) => <option key={x.n} value={x.n}>{x.n}. {x.title}</option>)}
+              {played.sections.map((x) => <option key={x.n} value={x.n}>{x.title}</option>)}
             </select>
           </label>
-          <label className={a.field}><span className={a.label}>Rotation</span>
+          <label className={a.field}><span className={a.label}>Which part</span>
             <select className={a.input} value={rot} onChange={(e) => setRot(e.target.value)}>
-              <option value={BASICS}>The basics only (the same in every rotation)</option>
+              <option value={BASICS}>The basics (every rotation)</option>
               {rotNames.map((r) => {
                 const has = played.rotations.find((x) => x.name === r)?.parts.some((p) => p.n === n)
-                return <option key={r} value={r}>{r}: the basics, then {r}{has ? '' : ' (nothing of its own yet)'}</option>
+                return <option key={r} value={r}>{r} only{has ? '' : ' (nothing yet)'}</option>
               })}
             </select>
           </label>
@@ -146,16 +148,18 @@ export default function BriefingsPage({ start }: { start?: string }) {
 
         <div className={a.briefShow}>
           <Segmented<'live' | 'draft'> label="Showing" value={view} onChange={setShow}
-            options={[{ id: 'live', label: 'Live for learners' }, { id: 'draft', label: waiting.length ? `With the drafts (${waiting.length})` : 'No drafts waiting' }]} />
+            options={[{ id: 'live', label: 'Live for learners' }, { id: 'draft', label: waiting.length ? 'With the drafts' : 'No drafts here' }]} />
           <p className={a.hint}>{view === 'draft'
-            ? 'The drafts below are playing too. Learners don’t get them until one is made live.'
-            : waiting.length ? `What learners get today. ${waiting.length} ${waiting.length === 1 ? 'draft is' : 'drafts are'} waiting for this briefing: choose With the drafts to play ${waiting.length === 1 ? 'it' : 'them'}.` : 'What learners get today.'}</p>
+            ? 'Playing the drafts too, here only. Learners don’t get them until they’re made live (below).'
+            : waiting.length ? 'What learners get today. There are drafts for this one: choose With the drafts to hear them.' : 'What learners get today.'}</p>
         </div>
 
-        <BriefingFrameView f={f} rotation={rotation} part={part} deckLen={deck.length} jump={jump} onPlace={setPlace} />
+        {deck.length
+          ? <BriefingFrameView f={f} rotation={rotation} part={part} deckLen={deck.length} jump={jump} onPlace={setPlace} />
+          : <p className={a.emptySmall}>{rotation} has nothing of its own for {f.title} yet{waiting.length ? ': a draft is waiting, choose With the drafts to hear it' : ''}. Learners in {rotation} get the basics only here.</p>}
       </section>
 
-      <section className={a.briefBelow} aria-label="Slides and script">
+      {deck.length > 0 && <section className={a.briefBelow} aria-label="Slides and script">
         <nav className={a.slideList} aria-label="Slides in this briefing">
           <h2 className={a.h3}>Slides</h2>
           <ol>
@@ -164,8 +168,8 @@ export default function BriefingsPage({ start }: { start?: string }) {
                 <button type="button" className={a.slideItem} aria-current={i === at ? 'true' : undefined} onClick={() => go(i)}>
                   <span className={a.slideNum}>{i + 1}</span>
                   <span className={a.slideItemText}>
-                    <span className={a.strong}>{d.chapter ? (d.rot ? `${rotation}: title slide` : 'The basics: title slide') : d.title}</span>
-                    <span className={a.hint}>{[d.chapter ? null : d.rot ? rotation : 'The basics', d.doc ? 'Documentation' : null, d.scene ? 'Opens on a scene' : null, needIn(d) ? 'Needs a recording' : null].filter(Boolean).join(' · ')}</span>
+                    <span className={a.strong}>{d.chapter ? 'Title slide' : d.title}</span>
+                    <span className={a.hint}>{[d.doc ? 'Documentation' : null, d.scene ? 'Opens on a scene' : null, needIn(d) ? 'Needs a recording' : null].filter(Boolean).join(' · ')}</span>
                   </span>
                 </button>
               </li>
@@ -188,32 +192,34 @@ export default function BriefingsPage({ start }: { start?: string }) {
           {slide && <Script slide={slide} k={place.s === at ? place.k : -1} audioOf={(t) => audioOf(t, editOf(slide))} />}
           <p className={a.hint}>Recorded: his ElevenLabs recording plays. Needs a recording: until it’s remade, the browser’s voice reads it. In this prototype Remake audio only marks sentences as recorded.</p>
         </div>
-      </section>
+      </section>}
 
       <section className={a.section} aria-labelledby="bd-h">
         <div className={a.sectionHead}>
-          <h2 id="bd-h" className={a.h2}>Drafts for briefing {n}</h2>
-          <p className={a.hint}>New slides, documentation slides and scenes written in Claude Code from the briefings review page. A draft isn’t live: learners hear the doctor’s approved words until it’s made live. Have the doctor check the wording first. Learners get it on their next visit.</p>
+          <h2 id="bd-h" className={a.h2}>Drafts: not live yet</h2>
+          <p className={a.hint}>Live is what the doctor and professor have approved: learners get it today. Drafts are new slides Claude Code wrote from their notes (documentation slides, the animations, and rotation parts for the later briefings). They wait here until the doctor has checked the wording, then go live as a whole: the basics, or one rotation. Learners get them on their next visit.</p>
         </div>
-        {drafts.length === 0 ? <p className={a.hint}>No drafts for {rotation ? `the basics or ${rotation}` : 'the basics'} in this briefing.</p> : (
-          <ul className={a.uploadRows}>
-            {drafts.map((p) => {
-              const x = p.parts[0]
-              return (
-                <li key={p.id} className={a.uploadRow}>
-                  <span className={a.whoText}>
-                    <span className={a.strong}>{x.rotation ? `${x.rotation} part` : 'The basics'}</span>
-                    <span>{whatItAdds(x)}</span>
-                    <span className={a.hint}>From {p.files[0]}, Claude Code, {fmt(p.at)}</span>
-                  </span>
-                  <span className={[a.audioTag, p.on ? a.audio_recorded : a.audio_needed].join(' ')}>{p.on ? 'Live' : 'Not live'}</span>
-                  <button type="button" className={p.on ? a.secondary : a.primaryBtn} onClick={() => put(p.id, (q) => ({ ...q, on: !q.on }), `Briefing ${x.n} draft ${p.on ? 'taken off' : 'made live'}: ${x.rotation ?? 'the basics'}`)}>{p.on ? 'Take it off' : 'Make live'}</button>
-                  <button type="button" className={a.linkBtn} onClick={() => put(p.id, () => null, `Briefing ${x.n} draft removed: ${x.rotation ?? 'the basics'}`)}>Remove</button>
-                </li>
-              )
-            })}
-          </ul>
-        )}
+        <ul className={a.uploadRows}>
+          {groups.map((g) => {
+            const mine = packs.filter((p) => isDraft(p) && groupOf(p) === g)
+            const live = mine.filter((p) => p.on).length
+            const names = [...new Set(mine.map((p) => p.parts[0].n))].sort((x, y) => x - y).map((k) => played.sections.find((s) => s.n === k)?.title ?? '')
+            const st = live === 0 ? 'Not live' : live === mine.length ? 'Live' : 'Partly live'
+            return (
+              <li key={g} className={a.uploadRow}>
+                <span className={a.whoText}>
+                  <span className={a.strong}>{g === BASICS_GROUP ? 'The basics' : g}</span>
+                  <span>{draftWhat(mine)}</span>
+                  <span className={a.hint}>In {andList(names)}.</span>
+                </span>
+                <span className={[a.audioTag, live === mine.length ? a.audio_recorded : a.audio_needed].join(' ')}>{st}</span>
+                {live < mine.length
+                  ? <button type="button" className={a.primaryBtn} onClick={() => setGroup(g, true)}>{g === BASICS_GROUP ? 'Make the basics live' : `Make all of ${g} live`}</button>
+                  : <button type="button" className={a.secondary} onClick={() => setGroup(g, false)}>Take it off</button>}
+              </li>
+            )
+          })}
+        </ul>
       </section>
 
       <section className={a.section}>
@@ -223,15 +229,19 @@ export default function BriefingsPage({ start }: { start?: string }) {
   )
 }
 
-/** What a draft part brings, in words: "2 new slides, a documentation slide and scenes on 3 slides". */
-function whatItAdds(x: BriefingPack['parts'][number]) {
-  const sc = (x.slides ?? []).filter((s) => s.scene).length + (x.documentation?.scene ? 1 : 0) + Object.keys(x.scenes ?? {}).length
-  return andList([
-    x.slides ? `${x.slides.length} ${x.slides.length === 1 ? 'slide' : 'slides'} of its own` : null,
-    x.documentation ? 'a documentation slide' : null,
-    sc ? `scenes on ${sc} ${sc === 1 ? 'slide' : 'slides'}` : null,
-    x.after || x.alone ? 'his opening lines' : null,
-  ]) + '.'
+const BASICS_GROUP = 'basics'
+/** A draft's group: the basics, or its rotation. */
+const groupOf = (p: BriefingPack) => p.parts[0]?.rotation ?? BASICS_GROUP
+/** What a group of drafts brings, in words: "Documentation slides, animations and new slides". */
+function draftWhat(ps: BriefingPack[]) {
+  const xs = ps.flatMap((p) => p.parts)
+  const sc = xs.some((x) => Object.keys(x.scenes ?? {}).length || x.documentation?.scene || (x.slides ?? []).some((s) => s.scene))
+  const l = andList([
+    xs.some((x) => x.slides?.length) ? 'new slides' : null,
+    xs.some((x) => x.documentation) ? 'documentation slides' : null,
+    sc ? 'animations' : null,
+  ])
+  return l.charAt(0).toUpperCase() + l.slice(1) + '.'
 }
 
 /* ---------- What he says ---------- */
@@ -306,8 +316,10 @@ function BriefingFrameView({ f, rotation, part, deckLen, jump, onPlace }: {
     send({ type: 'oc-brief-load', load: { f, rotation, part, start: startAt }, n: ++sent.current })
   }, [ready, content]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (ready && jump) send({ type: 'oc-brief-goto', i: jump.i, n: jump.n }) }, [jump?.n]) // eslint-disable-line react-hooks/exhaustive-deps
-  // A new device reloads the frame at its width.
-  useEffect(() => { setReady(false) }, [device])
+  // A new device, or anything new to play, reloads the frame (Samyak, 3 Dec: changing the dropdown didn't change the
+  // viewer until he switched to Tablet and back; a fresh frame always shows what's picked). Slide jumps stay messages.
+  const loadKey = `${device}|${hashOf(content)}`
+  useEffect(() => { setReady(false) }, [loadKey])
   const scr = SCREEN[device]
   return (
     <div className={a.briefPlayer}>
@@ -316,7 +328,7 @@ function BriefingFrameView({ f, rotation, part, deckLen, jump, onPlace }: {
         <span className={a.hint}>{scr.label}: {scr.w} × {scr.h}{scale < 1 ? `, shown at ${Math.round(scale * 100)}%` : ''}. Press play in the player to hear him.</span>
       </div>
       <div ref={box} className={a.briefFrameBox} style={{ height: scr.h * scale }}>
-        <iframe key={device} ref={frame} title="The briefing, as learners see it" src={`${window.location.pathname}${window.location.search}${FRAME_HASH}`}
+        <iframe key={loadKey} ref={frame} title="The briefing, as learners see it" src={`${window.location.pathname}${window.location.search}${FRAME_HASH}`}
           className={a.briefFrame} style={{ width: scr.w, height: scr.h, transform: scale < 1 ? `scale(${scale})` : undefined }} allow="autoplay" />
       </div>
     </div>
@@ -394,6 +406,8 @@ function Upload({ rotNames, onShow }: { rotNames: string[]; onShow: (p: { n: num
 
 const dataUrl = (f: File) => new Promise<string>((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result)); r.onerror = () => no(r.error); r.readAsDataURL(f) })
 
+/** A short fingerprint of what the frame plays, for its key. */
+const hashOf = (t: string) => { let h = 0; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) }
 const andList = (xs: (string | null)[]) => { const l = xs.filter((x): x is string => !!x); return l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} and ${l[l.length - 1]}` }
 /** "Briefing 1, Endocrinology part: 3 slides and CSS, only Jane Doe" */
 const describe = (patients: Record<string, { name: string }>) => (x: BriefingPack['parts'][number]) =>
